@@ -7,6 +7,7 @@ const geo = (() => {
   const savedKey = 'geologic.saved';
   const scoresKey = 'geologic.daily.v1';
   const levelsKey='geologic.levels.v1', activityKey='geologic.learning.v1';
+  const firstKey='geologic.first.v1', bookKey='geologic.journal.v2';
   const levels=[3,4,6];
   const memory = new Map();
   let persistent = true;
@@ -54,8 +55,18 @@ const geo = (() => {
     if (!levels.includes(level) || !Number.isInteger(points) || points<0 || points>5) return;
     const records=read(levelsKey) || {};
     const log=validScores(records[level]);
+    if(log[day]===undefined) {
+      const first=read(firstKey)||{};
+      (first[level]??={})[day]=points;
+      write(firstKey,first,false);
+    }
     log[day]=Math.max(log[day] ?? 0,points);
-    write(levelsKey,{...records,[level]:log,last:level});
+    const before=stats(day);
+    write(levelsKey,{...records,[level]:log,last:level},false);
+    const history=book();
+    if(!before.perfect && points===5)history.awards.ace??=day;
+    if(before.record<7 && stats(day).record>=7)history.awards.onFire??=day;
+    saveBook(history);
   }
   function stats(day=today(), level) {
     const records=read(levelsKey) || {};
@@ -85,7 +96,7 @@ const geo = (() => {
     const old=Object.values(legacy);
     const legacyBest=old.length ? Math.max(...old) : null;
     return {streak,record,bests,level:selected,best:bests[selected],legacyBest,
-      perfect:legacyBest===5 || Object.values(bests).includes(5),today:todayScores[selected],
+      perfect:legacyBest===5 || Object.values(bests).includes(5),today:todayScores[selected],first:read(firstKey)?.[selected]?.[day],
       saved:saved().size,persistent,days};
   }
 
@@ -112,10 +123,25 @@ const geo = (() => {
     const ids = read(journal);
     return new Set(Array.isArray(ids) ? ids.filter(id=>byID.has(id)) : []);
   }
+  function book() {
+    return {stamps:{},awards:{},attempts:[],decks:[],pinBest:null,...read(bookKey)};
+  }
+  const saveBook=(value,notify=true)=>write(bookKey,value,notify);
+  function recordDates(earned,day=today()) {
+    const history=book(), prior=visits();
+    for(const id of earned) if(!prior.has(id))history.stamps[id]=day;
+    const awardsFor=list=>({first:list.size>=1,ten:list.size>=10,
+      globeAward:new Set([...list].map(id=>byID.get(id).area)).size>=6});
+    const old=awardsFor(prior);
+    for(const [name,active] of Object.entries(awardsFor(earned))) {
+      if(active && !old[name])history.awards[name]??=day;
+    }
+    saveBook(history,false);
+  }
   function visit(...ids) {
     const items = visits(), count = items.size;
     for (const id of ids) if (byID.has(id)) items.add(id);
-    if (items.size !== count) write(journal,[...items]);
+    if (items.size !== count) { recordDates(items); write(journal,[...items]); }
   }
   const keyOf=q=>[q.topic,q.code,q.reverse?'image':q.regional?'region':''].filter(Boolean).join('/');
   function validKey(key) {
@@ -135,6 +161,11 @@ const geo = (() => {
     const skills=item?.skills?.length || 0;
     return skills>=4?'gold':skills>=2?'silver':skills?'bronze':'';
   }
+  // Permanent medals and the most recent answer per topic are independent.
+  function recall(row) {
+    const values=Object.values(row?.latest||{});
+    return values.length ? Math.round(values.filter(Boolean).length*100/values.length) : null;
+  }
   function due(day=today()) {
     return Object.entries(activity().schedule).filter(([k,v])=>validKey(k) && v.day<=day)
       .sort((a,b)=>a[1].day-b[1].day).map(([k])=>k);
@@ -152,6 +183,7 @@ const geo = (() => {
     for(const q of list) {
       const key=keyOf(q), right=!missed.includes(q);
       const row=update(info.places,q.code,right);
+      (row.latest??={})[q.topic]=right;
       update(info.topics,q.topic,right);
       update(info.days,day,right);
       if(!right) {
@@ -173,6 +205,7 @@ const geo = (() => {
       }
     }
     for(const key of Object.keys(info.days))if(+key<day-365)delete info.days[key];
+    recordDates(earned,day);
     write(queue,[...items],false);
     write(journal,[...earned],false);
     write(activityKey,info);
@@ -231,22 +264,32 @@ const geo = (() => {
     });
     return shuffle(questions,seeded(day+1));
   }
-  function practice(region,topic,level,count) {
+  function practice(region,topic,level,count,ids=null) {
     const priority=new Set(due());
     const groups=(topic==='mix'?topics:[topic]).map(t=>{
       const regional=region!=='' && t==='continent';
-      return shuffle(pools[t].filter(p=>region==='' || p.area===Number(region))).map(p=>
+      return shuffle(pools[t].filter(p=>(!ids || ids.has(p.id)) && (region==='' || p.area===Number(region)))).map(p=>
         ({t,p,regional,due:priority.has(keyOf({topic:t,code:p.id,regional}))})
       ).sort((a,b)=>Number(a.due)-Number(b.due));
     }).filter(g=>g.length);
-    const result=[];
-    while(groups.some(g=>g.length) && result.length<count) {
-      const pending=groups.filter(g=>g.at(-1)?.due);
-      for(const deck of shuffle(pending.length?pending:groups)) {
-        if(!deck.length || result.length===count)continue;
-        const {t,p,regional}=deck.pop();
-        result.push(question(t,p,level,Math.random,false,regional));
+    const result=[], used=new Set(), rotation=new Set();
+    while(result.length<count) {
+      // Visit every target before reusing one in a small regional deck.
+      let candidates=groups.map(deck=>({deck,index:deck.findLastIndex(q=>!used.has(q.p.id))}))
+        .filter(c=>c.index>=0);
+      if(!candidates.length) {
+        if(!groups.some(deck=>deck.length))break;
+        used.clear();
+        continue;
       }
+      const pending=candidates.filter(({deck,index})=>deck[index].due);
+      if(pending.length)candidates=pending;
+      if(candidates.every(c=>rotation.has(c.deck)))rotation.clear();
+      const [{deck,index}]=shuffle(candidates.filter(c=>!rotation.has(c.deck)));
+      const [{t,p,regional}]=deck.splice(index,1);
+      rotation.add(deck);
+      used.add(p.id);
+      result.push(question(t,p,level,Math.random,false,regional));
     }
     return result;
   }
@@ -300,6 +343,70 @@ const geo = (() => {
       return {list,score:+points};
     } catch {return null;}
   }
+  function km(a,b) {
+    const rad=Math.PI/180;
+    const h=Math.sin((b.lat-a.lat)*rad/2)**2+
+      Math.cos(a.lat*rad)*Math.cos(b.lat*rad)*Math.sin((b.lon-a.lon)*rad/2)**2;
+    return Math.round(12742*Math.asin(Math.min(1,Math.sqrt(h))));
+  }
+  const pinPoints=distance=>Math.round(1000*Math.exp(-distance/1600));
+
+  // Import only known website progress. Never import arbitrary browser storage.
+  const keys=[savedKey,scoresKey,levelsKey,firstKey,journal,queue,activityKey,bookKey];
+  function backup() {
+    return {format:'GeoLogic/1',date:dateText(today()),values:[
+      [...saved()],validScores(read(scoresKey)),read(levelsKey)||{},read(firstKey)||{},
+      [...visits()],mistakes(),activity(),book()
+    ]};
+  }
+  function checkBackup(file) {
+    const number=(n,max=1e9)=>Number.isInteger(n)&&n>=0&&n<=max;
+    const day=k=>/^\d{5}$/.test(k);
+    const ids=id=>byID.has(id);
+    const arr=(list,valid)=>Array.isArray(list)&&list.every(valid);
+    const unique=(list,valid)=>arr(list,valid)&&new Set(list).size===list.length;
+    const dict=(o,valid)=>o && typeof o==='object' && !Array.isArray(o) &&
+      Object.entries(o).every(([k,v])=>valid(k,v));
+    const fields=(o,names)=>dict(o,k=>names.includes(k));
+    const scores=o=>dict(o,(k,v)=>day(k)&&number(v,5));
+    const counts=row=>number(row?.total)&&number(row.correct,row.total);
+    const topic=t=>topics.includes(t);
+    const allowedKey=k=>validKey(k) && /^(capital|postcard|map|flag|continent|outline)\/[A-Z]{2,3}(\/(region|image))?$/.test(k);
+    if(file?.format!=='GeoLogic/1'||!Array.isArray(file.values)||file.values.length!==keys.length)return false;
+    const [savedIDs,legacy,logs,first,visits,errors,a,b]=file.values;
+    return !!(unique(savedIDs,ids)&&unique(visits,ids)&&scores(legacy)&&unique(errors,allowedKey)&&
+      dict(logs,(k,v)=>k==='last'?levels.includes(v):levels.map(String).includes(k)&&scores(v))&&
+      dict(first,(k,v)=>levels.map(String).includes(k)&&scores(v))&&
+      fields(a,['days','topics','places','schedule','trips'])&&
+      dict(a.days,(k,v)=>day(k)&&counts(v))&&dict(a.topics,(k,v)=>topic(k)&&counts(v))&&
+      dict(a.places,(k,v)=>ids(k)&&counts(v)&&(!('skills' in v)||unique(v.skills,topic))&&
+        (!('latest' in v)||dict(v.latest,(t,r)=>topic(t)&&typeof r==='boolean')))&&
+      dict(a.schedule,(k,v)=>allowedKey(k)&&number(v?.step,3)&&number(v.day,99999))&&
+      dict(a.trips,(k,v)=>routes.some(r=>r.name===k&&unique(v,id=>r.stops.includes(id))))&&
+      fields(b,['stamps','awards','attempts','decks','pinBest'])&&
+      dict(b.stamps,(k,v)=>ids(k)&&number(v,99999))&&
+      dict(b.awards,(k,v)=>['first','ten','globeAward','ace','onFire'].includes(k)&&number(v,99999))&&
+      arr(b.attempts,r=>typeof r?.key==='string'&&number(r.score,20)&&r.score<=decode(r.key)?.list.length)&&
+      arr(b.decks,d=>typeof d?.name==='string'&&d.name.trim()&&d.name.length<=48&&
+        (d.topic==='mix'||topic(d.topic))&&unique(d.ids,ids)&&d.ids.length)&&
+      (b.pinBest===null||number(b.pinBest,5000)));
+  }
+  function restore(file) {
+    if(!checkBackup(file)||!persistent)throw Error('Invalid or unavailable');
+    const before=keys.map(k=>localStorage.getItem(k));
+    let i=0;
+    try {
+      for(;i<keys.length;i++)localStorage.setItem(keys[i],JSON.stringify(file.values[i]));
+    } catch(error) {
+      while(i-->0) {
+        if(before[i]===null)localStorage.removeItem(keys[i]);
+        else localStorage.setItem(keys[i],before[i]);
+      }
+      throw error;
+    }
+    keys.forEach((key,i)=>memory.set(key,file.values[i]));
+    document.dispatchEvent(new Event('progresschange'));
+  }
   return {...data,byID,asset,saved,toggle,today,dateText,stats,finish,shuffle,daily,topics,levels,
-    visits,visit,mistakes,complete,practice,review,localLesson,imageURL,activity,tier,due,routes,expedition,encode,decode};
+    visits,visit,recall,book,saveBook,backup,restore,checkBackup,km,pinPoints,mistakes,complete,practice,review,localLesson,imageURL,activity,tier,due,routes,expedition,encode,decode};
 })();

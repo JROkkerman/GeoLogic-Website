@@ -2,6 +2,7 @@
 @import "./travel.css";
 @import "./journey.css";
 @import "./progress.css";
+@import "./journey-tools.css";
 @source "./*.html";
 
 @font-face {

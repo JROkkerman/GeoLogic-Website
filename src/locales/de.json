@@ -180,6 +180,10 @@
     [
       "Wie setze ich meine Serie auf der Website fort?",
       "Beantworte an aufeinanderfolgenden Tagen alle fünf Fragen im selben Browser. Es gilt das lokale Datum. Wiederhole die Tour für eine bessere Punktzahl. Ein ausgelassener Tag unterbricht die Serie. Übungen und Fehlerkorrekturen zählen nicht. Nach der letzten Frage kannst du das Ergebnis teilen."
+    ],
+    [
+      "Wie übertrage ich meinen Fortschritt auf der Website?",
+      "Öffne im Pass **Fortschritt übertragen** und lade eine Sicherung herunter. Öffne denselben Bereich auf dem anderen Gerät und stelle die Datei wieder her. Die Sicherung ersetzt den Fortschritt im Browser. Speichere ihn vorher, wenn du ihn behalten möchtest."
     ]
   ],
   "privacyMeta": "Datenschutz — GeoLogic",
@@ -354,6 +358,52 @@
     "offlineError": "Download unterbrochen. Prüfe Verbindung und Speicherplatz und versuche es erneut.",
     "install": "GeoLogic installieren",
     "installHint": "Nutze die Installationsoption im Browser. Auf dem iPhone in Safari Teilen → Zum Home-Bildschirm wählen.",
-    "offlineBlocked": "In diesem Browser ist kein Offline-Speicher verfügbar."
+    "offlineBlocked": "In diesem Browser ist kein Offline-Speicher verfügbar.",
+    "welcome": "Setze deine Reise fort",
+    "pinTitle": "Hauptstädte markieren",
+    "pinTask": "Wo liegt {city}?",
+    "pinHelp": "Tippe auf die Karte oder nutze die Pfeiltasten. Zoome für mehr Genauigkeit. Je näher, desto mehr Punkte, bis zu 1.000.",
+    "pinLock": "Position bestätigen",
+    "pinGuess": "Dein Tipp",
+    "points": "Punkte",
+    "closest": "Bester Tipp",
+    "firstTry": "Erster Versuch",
+    "replayLabel": "Wiederholung",
+    "rematch": "Revanche",
+    "retryLabel": "Wiederholung",
+    "recall": "Aktueller Stand",
+    "recallHelp": "Medaillen bleiben erhalten. Dein aktueller Stand zählt die letzte Antwort pro geübtem Thema und Ort.",
+    "medalsLabel": "Medaillen",
+    "flagTip": "Achte auf den unteren Streifen. Bei den Niederlanden ist er dunkelblau, bei Luxemburg hellblau.",
+    "decks": "Quizsammlungen",
+    "newDeck": "Neue Sammlung",
+    "deckName": "Name der Sammlung",
+    "deckHint": "Wähle Orte oder nutze deine Lesezeichen. Pro Runde gibt es bis zu 20 Fragen. Links teilen nur Orte und Thema.",
+    "useSaved": "Gespeicherte Orte hinzufügen",
+    "saveDeck": "Sammlung speichern",
+    "deckLink": "Link zur Sammlung kopieren",
+    "sharedDeck": "Geteilte Sammlung",
+    "removeDeck": "Sammlung löschen",
+    "deleteAsk": "Sammlung löschen?",
+    "savedDeck": "Sammlung gespeichert",
+    "copiedDeck": "Link zur Sammlung kopiert",
+    "allPlaces": "Alle Orte",
+    "poster": "Reisposter herunterladen",
+    "backupTitle": "Fortschritt übertragen",
+    "backupHint": "Speichere eine private Kopie deiner Fortschritte und Sammlungen. Öffne die Datei auf einem anderen Gerät, um sie wiederherzustellen.",
+    "exportFile": "Sicherung herunterladen",
+    "importFile": "Aus Datei wiederherstellen",
+    "replaceAsk": "Fortschritt in diesem Browser durch die gewählte Sicherung ersetzen?",
+    "restored": "Fortschritt wiederhergestellt",
+    "restoreError": "Wiederherstellung fehlgeschlagen. Prüfe Datei und verfügbaren Browserspeicher.",
+    "exportError": "Download fehlgeschlagen. Versuche es erneut.",
+    "backupPrivacy": "Sammlungen und Erstversuche bleiben im Browser. Sicherungen enthalten Fortschritt und Sammlungsnamen. Bewahre sie privat auf. Sammlungslinks teilen Orte und Thema. Links zum Hauptstadtspiel teilen Städte und Punktzahl. Wir fragen nie nach deinem Standort.",
+    "landmarkNames": {
+      "FR": "Eiffelturm",
+      "GR": "Oia",
+      "BR": "Zuckerhut",
+      "EG": "Pyramiden von Gizeh",
+      "AU": "Opernhaus Sydney"
+    }
   }
 }

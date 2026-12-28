@@ -6,8 +6,11 @@
         </div>
       </div>
       <div class="map-tools">
-        <div class="switch-map"><button aria-pressed="true" data-layer="visit">{{visited}}</button><button aria-pressed="false" data-layer="skill">{{mastery}}</button></div>
-        <button class="button primary" data-map-game>{{pin}}{{tMap}}</button>
+        <div class="switch-map"><button aria-pressed="true" data-layer="visit">{{visited}}</button><button aria-pressed="false" data-layer="skill">{{medalsLabel}}</button></div>
+        <div class="game-choices">
+          <button class="button secondary" data-map-game>{{globe}}{{tMap}}</button>
+          <button class="button primary" data-pin-game>{{pin}}{{pinTitle}}</button>
+        </div>
       </div>
       <div class="legend" hidden><span data-tier="bronze">{{bronze}}</span><span data-tier="silver">{{silver}}</span><span data-tier="gold">{{gold}}</span></div>
       <div class="map-frame">
@@ -29,9 +32,16 @@
         <div class="book-stats"><span>{{streak}}<b data-stat="streak">0</b></span><span><span data-current-level>{{best}}</span><b data-stat="best">–</b></span></div>
       </div>
       <div class="book-page">
+        <div class="page-choice">
+          <select aria-label="{{regionLabel}}" data-stamp-page></select>
+          <button class="text-link" data-poster>{{download}}{{poster}}</button>
+        </div>
+        <p data-poster-info role="status"></p>
         <h3>{{stamps}}</h3>
         <p>{{collect}}</p>
         <div class="stamps"></div>
+        <div class="page-turn"><button class="previous round" aria-label="{{previous}}">{{arrow}}</button>
+          <span aria-live="polite"></span><button class="round next" aria-label="{{next}}">{{arrow}}</button></div>
         <h3>{{awards}}</h3>
         <div class="achievements">{{awardsMarkup}}</div>
         <div class="reward-shelf" aria-label="{{rewards}}" hidden></div>
@@ -39,5 +49,13 @@
           <button class="button primary" data-quiz>{{book}}{{practiceTitle}}</button>
           <button class="text-link" data-review hidden>{{retryQueue}} <span></span></button>
         </div>
+        <details class="backup">
+          <summary>{{backupTitle}}</summary>
+          <p>{{backupHint}}</p>
+          <button class="text-link" data-export>{{download}}{{exportFile}}</button>
+          <button class="text-link" data-import>{{importFile}}</button>
+          <input type="file" accept=".json,application/json" hidden>
+          <p role="status"></p>
+        </details>
       </div>
     </section>

@@ -1,4 +1,10 @@
 <main id="main">
+    <section class="wrap welcome" hidden>
+      <a href="#journey"><strong>{{welcome}}</strong><span>{{fire}} {{streak}} <b data-run></b></span></a>
+      <button data-daily>{{trophy}}<span>{{daily}}<b data-today></b></span></button>
+      <button data-due>{{book}}<span>{{reviewNow}} <b></b></span></button>
+      <button data-resume><img alt=""><span></span>{{chevron}}</button>
+    </section>
     <section class="hero" aria-labelledby="headline">
       <div class="weather" aria-hidden="true"></div>
       <div class="scene" aria-hidden="true">
@@ -26,7 +32,7 @@
         </div>
       </div>
       <button class="round motion" aria-label="{{motion}}" title="{{motion}}" aria-pressed="true" hidden></button>
-      <span class="location">{{pin}}<span aria-live="polite">{{location}}</span></span>
+      <a class="location" href="places/it/#landmark">{{pin}}<span aria-live="polite">{{location}}</span>{{chevron}}</a>
     </section>
 
     {{discovery}}
@@ -80,6 +86,42 @@
       </div>
     </dialog>
 
+    <dialog class="deck-editor" aria-labelledby="deck-title">
+      <button class="dismiss round" aria-label="{{close}}">{{cross}}</button>
+      <h2 id="deck-title">{{decks}}</h2>
+      <p>{{deckHint}}</p>
+      <select aria-label="{{decks}}" data-choose-deck></select>
+      <div class="deck-fields">
+        <input aria-label="{{deckName}}" placeholder="{{deckName}}" maxlength="48" data-deck-name>
+        <select aria-label="{{topic}}" data-deck-topic></select>
+      </div>
+      <div class="deck-fields"><input type="search" aria-label="{{search}}" placeholder="{{search}}" data-search-deck>
+        <button class="text-link" data-use-saved>{{bookmark}}{{useSaved}}</button></div>
+      <div class="deck-list"></div>
+      <div class="deck-actions">
+        <button class="button primary" data-play-deck>{{triangle}}{{start}} <b></b></button>
+        <button class="button secondary" data-save-deck>{{saveDeck}}</button>
+        <button class="text-link" data-deck-link>{{shareIcon}}{{deckLink}}</button>
+        <button class="text-link" data-remove-deck>{{removeDeck}}</button>
+      </div>
+      <p role="status"></p><input readonly hidden aria-label="{{deckLink}}">
+    </dialog>
+    <dialog class="pin-game" id="pinpoint" aria-labelledby="pin-title">
+      <button class="dismiss round" aria-label="{{close}}">{{cross}}</button>
+      <p class="kicker">{{pinTitle}} · <span data-pin-count></span></p>
+      <h2 id="pin-title" tabindex="-1"></h2>
+      <div class="pin-stage">
+        <div class="pinboard"><svg tabindex="0" role="application" aria-label="{{pinHelp}}" xmlns="http://www.w3.org/2000/svg"></svg></div>
+        <div class="game-zoom"><button aria-label="{{moreZoom}}">+</button><button aria-label="{{lessZoom}}">−</button><button aria-label="{{resetMap}}">⟲</button></div>
+      </div>
+      <p role="status"></p>
+      <div data-pin-results hidden></div>
+      <div class="pin-actions">
+        <button class="button primary" data-pin-confirm>{{pinLock}}</button>
+        <button class="button secondary" data-pin-share hidden>{{shareIcon}}{{share}}</button>
+      </div>
+      <textarea hidden aria-label="{{share}}" readonly></textarea>
+    </dialog>
     {{quizDialogs}}
     <script type="application/json" id="app-data">{{appData}}</script>
   </main>

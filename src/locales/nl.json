@@ -180,6 +180,10 @@
     [
       "Hoe houd ik mijn reeks op de website vast?",
       "Beantwoord elke dag alle vijf vragen in dezelfde browser. De lokale datum telt. Je kunt je score op dezelfde dag verbeteren. Sla je een dag over, dan stopt je reeks. Oefenen en fouten herhalen tellen niet mee. Na de laatste vraag kun je je resultaat delen."
+    ],
+    [
+      "Hoe zet ik mijn websitevoortgang over?",
+      "Open **Mijn paspoort** en kies **Neem je voortgang mee** om een back-up te downloaden. Herstel het bestand op je andere apparaat via dezelfde optie. De back-up vervangt de bestaande voortgang in die browser. Maak eerst een kopie als je die wilt bewaren."
     ]
   ],
   "privacyMeta": "Privacybeleid — GeoLogic",
@@ -354,6 +358,52 @@
     "offlineError": "Download onderbroken. Controleer je verbinding en opslagruimte en probeer opnieuw.",
     "install": "Installeer GeoLogic",
     "installHint": "Gebruik de installatieoptie van je browser. Kies op de iPhone in Safari Deel → Zet op beginscherm.",
-    "offlineBlocked": "Offline opslag is niet beschikbaar in deze browser."
+    "offlineBlocked": "Offline opslag is niet beschikbaar in deze browser.",
+    "welcome": "Ga verder met je reis",
+    "pinTitle": "Prik de hoofdstad",
+    "pinTask": "Waar ligt {city}?",
+    "pinHelp": "Tik op de kaart of gebruik de pijltjestoetsen. Zoom in voor meer precisie. Hoe dichterbij, hoe meer punten, tot 1.000.",
+    "pinLock": "Bevestig locatie",
+    "pinGuess": "Jouw speld",
+    "points": "Punten",
+    "closest": "Beste gok",
+    "firstTry": "Eerste poging",
+    "replayLabel": "Opnieuw gespeeld",
+    "rematch": "Revanche",
+    "retryLabel": "Herhaling",
+    "recall": "Huidige kennis",
+    "recallHelp": "Medailles blijven van jou. Je huidige kennis is gebaseerd op je laatste antwoord per geoefend onderwerp voor die plek.",
+    "medalsLabel": "Medailles",
+    "flagTip": "Kijk naar de onderste baan. Nederland heeft donkerblauw en Luxemburg lichtblauw.",
+    "decks": "Quizcollecties",
+    "newDeck": "Nieuwe collectie",
+    "deckName": "Naam van collectie",
+    "deckHint": "Kies plekken of begin met je favorieten. Elke ronde bevat maximaal 20 vragen. Links delen alleen de plekken en het onderwerp.",
+    "useSaved": "Opgeslagen plekken toevoegen",
+    "saveDeck": "Collectie opslaan",
+    "deckLink": "Collectielink kopiëren",
+    "sharedDeck": "Gedeelde collectie",
+    "removeDeck": "Collectie verwijderen",
+    "deleteAsk": "Deze collectie verwijderen?",
+    "savedDeck": "Collectie opgeslagen",
+    "copiedDeck": "Collectielink gekopieerd",
+    "allPlaces": "Alle plekken",
+    "poster": "Reisposter downloaden",
+    "backupTitle": "Neem je voortgang mee",
+    "backupHint": "Bewaar een privékopie van je websitevoortgang en collecties. Open het bestand op een ander apparaat om ze te herstellen.",
+    "exportFile": "Back-up downloaden",
+    "importFile": "Herstel uit bestand",
+    "replaceAsk": "De websitevoortgang in deze browser vervangen door de gekozen back-up?",
+    "restored": "Voortgang hersteld",
+    "restoreError": "Herstellen mislukt. Controleer het bestand en de vrije browseropslag.",
+    "exportError": "Download maken mislukt. Probeer het opnieuw.",
+    "backupPrivacy": "Collecties en eerste pogingen blijven in je browser. Back-ups bevatten websitevoortgang en collectienamen. Houd ze privé. Collectielinks delen plekken en het onderwerp. Kaartspellinks delen steden en de score. We vragen nooit om je locatie.",
+    "landmarkNames": {
+      "FR": "Eiffeltoren",
+      "GR": "Oia",
+      "BR": "Suikerbroodberg",
+      "EG": "Piramides van Gizeh",
+      "AU": "Sydney Opera House"
+    }
   }
 }

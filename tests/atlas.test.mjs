@@ -273,3 +273,95 @@ test('offline manifests only include project assets, localized pages and install
     assert.equal(manifest.lang,lang);
   }
 });
+
+test('mixed practice exhausts destinations before repeating, even with multiple reviews due',()=>{
+  const data=atlas();
+  const due=data.localLesson('NL');
+  data.complete(due,due,null,data.today()-1);
+  for(let i=0;i<500;i++){
+    const list=data.practice('4','mix',4,i%2?10:20);
+    assert.equal(new Set(list.map(q=>q.code)).size,list.length);
+    assert.equal(list[0].code,'NL');
+  }
+  const ids=new Set(['JP','IT','AU']);
+  const list=data.practice('','mix',4,6,ids);
+  assert.equal(new Set(list.slice(0,3).map(q=>q.code)).size,3);
+  assert.ok(list.every(q=>ids.has(q.code)));
+  const flags=data.practice('','flag',4,20,ids);
+  assert.equal(flags.length,ids.size);
+});
+
+test('recent knowledge can fall to zero while permanent stamps and medals survive',()=>{
+  const data=atlas();
+  const day=data.today();
+  const list=data.localLesson('JP');
+  data.complete(list,[],null,day-3);
+  assert.equal(data.recall(data.activity().places.JP),100);
+  for(let i=0;i<3;i++)data.complete(list,list);
+  const item=data.activity().places.JP;
+  assert.equal(item.correct,6);
+  assert.equal(item.total,24);
+  assert.equal(data.tier(item),'gold');
+  assert.equal(data.recall(item),0);
+  assert.equal(data.book().stamps.JP,day-3);
+  assert.equal(data.book().awards.first,day-3);
+  data.complete([list[0]],[]);
+  assert.equal(data.recall(data.activity().places.JP),17);
+});
+
+test('first scores are per level, daily awards are dated only once',()=>{
+  const data=atlas(),day=data.today();
+  data.finish(day,0,4);data.finish(day,5,4);data.finish(day,2,6);
+  assert.equal(data.stats(day,4).first,0);
+  assert.equal(data.stats(day,4).today,5);
+  assert.equal(data.stats(day,6).first,2);
+  for(let i=1;i<=7;i++)data.finish(day+i,5,4);
+  assert.equal(data.book().awards.ace,day);
+  assert.equal(data.book().awards.onFire,day+6);
+});
+
+test('capital coordinates, all scene pins and great-circle distances work across the date line',()=>{
+  const data=atlas();
+  for(const p of data.catalog){
+    assert.ok(Math.abs(p.lat)<=90&&Math.abs(p.lon)<=180);
+    assert.ok(data.byID.has(p.near)&&p.scene);
+    assert.equal(data.km(p,p),0);
+  }
+  for(const code of data.featured){
+    const [lat,lon]=data.landmarks[code];
+    const distance=data.km({lat,lon},data.byID.get(code));
+    assert.ok(distance>0&&distance<4000,code+' '+distance);
+  }
+  assert.equal(data.km({lat:0,lon:-179},{lat:0,lon:179}),222);
+  assert.equal(data.km({lat:90,lon:0},{lat:-90,lon:180}),20015);
+  assert.equal(data.pinPoints(0),1000);
+  assert.ok(data.pinPoints(100)>data.pinPoints(200));
+  assert.equal(data.pinPoints(20015),0);
+});
+
+test('backup moves progress across languages and rejects malformed data before writing',()=>{
+  const a=atlas(),b=atlas('nl/');
+  const day=a.today(),questions=a.expedition('alps');
+  a.visit('NL','AU');a.toggle('LU');a.finish(day,2);
+  a.complete(questions,[questions[0]],'alps');
+  const book=a.book();
+  book.attempts.push({key:a.encode(questions,0),score:2});
+  book.decks.push({name:'Cities',ids:['NL','IT'],topic:'mix'});
+  book.pinBest=1900;
+  a.saveBook(book);
+  const copy=JSON.parse(JSON.stringify(a.backup()));
+  assert.ok(b.checkBackup(copy));
+  b.restore(copy);
+  assert.equal(JSON.stringify(a.backup()),JSON.stringify(b.backup()));
+  const saved=JSON.stringify(b.backup());
+  for(const corrupt of [
+    v=>v[0].push('ZZ'),v=>v[4].push('constructor'),v=>v[6].trips.alps.push('EG'),
+    v=>v[7].decks[0].topic='unknown',v=>v[7].pinBest=5001,v=>v[7].attempts[0].key='invalid',
+    v=>v[7].awards.first='wrong',v=>v[2][4][day]=8,v=>v[5].push('map/JP/invalid')
+  ]){
+    const invalid=JSON.parse(saved);
+    corrupt(invalid.values);
+    assert.throws(()=>b.restore(invalid));
+    assert.equal(JSON.stringify(b.backup()),saved);
+  }
+});

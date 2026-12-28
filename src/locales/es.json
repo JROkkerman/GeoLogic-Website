@@ -180,6 +180,10 @@
     [
       "¿Cómo mantengo mi racha en la web?",
       "Responde las cinco preguntas cada día en el mismo navegador. Se usa la fecha local. Puedes repetir el reto para mejorar la puntuación. Si te saltas un día, pierdes la racha. Las prácticas y correcciones no cuentan. Comparte tu resultado tras la última pregunta."
+    ],
+    [
+      "¿Cómo transfiero mi progreso en la web?",
+      "En tu pasaporte elige **Transfiere tu progreso** y descarga una copia. En el otro dispositivo, abre la misma sección y restaura el archivo. Se reemplazará el progreso de ese navegador. Guarda una copia antes si quieres conservarlo."
     ]
   ],
   "privacyMeta": "Privacidad — GeoLogic",
@@ -354,6 +358,52 @@
     "offlineError": "Descarga interrumpida. Comprueba la conexión y el espacio disponible e inténtalo de nuevo.",
     "install": "Instalar GeoLogic",
     "installHint": "Usa la opción de instalación del navegador. En iPhone, en Safari, elige Compartir → Añadir a pantalla de inicio.",
-    "offlineBlocked": "El almacenamiento sin conexión no está disponible en este navegador."
+    "offlineBlocked": "El almacenamiento sin conexión no está disponible en este navegador.",
+    "welcome": "Continúa tu viaje",
+    "pinTitle": "Ubica las capitales",
+    "pinTask": "¿Dónde está {city}?",
+    "pinHelp": "Toca el mapa o usa las flechas. Amplía para afinar. Cuanto más cerca, más puntos ganas, hasta 1000.",
+    "pinLock": "Confirmar ubicación",
+    "pinGuess": "Tu marcador",
+    "points": "Puntos",
+    "closest": "Mejor intento",
+    "firstTry": "Primer intento",
+    "replayLabel": "Repetición",
+    "rematch": "Revancha",
+    "retryLabel": "Repaso",
+    "recall": "Conocimientos actuales",
+    "recallHelp": "Las medallas son permanentes. El nivel actual se calcula con tu última respuesta por tema practicado en cada lugar.",
+    "medalsLabel": "Medallas",
+    "flagTip": "Fíjate en la franja inferior. Es azul oscuro en los Países Bajos y azul claro en Luxemburgo.",
+    "decks": "Colecciones de cuestionarios",
+    "newDeck": "Nueva colección",
+    "deckName": "Nombre de la colección",
+    "deckHint": "Elige lugares o usa tus favoritos. Cada ronda incluye hasta 20 preguntas. El enlace solo comparte los lugares y el tema.",
+    "useSaved": "Añadir favoritos",
+    "saveDeck": "Guardar colección",
+    "deckLink": "Copiar enlace de la colección",
+    "sharedDeck": "Colección compartida",
+    "removeDeck": "Eliminar colección",
+    "deleteAsk": "¿Eliminar esta colección?",
+    "savedDeck": "Colección guardada",
+    "copiedDeck": "Enlace de la colección copiado",
+    "allPlaces": "Todos los lugares",
+    "poster": "Descargar póster de viaje",
+    "backupTitle": "Transfiere tu progreso",
+    "backupHint": "Guarda una copia privada de tu progreso en la web y de tus colecciones. Abre el archivo en otro dispositivo para restaurarlos.",
+    "exportFile": "Descargar copia",
+    "importFile": "Restaurar desde archivo",
+    "replaceAsk": "¿Reemplazar el progreso de este navegador con la copia seleccionada?",
+    "restored": "Progreso restaurado",
+    "restoreError": "No se pudo restaurar el progreso. Revisa el archivo y el espacio disponible.",
+    "exportError": "No se pudo crear la descarga. Inténtalo de nuevo.",
+    "backupPrivacy": "Las colecciones y primeros intentos se guardan en el navegador. Las copias incluyen el progreso y los nombres de las colecciones. Guárdalas en privado. Los enlaces de colección comparten lugares y tema. Los del juego de capitales comparten ciudades y puntuación. Nunca solicitamos tu ubicación.",
+    "landmarkNames": {
+      "FR": "Torre Eiffel",
+      "GR": "Oia",
+      "BR": "Pan de Azúcar",
+      "EG": "Pirámides de Guiza",
+      "AU": "Ópera de Sídney"
+    }
   }
 }

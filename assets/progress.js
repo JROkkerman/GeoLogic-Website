@@ -39,8 +39,9 @@
       const item=info.places[local];
       const tier=geo.tier(item);
       const label=$('.detail-rank b');
+      const score=geo.recall(item);
       label.dataset.tier=tier;
-      label.textContent=[ui[tier],(item?.skills?.length||0)+' / '+geo.localLesson(local).length+' · '+ui.skills].filter(Boolean).join(' · ');
+      label.textContent=[ui[tier],(item?.skills?.length||0)+' / '+geo.localLesson(local).length+' · '+ui.skills,score===null?null:ui.recall+' '+score+'%'].filter(Boolean).join(' · ');
       return;
     }
     const week=$('.week');
@@ -76,8 +77,9 @@
       row.append(label,create('b',percent(metric.correct,metric.total)),bar);
       topics.append(row);
     }
-    const weak=Object.entries(info.places).filter(([id,n])=>byID.has(id)&&n.correct<n.total)
-      .sort(([,a],[,b])=>a.correct/a.total-b.correct/b.total || b.total-a.total).slice(0,3);
+    const score=row=>geo.recall(row)??Math.round(100*row.correct/row.total);
+    const weak=Object.entries(info.places).filter(([id,n])=>byID.has(id)&&score(n)<100)
+      .sort(([,a],[,b])=>score(a)-score(b)||b.total-a.total).slice(0,3);
     const box=$('.to-practice');
     box.replaceChildren();
     if(!weak.length)box.append(create('p',ui.noWeak));
@@ -85,10 +87,27 @@
       const link=create('a'),img=new Image();
       link.href='places/'+id.toLowerCase()+'/';
       img.src=geo.imageURL('postcard',id);img.alt='';img.loading='lazy';
-      link.append(img,create('span',byID.get(id).name),create('b',percent(n.correct,n.total)));
+      link.append(img,create('span',byID.get(id).name),create('b',score(n)+'%'));
       box.append(link);
     }
     const due=geo.due(today);
+    const welcome=$('.welcome');
+    const history=geo.book();
+    welcome.hidden=!(stats.days.size||geo.visits().size||stats.saved||total||history.decks.length||history.pinBest!==null);
+    $('[data-run]').textContent=stats.streak;
+    $('[data-today]').textContent=stats.today===undefined?'':(' · '+stats.today+'/5');
+    const review=$('[data-due]');
+    review.querySelector('b').textContent=due.length;
+    review.disabled=!due.length;
+    review.onclick=()=>launch('recall');
+    const resume=$('[data-resume]');
+    const route=geo.routes.find(({name,stops})=>info.trips[name]?.length && info.trips[name].length<stops.length);
+    resume.hidden=!route;
+    if(route) {
+      resume.querySelector('img').src=geo.imageURL('postcard',route.cover);
+      resume.querySelector('span').textContent=ui[route.name]+' · '+info.trips[route.name].length+'/'+route.stops.length;
+      resume.onclick=()=>launch('playroute',route.name);
+    }
     const recall=$('[data-recall]');
     recall.hidden=!due.length;
     recall.querySelector('b').textContent=due.length;

@@ -29,14 +29,14 @@
   <link rel="apple-touch-icon" href="../../../assets/app-icon.png">
   <link rel="preload" href="../../../assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <script src="../../../assets/preferences.js?v=c1e20778bc33"></script>
-  <link rel="stylesheet" href="../../../assets/site.css?v=8bd80d28d665">
+  <link rel="stylesheet" href="../../../assets/site.css?v=baba04ef01fc">
   <noscript><style>.gallery-link { display:none }</style></noscript>
-  <script defer src="../../../assets/catalog-de.js?v=2be3445e0844"></script>
-  <script defer src="../../../assets/atlas.js?v=5a8fd60850ca"></script>
+  <script defer src="../../../assets/catalog-de.js?v=b9ffa3d1d017"></script>
+  <script defer src="../../../assets/atlas.js?v=f04a5f11b8ae"></script>
   <script defer src="../../../assets/map-quiz.js?v=2899ecc8e290"></script>
-  <script defer src="../../../assets/guide.js?v=487b7668c7c3"></script>
-  <script defer src="../../../assets/world.js?v=412c9cd0780b"></script>
-  <script defer src="../../../assets/progress.js?v=471971736f60"></script>
+  <script defer src="../../../assets/guide.js?v=403d8e3039e9"></script>
+  <script defer src="../../../assets/world.js?v=b9bd8e59893d"></script>
+  <script defer src="../../../assets/progress.js?v=311f76cc0366"></script>
   <script defer src="../../../assets/offline.js?v=8791147a5475"></script>
 </head>
 <body data-base="../../" class="bg-paper text-ink antialiased destination">
@@ -98,15 +98,20 @@
           <button class="round" data-keep aria-label="Karte speichern" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5L5 21Z"/></svg></button>
           <a class="text-link" href="../../#passport">Mein Reisepass<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
         </div>
-        <div class="detail-rank"><span>Lernstand</span> <b></b></div>
+        <div class="detail-rank"><span>Medaillen</span> <b></b></div>
       </div>
     </section>
     <section class="place-notes">
       <div class="landmark"><span class="kicker">Auf der Postkarte</span><h2>Ein Tukan am Arenal</h2><p>Ein Ort auf fast demselben Breitengrad, rund 13.882 km entfernt · Somaliland</p></div>
       <div class="field-notes"><dl><div><dt>Sprachauswahl</dt><dd>Spanisch</dd></div><div><dt>Währung</dt><dd>Costa-Rica-Colón (CRC)</dd></div><div class="time-list"><dt>Zeitzonen</dt><dd data-zones="America/Costa_Rica">America/Costa_Rica</dd></div></dl></div>
     </section>
-    <section class="detail-map">
-      <div class="world-stage">
+    <section class="detail-map" id="landmark">
+      <div>
+        <div class="landmark-switch" hidden>
+          <div class="switch-map"><button aria-pressed="true" data-capital></button><button aria-pressed="false" data-landmark></button></div>
+          <p></p>
+        </div>
+        <div class="world-stage">
       <svg class="earth" role="group" aria-label="Weltkarte" tabindex="0" viewBox="0 0 36000 18000" xmlns="http://www.w3.org/2000/svg"></svg>
       <div class="zoom-bar">
         <button class="round" data-zoom="in" aria-label="Vergrößern" title="Vergrößern">+</button>
@@ -115,6 +120,8 @@
       </div>
       <span class="map-label" hidden></span>
     </div>
+        <button class="text-link" data-near-quiz hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>In der Nähe · Üben</button>
+      </div>
       <div><h2>Landnachbarn</h2><div class="near-list"><a href="../ni/"><img loading="lazy" src="../../../assets/cards/NI.webp" alt="">Nicaragua<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="../pa/"><img loading="lazy" src="../../../assets/cards/PA.webp" alt="">Panama<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
         <details class="sources"><summary>Über diese Angaben</summary>
           <p>Die Karte zeigt vereinfachte Grenzen. Die Koordinaten gehören zur Markierung. Verfügbare Zahlen von 2024 können ein anderes Gebiet umfassen.</p>
@@ -145,6 +152,7 @@
         <p class="config-best" hidden></p>
         <p class="limit" role="status" hidden></p>
         <button class="button primary launch"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M5 4.9A2 2 0 0 1 8 3.2l12 7.1a2 2 0 0 1 0 3.4L8 20.8A2 2 0 0 1 5 19Z"/></svg>Jetzt spielen</button>
+        <button class="text-link" type="button" data-decks hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 4.8V20Q7 18 12 21Q17 18 22 20V4.8Q16 3 12 6ZM12 6v15"/></svg>Quizsammlungen</button>
         <button class="text-link" type="button" data-review hidden>Fehler wiederholen <span></span></button>
       </form>
     </dialog>
@@ -160,6 +168,8 @@
         <div class="quiz-map" hidden></div>
         <div class="answers"></div>
         <p class="feedback" role="status"></p>
+        <div class="explain" hidden></div>
+        <div class="match-result" hidden></div>
         <div class="daily-score" hidden>
           <div class="score-stats">
             <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2c1 6-5 6-4 12-2-1-3-3-3-5-6 9 2 15 9 12 6-2 6-10 2-14 0 2-1 3-2 4 1-3 0-6-2-9Z"/></svg> Tage in Folge <b data-stat="streak"></b></span>

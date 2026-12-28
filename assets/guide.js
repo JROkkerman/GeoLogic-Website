@@ -83,8 +83,37 @@
   const opponent=setup.querySelector('.opponent');
   const bestLine=setup.querySelector('.config-best');
   const modeName=n=>({3:ui.beginner,4:ui.regular,6:ui.expert})[n];
-  let generation=0,shareURL,invite,competing,trip,markMap;
-  const fresh=()=>{trip=null;invite=null;competing=false;isDaily=false;};
+  let generation=0,shareURL,invite,competing,trip,markMap,deckTitle,retrying;
+  const explanation=quiz.querySelector('.explain'), match=quiz.querySelector('.match-result');
+  const normalAgain=again.textContent;
+  function explain(item,index) {
+    const place=geo.byID.get(item.code);
+    const chosen=geo.byID.get(item.refs[index]);
+    const picture=t=>['flag','outline','postcard'].includes(t);
+    const pair=item.topic==='flag' && ['NL','LU'].includes(place.id);
+    const compare=pair ? geo.byID.get(place.id==='NL'?'LU':'NL') : chosen;
+    const caption=p=>[p.name,geo.continents[p.area],p.capital && ui[p.role]+' · '+p.capital].filter(Boolean).join(' · ');
+    explanation.replaceChildren();
+    if(picture(item.topic)) {
+      for(const p of new Set([place,compare])) {
+        if(!p)continue;
+        const figure=document.createElement('figure'),image=new Image(),label=document.createElement('figcaption');
+        image.src=geo.imageURL(item.topic,p.id);image.alt='';
+        label.textContent=(p===place?'✓ ':'')+p.name;
+        figure.append(image,label);
+        explanation.append(figure);
+      }
+    }
+    const note=document.createElement('p');
+    const nearby=geo.byID.get(place.near);
+    const fact=item.topic==='postcard'?place.scene:
+      item.topic==='capital'&&chosen && chosen!==place?caption(chosen):
+      ui.near+' · '+nearby.name;
+    note.textContent=pair?ui.flagTip:caption(place)+'  •  '+fact;
+    explanation.append(note);
+    explanation.hidden=false;
+  }
+  const fresh=()=>{trip=null;invite=null;competing=false;isDaily=false;deckTitle=null;retrying=false;};
   function showBest(){
     const n=Number(config.level.value);
     const stats=geo.stats(geo.today(),n);
@@ -110,6 +139,7 @@
   function configure(daily) {
     fresh();
     isDaily=daily;
+    setup.querySelector('[data-decks]').hidden=daily;
     opponent.textContent='';
     opponent.hidden=true;
     setup.querySelector('.config-grid').hidden=false;
@@ -156,6 +186,8 @@
     if(!list.length) return;
     generation++;
     roundInfo.textContent='';
+    match.hidden=true;match.replaceChildren();match.classList.remove('won');
+    again.textContent=normalAgain;
     challengeDay=day;
     dailyScore.hidden=true;
     quiz.classList.toggle('daily',day!==null);
@@ -170,6 +202,7 @@
     return labels.clues[topic+code] || ui.imageClue.replace('{region}',geo.continents[place.area]).replace('{letter}',place.name[0]);
   }
   function showQuestion() {
+    explanation.hidden=true;
     const item=questions[current];
     const {topic,code,answer,options,reverse}=item;
     const place=geo.byID.get(code);
@@ -179,7 +212,7 @@
     markMap=null;
     mapBox.hidden=!map;
     mapBox.replaceChildren();
-    roundInfo.textContent=trip ? ui[trip]+' · '+place.name : competing ? ui.sharedRound+' · '+ui.versus+' '+invite.score+'/'+questions.length : '';
+    roundInfo.textContent=trip ? ui[trip]+' · '+place.name : competing ? ui.sharedRound+' · '+ui.versus+' '+invite.score+'/'+questions.length : deckTitle||'';
     const visual=['flag','outline','postcard'].includes(topic);
     art.src=reverse ? geo.imageURL(topic==='postcard'?'outline':'postcard',code) : geo.imageURL(topic,code);
     art.alt=visual && !reverse ? clue(topic,code) : '';
@@ -230,6 +263,7 @@
           markMap?.(option);
           feedback.textContent+=' · '+(correct?place.name:geo.byID.get(option).name+' → '+place.name);
         }
+        explain(item,i);
         next.disabled=false;
         next.focus();
       };
@@ -258,7 +292,7 @@
     prompt.focus({preventScroll:true});
     quiz.scrollTop=0;
   }
-  async function scorecard(id, points, date, streak, mode, daily, marks) {
+  async function scorecard(id, points, date, streak, mode, daily, marks, title, comparison) {
     const picture=new Image();
     picture.src=asset('cards/'+id+'.webp');
     const logo=new Image();
@@ -283,12 +317,17 @@
     ctx.fillStyle='#ffffff';ctx.beginPath();ctx.roundRect(65,60,346,85,42);ctx.fill();
     ctx.drawImage(logo,84,75,56,56);
     line('GeoLogic',153,119,49,'#064dd9');
-    line(daily?ui.daily:ui.practice,70,675,70);
-    line(points+' / '+marks.length,65,883,marks.length>=10 ? 133:178,'white',522);
+    line(title,70,675,70);
+    if(comparison) {
+      line(ui.yours,76,765,38,'#a2cdff',485);
+      line(ui.versus,645,765,38,'#a2cdff',485);
+      line(points+' / '+marks.length,70,888,108,'#fff',480);
+      line(comparison.score+' / '+marks.length,640,888,108,'#fff',480);
+    } else line(points+' / '+marks.length,65,883,marks.length>=10 ? 133:178,'white',522);
     // Show the sequence of correct answers without revealing the solution.
     const spacing=marks.length>10?48:Math.min(96,492/marks.length);
     const perRow=Math.min(10,marks.length);
-    marks.forEach((correct,i)=>{
+    if(!comparison)marks.forEach((correct,i)=>{
       const x=1120-(perRow-.5-i%perRow)*spacing;
       const y=marks.length>10?794+Math.floor(i/10)*60:820;
       ctx.fillStyle=correct?'#69e7bd':'#ffb19a';
@@ -307,7 +346,7 @@
     });
     line([date,mode].filter(Boolean).join('   ·   '),76,967,43,'#a2cdff');
     ctx.fillStyle='#3c5880'; ctx.fillRect(76,1040,1048,2);
-    line(daily ? ui.streak+'   '+streak : ui.visited+'   '+geo.visits().size,76,1150,48,'#fff5b7',512);
+    line(comparison ? comparison.result : daily ? ui.streak+'   '+streak : ui.visited+'   '+geo.visits().size,76,1150,48,'#fff5b7',512);
     ctx.textAlign='right'; line('jrokkerman.github.io/GeoLogic-Website',1120,1146,26,'#d7eaff',494);
     const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
     if(!blob) throw Error();
@@ -316,6 +355,7 @@
 
   function results() {
     quiz.dataset.type='results';
+    explanation.hidden=true;
     mapBox.hidden=true;
     mapBox.replaceChildren();
     markMap=null;
@@ -329,17 +369,36 @@
     prompt.textContent=labels.score.replace('{points}',count).replace('{total}',questions.length);
     choices.replaceChildren();
     feedback.textContent=missed.length?'':labels.perfect;
+    again.textContent=competing?ui.rematch:normalAgain;
     next.textContent=missed.length?labels.retry:again.textContent;
     next.onclick=()=>{
-      if(missed.length) {competing=false;start(missed);}
-      else replay();
+      if(missed.length) {competing=false;retrying=true;start(missed);}
+      else {retrying=false;replay();}
     };
     again.hidden=!missed.length;
-    again.onclick=replay;
+    again.onclick=()=>{retrying=false;replay();};
     geo.complete(questions,missed,trip);
+    let comparison,attempt='';
     if(competing) {
       const result=count===invite.score?ui.draw:count>invite.score?ui.won:ui.lost;
-      roundInfo.textContent=result+' · '+ui.versus+' '+invite.score+'/'+questions.length;
+      const history=geo.book(),key=geo.encode(questions,0);
+      const first=history.attempts.find(r=>r.key===key);
+      if(!first){
+        history.attempts.push({key,score:count});
+        history.attempts=history.attempts.slice(-200);
+        geo.saveBook(history);
+      }
+      attempt=first?ui.replayLabel+' · '+ui.firstTry+' '+first.score+'/'+questions.length:ui.firstTry;
+      comparison={result,score:invite.score};
+      prompt.textContent=result;
+      roundInfo.textContent=ui.sharedRound+' · '+attempt;
+      match.hidden=false;
+      match.classList.toggle('won',count>invite.score);
+      for(const [label,value] of [[ui.yours,count],[ui.versus,invite.score]]) {
+        const cell=document.createElement('div'),num=document.createElement('b');
+        num.textContent=value+' / '+questions.length;
+        cell.append(label,num);match.append(cell);
+      }
     }
     if(trip) {
       const route=geo.routes.find(r=>r.name===trip);
@@ -349,10 +408,16 @@
     }
     const daily=challengeDay!==null;
     const day=daily ? challengeDay : geo.today();
-    if(daily) geo.finish(day,count,level);
+    if(daily) {
+      const prior=geo.stats(day,level);
+      attempt=prior.today===undefined?ui.firstTry:ui.replayLabel+(prior.first===undefined?'':' · '+ui.firstTry+' '+prior.first+'/5');
+      roundInfo.textContent=attempt;
+      geo.finish(day,count,level);
+    }
     const {streak,persistent}=geo.stats(day);
     const date=geo.dateText(day);
-    const mode=modeName(questions[0].options.length);
+    const mode=[modeName(questions[0].options.length),attempt].filter(Boolean).join(' · ');
+    const title=competing?ui.sharedRound:trip?ui[trip]:daily?ui.daily:retrying?ui.retryLabel:deckTitle?ui.decks:ui.practice;
     quiz.querySelector('[data-stat=best]').textContent=(geo.stats(day,level).best??'–')+'/5';
     if(daily) status.textContent=ui.daily+' · '+date+' · '+mode;
     dailyScore.hidden=false;
@@ -360,14 +425,15 @@
     fallback.hidden=true;
     note.textContent=persistent?'':ui.storageError;
     shareSummary=daily ? ui.shareText.replace('{date}',date).replace('{score}',count).replace('{streak}',streak)+' · '+mode
-      : 'GeoLogic · '+ui.practice+' · '+date+' · '+count+'/'+questions.length;
+      : ['GeoLogic',title,date,count+'/'+questions.length,
+          comparison && ui.versus+' '+comparison.score+'/'+questions.length,comparison?.result,attempt].filter(Boolean).join(' · ');
     shareURL=new URL(document.body.dataset.base+geo.encode(questions,count),location.href);
     shareURL.search='';
     const key=generation;
     card=null;
     download.hidden=false;
     download.disabled=share.disabled=true;
-    scorecard(id,count,date,streak,mode,daily,questions.map(q=>!missed.includes(q))).then(file=>{
+    scorecard(id,count,date,streak,mode,daily,questions.map(q=>!missed.includes(q)),title,comparison).then(file=>{
       if(key===generation) {card=file; download.disabled=false;}
     }).catch(()=>{if(key===generation) download.hidden=true;})
       .finally(()=>{if(key===generation) share.disabled=false;});
@@ -419,6 +485,13 @@
       fallback.select();
     }
   };
+  document.addEventListener('playdeck',e=>{
+    fresh();
+    const {ids,topic,title}=e.detail;
+    deckTitle=title;
+    replay=()=>start(geo.practice('',topic,4,Math.min(ids.length,20),new Set(ids)));
+    replay();
+  });
   if(local) {
     const button=document.querySelector('[data-lesson]');
     button.hidden=false;
@@ -464,6 +537,7 @@
       if(['#daily','#practice'].includes(location.hash)) configure(location.hash==='#daily');
       if(!location.hash.startsWith('#play='))return;
       configure(false);
+      setup.querySelector('[data-decks]').hidden=true;
       invite=geo.decode(location.hash);
       opponent.hidden=false;
       if(!invite) {opponent.textContent=ui.invalid;return;}

@@ -25,10 +25,12 @@ const featured = 'IT JP CH GR FR BR EG KE AU PE CA IN'.split(' ');
 const facts = JSON.parse(read('facts.json'));
 const origin = 'https://jrokkerman.github.io/GeoLogic-Website/';
 const urls = [];
+const journal=asset('journal.js'), pinpoint=asset('pinpoint.js');
 const world=asset('world.js'), mapQuiz=asset('map-quiz.js'), progress=asset('progress.js'), offlineScript=asset('offline.js');
 const profiles=JSON.parse(read('profiles.json'));
 const captions=JSON.parse(read('captions.json'));
 const notes=JSON.parse(read('landmarks.json'));
+const landmarks=JSON.parse(read('pins.json'));
 const pagesOffline={};
 const mapFile = asset('world.json');
 const motion = asset('motion.js');
@@ -133,6 +135,8 @@ for (const [lang, native] of Object.entries(names)) {
     const role = ({'Government seat':'gov','Legislative capital':'legislative','Administrative capital':'admin',
       'Constitutional capital':'constitutional','Federal city':'seat','Capital island':'point'})[facts[id].role] || 'capital';
     return {id, name:localName, capital:translated, area, pin, quiz, role,
+      lat:-facts[id].y,lon:facts[id].x,scene:lang==='en'?profiles[id].scene:captions[id][lang],
+      near:facts[id].borders[0]||nearest[id][0],
       alias:[localName!==name && name, translated!==capital && capital].filter(Boolean).join(' ')};
   });
   const assets = (lang === 'en' ? './' : '../') + 'assets/';
@@ -144,7 +148,7 @@ for (const [lang, native] of Object.entries(names)) {
   }
   const destinations = featured.map(id => destination(id,false)).join('');
   const placeOptions = featured.map(id => destination(id,true)).join('');
-  const appData = JSON.stringify({tours, countries, quiz:copy.quiz, catalog, featured, continents, mapFile, labels:copy.travel, again:copy.again}).replaceAll('<','\\u003c');
+  const appData = JSON.stringify({tours, countries, quiz:copy.quiz, catalog, featured, landmarks, continents, mapFile, labels:copy.travel, again:copy.again}).replaceAll('<','\\u003c');
 
   const awardsMarkup=['first','ten','globeAward','ace','onFire'].map((key,i)=>
     '<span data-award="'+key+'">'+[icons.pin,icons.bookmark,icons.globe,icons.trophy,icons.fire][i]+strings[key]+'</span>').join('');
@@ -212,7 +216,7 @@ for (const [lang, native] of Object.entries(names)) {
       homeCurrent: current('home'), supportCurrent: current('support'), privacyCurrent: current('privacy'),
       supportSubject: encodeURIComponent(copy.supportMail),
       ...(id ? profile(id) : {}),
-      guideScript: (page==='home' || id) ? (id?[dataScript,atlas,mapQuiz,guide,world,progress]:[atlas,mapQuiz,guide,phone,world,progress,motion]).map(file => `<script defer src="${root}${file}"></script>`).join('\n  ') : ''
+      guideScript: (page==='home' || id) ? (id?[dataScript,atlas,mapQuiz,guide,world,progress]:[atlas,mapQuiz,guide,phone,world,progress,motion,journal,pinpoint]).map(file => `<script defer src="${root}${file}"></script>`).join('\n  ') : ''
     };
     const html = templates[page]
       .replace(/{{(\w+)}}/g, (_, key) => {

@@ -16,7 +16,8 @@
     x=clamp(x,width/2,36000-width/2);
     y=clamp(y,height/2,18000-height/2);
     svg.setAttribute('viewBox',[x-width/2,y-height/2,width,height].join(' '));
-    svg.style.setProperty('--pin',String(205/zoom));
+    const size=local?Math.min(635,Math.max(300,215000/(svg.clientWidth||480))):205;
+    svg.style.setProperty('--pin',String(size/zoom));
     $('[data-zoom=in]').disabled=zoom>=100;
     $('[data-zoom=out]').disabled=zoom<=1;
     label.hidden=true;
@@ -32,8 +33,9 @@
     const badge=$('.place-rank');
     const tier=geo.tier(learning[chosen]);
     badge.dataset.tier=tier;
-    badge.textContent=labels[tier]||'';
-    badge.hidden=!tier;
+    const recall=geo.recall(learning[chosen]);
+    badge.textContent=[labels[tier],recall===null?null:labels.recall+' '+recall+'%'].filter(Boolean).join(' · ');
+    badge.hidden=!tier && recall===null;
   }
   for(const button of document.querySelectorAll('[data-layer]'))button.onclick=()=>{
     for(const other of document.querySelectorAll('[data-layer]'))other.setAttribute('aria-pressed',String(other===button));
@@ -72,18 +74,6 @@
     }
     $('.stamp-total').textContent=visited.size+' / '+geo.catalog.length;
     $('.book-cover progress').value=visited.size;
-    const stamps=$('.stamps');
-    stamps.replaceChildren();
-    for(const id of [...visited].reverse()) {
-      const link=document.createElement('a'), art=new Image(), title=document.createElement('span');
-      link.href=href(id);
-      art.loading='lazy';
-      art.src=asset('cards/'+id+'.webp');
-      art.alt='';
-      title.textContent=byID.get(id).name;
-      link.append(art,title);
-      stamps.append(link);
-    }
     const stats=geo.stats();
     const areas=new Set([...visited].map(id=>byID.get(id).area));
     const earned={first:visited.size>=1,ten:visited.size>=10,globeAward:areas.size>=6,ace:stats.perfect,onFire:stats.record>=7};
@@ -91,6 +81,14 @@
       const active=earned[badge.dataset.award];
       badge.classList.toggle('earned',active);
       badge.title=active ? labels.achieved : labels.locked;
+      badge.querySelector('time')?.remove();
+      const day=geo.book().awards[badge.dataset.award];
+      if(active && day!==undefined) {
+        const time=document.createElement('time');
+        time.dateTime=geo.dateText(day);
+        time.textContent=new Date(day*86400000).toLocaleDateString(document.documentElement.lang,{timeZone:'UTC'});
+        badge.append(time);
+      }
       badge.setAttribute('aria-label',badge.textContent+' · '+badge.title);
     }
   }
@@ -129,12 +127,59 @@
       text.setAttribute('class','city-name');
       text.textContent=byID.get(local).capital || '';
       layer.append(city,text);
+      const scene=geo.landmarks[local];
+      if(scene) {
+        const area=$('.landmark-switch'),capital=$('[data-capital]'),spot=$('[data-landmark]');
+        const place=byID.get(local), [lat,lon]=scene;
+        const name=labels.landmarkNames[local]||labels.scenes[geo.featured.indexOf(local)];
+        area.hidden=false;
+        capital.textContent=place.capital;
+        spot.textContent=name;
+        const distance=geo.km(place,{lat,lon});
+        area.querySelector('p').textContent=place.capital+' ↔ '+name+' · '+distance.toLocaleString(document.documentElement.lang)+' km';
+        function locate(landmark) {
+          x=landmark?(lon+180)*100:cx;
+          y=landmark?(90-lat)*100:cy;
+          zoom=clamp(6700/Math.max(1,distance),4,100);
+          city.setAttribute('cx',x); city.setAttribute('cy',y);
+          text.setAttribute('x',x); text.setAttribute('y',y);
+          text.textContent=landmark?name:place.capital;
+          city.classList.toggle('scenic',landmark);
+          capital.setAttribute('aria-pressed',String(!landmark));
+          spot.setAttribute('aria-pressed',String(landmark));
+          redraw();
+        }
+        const near=$('[data-near-quiz]');
+        near.hidden=false;
+        const nearby=[...geo.catalog].sort((a,b)=>geo.km({lat,lon},a)-geo.km({lat,lon},b))
+          .filter(p=>p.id!==local).slice(0,4);
+        const list=$('.near-list');
+        const original=[...list.children], heading=$('.detail-map h2'), title=heading.textContent;
+        function switchPlace(landmark) {
+          locate(landmark);
+          heading.textContent=landmark?labels.near:title;
+          if(!landmark) {list.replaceChildren(...original);return;}
+          list.replaceChildren(...nearby.map(p=>{
+            const link=document.createElement('a'), image=new Image();
+            link.href=href(p.id);image.src=asset('cards/'+p.id+'.webp');image.alt='';
+            link.append(image,p.name+' · '+geo.km({lat,lon},p).toLocaleString(document.documentElement.lang)+' km');
+            return link;
+          }));
+        }
+        capital.onclick=()=>switchPlace(false);
+        spot.onclick=()=>switchPlace(true);
+        near.onclick=()=>document.dispatchEvent(new CustomEvent('playdeck',{detail:{
+          ids:[local,...nearby.map(p=>p.id)],topic:'mix',title:name
+        }}));
+      }
     }
     svg.replaceChildren(layer);
     drawJournal();
     select(chosen,!!local || !!initial);
+    if(local && geo.landmarks[local] && location.hash==='#landmark')$('[data-landmark]').click();
     redraw();
     stage.classList.add('ready');
+    if(local)new ResizeObserver(redraw).observe(svg);
   }
   async function load() {
     try {

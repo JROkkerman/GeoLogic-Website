@@ -1,5 +1,5 @@
 {
-  "version": "dd1d0e5b014877",
+  "version": "72d56ac30d4324",
   "size": 29,
   "common": [
     "assets/amalfi.webp",
@@ -488,6 +488,7 @@
     "assets/guide.js",
     "assets/icon-192.png",
     "assets/icon-512.png",
+    "assets/journal.js",
     "assets/map-quiz.js",
     "assets/maps/AU-night.webp",
     "assets/maps/AU.webp",
@@ -757,6 +758,7 @@
     "assets/outlines/ZA.svg",
     "assets/outlines/ZM.svg",
     "assets/outlines/ZW.svg",
+    "assets/pinpoint.js",
     "assets/preferences.js",
     "assets/progress.js",
     "assets/quiz/AU.svg",

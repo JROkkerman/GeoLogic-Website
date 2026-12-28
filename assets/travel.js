@@ -77,6 +77,7 @@
     for (const btn of all('[data-destination]')) {
       btn.setAttribute('aria-pressed',String(btn.dataset.destination === id));
     }
+    $('.location').href='places/'+id.toLowerCase()+'/#landmark';
     $('.location span').textContent = labels.scenes[featured.indexOf(id)] + ', ' + name;
     phone('.place-menu span').textContent = name;
     const marker = phone('.marker');
@@ -126,7 +127,7 @@
             option.classList.add('wrong');
           }
         }
-        phone('.lesson-question').textContent = name + ' · ' + capital;
+        phone('.lesson-question').textContent = name + ' · ' + capital + ' · ' + continents[byID.get(id).area];
         phone('.learn-next').disabled = false;
         phone('.learn-next').focus({preventScroll:true});
       };

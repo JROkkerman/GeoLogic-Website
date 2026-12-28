@@ -180,6 +180,10 @@
     [
       "How do I keep my website streak?",
       "Complete all five daily questions on consecutive local dates in the same browser. Replaying a day can improve your score. A missed day breaks the streak. Practice and retries don’t count. Share your result after the last question."
+    ],
+    [
+      "How do I transfer my website progress?",
+      "Open **My passport** and select **Move your progress** to download a backup. On your other device, open the same section and restore the file. Restoring replaces the progress in that browser. Save a copy first if you want to keep it."
     ]
   ],
   "privacyMeta": "Privacy policy — GeoLogic",
@@ -354,6 +358,52 @@
     "offlineError": "Download interrupted. Check your connection and free space, then try again.",
     "install": "Install GeoLogic",
     "installHint": "Use your browser’s install option. On iPhone, choose Share → Add to Home Screen in Safari.",
-    "offlineBlocked": "Offline storage is unavailable in this browser."
+    "offlineBlocked": "Offline storage is unavailable in this browser.",
+    "welcome": "Continue your journey",
+    "pinTitle": "Pinpoint capitals",
+    "pinTask": "Where is {city}?",
+    "pinHelp": "Tap the map or use the arrow keys. Zoom for precision. Closer guesses earn up to 1,000 points.",
+    "pinLock": "Confirm pin",
+    "pinGuess": "Your pin",
+    "points": "Points",
+    "closest": "Closest guess",
+    "firstTry": "First attempt",
+    "replayLabel": "Replay",
+    "rematch": "Rematch",
+    "retryLabel": "Review",
+    "recall": "Current recall",
+    "recallHelp": "Medals are permanent. Current recall uses your latest answer in each topic you’ve tried for a place.",
+    "medalsLabel": "Medals",
+    "flagTip": "Look at the bottom stripe. The Netherlands uses dark blue and Luxembourg uses light blue.",
+    "decks": "Quiz collections",
+    "newDeck": "New collection",
+    "deckName": "Collection name",
+    "deckHint": "Choose places or start with your bookmarks. Each round draws up to 20 questions. Links share only the places and topic.",
+    "useSaved": "Add saved places",
+    "saveDeck": "Save collection",
+    "deckLink": "Copy collection link",
+    "sharedDeck": "Shared collection",
+    "removeDeck": "Delete collection",
+    "deleteAsk": "Delete this collection?",
+    "savedDeck": "Collection saved",
+    "copiedDeck": "Collection link copied",
+    "allPlaces": "All places",
+    "poster": "Download travel poster",
+    "backupTitle": "Move your progress",
+    "backupHint": "Keep a private copy of your website progress and collections. Open the file on another device to restore them.",
+    "exportFile": "Download backup",
+    "importFile": "Restore from file",
+    "replaceAsk": "Replace this browser’s website progress with the selected backup?",
+    "restored": "Progress restored",
+    "restoreError": "Couldn’t restore progress. Check the file and available browser storage.",
+    "exportError": "Couldn’t create the download. Please try again.",
+    "backupPrivacy": "Collections and first attempts stay in your browser. Backup files include website progress and collection names. Keep them private. Collection links share places and the topic. Pinpoint links share the cities and score. We never request your location.",
+    "landmarkNames": {
+      "FR": "Eiffel Tower",
+      "GR": "Oia",
+      "BR": "Sugarloaf Mountain",
+      "EG": "Pyramids of Giza",
+      "AU": "Sydney Opera House"
+    }
   }
 }

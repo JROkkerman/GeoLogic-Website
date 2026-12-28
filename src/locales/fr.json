@@ -180,6 +180,10 @@
     [
       "Comment poursuivre ma série sur le site ?",
       "Terminez les cinq questions chaque jour dans le même navigateur. La date locale fait foi. Rejouez pour améliorer votre score. Un jour manqué interrompt la série. Les exercices et les corrections ne comptent pas. Partagez votre résultat après la dernière question."
+    ],
+    [
+      "Comment transférer ma progression sur le site ?",
+      "Dans le passeport, choisissez **Transférer votre progression** et téléchargez une sauvegarde. Sur l’autre appareil, restaurez le fichier au même endroit. Cette opération remplace la progression du navigateur. Faites une copie avant de continuer si vous souhaitez la conserver."
     ]
   ],
   "privacyMeta": "Confidentialité — GeoLogic",
@@ -354,6 +358,52 @@
     "offlineError": "Téléchargement interrompu. Vérifiez la connexion et l’espace disponible puis réessayez.",
     "install": "Installer GeoLogic",
     "installHint": "Utilisez le menu d’installation du navigateur. Sur iPhone, dans Safari, choisissez Partager → Sur l’écran d’accueil.",
-    "offlineBlocked": "Le stockage hors ligne est indisponible dans ce navigateur."
+    "offlineBlocked": "Le stockage hors ligne est indisponible dans ce navigateur.",
+    "welcome": "Reprenez votre voyage",
+    "pinTitle": "Situez les capitales",
+    "pinTask": "Où se trouve {city} ?",
+    "pinHelp": "Touchez la carte ou utilisez les flèches. Zoomez pour plus de précision. Plus vous êtes proche, plus vous gagnez de points, jusqu’à 1 000.",
+    "pinLock": "Valider la position",
+    "pinGuess": "Votre repère",
+    "points": "Points",
+    "closest": "Meilleure estimation",
+    "firstTry": "Premier essai",
+    "replayLabel": "Nouvel essai",
+    "rematch": "Revanche",
+    "retryLabel": "Révision",
+    "recall": "Acquis actuels",
+    "recallHelp": "Les médailles restent acquises. Le niveau actuel tient compte de la dernière réponse par thème travaillé pour chaque lieu.",
+    "medalsLabel": "Médailles",
+    "flagTip": "Regardez la bande du bas. Elle est bleu foncé aux Pays-Bas et bleu clair au Luxembourg.",
+    "decks": "Collections de quiz",
+    "newDeck": "Nouvelle collection",
+    "deckName": "Nom de la collection",
+    "deckHint": "Choisissez des lieux ou utilisez vos favoris. Chaque manche compte jusqu’à 20 questions. Le lien contient uniquement les lieux et le thème.",
+    "useSaved": "Ajouter les favoris",
+    "saveDeck": "Enregistrer la collection",
+    "deckLink": "Copier le lien de la collection",
+    "sharedDeck": "Collection partagée",
+    "removeDeck": "Supprimer la collection",
+    "deleteAsk": "Supprimer cette collection ?",
+    "savedDeck": "Collection enregistrée",
+    "copiedDeck": "Lien de la collection copié",
+    "allPlaces": "Tous les lieux",
+    "poster": "Télécharger l’affiche de voyage",
+    "backupTitle": "Transférer votre progression",
+    "backupHint": "Gardez une copie privée de votre progression sur le site et de vos collections. Ouvrez le fichier sur un autre appareil pour les restaurer.",
+    "exportFile": "Télécharger la sauvegarde",
+    "importFile": "Restaurer un fichier",
+    "replaceAsk": "Remplacer la progression de ce navigateur par la sauvegarde choisie ?",
+    "restored": "Progression restaurée",
+    "restoreError": "Échec de la restauration. Vérifiez le fichier et le stockage disponible.",
+    "exportError": "Échec du téléchargement. Réessayez.",
+    "backupPrivacy": "Les collections et premiers essais restent dans le navigateur. Les sauvegardes contiennent la progression et les noms des collections. Gardez-les privées. Les liens de collection partagent les lieux et le thème. Ceux du jeu des capitales partagent les villes et le score. Nous ne demandons jamais votre position.",
+    "landmarkNames": {
+      "FR": "Tour Eiffel",
+      "GR": "Oia",
+      "BR": "Pain de Sucre",
+      "EG": "Pyramides de Gizeh",
+      "AU": "Opéra de Sydney"
+    }
   }
 }
