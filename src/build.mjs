@@ -18,6 +18,19 @@ const layout = read('layout.html').replaceAll('{{links}}', read('links.html'));
 const stylesheet = asset('site.css');
 const preferencesScript = asset('preferences.js');
 const guide = asset('guide.js');
+const atlas = asset('atlas.js');
+const phone = asset('travel.js');
+const places = JSON.parse(read('places.json'));
+const featured = ['IT','JP','CH','GR','FR'];
+const capitals = JSON.parse(read('capitals.json'));
+assert.equal(new Set(places.map(p => p.id)).size, 242);
+for (const {id} of places) assert(existsSync('assets/cards/' + id + '.webp'), id);
+for (const id of featured) {
+  for (const suffix of ['', '-night']) {
+    assert(existsSync('assets/maps/' + id + suffix + '.webp'), id);
+    if (id !== 'IT' || suffix) assert(existsSync('assets/scenes/' + id + suffix + '.webp'), id);
+  }
+}
 const reference = JSON.parse(read('locales/en.json'));
 const github = 'https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection';
 const mail = 'jarikokkerman@hotmail.nl';
@@ -46,7 +59,7 @@ for (const [lang, native] of Object.entries(names)) {
   validate(copy, reference, lang);
   const strings = {};
   const markup = text => format(text, encodeURIComponent(copy.privacyMail));
-  for (const [key, text] of Object.entries(copy)) {
+  for (const [key, text] of Object.entries({...copy,...copy.travel})) {
     if (typeof text === 'string') strings[key] = markup(text);
   }
   const store = 'https://apps.apple.com/app/id1538766182';
@@ -87,7 +100,24 @@ for (const [lang, native] of Object.entries(names)) {
     countries[code] = region.of(code);
   }
   for (const code of ['AU','IT','BR','FR','GR','NL']) check('assets/quiz/' + code + '.svg');
-  const appData = JSON.stringify({tours, countries, quiz:copy.quiz}).replaceAll('<','\\u003c');
+  const continents = [...copy.quiz.continents, region.of('AQ'), copy.travel.islands];
+  const regions = continents.map((name,i) => `<option value="${i}">${markup(name)}</option>`).join('');
+  const catalog = places.map(({id,name,capital,region:area,pin}) => {
+    const localName = id.length === 2 ? region.of(id) : name;
+    const translated = capitals[lang]?.[id] || capital;
+    return {id, name:localName, capital:translated, area, pin,
+      alias:[localName!==name && name, translated!==capital && capital].filter(Boolean).join(' ')};
+  });
+  const assets = (lang === 'en' ? './' : '../') + 'assets/';
+  function destination(id, menu) {
+    const place = markup(region.of(id));
+    const image = `<img alt="" src="${assets}cards/${id}.webp">`;
+    return menu ? `<button data-place="${id}">${image}${place}${icons.chevron}</button>`
+      : `<button data-destination="${id}" title="${place}" aria-label="${place}" aria-pressed="${id==='IT'}">${image}</button>`;
+  }
+  const destinations = featured.map(id => destination(id,false)).join('');
+  const placeOptions = featured.map(id => destination(id,true)).join('');
+  const appData = JSON.stringify({tours, countries, quiz:copy.quiz, catalog, featured, continents, labels:copy.travel, again:copy.again}).replaceAll('<','\\u003c');
 
   for (const [page, path] of Object.entries(pages)) {
     const dir = languageDir(lang) + path;
@@ -103,13 +133,14 @@ for (const [lang, native] of Object.entries(names)) {
     const current = name => page === name ? ' aria-current="page"' : '';
     const values = {
       ...strings, ...icons, featureCards, questions, steps, mail, appData, store, lang, native, page, code: lang.toUpperCase(), root, base, alternates, languages,
-      stylesheet, preferencesScript,
+      stylesheet, preferencesScript, destinations, placeOptions, regions,
       title: strings[page + 'Meta'], description: strings[page + 'Description'],
       homeCurrent: current('home'), supportCurrent: current('support'), privacyCurrent: current('privacy'),
       supportSubject: encodeURIComponent(copy.supportMail),
-      guideScript: page === 'home' ? `<script defer src="${root}${guide}"></script>` : ''
+      guideScript: page === 'home' ? [atlas, guide, phone].map(file => `<script defer src="${root}${file}"></script>`).join('\n  ') : ''
     };
     const html = layout.replace('{{content}}', read(page + '.html'))
+      .replace('{{phone}}',read('phone.html')).replace('{{gallery}}',read('gallery.html'))
       .replace(/{{(\w+)}}/g, (_, key) => {
         assert(Object.hasOwn(values, key), 'Unknown template key ' + key);
         return values[key];

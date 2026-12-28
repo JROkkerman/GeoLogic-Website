@@ -176,6 +176,10 @@
     [
       "Waar vind ik mijn resultaten?",
       "In **Profile** zie je alle rondes die je in GeoLogic 5 op dit apparaat hebt afgerond. Als je eerder stopt, vervalt de ronde. De websitequiz telt niet mee in de app."
+    ],
+    [
+      "Hoe houd ik mijn reeks op de website vast?",
+      "Beantwoord elke dag alle vijf vragen in dezelfde browser. De lokale datum telt. Je kunt je score op dezelfde dag verbeteren. Sla je een dag over, dan stopt je reeks. Oefenen en fouten herhalen tellen niet mee. Na de laatste vraag kun je je resultaat delen."
     ]
   ],
   "privacyMeta": "Privacybeleid — GeoLogic",
@@ -189,8 +193,50 @@
   "controls": "Tik nogmaals op een bladwijzer om die te verwijderen. Beantwoord een vraag goed en rond de oefening af om die vraag uit de herhaling te halen. Als je de app verwijdert, verwijder je ook de lokale gegevens. Reservekopieën van je apparaat kunnen nog gegevens bevatten.",
   "website": "Deze website",
   "hosting": "GitHub Pages host deze website. [GitHub registreert IP-adressen voor de beveiliging]. We gebruiken geen advertentiecookies, volgscripts of analyses. De quiz draait in je browser. We ontvangen of bewaren je antwoorden niet.",
-  "preferences": "Je browser onthoudt je taal en weergave op dit apparaat. Wis de websitegegevens in je browser om deze voorkeuren te verwijderen.",
+  "preferences": "Je browser bewaart je taal, thema, de codes van bewaarde kaarten, dagscores en reeksen op dit apparaat. Wis de websitegegevens om ze te verwijderen. Antwoorden worden niet opgeslagen. Je voortgang op de website staat los van de app.",
   "contact": "Contact",
   "privacyMail": "Privacy bij GeoLogic",
-  "emailContact": "Mail voor privacyvragen of verzoeken naar Jarik Okkerman via {email}. We gebruiken je adres en de informatie die je meestuurt om te antwoorden. Je kunt ons vragen om de correspondentie te verwijderen. We hebben geen toegang tot je lokale voortgang."
+  "emailContact": "Mail voor privacyvragen of verzoeken naar Jarik Okkerman via {email}. We gebruiken je adres en de informatie die je meestuurt om te antwoorden. Je kunt ons vragen om de correspondentie te verwijderen. We hebben geen toegang tot je lokale voortgang.",
+  "sharing": "Met Deel resultaat krijg je een overzicht met je score, reeks, datum en een link naar de website. Je kiest zelf waar je het deelt. De site kan dit ook naar het klembord kopiëren.",
+  "travel": {
+    "postcards": "Ansichtkaarten",
+    "daily": "Daguitdaging",
+    "storeAction": "Download GeoLogic 4.2.0 in de App Store",
+    "choose": "Kies een plek",
+    "capital": "Hoofdstad",
+    "practice": "Oefenen",
+    "five": "5 vragen",
+    "today": "Vandaag",
+    "best": "Beste score",
+    "streak": "Dagreeks",
+    "record": "Langste reeks",
+    "start": "Speel nu",
+    "profile": "Profiel",
+    "passport": "Mijn paspoort",
+    "saved": "Bewaard",
+    "share": "Deel resultaat",
+    "search": "Zoek op land of hoofdstad",
+    "allRegions": "Alle regio’s",
+    "reset": "Toon alle kaarten",
+    "more": "Toon meer",
+    "noResults": "Geen kaarten gevonden.",
+    "noSaved": "Tik op de bladwijzer op een kaart om die hier te bewaren.",
+    "save": "Kaart bewaren",
+    "unsave": "Bladwijzer verwijderen",
+    "copied": "Resultaat gekopieerd",
+    "copy": "Kopieer dit resultaat",
+    "islands": "Oceaaneilanden",
+    "seat": "Bondsstad",
+    "shareText": "GeoLogic daguitdaging · {date} · {score}/5 · dagreeks {streak}",
+    "storageError": "Opslag is niet beschikbaar. Scores blijven alleen dit bezoek bewaard.",
+    "capitalQuery": "{place} — Wat is de hoofdstad?",
+    "continentQuery": "{place} — In welk werelddeel ligt dit land?",
+    "scenes": [
+      "Positano",
+      "Fuji",
+      "Matterhorn",
+      "Santorini",
+      "Parijs"
+    ]
+  }
 }

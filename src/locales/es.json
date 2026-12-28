@@ -176,6 +176,10 @@
     [
       "¿Dónde están mis resultados?",
       "En GeoLogic 5, **Profile** muestra las rondas completadas en este dispositivo. Las rondas que abandonas se descartan. El quiz de la web no modifica los resultados de la app."
+    ],
+    [
+      "¿Cómo mantengo mi racha en la web?",
+      "Responde las cinco preguntas cada día en el mismo navegador. Se usa la fecha local. Puedes repetir el reto para mejorar la puntuación. Si te saltas un día, pierdes la racha. Las prácticas y correcciones no cuentan. Comparte tu resultado tras la última pregunta."
     ]
   ],
   "privacyMeta": "Privacidad — GeoLogic",
@@ -189,8 +193,50 @@
   "controls": "Toca de nuevo un marcador para quitarlo. Acierta una pregunta y termina la ronda para quitarla del repaso. Si eliminas la app se borrarán sus datos locales. Las copias de seguridad del dispositivo podrían conservarlos.",
   "website": "Esta web",
   "hosting": "GitHub Pages aloja esta web. [GitHub registra las direcciones IP por motivos de seguridad]. No usamos cookies publicitarias, scripts de seguimiento ni herramientas de análisis. El quiz se ejecuta en tu navegador. No recibimos ni guardamos tus respuestas.",
-  "preferences": "Tu navegador recuerda el idioma y la apariencia que eliges en este dispositivo. Borra los datos del sitio en el navegador para eliminar estas preferencias.",
+  "preferences": "Tu navegador guarda en este dispositivo el idioma, el tema, los códigos de las postales guardadas, las puntuaciones diarias y las rachas. Borra los datos del sitio para eliminarlos. Las respuestas no se guardan. El progreso de la web es independiente de la app.",
   "contact": "Contacto",
   "privacyMail": "Privacidad de GeoLogic",
-  "emailContact": "Para consultas y solicitudes de privacidad, escribe a Jarik Okkerman a {email}. Usamos tu dirección y la información que nos envías para responder. Puedes pedirnos que eliminemos la correspondencia. No tenemos acceso al progreso guardado en tu dispositivo."
+  "emailContact": "Para consultas y solicitudes de privacidad, escribe a Jarik Okkerman a {email}. Usamos tu dirección y la información que nos envías para responder. Puedes pedirnos que eliminemos la correspondencia. No tenemos acceso al progreso guardado en tu dispositivo.",
+  "sharing": "Al pulsar Compartir resultado verás un resumen con tu puntuación, racha, fecha y un enlace al sitio. Tú eliges dónde compartirlo. El sitio también puede copiarlo en el portapapeles.",
+  "travel": {
+    "postcards": "Postales",
+    "daily": "Reto diario",
+    "storeAction": "Descarga GeoLogic 4.2.0 en el App Store",
+    "choose": "Elige un lugar",
+    "capital": "Capital",
+    "practice": "Practicar",
+    "five": "5 preguntas",
+    "today": "Hoy",
+    "best": "Récord",
+    "streak": "Racha de días",
+    "record": "Mejor racha",
+    "start": "Jugar",
+    "profile": "Perfil",
+    "passport": "Mi pasaporte",
+    "saved": "Guardadas",
+    "share": "Compartir resultado",
+    "search": "Busca por país o capital",
+    "allRegions": "Todas las regiones",
+    "reset": "Ver todas las postales",
+    "more": "Mostrar más",
+    "noResults": "No se han encontrado postales.",
+    "noSaved": "Toca el marcador de una postal para guardarla aquí.",
+    "save": "Guardar postal",
+    "unsave": "Quitar marcador",
+    "copied": "Resultado copiado",
+    "copy": "Copia el resultado de abajo",
+    "islands": "Islas oceánicas",
+    "seat": "Ciudad federal",
+    "shareText": "Reto diario de GeoLogic · {date} · {score}/5 · racha de {streak} días",
+    "storageError": "Almacenamiento no disponible. Las puntuaciones solo se conservan durante esta visita.",
+    "capitalQuery": "{place} — ¿Cuál es la capital?",
+    "continentQuery": "{place} — ¿En qué continente está?",
+    "scenes": [
+      "Positano",
+      "Monte Fuji",
+      "Cervino",
+      "Santorini",
+      "París"
+    ]
+  }
 }

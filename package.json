@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "test": "node --test tests/*.test.mjs",
     "build": "tailwindcss -i ./src/site.css -o ./assets/site.css --minify && node src/build.mjs",
     "dev": "tailwindcss -i ./src/site.css -o ./assets/site.css --watch",
     "build:pages": "node src/build.mjs"

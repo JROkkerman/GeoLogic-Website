@@ -176,6 +176,10 @@
     [
       "Wo sind meine Ergebnisse?",
       "Unter **Profile** siehst du die auf diesem Gerät abgeschlossenen Runden in GeoLogic 5. Vorzeitig beendete Runden verfallen. Das Quiz auf der Website zählt in der App nicht mit."
+    ],
+    [
+      "Wie setze ich meine Serie auf der Website fort?",
+      "Beantworte an aufeinanderfolgenden Tagen alle fünf Fragen im selben Browser. Es gilt das lokale Datum. Wiederhole die Tour für eine bessere Punktzahl. Ein ausgelassener Tag unterbricht die Serie. Übungen und Fehlerkorrekturen zählen nicht. Nach der letzten Frage kannst du das Ergebnis teilen."
     ]
   ],
   "privacyMeta": "Datenschutz — GeoLogic",
@@ -189,8 +193,50 @@
   "controls": "Tippe erneut auf ein Lesezeichen, um es zu entfernen. Beantworte eine Frage richtig und schließe die Runde ab, um sie aus der Wiederholung zu entfernen. Wenn du die App löschst, werden ihre lokalen Daten gelöscht. Gerätebackups können weiterhin Kopien enthalten.",
   "website": "Diese Website",
   "hosting": "Diese Website liegt auf GitHub Pages. [GitHub protokolliert IP-Adressen zu Sicherheitszwecken]. Wir verwenden keine Werbecookies, Trackingskripte oder Analysedienste. Das Quiz läuft in deinem Browser. Wir erhalten und speichern keine Antworten.",
-  "preferences": "Dein Browser merkt sich Sprache und Darstellung auf diesem Gerät. Lösche die Websitedaten im Browser, um diese Einstellungen zu entfernen.",
+  "preferences": "Der Browser speichert Sprache, Design, die Kennungen gemerkter Postkarten, Tagesergebnisse und Serien auf diesem Gerät. Lösche die Websitedaten, um sie zu entfernen. Antworten werden nicht gespeichert. Der Fortschritt auf der Website ist unabhängig von der App.",
   "contact": "Kontakt",
   "privacyMail": "Datenschutz bei GeoLogic",
-  "emailContact": "Bei Fragen oder Anliegen zum Datenschutz erreichst du Jarik Okkerman unter {email}. Wir verwenden deine Adresse und deine Angaben zur Beantwortung deiner Anfrage. Du kannst uns bitten, den Schriftwechsel zu löschen. Auf deinen lokalen Fortschritt haben wir keinen Zugriff."
+  "emailContact": "Bei Fragen oder Anliegen zum Datenschutz erreichst du Jarik Okkerman unter {email}. Wir verwenden deine Adresse und deine Angaben zur Beantwortung deiner Anfrage. Du kannst uns bitten, den Schriftwechsel zu löschen. Auf deinen lokalen Fortschritt haben wir keinen Zugriff.",
+  "sharing": "Über Ergebnis teilen erhältst du eine Übersicht mit Punktzahl, Serie, Datum und einem Link zur Website. Du bestimmst das Ziel. Die Website kann die Übersicht auch in die Zwischenablage kopieren.",
+  "travel": {
+    "postcards": "Postkarten",
+    "daily": "Tagestour",
+    "storeAction": "GeoLogic 4.2.0 im App Store laden",
+    "choose": "Ort wählen",
+    "capital": "Hauptstadt",
+    "practice": "Üben",
+    "five": "5 Fragen",
+    "today": "Heute",
+    "best": "Bestwert",
+    "streak": "Tage in Folge",
+    "record": "Längste Serie",
+    "start": "Jetzt spielen",
+    "profile": "Profil",
+    "passport": "Mein Reisepass",
+    "saved": "Gemerkt",
+    "share": "Ergebnis teilen",
+    "search": "Land oder Hauptstadt suchen",
+    "allRegions": "Alle Regionen",
+    "reset": "Alle Postkarten zeigen",
+    "more": "Mehr anzeigen",
+    "noResults": "Keine Postkarten gefunden.",
+    "noSaved": "Tippe auf das Lesezeichen einer Karte, um sie hier zu speichern.",
+    "save": "Karte speichern",
+    "unsave": "Lesezeichen entfernen",
+    "copied": "Ergebnis kopiert",
+    "copy": "Ergebnis unten kopieren",
+    "islands": "Ozeaninseln",
+    "seat": "Bundesstadt",
+    "shareText": "GeoLogic Tagestour · {date} · {score}/5 · {streak} Tage in Folge",
+    "storageError": "Kein Speicher verfügbar. Die Punkte bleiben nur für diesen Besuch erhalten.",
+    "capitalQuery": "{place} — Wie heißt die Hauptstadt?",
+    "continentQuery": "{place} — Auf welchem Kontinent liegt dieses Land?",
+    "scenes": [
+      "Positano",
+      "Fuji",
+      "Matterhorn",
+      "Santorin",
+      "Paris"
+    ]
+  }
 }

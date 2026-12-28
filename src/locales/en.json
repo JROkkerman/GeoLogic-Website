@@ -176,6 +176,10 @@
     [
       "Where are my results?",
       "In GeoLogic 5, **Profile** shows completed rounds on this device. Leaving a round early discards it. Website quizzes are separate and do not update the app."
+    ],
+    [
+      "How do I keep my website streak?",
+      "Complete all five daily questions on consecutive local dates in the same browser. Replaying a day can improve your score. A missed day breaks the streak. Practice and retries don’t count. Share your result after the last question."
     ]
   ],
   "privacyMeta": "Privacy policy — GeoLogic",
@@ -189,8 +193,50 @@
   "controls": "Tap a bookmark again to remove it. Answer a missed question correctly and finish the round to clear it from review. Deleting the app removes its local data. Device backups may still contain copies.",
   "website": "This website",
   "hosting": "GitHub Pages hosts this website. [GitHub logs IP addresses for security]. We use no advertising cookies, tracking scripts or analytics. The quiz runs in your browser. We do not receive or save your answers.",
-  "preferences": "Your browser remembers your language and appearance choices on this device. Clear site data in your browser to remove these preferences.",
+  "preferences": "This browser stores your language, theme, saved postcard IDs, daily scores and streaks on this device. Clear site data to remove them. Quiz answers are not stored. Website progress is separate from the app.",
   "contact": "Contact",
   "privacyMail": "GeoLogic privacy",
-  "emailContact": "For privacy questions or requests, email Jarik Okkerman at {email}. We use your address and the information you send to respond. You can ask us to delete the correspondence. We cannot access your device’s local progress."
+  "emailContact": "For privacy questions or requests, email Jarik Okkerman at {email}. We use your address and the information you send to respond. You can ask us to delete the correspondence. We cannot access your device’s local progress.",
+  "sharing": "When you tap Share result, the website offers a summary with your score, streak, date and a website link. You choose where to share it. The site can also copy the summary to your clipboard.",
+  "travel": {
+    "postcards": "Postcards",
+    "daily": "Daily challenge",
+    "storeAction": "Download GeoLogic 4.2.0 on the App Store",
+    "choose": "Choose a place",
+    "capital": "Capital",
+    "practice": "Practice",
+    "five": "5 questions",
+    "today": "Today",
+    "best": "Best score",
+    "streak": "Day streak",
+    "record": "Best streak",
+    "start": "Play now",
+    "profile": "Profile",
+    "passport": "My passport",
+    "saved": "Saved",
+    "share": "Share result",
+    "search": "Search by country or capital",
+    "allRegions": "All regions",
+    "reset": "Show all postcards",
+    "more": "Show more",
+    "noResults": "No matching postcards.",
+    "noSaved": "Tap the bookmark on a postcard to save it here.",
+    "save": "Save postcard",
+    "unsave": "Remove bookmark",
+    "copied": "Result copied",
+    "copy": "Copy the result below",
+    "islands": "Ocean islands",
+    "seat": "Federal city",
+    "shareText": "GeoLogic daily challenge · {date} · {score}/5 · {streak} day streak",
+    "storageError": "Storage unavailable. Scores only last for this visit.",
+    "capitalQuery": "{place} — What’s the capital?",
+    "continentQuery": "{place} — Which continent is it in?",
+    "scenes": [
+      "Positano",
+      "Mount Fuji",
+      "Matterhorn",
+      "Santorini",
+      "Paris"
+    ]
+  }
 }

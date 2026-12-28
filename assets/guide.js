@@ -1,7 +1,5 @@
 (() => {
-  const {tours, countries, quiz: labels} = JSON.parse(document.querySelector('#app-data').textContent);
-  const scriptURL = document.currentScript.src;
-  const asset = path => new URL(path, scriptURL).href;
+  const {tours, countries, quiz: labels, labels: ui, shuffle, asset} = geo;
   const tour = document.querySelector('.tour');
   const quiz = document.querySelector('.quiz');
   let group, slide;
@@ -19,7 +17,7 @@
   }
 
   if (!tour.showModal) return;
-  for (const modal of [quiz, tour]) {
+  for (const modal of [quiz, tour, document.querySelector('.viewer')]) {
     modal.querySelector('.dismiss').addEventListener('click', () => modal.close());
     modal.addEventListener('click', e => {
       if (e.target !== modal) return;
@@ -61,16 +59,6 @@
     if (Math.abs(dx) > 60) showSlide(slide - Math.sign(dx));
   });
 
-  // One question per topic. Answers last only for this round in this tab.
-  function shuffle(list) {
-    const result = list.slice();
-    for (let i = result.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [result[i], result[j]] = [result[j], result[i]];
-    }
-    return result;
-  }
-
   const prompt = quiz.querySelector('#prompt');
   const art = quiz.querySelector('img');
   const choices = quiz.querySelector('.answers');
@@ -78,7 +66,11 @@
   const next = quiz.querySelector('.continue');
   const again = quiz.querySelector('.again');
   const status = quiz.querySelector('.scoreline');
-  let questions, missed, current;
+  const dailyScore = quiz.querySelector('.daily-score');
+  const share = dailyScore.querySelector('[data-share]');
+  const note = dailyScore.querySelector('.share-note');
+  const fallback = dailyScore.querySelector('textarea');
+  let questions, missed, current, challengeDay, shareSummary;
 
   function newRound() {
     // The positions of the capital and continent names match their translation arrays.
@@ -100,7 +92,15 @@
     }));
   }
 
-  function start(list) {
+  function dailyRound() {
+    const day = geo.today();
+    start(geo.daily(day),day);
+  }
+
+  function start(list, day = null) {
+    challengeDay = day;
+    dailyScore.hidden = true;
+    quiz.classList.toggle('daily',day !== null);
     questions = list;
     missed = [];
     current = 0;
@@ -113,12 +113,14 @@
     const {topic, code, answer, options} = item;
     quiz.dataset.type = topic;
     const symbol = topic === 'flag' || topic === 'outline';
+    const daily = challengeDay !== null;
     art.src = asset(symbol ? 'quiz/' + code + '.svg' : 'cards/' + code + '.webp');
     art.alt = labels.clues[topic + code] || '';
     if (art.alt) prompt.setAttribute('aria-describedby', 'visual-clue');
     else prompt.removeAttribute('aria-describedby');
-    status.textContent = labels.question + ' ' + (current + 1) + ' / ' + questions.length;
-    prompt.textContent = labels[topic].replace('{place}', countries[code]);
+    status.textContent = (daily ? ui.daily : labels.question) + ' · ' + (current + 1) + ' / ' + questions.length;
+    const phrase = daily ? ui[topic+'Query'] || labels[topic] : labels[topic];
+    prompt.textContent = phrase.replace('{place}', geo.byID.get(code).name);
     feedback.textContent = '';
     next.disabled = true;
     next.textContent = current === questions.length - 1 ? labels.results : labels.next;
@@ -146,7 +148,7 @@
         }
         feedback.textContent = correct ? labels.correct : labels.incorrect.replace('{answer}', answer);
         next.disabled = false;
-        next.focus({preventScroll:true});
+        next.focus();
       };
       choices.append(button);
     }
@@ -165,8 +167,20 @@
     choices.replaceChildren();
     feedback.textContent = missed.length ? '' : labels.perfect;
     next.textContent = missed.length ? labels.retry : again.textContent;
-    next.onclick = () => missed.length ? start(missed) : newRound();
+    const replay = challengeDay === null ? newRound : dailyRound;
+    next.onclick = () => missed.length ? start(missed) : replay();
     again.hidden = !missed.length;
+    again.onclick = replay;
+    if (challengeDay !== null) {
+      geo.finish(challengeDay,count);
+      const {streak, persistent} = geo.stats(challengeDay);
+      status.textContent = ui.daily + ' · ' + geo.dateText(challengeDay);
+      dailyScore.hidden = false;
+      fallback.hidden = true;
+      note.textContent = persistent ? '' : ui.storageError;
+      shareSummary = ui.shareText.replace('{date}', geo.dateText(challengeDay))
+        .replace('{score}',count).replace('{streak}',streak);
+    }
     prompt.focus({preventScroll:true});
     quiz.scrollTop = 0;
   }
@@ -176,7 +190,33 @@
     choices.replaceChildren();
     feedback.textContent = '';
   });
-  again.onclick = newRound;
+  share.addEventListener('click', async () => {
+    const url = new URL('#daily',location.href);
+    url.search = '';
+    const summary = shareSummary + '\n' + url.href;
+    if (navigator.share) {
+      try {
+        await navigator.share({title:'GeoLogic',text:shareSummary,url:url.href});
+        return;
+      } catch (error) {
+        if (error.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(summary);
+      note.textContent = ui.copied;
+    } catch {
+      note.textContent = ui.copy;
+      fallback.hidden = false;
+      fallback.value = summary;
+      fallback.select();
+    }
+  });
+  for (const button of document.querySelectorAll('[data-daily]')) {
+    button.hidden = false;
+    button.onclick = dailyRound;
+  }
+  if (location.hash === '#daily') dailyRound();
   for (const button of document.querySelectorAll('[data-quiz]')) {
     button.hidden = false;
     button.onclick = newRound;

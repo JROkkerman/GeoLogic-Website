@@ -1,4 +1,5 @@
 @import "tailwindcss" source(none);
+@import "./travel.css";
 @source "./*.html";
 
 @font-face {
@@ -78,7 +79,7 @@ a,button,summary { -webkit-tap-highlight-color: transparent; transition: backgro
 .hero { position:relative; isolation:isolate; overflow:hidden; background:linear-gradient(110deg,var(--sky),var(--sky-edge) 58%) }
 .scene { position:absolute; inset:0 0 0 28%; z-index:-1; mask-image:linear-gradient(90deg, transparent, #0001 11%, #0004 19%, #000d 32%, #000 45%) }
 .scene img { height:100%; width:100%; object-fit:fill }
-[data-theme=dark] .scene { filter:brightness(.65) saturate(.92) }
+
 .hero-inner { position:relative; display:flex; align-items:center; min-height:clamp(590px, 46vw, 712px); padding-block:56px }
 .hero-copy { width:53%; position:relative; z-index:1; padding-bottom:6px }
 .tag {
@@ -108,7 +109,7 @@ h1,h2 { text-wrap:balance }
 .phone::before { content:""; position:absolute; inset:.5% 1%; background:#050609; border-radius:15.5% / 7.45%; box-shadow:inset 0 0 0 1px #ffffff38 }
 .phone::after { content:""; position:absolute; width:29%; height:3.85%; top:3.15%; left:35.5%; border-radius:100vw; background:radial-gradient(circle at 89% 52%,#122245 0,#0b1020 4%,#000 7%) }
 .screen { width:93%; height:96.6%; position:absolute; top:1.7%; left:3.5%; border-radius:13.6% / 6.35%; object-fit:cover }
-.night, [data-theme=dark] .display .screen:first-child { display:none }
+.night, [data-theme=dark] .static-preview .screen:first-child { display:none }
 [data-theme=dark] .night { display:block }
 @media (hover:hover) { .display a:hover { transform:translateY(-4px) rotate(-2deg) } }
 

@@ -9,23 +9,26 @@
           <h1 id="headline">{{line1}}<br><span>{{line2}}</span></h1>
           <p>{{intro}}</p>
           <div class="actions flex flex-wrap items-center gap-3 sm:gap-4">
-            <button type="button" class="button primary" data-quiz aria-haspopup="dialog" hidden>{{triangle}}{{try}}</button>
-            <a class="button secondary" href="#how-to-play">{{book}}{{play}}</a>
+            <button class="button primary" data-daily aria-haspopup="dialog" hidden>{{trophy}}{{daily}}</button>
+            <a class="button secondary store-button" href="{{store}}" aria-label="{{storeAction}}" title="{{storeAction}}">{{download}} App Store <span>4.2.0</span></a>
           </div>
+          <div class="destinations" role="group" aria-label="{{choose}}" hidden>{{destinations}}</div>
         </div>
         <div class="display">
-          <a class="phone" data-tour="explore" href="#how-to-play" aria-label="{{seeExplore}}">
+          <a class="phone static-preview" data-tour="explore" href="#how-to-play" aria-label="{{seeExplore}}">
             <img class="screen" src="{{root}}assets/screens/explore.webp" width="660" height="1435" alt="{{exploreAlt}}" fetchpriority="high">
             <img class="screen night" src="{{root}}assets/screens/night.webp" width="660" height="1435" alt="{{exploreAlt}}">
           </a>
+          {{phone}}
         </div>
       </div>
-      <span class="location">{{pin}}{{location}}</span>
+      <span class="location">{{pin}}<span aria-live="polite">{{location}}</span></span>
     </section>
 
     <section id="features" class="wrap grid gap-5 md:grid-cols-3" aria-label="{{features}}">
       {{featureCards}}
     </section>
+    {{gallery}}
 
     <section id="how-to-play" class="wrap guide" aria-labelledby="guide-title">
       <div class="guide-visual">
@@ -73,6 +76,15 @@
         <h2 id="prompt" tabindex="-1"></h2>
         <div class="answers"></div>
         <p class="feedback" role="status"></p>
+        <div class="daily-score" hidden>
+          <div class="score-stats">
+            <span>{{fire}} {{streak}} <b data-stat="streak"></b></span>
+            <span>{{trophy}} {{best}} <b data-stat="best"></b></span>
+          </div>
+          <button class="text-link" data-share>{{shareIcon}}{{share}}</button>
+          <p role="status" class="share-note"></p>
+          <textarea readonly hidden aria-label="{{share}}"></textarea>
+        </div>
         <div class="flex flex-col gap-2">
           <button class="button primary continue">{{next}} {{arrow}}</button>
           <button class="button secondary again" hidden>{{again}}</button>

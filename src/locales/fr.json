@@ -176,6 +176,10 @@
     [
       "Où sont mes résultats ?",
       "Dans GeoLogic 5, **Profile** affiche les séries terminées sur cet appareil. Si vous quittez une série avant la fin, elle est annulée. Le quiz du site ne modifie pas vos résultats dans l’app."
+    ],
+    [
+      "Comment poursuivre ma série sur le site ?",
+      "Terminez les cinq questions chaque jour dans le même navigateur. La date locale fait foi. Rejouez pour améliorer votre score. Un jour manqué interrompt la série. Les exercices et les corrections ne comptent pas. Partagez votre résultat après la dernière question."
     ]
   ],
   "privacyMeta": "Confidentialité — GeoLogic",
@@ -189,8 +193,50 @@
   "controls": "Touchez à nouveau un signet pour le retirer. Répondez correctement à une question puis terminez la série pour la retirer des révisions. Supprimer l’app efface ses données locales. Les sauvegardes de l’appareil peuvent en conserver des copies.",
   "website": "Ce site",
   "hosting": "GitHub Pages héberge ce site. [GitHub enregistre les adresses IP à des fins de sécurité]. Nous n’utilisons ni cookies publicitaires, ni scripts de suivi, ni outils d’analyse. Le quiz fonctionne dans votre navigateur. Nous ne recevons ni ne conservons vos réponses.",
-  "preferences": "Votre navigateur mémorise vos choix de langue et d’apparence sur cet appareil. Effacez les données du site dans votre navigateur pour supprimer ces préférences.",
+  "preferences": "Ce navigateur conserve votre langue, le thème, les identifiants des cartes favorites, les scores quotidiens et les séries sur cet appareil. Effacez les données du site pour les supprimer. Les réponses ne sont pas enregistrées. Les progrès du site sont indépendants de l’app.",
   "contact": "Contact",
   "privacyMail": "Confidentialité de GeoLogic",
-  "emailContact": "Pour toute question ou demande relative à la confidentialité, écrivez à Jarik Okkerman à l’adresse {email}. Nous utilisons votre adresse et les informations fournies pour vous répondre. Vous pouvez demander la suppression des échanges. Nous n’avons pas accès à vos progrès sur votre appareil."
+  "emailContact": "Pour toute question ou demande relative à la confidentialité, écrivez à Jarik Okkerman à l’adresse {email}. Nous utilisons votre adresse et les informations fournies pour vous répondre. Vous pouvez demander la suppression des échanges. Nous n’avons pas accès à vos progrès sur votre appareil.",
+  "sharing": "La commande Partager le résultat propose un résumé avec le score, la série, la date et un lien vers ce site. Vous décidez où le partager. Le site peut aussi le copier dans le presse-papiers.",
+  "travel": {
+    "postcards": "Cartes postales",
+    "daily": "Défi du jour",
+    "storeAction": "Télécharger GeoLogic 4.2.0 sur l’App Store",
+    "choose": "Choisir un lieu",
+    "capital": "Capitale",
+    "practice": "Jouer",
+    "five": "5 questions",
+    "today": "Aujourd’hui",
+    "best": "Record",
+    "streak": "Jours de suite",
+    "record": "Série record",
+    "start": "Jouer",
+    "profile": "Profil",
+    "passport": "Mon passeport",
+    "saved": "Favoris",
+    "share": "Partager le résultat",
+    "search": "Pays ou capitale",
+    "allRegions": "Toutes les régions",
+    "reset": "Voir toutes les cartes",
+    "more": "Voir plus",
+    "noResults": "Aucune carte trouvée.",
+    "noSaved": "Touchez le signet sur une carte pour l’ajouter à vos favoris.",
+    "save": "Ajouter aux favoris",
+    "unsave": "Retirer des favoris",
+    "copied": "Résultat copié",
+    "copy": "Copiez le résultat ci-dessous",
+    "islands": "Îles océaniques",
+    "seat": "Ville fédérale",
+    "shareText": "Défi GeoLogic · {date} · {score}/5 · série de {streak} j",
+    "storageError": "Stockage indisponible. Les scores ne durent que le temps de cette visite.",
+    "capitalQuery": "{place} — Quelle est la capitale ?",
+    "continentQuery": "{place} — Sur quel continent se trouve ce pays ?",
+    "scenes": [
+      "Positano",
+      "Mont Fuji",
+      "Cervin",
+      "Santorin",
+      "Paris"
+    ]
+  }
 }

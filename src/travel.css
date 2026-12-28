@@ -1,0 +1,193 @@
+/* Five illustrated destinations and the interactive phone */
+.home .display { width:clamp(244px,18.9vw,294px); transform:translate(-50%,-50%) rotate(4deg) }
+.home .hero-inner { min-height:clamp(620px,47vw,738px) }
+.hero .scene { filter:none }
+.scene img { position:absolute; inset:0 }
+.arriving { animation:arrive .44s ease both }
+@keyframes arrive { from { opacity:0 } to { opacity:1 } }
+.hero-copy .actions { margin-top:27px }
+.hero-copy .button { font-size:16px; padding:13px 22px; min-height:54px }
+.store-button span { font-size:.8em; color:var(--color-muted); font-weight:580; letter-spacing:0 }
+.destinations { display:flex; gap:12px; margin-top:32px }
+.destinations button { width:60px; height:45px; border-radius:12px; box-shadow:0 2px 6px #03173516 }
+.destinations img { width:100%; height:100%; border-radius:inherit; object-fit:cover }
+.destinations [aria-pressed=true] { outline:2.5px solid var(--color-accent); outline-offset:3px }
+.destinations button:focus-visible { box-shadow:0 0 0 6px var(--color-paper), 0 0 0 9px var(--color-ink) }
+@media (hover:hover) { .destinations button:hover { transform:translateY(-3px) } }
+[data-theme=dark] .page-intro { background-image:linear-gradient(99deg,var(--sky) 0%,var(--sky-edge) 44%,transparent 84%),url("../assets/scenes/IT-night.webp") }
+
+.app-screen {
+  --glass:#ffffffba; --device-text:#0c203c; --device-blue:#0752dc;
+  container-type:inline-size;
+  background:var(--color-surface); color:var(--device-text);
+  font-family:-apple-system,BlinkMacSystemFont,"DM Sans",sans-serif;
+  overflow:hidden; isolation:isolate; user-select:none;
+}
+[data-theme=dark] .app-screen { --glass:#071a30c7; --device-text:#f9fbff; --device-blue:#83baff }
+.interactive::after { pointer-events:none; z-index:2 }
+.interactive button:focus-visible, .interactive a:focus-visible { outline:2px solid currentColor; outline-offset:-3px }
+.app-screen svg { width:5.7cqw; height:5.7cqw; flex:none }
+.app-screen button { touch-action:manipulation }
+.status-bar { position:absolute; top:1.75%; left:11%; right:8%; display:flex; align-items:center; justify-content:space-between; color:var(--device-text); pointer-events:none; z-index:2; font-size:4cqw; font-weight:720 }
+.status-bar svg { width:15cqw; height:4cqw }
+.app-view { position:absolute; top:6.8%; bottom:15.5%; inset-inline:5%; display:flex; flex-direction:column; gap:3.1cqw; font-size:5.3cqw; font-weight:620; line-height:1.15; animation:arrive .23s ease }
+.explore-view { inset:0; display:block; background:#78bce9 }
+[data-theme=dark] .explore-view { background:#173653 }
+.map { position:absolute; inset:0 0 auto; width:100%; height:69%; touch-action:pan-y }
+.atlas-map { width:100%; height:100% }
+.place-menu, .app-tabs, .phone-card, .save-place { background:var(--glass); backdrop-filter:blur(16px) saturate(1.35); border:1px solid #fff4; box-shadow:0 3px 14px #06244722 }
+.place-menu { position:absolute; top:7.8%; left:5%; right:5%; height:7.3%; display:flex; align-items:center; text-align:left; gap:2.5cqw; border-radius:30px; padding:0 4cqw; font-size:5cqw; font-weight:620 }
+.place-menu svg:last-child { margin-left:auto; transform:rotate(90deg) }
+.marker { position:absolute; transform:translate(-50%,-100%); pointer-events:none; display:grid; justify-items:center; padding-bottom:5.2cqw; color:white }
+.marker-flag { font-size:7.5cqw; background:white; border-radius:100%; width:14cqw; height:14cqw; display:grid; place-items:center; box-shadow:0 4px 10px #02153466 }
+.marker::before,.marker::after { content:""; position:absolute; left:50%; transform:translateX(-50%); background:white }
+.marker::before { width:1.5px; height:5.3cqw; bottom:0 }
+.marker::after { width:3.2cqw; height:3.2cqw; border:1px solid white; background:var(--action); border-radius:100%; bottom:-1.6cqw }
+.marker strong { position:absolute; top:calc(100% + 2.7cqw); font-size:4.7cqw; text-shadow:0 1px 3px #011b47,0 0 9px #011b47 }
+.phone-card { position:absolute; inset:auto 4% 14%; height:26.8%; display:flex; flex-direction:column; overflow:hidden; border-radius:7.3cqw }
+.mini-art { display:flex; align-items:flex-end; padding:4.5cqw; isolation:isolate; position:relative; height:62%; text-align:left; color:white; letter-spacing:-.05em; font-size:8cqw; font-weight:710 }
+.mini-art img, .mini-art::before { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-1 }
+.mini-art::before { content:""; background:linear-gradient(20deg,#031838d6 4%,transparent 82%) }
+.mini-art img { z-index:-2 }
+.mini-art b { max-width:94%; line-height:1 }
+.mini-detail { display:flex; align-items:center; justify-content:space-between; padding-inline:4.5cqw; flex:1; font-size:5cqw }
+.mini-detail small { font-size:3.9cqw; display:block; opacity:.72; margin-bottom:.6cqw }
+.mini-blue { display:flex; align-items:center; justify-content:center; padding:0 4cqw; font-weight:680; font-size:5cqw; letter-spacing:-.015em; gap:2cqw; min-height:15cqw; border-radius:100px; background:var(--action); color:white; margin-top:auto }
+.mini-blue:disabled { opacity:.45 }
+.mini-detail .mini-blue { font-size:4.7cqw; margin:0; min-height:13.6cqw; gap:.8cqw }
+.mini-blue:enabled:hover { background:#0040c1 }
+.save-place[aria-pressed=true] { color:var(--color-accent) }
+.save-place[aria-pressed=true] svg, .saved-filter[aria-pressed=true] svg { fill:currentColor }
+.phone-card .save-place { position:absolute; top:2cqw; right:2cqw; width:14cqw; height:14cqw; display:grid; place-items:center; border-radius:50% }
+.phone-card .save-place svg { width:7cqw; height:7cqw }
+.app-tabs { display:grid; grid-template-columns:repeat(4,1fr); position:absolute; bottom:2%; inset-inline:3.6%; height:10.1%; padding:1cqw; border-radius:99px }
+.app-tabs button { font-size:3.65cqw; font-weight:630; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:1cqw; border-radius:50px; line-height:1; letter-spacing:-.02em }
+.app-tabs svg { width:7.6cqw; height:7.6cqw; stroke-width:2 }
+.app-tabs button[aria-pressed=true], .app-tabs button:hover { background:#3d85e833; color:var(--device-blue) }
+.app-heading { font-size:10cqw; font-weight:740; letter-spacing:-.055em; padding:2cqw 0 1cqw }
+[data-panel=choose] .app-heading { font-size:8cqw }
+.place-options { display:grid; gap:2.3cqw }
+.place-options button, .phone-link { background:var(--color-paper); padding:2.5cqw; border-radius:5cqw; display:flex; align-items:center; gap:3cqw; text-align:left }
+.place-options button:hover, .mini-answers button:enabled:hover { color:var(--device-blue) }
+.place-options img { width:22cqw; height:15cqw; object-fit:cover; border-radius:3cqw }
+.place-options svg { margin-left:auto }
+.phone-link { color:var(--device-blue); justify-content:center; min-height:14cqw; margin-top:auto }
+.lesson-art { width:100%; height:24%; border-radius:6cqw; object-fit:cover }
+.lesson-question { font-size:5.5cqw; font-weight:710; letter-spacing:-.024em; padding-block:1.3cqw }
+.mini-answers { display:grid; gap:2.2cqw }
+.mini-answers button { padding:3.6cqw 5cqw; border-radius:5cqw; background:var(--color-paper); text-align:left; min-height:14cqw }
+.mini-answers .right { color:#075239; background:#c5f6df }
+.mini-answers .wrong { color:#902d21; background:#ffdcd6 }
+.phone-landscape, .passport { background:linear-gradient(0deg,#021739cf,transparent 90%),url("../assets/cards/CH.webp") center 23% / cover; border-radius:7cqw; height:34%; padding:5cqw; color:white; display:flex; flex-direction:column; justify-content:flex-end; gap:1cqw }
+.passport { background:linear-gradient(145deg,#1263ed,#052159); justify-content:space-between }
+.passport svg { width:14cqw; height:14cqw }
+.passport strong,.phone-landscape strong { font-size:8cqw; line-height:1; letter-spacing:-.05em }
+.mini-row { display:flex; justify-content:space-between; align-items:center; font-size:5.2cqw; padding:4.2cqw; background:var(--color-paper); border-radius:5cqw }
+
+/* Searchable collection and full postcard details */
+.collection { border-block:1px solid var(--color-line); margin-top:clamp(50px,6vw,90px); padding:clamp(40px,5vw,75px) 0 }
+.gallery-title,.filters,.card-heading,.card-actions,.score-stats { display:flex; align-items:center; justify-content:space-between; gap:14px }
+.gallery-title h2 { font-size:clamp(35px,3.8vw,54px); line-height:1.04; font-weight:780; letter-spacing:-.055em }
+.total { font-variant-numeric:tabular-nums; color:var(--color-muted); font-weight:660; flex:none }
+.filters { margin:28px 0 24px }
+.filters select, .catalog-search,.saved-filter { background:var(--color-paper); border:1px solid var(--color-line); font-size:16px; height:50px; border-radius:15px; padding:0 16px; min-width:0 }
+.filters select,.saved-filter { font-weight:620; cursor:pointer }
+.catalog-search, .saved-filter { display:flex; align-items:center; gap:10px }
+.catalog-search { flex:1; color:var(--color-muted); background:var(--color-surface); border-color:transparent }
+.catalog-search:focus-within { outline:2px solid var(--color-accent) }
+.catalog-search input { width:100%; min-width:0; color:var(--color-ink); height:100%; outline:none }
+.catalog-search input::placeholder { color:var(--color-muted) }
+.saved-filter svg { width:19px; height:19px }
+.saved-filter[aria-pressed=true], .saved-filter:hover { background:var(--color-surface); border-color:var(--color-accent); color:var(--color-accent) }
+.postcards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px }
+.postcards button { display:flex; position:relative; isolation:isolate; color:white; background:#0b376c; border-radius:20px; overflow:hidden; align-items:flex-end; padding:18px; aspect-ratio:1.45; text-align:left }
+.postcards span { font-size:clamp(18px,1.52vw,23px); font-weight:730; letter-spacing:-.032em; line-height:1.12; text-wrap:balance; overflow-wrap:anywhere; text-shadow:0 1px 5px #03173577 }
+.postcards img,.postcards button::after { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-1; transition:transform .35s }
+.postcards button::after { content:""; background:linear-gradient(0deg,#021632d9,transparent 71%) }
+.postcards button:hover img { transform:scale(1.05) }
+.postcards button svg { position:absolute; top:12px; right:12px; padding:6px; border-radius:50%; width:32px; height:32px; background:white; color:var(--action); fill:currentColor }
+.collection .more { display:flex; margin:30px auto 0; min-height:46px; font-size:16px }
+.empty { padding-block:30px; text-align:center; color:var(--color-muted) }
+.empty button { padding:12px }
+dialog.viewer { width:min(92vw,650px) }
+.postcard-art { width:100%; height:auto; max-height:58dvh; object-fit:contain; background:var(--color-surface); touch-action:pan-y pinch-zoom }
+.postcard-info { padding:24px 28px }
+.card-heading { align-items:flex-start }
+.card-heading h3 { font-size:clamp(25px,2.4vw,36px); font-weight:770; line-height:1.13; letter-spacing:-.04em; margin:5px 0; overflow-wrap:anywhere }
+.card-heading p { color:var(--color-muted); font-size:17px }
+.card-heading .save-place { flex:none }
+.card-actions { margin-top:20px; min-height:48px }
+.card-actions:has(.controls[hidden]):has(.visit[hidden]) { min-height:0; margin-top:0 }
+.card-actions .controls { margin:0 }
+.card-actions .button { min-height:46px; font-size:16px; padding:12px 18px }
+.score-stats { flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:12px; font-size:14px; font-weight:580 }
+.score-stats span { display:flex; align-items:center; gap:5px; background:var(--color-surface); padding:8px 11px; border-radius:12px }
+.score-stats svg { width:17px; height:17px; color:var(--color-accent) }
+.daily-score { text-align:center; margin-bottom:16px }
+.daily-score button { min-height:40px }
+.share-note { color:var(--color-muted); font-size:14px }
+.daily-score textarea { border:1px solid var(--color-line); width:100%; border-radius:12px; padding:10px; height:110px }
+.quiz.daily[data-type=results] .question-art { height:clamp(96px,18dvh,186px) }
+.quiz.daily .scoreline { font-size:12px }
+.quiz.daily:is([data-type=flag],[data-type=outline]) .question-art img { padding-bottom:47px; padding-top:14px }
+
+@media (max-width:1199px) {
+  .hero-copy .button { padding:12px 16px; font-size:15px; gap:7px; min-height:50px }
+  .hero-copy .actions { gap:10px }
+  .destinations { margin-top:27px }
+  .postcards { gap:15px }
+  .postcards button { aspect-ratio:1.25; padding:14px }
+  .masthead .navigation { gap:20px }
+}
+@media (max-width:999px) {
+  .masthead .navigation { display:none }
+  .masthead .compact { display:block }
+  .home .display { width:222px; left:75% }
+  .home .hero-inner { min-height:570px }
+  .destinations button { width:53px; height:41px }
+  .hero-copy .button { padding:10px 13px; font-size:14px; min-height:48px }
+  .hero-copy .button svg { width:18px }
+  .postcards button { aspect-ratio:1.1 }
+  .postcards span { font-size:17px }
+}
+@media (max-width:767px) {
+  .home .display { width:clamp(237px,62vw,273px); left:auto; margin:30px auto 55px; transform:rotate(3deg) }
+  .home .scene { height:clamp(580px,135vw,660px); mask-image:linear-gradient(transparent,black 30%) }
+  .home .scene img { object-position:71% center }
+  .hero-copy .actions { margin-top:22px }
+  .destinations { justify-content:center; margin-top:23px }
+  .destinations button { width:clamp(44px,13vw,60px); height:42px }
+  .home .hero-inner { padding-top:30px }
+  .postcards { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+  .postcards button { aspect-ratio:1.26; padding:13px; border-radius:16px }
+  .postcards span { font-size:clamp(16px,3.7vw,21px) }
+  .filters { flex-wrap:wrap; gap:10px; margin-block:20px }
+  .filters select { flex:1 }
+  .filters select, .catalog-search, .saved-filter { padding:0 11px; border-radius:14px; height:46px }
+  .catalog-search { flex-basis:100% }
+  .card-actions { gap:9px; flex-wrap:wrap }
+  .card-actions .controls { gap:9px }
+  .card-actions .button { padding:11px 14px; gap:6px; font-size:14px }
+  .postcard-info { padding:18px }
+  .collection { padding-block:35px }
+  .gallery-title h2 { font-size:clamp(27px,7vw,38px) }
+  .total { font-size:14px }
+  [data-theme=dark] .page-intro { background-image:linear-gradient(var(--sky) calc(100% - 165px),transparent calc(100% - 70px)),url("../assets/scenes/IT-night.webp") }
+}
+@media(max-width:390px) {
+  .hero-copy .actions { gap:8px }
+  .hero-copy .button { padding:11px 10px; font-size:13px; gap:5px; min-height:46px }
+  .postcards button { aspect-ratio:1.1 }
+}
+@media(max-width:354px) {
+  .store-button svg { display:none }
+  .hero-copy .button { font-size:12px }
+  .destinations { gap:9px }
+  .gallery-title { flex-wrap:wrap }
+  .card-actions .button svg { display:none }
+}
+@media(prefers-reduced-motion:reduce) {
+  .arriving,.app-view { animation:none }
+}
+.marker strong,.phone-landscape strong,.passport strong { color:white }
+.atlas-map { mask-image:linear-gradient(black 88%,transparent) }
