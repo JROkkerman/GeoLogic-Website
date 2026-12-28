@@ -21,7 +21,28 @@ const guide = asset('guide.js');
 const atlas = asset('atlas.js');
 const phone = asset('travel.js');
 const places = JSON.parse(read('places.json'));
-const featured = ['IT','JP','CH','GR','FR'];
+const featured = 'IT JP CH GR FR BR EG KE AU PE CA IN'.split(' ');
+const facts = JSON.parse(read('facts.json'));
+const origin = 'https://jrokkerman.github.io/GeoLogic-Website/';
+const urls = [];
+const world = asset('world.js');
+const mapFile = asset('world.json');
+const motion = asset('motion.js');
+const templates = Object.fromEntries([...Object.keys(pages),'destination'].map(page => [page,layout
+  .replace('{{content}}',read(page+'.html')).replace('{{discovery}}',read('discovery.html'))
+  .replace('{{mapView}}',read('map.html')).replace('{{quizDialogs}}',read('quiz.html'))
+  .replace('{{phone}}',read('phone.html')).replace('{{gallery}}',read('gallery.html'))]));
+const rad = n => n * Math.PI / 180;
+function distance(p,q) {
+  return Math.sin(rad(p.y-q.y)/2)**2 + Math.cos(rad(p.y))*Math.cos(rad(q.y))*Math.sin(rad(p.x-q.x)/2)**2;
+}
+const nearest = Object.fromEntries(places.map(({id}) =>
+  [id,places.map(p=>p.id).filter(k=>k!==id).sort((a,b)=>distance(facts[id],facts[a])-distance(facts[id],facts[b])).slice(0,5)]));
+for (const {id,quiz,capital} of places) {
+  assert(facts[id] && (!quiz || capital));
+  for (const dir of ['outlines',...(id.length===2?['flags']:[])]) assert(existsSync('assets/'+dir+'/'+id+'.svg'),id);
+  assert(existsSync('assets/social/'+id+'.jpg'));
+}
 const capitals = JSON.parse(read('capitals.json'));
 assert.equal(new Set(places.map(p => p.id)).size, 242);
 for (const {id} of places) assert(existsSync('assets/cards/' + id + '.webp'), id);
@@ -100,12 +121,14 @@ for (const [lang, native] of Object.entries(names)) {
     countries[code] = region.of(code);
   }
   for (const code of ['AU','IT','BR','FR','GR','NL']) check('assets/quiz/' + code + '.svg');
-  const continents = [...copy.quiz.continents, region.of('AQ'), copy.travel.islands];
+  const continents = [...copy.quiz.continents, region.of('AQ')];
   const regions = continents.map((name,i) => `<option value="${i}">${markup(name)}</option>`).join('');
-  const catalog = places.map(({id,name,capital,region:area,pin}) => {
+  const catalog = places.map(({id,name,capital,region:area,pin,quiz}) => {
     const localName = id.length === 2 ? region.of(id) : name;
     const translated = capitals[lang]?.[id] || capital;
-    return {id, name:localName, capital:translated, area, pin,
+    const role = ({'Government seat':'gov','Legislative capital':'legislative','Administrative capital':'admin',
+      'Constitutional capital':'constitutional','Federal city':'seat','Capital island':'point'})[facts[id].role] || 'capital';
+    return {id, name:localName, capital:translated, area, pin, quiz, role,
       alias:[localName!==name && name, translated!==capital && capital].filter(Boolean).join(' ')};
   });
   const assets = (lang === 'en' ? './' : '../') + 'assets/';
@@ -117,11 +140,35 @@ for (const [lang, native] of Object.entries(names)) {
   }
   const destinations = featured.map(id => destination(id,false)).join('');
   const placeOptions = featured.map(id => destination(id,true)).join('');
-  const appData = JSON.stringify({tours, countries, quiz:copy.quiz, catalog, featured, continents, labels:copy.travel, again:copy.again}).replaceAll('<','\\u003c');
+  const appData = JSON.stringify({tours, countries, quiz:copy.quiz, catalog, featured, continents, mapFile, labels:copy.travel, again:copy.again}).replaceAll('<','\\u003c');
 
-  for (const [page, path] of Object.entries(pages)) {
+  const awardsMarkup=['first','ten','globeAward','ace','onFire'].map((key,i)=>
+    '<span data-award="'+key+'">'+[icons.pin,icons.bookmark,icons.globe,icons.trophy,icons.fire][i]+strings[key]+'</span>').join('');
+  const dataName='catalog-'+lang+'.js';
+  writeFileSync('assets/'+dataName, 'window.geoCatalog='+appData+';\n');
+  const dataScript=asset(dataName);
+  const items = Object.fromEntries(catalog.map(p=>[p.id,p]));
+  const number = new Intl.NumberFormat(lang,{maximumFractionDigits:2});
+  function profile(id) {
+    const p=items[id], f=facts[id];
+    const neighbors=f.borders.length ? f.borders : nearest[id];
+    const nearList=neighbors.map(k=>'<a href="../'+k.toLowerCase()+'/"><img loading="lazy" src="{{root}}assets/cards/'+k+'.webp" alt="">'+markup(items[k].name)+icons.chevron+'</a>').join('');
+    const coords=number.format(Math.abs(f.y))+'° '+(f.y<0?'N':'S')+' · '+number.format(Math.abs(f.x))+'° '+(f.x<0?'W':'E');
+    const fact=(key,value)=>value?'<div><dt>'+strings[key]+'</dt><dd>'+markup(value)+'</dd></div>':'';
+    const factsList=fact(p.capital ? p.role : 'point',p.capital || f.reference)+
+      fact('population',f.population && number.format(f.population))+fact('land',f.area && number.format(f.area)+' km²')+fact('coords',coords);
+    return {id,longitude:f.x,latitude:f.y,placeName:markup(p.name),regionName:markup(continents[p.area]),factsList,
+      flagImage:id.length===2?'<img src="{{root}}assets/flags/'+id+'.svg" alt="">':'',
+      nearTitle:f.borders.length?strings.borders:strings.near, nearList,
+      title:markup(p.name)+' · '+strings.mapName+' · GeoLogic',
+      description:markup([p.name,continents[p.area],p.capital,copy.travel.mapName,copy.travel.practice,'GeoLogic'].filter(Boolean).join(' · '))};
+  }
+  for (const [page, path, id] of [...Object.entries(pages),...places.map(({id})=>['destination','places/'+id.toLowerCase()+'/',id])]) {
     const dir = languageDir(lang) + path;
-    const base = path ? '../' : './';
+    const base = '../'.repeat(path.split('/').length-1) || './';
+    const canonical=origin+dir;
+    urls.push(canonical);
+    const social=origin+'assets/social/'+(id || 'preview')+'.jpg';
     const root = '../'.repeat(dir.split('/').length - 1) || './';
     const url = code => root + languageDir(code) + path;
     const alternates = Object.keys(names).map(code =>
@@ -132,21 +179,25 @@ for (const [lang, native] of Object.entries(names)) {
     ).join('\n          ');
     const current = name => page === name ? ' aria-current="page"' : '';
     const values = {
-      ...strings, ...icons, featureCards, questions, steps, mail, appData, store, lang, native, page, code: lang.toUpperCase(), root, base, alternates, languages,
+      ...strings, ...icons, awardsMarkup, canonical, social, featureCards, questions, steps, mail, appData, store, lang, native, page, code: lang.toUpperCase(), root, base, alternates, languages,
       stylesheet, preferencesScript, destinations, placeOptions, regions,
       title: strings[page + 'Meta'], description: strings[page + 'Description'],
       homeCurrent: current('home'), supportCurrent: current('support'), privacyCurrent: current('privacy'),
       supportSubject: encodeURIComponent(copy.supportMail),
-      guideScript: page === 'home' ? [atlas, guide, phone].map(file => `<script defer src="${root}${file}"></script>`).join('\n  ') : ''
+      ...(id ? profile(id) : {}),
+      guideScript: (page==='home' || id) ? (id?[dataScript,atlas,guide,world]:[atlas,guide,phone,world,motion]).map(file => `<script defer src="${root}${file}"></script>`).join('\n  ') : ''
     };
-    const html = layout.replace('{{content}}', read(page + '.html'))
-      .replace('{{phone}}',read('phone.html')).replace('{{gallery}}',read('gallery.html'))
+    const html = templates[page]
       .replace(/{{(\w+)}}/g, (_, key) => {
         assert(Object.hasOwn(values, key), 'Unknown template key ' + key);
-        return values[key];
+        return String(values[key]).replaceAll('{{root}}',root);
       }).replace(/^ +$/gm, '');
     for (const [, file] of html.matchAll(/(?:src|href)="(?:\.\.?\/)+(assets\/[^"?]+)/g)) check(file);
     mkdirSync(dir || '.', { recursive: true });
     writeFileSync(dir + 'index.html', html + '\n');
   }
 }
+
+writeFileSync('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
+  urls.map(url=>'  <url><loc>'+url+'</loc></url>').join('\n')+'\n</urlset>\n');
+console.log('Built',urls.length,'localized pages');

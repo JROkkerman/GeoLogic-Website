@@ -1,5 +1,6 @@
 @import "tailwindcss" source(none);
 @import "./travel.css";
+@import "./journey.css";
 @source "./*.html";
 
 @font-face {

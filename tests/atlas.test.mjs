@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
+import { existsSync } from 'node:fs';
 
 const source = readFileSync('assets/atlas.js','utf8');
 function atlas(path = '', storage = new Map(), blocked = false) {
@@ -27,7 +28,7 @@ test('the gallery contains each atlas entry once and each destination has a comp
   const images = readdirSync('assets/cards');
   assert.equal(data.catalog.length,242);
   assert.equal(data.byID.size,242);
-  assert.equal(data.featured.length,5);
+  assert.equal(data.featured.length,12);
   for(const item of data.catalog) {
     assert.ok(images.includes(item.id+'.webp'));
     assert.ok(data.continents[item.area]);
@@ -53,6 +54,7 @@ test('daily lineups and option order are consistent across five languages for tw
       assert.equal(round.length,5);
       assert.equal(new Set(round.map(q=>q.code)).size,5);
       assert.equal(new Set(round.map(q=>q.topic)).size,5);
+      assert.equal(new Set(round.map(q=>data.byID.get(q.code).area)).size,5);
       const summary=JSON.stringify(round.map(q=>[q.code,q.topic,q.options.indexOf(q.answer)]));
       expected ??= summary;
       assert.equal(summary,expected);
@@ -61,7 +63,11 @@ test('daily lineups and option order are consistent across five languages for tw
         assert.equal(q.options.length,4);
         assert.equal(new Set(q.options).size,4);
         assert.ok(q.options.every(Boolean));
-        if(['postcard','flag','outline'].includes(q.topic)) assert.ok(data.quiz.clues[q.topic+q.code]);
+        if(['postcard','flag','outline'].includes(q.topic)) {
+          const folder={flag:'flags',outline:'outlines',postcard:'cards'}[q.topic];
+          assert.ok(readFileSync('assets/'+folder+'/'+q.code+(q.topic==='postcard'?'.webp':'.svg')).length);
+          assert.ok(data.quiz.clues[q.topic+q.code] || data.labels.imageClue);
+        }
       }
     }
     assert.notEqual(expected,previous);
@@ -103,4 +109,81 @@ test('blocked storage keeps scores only in the current page',()=>{
   assert.equal(data.stats(21100).persistent,false);
   data.toggle('JP');
   assert.ok(data.saved().has('JP'));
+});
+
+test('all supported question types and regions are available for personalized practice',()=>{
+  const data=atlas();
+  for(const [topic,count] of Object.entries({capital:211,flag:237,outline:242,continent:242,postcard:242})) {
+    const all=data.practice('',topic,4,300);
+    assert.equal(all.length,count);
+    assert.equal(new Set(all.map(q=>q.code)).size,count);
+    assert.ok(all.every(q=>q.options.includes(q.answer)));
+  }
+  for(const level of [3,4,6]) {
+    const daily=data.daily(20990,level);
+    assert.ok(daily.every(q=>q.options.length===level));
+    const game=data.practice('4','mix',level,20);
+    assert.equal(game.length,20);
+    assert.ok(game.every(q=>data.byID.get(q.code).area===4 && q.options.length===level));
+  }
+  assert.equal(data.practice('6','capital',3,20).length,0);
+  assert.equal(data.practice('6','outline',3,20).length,1);
+});
+test('all 242 pages per language have lessons, working links and preview art',()=>{
+  const data=atlas();
+  for(const item of data.catalog) {
+    const lesson=data.localLesson(item.id);
+    assert.ok(lesson.length>=3);
+    assert.ok(lesson.every(q=>q.code===item.id && q.options.includes(q.answer)));
+    for(const dir of ['','es/','nl/','de/','fr/']){
+      const page=readFileSync(dir+'places/'+item.id.toLowerCase()+'/index.html','utf8');
+      assert.ok(page.includes('data-place-id="'+item.id+'"'));
+      assert.ok(page.includes('assets/social/'+item.id+'.jpg'));
+      assert.ok(!page.includes('{{'));
+    }
+  }
+  const world=JSON.parse(readFileSync('assets/world.json'));
+  assert.ok(data.catalog.every(({id})=>world[id][0].startsWith('M')));
+});
+test('mistakes and passport stamps follow the place across languages and retries',()=>{
+  const storage=new Map();
+  const data=atlas('',storage);
+  data.visit('NL','NL');
+  const list=data.localLesson('JP');
+  data.complete(list,list);
+  const french=atlas('fr/',storage);
+  assert.equal(french.visits().size,1);
+  assert.equal(french.review().length,list.length);
+  const review=french.review();
+  assert.ok(review.some(q=>q.reverse));
+  french.complete(review,[]);
+  assert.equal(data.visits().size,2);
+  assert.equal(data.review().length,0);
+  assert.equal(data.stats().streak,0);
+});
+test('two full years reach the whole atlas in the daily challenge',()=>{
+  const data=atlas();
+  const places=new Set();
+  for(let day=20600;day<21331;day++) for(const q of data.daily(day))places.add(q.code);
+  assert.equal(places.size,242);
+});
+
+test('sitemap, internal links, canonical URLs and social images resolve on GitHub Pages',()=>{
+  const base='https://jrokkerman.github.io/GeoLogic-Website/';
+  const urls=[...readFileSync('sitemap.xml','utf8').matchAll(/<loc>(.+?)<\/loc>/g)].map(m=>m[1]);
+  assert.equal(new Set(urls).size,1225);
+  for(const url of urls) {
+    const path=url.slice(base.length)+'index.html';
+    const page=readFileSync(path,'utf8');
+    assert.ok(page.includes('rel="canonical" href="'+url+'"'),path);
+    const image=page.match(/property="og:image" content="(.+?)"/)[1];
+    assert.ok(image.startsWith(base) && existsSync(image.slice(base.length)),image);
+    for(const [,value] of page.matchAll(/(?:src|href)="([^"]+)"/g)) {
+      const resolved=new URL(value,url);
+      if(resolved.origin!==new URL(base).origin) continue;
+      assert.ok(resolved.href.startsWith(base),resolved.href);
+      const file=resolved.pathname.slice(new URL(base).pathname.length);
+      assert.ok(existsSync(file+(file.endsWith('/')||!file?'index.html':'')),path+' '+file);
+    }
+  }
 });

@@ -1,0 +1,47 @@
+<dialog class="setup" aria-labelledby="setup-title">
+      <button class="round dismiss" aria-label="{{close}}" autofocus>{{cross}}</button>
+      <div class="setup-cover"><img src="{{root}}assets/cards/PE.webp" alt="" loading="lazy"></div>
+      <form class="quiz-config">
+        <h2 id="setup-title">{{practiceTitle}}</h2>
+        <p data-route>{{dailyHint}}</p>
+        <div class="config-grid">
+          <label data-custom>{{regionLabel}}<select name="region"><option value="">{{allRegions}}</option>{{regions}}</select></label>
+          <label data-custom>{{topic}}<select name="topic">
+            <option value="mix">{{mix}}</option><option value="capital">{{tCapital}}</option><option value="flag">{{tFlag}}</option>
+            <option value="continent">{{tContinent}}</option><option value="outline">{{tOutline}}</option><option value="postcard">{{tPostcard}}</option>
+          </select></label>
+          <label>{{level}}<select name="level"><option value="3">{{beginner}} · 3</option><option value="4" selected>{{regular}} · 4</option><option value="6">{{expert}} · 6</option></select></label>
+          <label data-custom>{{lengthLabel}}<select name="count"><option>5</option><option>10</option><option>15</option><option>20</option></select></label>
+        </div>
+        <p class="limit" role="status" hidden></p>
+        <button class="button primary launch">{{triangle}}{{start}}</button>
+        <button class="text-link" type="button" data-review hidden>{{retryQueue}} <span></span></button>
+      </form>
+    </dialog>
+    <dialog aria-labelledby="prompt" class="quiz">
+      <button class="round dismiss" aria-label="{{close}}" autofocus>{{cross}}</button>
+      <div class="question-art">
+        <img id="visual-clue" alt="">
+        <div class="scoreline"></div>
+      </div>
+      <div class="question-body">
+        <h2 id="prompt" tabindex="-1"></h2>
+        <div class="answers"></div>
+        <p class="feedback" role="status"></p>
+        <div class="daily-score" hidden>
+          <div class="score-stats">
+            <span>{{fire}} {{streak}} <b data-stat="streak"></b></span>
+            <span>{{trophy}} {{best}} <b data-stat="best"></b></span>
+          </div>
+          <div class="share-actions">
+            <button type="button" class="text-link" data-download>{{download}}{{downloadCard}}</button>
+            <button class="text-link" data-share>{{shareIcon}}{{share}}</button></div>
+          <p role="status" class="share-note"></p>
+          <textarea readonly hidden aria-label="{{share}}"></textarea>
+        </div>
+        <div class="flex flex-col gap-2">
+          <button class="button primary continue">{{next}} {{arrow}}</button>
+          <button class="button secondary again" hidden>{{again}}</button>
+        </div>
+      </div>
+    </dialog>

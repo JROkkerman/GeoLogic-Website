@@ -1,5 +1,6 @@
 <main id="main">
     <section class="hero" aria-labelledby="headline">
+      <div class="weather" aria-hidden="true"></div>
       <div class="scene" aria-hidden="true">
         <img src="{{root}}assets/amalfi.webp" width="1774" height="887" fetchpriority="high" alt="">
       </div>
@@ -12,7 +13,9 @@
             <button class="button primary" data-daily aria-haspopup="dialog" hidden>{{trophy}}{{daily}}</button>
             <a class="button secondary store-button" href="{{store}}" aria-label="{{storeAction}}" title="{{storeAction}}">{{download}} App Store <span>4.2.0</span></a>
           </div>
+          <div class="dest-rail"><button class="back-place round" aria-label="{{previous}}" hidden>{{arrow}}</button>
           <div class="destinations" role="group" aria-label="{{choose}}" hidden>{{destinations}}</div>
+          <button class="forward-place round" aria-label="{{next}}" hidden>{{arrow}}</button></div>
         </div>
         <div class="display">
           <a class="phone static-preview" data-tour="explore" href="#how-to-play" aria-label="{{seeExplore}}">
@@ -22,9 +25,11 @@
           {{phone}}
         </div>
       </div>
+      <button class="round motion" aria-label="{{motion}}" title="{{motion}}" aria-pressed="true" hidden></button>
       <span class="location">{{pin}}<span aria-live="polite">{{location}}</span></span>
     </section>
 
+    {{discovery}}
     <section id="features" class="wrap grid gap-5 md:grid-cols-3" aria-label="{{features}}">
       {{featureCards}}
     </section>
@@ -66,30 +71,6 @@
       </div>
     </dialog>
 
-    <dialog aria-labelledby="prompt" class="quiz">
-      <button class="round dismiss" aria-label="{{close}}" autofocus>{{cross}}</button>
-      <div class="question-art">
-        <img id="visual-clue" alt="">
-        <div class="scoreline"></div>
-      </div>
-      <div class="question-body">
-        <h2 id="prompt" tabindex="-1"></h2>
-        <div class="answers"></div>
-        <p class="feedback" role="status"></p>
-        <div class="daily-score" hidden>
-          <div class="score-stats">
-            <span>{{fire}} {{streak}} <b data-stat="streak"></b></span>
-            <span>{{trophy}} {{best}} <b data-stat="best"></b></span>
-          </div>
-          <button class="text-link" data-share>{{shareIcon}}{{share}}</button>
-          <p role="status" class="share-note"></p>
-          <textarea readonly hidden aria-label="{{share}}"></textarea>
-        </div>
-        <div class="flex flex-col gap-2">
-          <button class="button primary continue">{{next}} {{arrow}}</button>
-          <button class="button secondary again" hidden>{{again}}</button>
-        </div>
-      </div>
-    </dialog>
+    {{quizDialogs}}
     <script type="application/json" id="app-data">{{appData}}</script>
   </main>

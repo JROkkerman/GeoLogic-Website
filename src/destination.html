@@ -1,0 +1,31 @@
+<main id="main" class="wrap detail" data-place-id="{{id}}" data-lon="{{longitude}}" data-lat="{{latitude}}">
+    <a class="text-link back-atlas" href="{{base}}#map-{{id}}">{{arrow}} {{mapName}}</a>
+    <section class="country-intro">
+      <div class="country-photo"><img src="{{root}}assets/cards/{{id}}.webp" alt="{{placeName}}" fetchpriority="high">
+        <span>{{entry}} {{bookmark}}</span>
+      </div>
+      <div>
+        <div class="country-line">{{flagImage}}<span class="kicker">{{regionName}}</span></div>
+        <h1>{{placeName}}</h1>
+        <dl>{{factsList}}</dl>
+        <div class="country-actions">
+          <button class="button primary" data-lesson hidden>{{triangle}}{{practice}}</button>
+          <button class="round" data-keep aria-label="{{save}}" hidden>{{bookmark}}</button>
+          <a class="text-link" href="{{base}}#passport">{{passport}}{{arrow}}</a>
+        </div>
+      </div>
+    </section>
+    <section class="detail-map">
+      {{mapView}}
+      <div><h2>{{nearTitle}}</h2><div class="near-list">{{nearList}}</div>
+        <details class="sources"><summary>{{factsLink}}</summary>
+          <p>{{factsText}}</p>
+          <p><a href="https://data.worldbank.org/indicator/SP.POP.TOTL">World Bank · {{population}}</a> ·
+          <a href="https://data.worldbank.org/indicator/AG.LND.TOTL.K2">FAO · {{land}}</a> ·
+          <a href="https://www.geonames.org/">GeoNames</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
+          <a href="https://www.naturalearthdata.com/">Natural Earth</a> · <a href="https://github.com/lipis/flag-icons">flag-icons</a></p>
+        </details>
+      </div>
+    </section>
+    {{quizDialogs}}
+  </main>

@@ -9,7 +9,7 @@
   if (!viewer.showModal) return;
 
   const imagePath = id => asset('cards/'+id+'.webp');
-  const nameOfSeat = id => id === 'CH' ? labels.seat : labels.capital;
+  const nameOfSeat = id => labels[byID.get(id).role];
   const theme = () => document.documentElement.dataset.theme === 'dark' ? '-night' : '';
   const flag = id => String.fromCodePoint(...[...id].map(c=>127397+c.charCodeAt(0)));
   const currentPlace = () => byID.get(selected);
@@ -67,6 +67,10 @@
 
   function place(id) {
     selected = id;
+    const strip=$('.destinations');
+    const chosen=$('[data-destination='+id+']');
+    strip.scrollLeft = chosen.offsetLeft - (strip.clientWidth-chosen.offsetWidth)/2;
+    $('.hero').dataset.place=id;
     const {name,capital,pin} = currentPlace();
     for (const btn of all('[data-destination]')) {
       btn.setAttribute('aria-pressed',String(btn.dataset.destination === id));
@@ -142,6 +146,11 @@
   for (const btn of all('[data-tab]')) btn.onclick = () => tab(btn.dataset.tab);
   for (const btn of all('[data-place]')) btn.onclick = () => place(btn.dataset.place);
   for (const btn of all('[data-destination]')) btn.onclick = () => place(btn.dataset.destination);
+  for (const [selector,delta] of [['.back-place',-1],['.forward-place',1]]) {
+    const button=$(selector);
+    button.hidden=false;
+    button.onclick=()=>place(featured[(featured.indexOf(selected)+delta+featured.length)%featured.length]);
+  }
   device.addEventListener('keydown', e => {
     if (e.key === 'Escape' && activeTab === 'choose') {
       tab('explore');
@@ -163,7 +172,7 @@
   swipe(phone('.explore-view'), delta=>place(featured[(featured.indexOf(selected)+delta+featured.length)%featured.length]));
   new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 
-  const search = $('.catalog-search input');
+  const search = $('.catalog-search input',gallery);
   const region = $('.filters select');
   const savedFilter = $('.saved-filter');
   const list = $('.postcards');
@@ -245,6 +254,7 @@
     $('.card-heading p').textContent = item.capital ? nameOfSeat(id)+' · '+item.capital : '';
     $('.counter',viewer).textContent = (route.indexOf(id)+1)+' / '+route.length;
     $('.controls',viewer).hidden = route.length<2;
+    $('.place-link').href='places/'+id.toLowerCase()+'/';
     $('.visit').hidden = !featured.includes(id);
     setSaveButton($('.save-place',viewer),id);
     if (!viewer.open) viewer.showModal();

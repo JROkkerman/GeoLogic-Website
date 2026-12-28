@@ -65,3 +65,77 @@ Create a single square high-resolution diptych texture atlas of the SAME picture
 
 The UPPER HALF is a luminous magical sunny day. The LOWER HALF is the exact same framing during a beautiful deep indigo NIGHT. In the lower image include constellation-like tiny stars, a small luminous moon at x=30%, silver-blue moonlight on water, beautifully warm illuminated houses and golden reflections. Every object including the landmark is in the SAME PLACE in both landscapes. Keep the middle of BOTH panoramas quiet, with water and sky, because another element will cover the middle. Place main landmarks against the extreme RIGHT. Use ONLY the top RIGHT quarter of the reference. Paris and the Seine. Put the entire Eiffel Tower near the FAR RIGHT EDGE at x=86%, with tip near top. A sweep of sunlit French buildings in creamy stone, apricot afternoon sky, gentle teal arch bridge, small riverboat on the left third, reflections on the cobalt river. Tree foliage framing the right.
 ```
+
+## Seven more destinations
+
+The built-in image generation tool used each GeoLogic postcard as its own visual reference. The two halves of each new painting were exported as separate WebP files.
+
+### BR
+
+[Day](assets/scenes/BR.webp) · [Night](assets/scenes/BR-night.webp)
+
+```text
+Create a single square high-resolution diptych texture atlas of the SAME picturesque landscape twice at two times of day. Exactly TWO full-bleed landscape illustrations stacked vertically edge-to-edge, each taking exactly HALF the square canvas, the division at y=50%. Each of the two wide panoramas has a 2:1 aspect ratio. No gutters, borders, shading separators, text, letters, labels, UI, phones or watermark. Match the reference’s modern vintage silkscreen travel poster style, elegant graphic shapes, fine tactile paper grain, deep shadows, sophisticated detail, vibrant color.
+
+The UPPER HALF is a luminous magical sunny day. The LOWER HALF is the exact same framing during a beautiful deep indigo NIGHT. In the lower image include constellation-like tiny stars, a small luminous moon at x=30%, silver-blue moonlight and warm accents wherever appropriate. Every object including the landmark is in the SAME PLACE in both landscapes. Keep the middle of BOTH panoramas quiet, with water and sky, because another element will cover the middle. Place main landmarks against the extreme RIGHT. Paint the reference subject. Rio de Janeiro with sparkling blue sea taking the bottom half, little red hibiscus lower far right, Sugarloaf Mountain and its tiny yellow cable car at 87% across the image, crescent beach and boats on left. No text whatsoever.
+```
+
+### EG
+
+[Day](assets/scenes/EG.webp) · [Night](assets/scenes/EG-night.webp)
+
+```text
+Create a single square high-resolution diptych texture atlas of the SAME picturesque landscape twice at two times of day. Exactly TWO full-bleed landscape illustrations stacked vertically edge-to-edge, each taking exactly HALF the square canvas, the division at y=50%. Each of the two wide panoramas has a 2:1 aspect ratio. No gutters, borders, shading separators, text, letters, labels, UI, phones or watermark. Match the reference’s modern vintage silkscreen travel poster style, elegant graphic shapes, fine tactile paper grain, deep shadows, sophisticated detail, vibrant color.
+
+The UPPER HALF is a luminous magical sunny day. The LOWER HALF is the exact same framing during a beautiful deep indigo NIGHT. In the lower image include constellation-like tiny stars, a small luminous moon at x=30%, silver-blue moonlight and warm accents wherever appropriate. Every object including the landmark is in the SAME PLACE in both landscapes. Keep the middle of BOTH panoramas quiet, with water and sky, because another element will cover the middle. Place main landmarks against the extreme RIGHT. Paint the reference subject. Giza, Egypt. A sculptural ancient sphinx framed against the towering golden Great Pyramid all on far RIGHT, dusty limestone terraces and smaller distant pyramid on left, gently windblown sands across foreground, blue sky and a date palm frond in the top right. No text whatsoever.
+```
+
+### KE
+
+[Day](assets/scenes/KE.webp) · [Night](assets/scenes/KE-night.webp)
+
+```text
+Create a single square high-resolution diptych texture atlas of the SAME picturesque landscape twice at two times of day. Exactly TWO full-bleed landscape illustrations stacked vertically edge-to-edge, each taking exactly HALF the square canvas, the division at y=50%. Each of the two wide panoramas has a 2:1 aspect ratio. No gutters, borders, shading separators, text, letters, labels, UI, phones or watermark. Match the reference’s modern vintage silkscreen travel poster style, elegant graphic shapes, fine tactile paper grain, deep shadows, sophisticated detail, vibrant color.
+
+The UPPER HALF is a luminous magical sunny day. The LOWER HALF is the exact same framing during a beautiful deep indigo NIGHT. In the lower image include constellation-like tiny stars, a small luminous moon at x=30%, silver-blue moonlight and warm accents wherever appropriate. Every object including the landmark is in the SAME PLACE in both landscapes. Keep the middle of BOTH panoramas quiet, with water and sky, because another element will cover the middle. Place main landmarks against the extreme RIGHT. Paint the reference subject. Kenyan savanna, golden ochre grasses, distant blue mountains and tiny zebras, a single graceful full-bodied giraffe at 86% of width under acacia branches reaching from far right, late afternoon coral sky. No text whatsoever.
+```
+
+### AU
+
+[Day](assets/scenes/AU.webp) · [Night](assets/scenes/AU-night.webp)
+
+```text
+Create a single square high-resolution diptych texture atlas of the SAME picturesque landscape twice at two times of day. Exactly TWO full-bleed landscape illustrations stacked vertically edge-to-edge, each taking exactly HALF the square canvas, the division at y=50%. Each of the two wide panoramas has a 2:1 aspect ratio. No gutters, borders, shading separators, text, letters, labels, UI, phones or watermark. Match the reference’s modern vintage silkscreen travel poster style, elegant graphic shapes, fine tactile paper grain, deep shadows, sophisticated detail, vibrant color.
+
+The UPPER HALF is a luminous magical sunny day. The LOWER HALF is the exact same framing during a beautiful deep indigo NIGHT. In the lower image include constellation-like tiny stars, a small luminous moon at x=30%, silver-blue moonlight and warm accents wherever appropriate. Every object including the landmark is in the SAME PLACE in both landscapes. Keep the middle of BOTH panoramas quiet, with water and sky, because another element will cover the middle. Place main landmarks against the extreme RIGHT. Paint the reference subject. Sydney Harbour, beautiful soaring ivory Opera House sails on far RIGHT, Harbour Bridge in the distance left, bright sparkling blue water across foreground and flowering eucalyptus at right. No text whatsoever.
+```
+
+### PE
+
+[Day](assets/scenes/PE.webp) · [Night](assets/scenes/PE-night.webp)
+
+```text
+Create a single square high-resolution diptych texture atlas of the SAME picturesque landscape twice at two times of day. Exactly TWO full-bleed landscape illustrations stacked vertically edge-to-edge, each taking exactly HALF the square canvas, the division at y=50%. Each of the two wide panoramas has a 2:1 aspect ratio. No gutters, borders, shading separators, text, letters, labels, UI, phones or watermark. Match the reference’s modern vintage silkscreen travel poster style, elegant graphic shapes, fine tactile paper grain, deep shadows, sophisticated detail, vibrant color.
+
+The UPPER HALF is a luminous magical sunny day. The LOWER HALF is the exact same framing during a beautiful deep indigo NIGHT. In the lower image include constellation-like tiny stars, a small luminous moon at x=30%, silver-blue moonlight and warm accents wherever appropriate. Every object including the landmark is in the SAME PLACE in both landscapes. Keep the middle of BOTH panoramas quiet, with water and sky, because another element will cover the middle. Place main landmarks against the extreme RIGHT. Paint the reference subject. Machu Picchu in Peru. Dramatic high Andean mountain peak setting off the precise ancient Inca stone terraces all balanced on the far right. Magenta flowers at bottom right. Clouds nestled between sunlit mountains and deep green valleys at left. No text whatsoever.
+```
+
+### CA
+
+[Day](assets/scenes/CA.webp) · [Night](assets/scenes/CA-night.webp)
+
+```text
+Create a single square high-resolution diptych texture atlas of the SAME picturesque landscape twice at two times of day. Exactly TWO full-bleed landscape illustrations stacked vertically edge-to-edge, each taking exactly HALF the square canvas, the division at y=50%. Each of the two wide panoramas has a 2:1 aspect ratio. No gutters, borders, shading separators, text, letters, labels, UI, phones or watermark. Match the reference’s modern vintage silkscreen travel poster style, elegant graphic shapes, fine tactile paper grain, deep shadows, sophisticated detail, vibrant color.
+
+The UPPER HALF is a luminous magical sunny day. The LOWER HALF is the exact same framing during a beautiful deep indigo NIGHT. In the lower image include constellation-like tiny stars, a small luminous moon at x=30%, silver-blue moonlight and warm accents wherever appropriate. Every object including the landmark is in the SAME PLACE in both landscapes. Keep the middle of BOTH panoramas quiet, with water and sky, because another element will cover the middle. Place main landmarks against the extreme RIGHT. Paint the reference subject. Moraine Lake in the Canadian Rockies. Turquoise lake decorating the lower half, peaceful scarlet canoe on the far RIGHT, magnificent jagged snow-capped rocky mountains and towering pines across the top. No text whatsoever.
+```
+
+### IN
+
+[Day](assets/scenes/IN.webp) · [Night](assets/scenes/IN-night.webp)
+
+```text
+Create a single square high-resolution diptych texture atlas of the SAME picturesque landscape twice at two times of day. Exactly TWO full-bleed landscape illustrations stacked vertically edge-to-edge, each taking exactly HALF the square canvas, the division at y=50%. Each of the two wide panoramas has a 2:1 aspect ratio. No gutters, borders, shading separators, text, letters, labels, UI, phones or watermark. Match the reference’s modern vintage silkscreen travel poster style, elegant graphic shapes, fine tactile paper grain, deep shadows, sophisticated detail, vibrant color.
+
+The UPPER HALF is a luminous magical sunny day. The LOWER HALF is the exact same framing during a beautiful deep indigo NIGHT. In the lower image include constellation-like tiny stars, a small luminous moon at x=30%, silver-blue moonlight and warm accents wherever appropriate. Every object including the landmark is in the SAME PLACE in both landscapes. Keep the middle of BOTH panoramas quiet, with water and sky, because another element will cover the middle. Place main landmarks against the extreme RIGHT. Paint the reference subject. Taj Mahal in Agra. Position the whole elegant white marble palace and its minarets at 85% of the width, surrounded by cypresses, flowering branches of magenta on the right, and reflecting pool stretching forwards below the Taj. Softly peach sky. No text whatsoever.
+```

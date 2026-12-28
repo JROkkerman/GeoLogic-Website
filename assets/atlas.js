@@ -1,6 +1,6 @@
 // Shared by the phone, gallery and quiz. Keep the website's progress separate from the app.
 const geo = (() => {
-  const data = JSON.parse(document.querySelector('#app-data').textContent);
+  const data = window.geoCatalog || JSON.parse(document.querySelector('#app-data').textContent);
   const byID = new Map(data.catalog.map(place => [place.id, place]));
   const base = document.currentScript.src;
   const asset = path => new URL(path, base).href;
@@ -78,32 +78,100 @@ const geo = (() => {
     return items;
   }
 
-  // Each browser sees the same sequence of country IDs and answer positions for a given date.
-  const pools = {
-    capital:'JP TH IN CA AU NL PT FR CO IT DE DK PL SE FI GR AR PE MX NZ CL AT IE ES BE KE KR RO CN CZ EG NO HU GB IS UY MA'.split(' '),
-    flag:['FR','GR','NL'],
-    continent:'KE PE CA NZ JP MX BR IT AU TH EG AR CL GH PT ES NG DE IN SE AT KR MA UY GB VN CO NL'.split(' '),
-    outline:['AU','IT','BR'],
-    postcard:Object.keys(data.countries)
-  };
-  function daily(day) {
-    let seed = (day + 1) * 7919 % 2147483647;
-    const random = () => (seed = seed * 48271 % 2147483647) / 2147483647;
-    const seen = new Set();
-    const groups = Object.entries(pools).map(([topic, ids]) => {
-      const id = shuffle(ids,random).find(key=>!seen.has(key));
-      seen.add(id);
-      const place = byID.get(id);
-      const isCapital = topic === 'capital';
-      const isArea = topic === 'continent';
-      const answer = isCapital ? place.capital : isArea ? data.continents[place.area] : place.name;
-      const pool = isCapital ? ids.map(i=>byID.get(i).capital) :
-        isArea ? data.continents.slice(0,6) : Object.values(data.countries);
-      const options = shuffle(pool.filter(name=>name!==answer),random).slice(0,3);
-      return {topic,code:id,answer,options:shuffle([...options,answer],random)};
-    });
-    return shuffle(groups, random);
+  const journal = 'geologic.passport.v1', queue = 'geologic.review.v1';
+  const topics = ['capital','flag','continent','outline','postcard'];
+  const allowed = (p, t) => t === 'capital' ? p.quiz : t !== 'flag' || p.id.length === 2;
+  const pools = Object.fromEntries(topics.map(t=>[t, data.catalog.filter(p=>allowed(p,t))]));
+  function visits() {
+    const ids = read(journal);
+    return new Set(Array.isArray(ids) ? ids.filter(id=>byID.has(id)) : []);
   }
-
-  return {...data, byID, asset, saved, toggle, today, dateText, stats, finish, shuffle, daily};
+  function visit(...ids) {
+    const items = visits(), count = items.size;
+    for (const id of ids) if (byID.has(id)) items.add(id);
+    if (items.size !== count) write(journal,[...items]);
+  }
+  function mistakes() {
+    const items=read(queue);
+    return Array.isArray(items) ? items.filter(key=>{
+      if (typeof key!=='string') return false;
+      const [topic,id]=key.split('/');
+      return topics.includes(topic) && byID.has(id) && allowed(byID.get(id),topic);
+    }) : [];
+  }
+  function complete(list, missed) {
+    const items=new Set(mistakes());
+    for(const q of list) {
+      const key=q.topic+'/'+q.code+(q.reverse?'/image':'');
+      if (missed.includes(q)) items.add(key);
+      else items.delete(key);
+    }
+    write(queue,[...items]);
+    visit(...list.filter(q=>!missed.includes(q)).map(q=>q.code));
+  }
+  const imageURL=(topic,id)=>asset(topic==='flag'?'flags/'+id+'.svg':topic==='outline'?'outlines/'+id+'.svg':'cards/'+id+'.webp');
+  const flagFamilies = ['FR TF PM WF','US UM','GB SH','NO BV SJ','AU HM','FI AX','NZ CK','NL BQ','MC ID','RO TD'];
+  function question(topic, p, level=4, random=Math.random, reverse=false) {
+    const code=p.id;
+    const value=place=>reverse ? place.id : topic==='capital' ? place.capital : place.name;
+    const answer=topic==='continent' ? data.continents[p.area] : value(p);
+    let pool;
+    if(topic==='continent') {
+      pool=shuffle(data.continents.filter(x=>x!==answer),random);
+    } else {
+      const family=topic==='flag' && flagFamilies.find(group=>group.split(' ').includes(code));
+      const others=pools[topic].filter(v=>v.id!==code && (!family || !family.split(' ').includes(v.id)));
+      const candidates=shuffle(others,random);
+      if (level===6) candidates.sort((a,b)=>Number(b.area===p.area)-Number(a.area===p.area));
+      if (level===3) candidates.sort((a,b)=>Number(a.area===p.area)-Number(b.area===p.area));
+      pool=[...new Set(candidates.map(value).filter(x=>x!==answer))];
+    }
+    const options=shuffle([...pool.slice(0,level-1),answer],random);
+    return {topic,code,answer,options,reverse};
+  }
+  function seeded(key) {
+    let n=key*7919 % 2147483647;
+    return ()=> (n=n*48271%2147483647)/2147483647;
+  }
+  // Each six-day block rotates the topics through all six inhabited continents.
+  // Rotate each topic's regional deck independently, in the same order in every locale.
+  const decks=topics.map((topic,i)=>Array.from({length:6},(_,area)=>
+    shuffle(pools[topic].filter(p=>p.area===area),seeded(71+i*6+area))));
+  function daily(day, level=4) {
+    const cycle=Math.floor(day/6);
+    const regions=shuffle([0,1,2,3,4,5],seeded(cycle+10));
+    const questions=topics.map((topic,i)=>{
+      const deck=decks[i][regions[(day+i)%6]];
+      const target=day%97===0 && i===[1,3,4][Math.floor(day/97)%3] ? byID.get('AQ') : deck[cycle%deck.length];
+      return question(topic,target,level,seeded(day*10+i+1));
+    });
+    return shuffle(questions,seeded(day+1));
+  }
+  function practice(region, topic, level, count) {
+    const groups = (topic==='mix'?topics:[topic]).map(t=>
+      shuffle(pools[t].filter(p=>region==='' || p.area===Number(region))).map(p=>[t,p])
+    ).filter(group=>group.length);
+    const result=[];
+    while (groups.some(group=>group.length) && result.length<count) {
+      for (const deck of shuffle(groups)) {
+        if (!deck.length || result.length===count) continue;
+        const [t,p]=deck.pop();
+        result.push(question(t,p,level));
+      }
+    }
+    return result;
+  }
+  function localLesson(id) {
+    const place=byID.get(id);
+    return topics.filter(t=>allowed(place,t)).map(t=>question(t,place,4,Math.random,
+      ['outline','flag','postcard'].includes(t)));
+  }
+  function review() {
+    return mistakes().slice(0,20).map(key=>{
+      const [t,id,image]=key.split('/');
+      return question(t,byID.get(id),4,Math.random,!!image);
+    });
+  }
+  return {...data, byID, asset, saved, toggle, today, dateText, stats, finish, shuffle, daily,
+    visits, visit, mistakes, complete, practice, review, localLesson, imageURL};
 })();
