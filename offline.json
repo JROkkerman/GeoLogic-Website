@@ -1,6 +1,6 @@
 {
-  "version": "72d56ac30d4324",
-  "size": 29,
+  "version": "14e7fb48526638",
+  "size": 30,
   "common": [
     "assets/amalfi.webp",
     "assets/app-icon.png",
@@ -485,7 +485,10 @@
     "assets/flags/ZA.svg",
     "assets/flags/ZM.svg",
     "assets/flags/ZW.svg",
+    "assets/games.js",
+    "assets/globe.js",
     "assets/guide.js",
+    "assets/hub.js",
     "assets/icon-192.png",
     "assets/icon-512.png",
     "assets/journal.js",

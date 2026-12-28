@@ -86,17 +86,21 @@
   let generation=0,shareURL,invite,competing,trip,markMap,deckTitle,retrying;
   const explanation=quiz.querySelector('.explain'), match=quiz.querySelector('.match-result');
   const normalAgain=again.textContent;
+  const typing=quiz.querySelector('.type-form'),entry=typing.querySelector('input');
+  let special='',weekly=null,typed=false;
   function explain(item,index) {
     const place=geo.byID.get(item.code);
     const chosen=geo.byID.get(item.refs[index]);
     const picture=t=>['flag','outline','postcard'].includes(t);
-    const pair=item.topic==='flag' && ['NL','LU'].includes(place.id);
+    const future=questions.slice(current+1);
+    const safe=p=>p&&!future.some(q=>q.code===p.id);
+    const pair=item.topic==='flag' && ['NL','LU'].includes(place.id)&&!future.some(q=>['NL','LU'].includes(q.code));
     const compare=pair ? geo.byID.get(place.id==='NL'?'LU':'NL') : chosen;
-    const caption=p=>[p.name,geo.continents[p.area],p.capital && ui[p.role]+' · '+p.capital].filter(Boolean).join(' · ');
+    const caption=p=>geo.caption(p,future);
     explanation.replaceChildren();
     if(picture(item.topic)) {
       for(const p of new Set([place,compare])) {
-        if(!p)continue;
+        if(!p||(p!==place&&!safe(p)))continue;
         const figure=document.createElement('figure'),image=new Image(),label=document.createElement('figcaption');
         image.src=geo.imageURL(item.topic,p.id);image.alt='';
         label.textContent=(p===place?'✓ ':'')+p.name;
@@ -107,13 +111,13 @@
     const note=document.createElement('p');
     const nearby=geo.byID.get(place.near);
     const fact=item.topic==='postcard'?place.scene:
-      item.topic==='capital'&&chosen && chosen!==place?caption(chosen):
-      ui.near+' · '+nearby.name;
+      item.topic==='capital'&&safe(chosen)&&chosen!==place?caption(chosen):
+      safe(nearby)?ui.near+' · '+nearby.name:ui.latitudeFact.replace('{km}',Math.round(Math.abs(place.lat)*111.195));
     note.textContent=pair?ui.flagTip:caption(place)+'  •  '+fact;
     explanation.append(note);
     explanation.hidden=false;
   }
-  const fresh=()=>{trip=null;invite=null;competing=false;isDaily=false;deckTitle=null;retrying=false;};
+  const fresh=()=>{special='';weekly=null;typed=false;trip=null;invite=null;competing=false;isDaily=false;deckTitle=null;retrying=false;};
   function showBest(){
     const n=Number(config.level.value);
     const stats=geo.stats(geo.today(),n);
@@ -199,6 +203,7 @@
   }
   function clue(topic,code) {
     const place=geo.byID.get(code);
+    if(questions.slice(current+1).some(q=>q.topic==='continent'&&q.code===code))return ui['t'+topic[0].toUpperCase()+topic.slice(1)];
     return labels.clues[topic+code] || ui.imageClue.replace('{region}',geo.continents[place.area]).replace('{letter}',place.name[0]);
   }
   function showQuestion() {
@@ -215,6 +220,9 @@
     roundInfo.textContent=trip ? ui[trip]+' · '+place.name : competing ? ui.sharedRound+' · '+ui.versus+' '+invite.score+'/'+questions.length : deckTitle||'';
     const visual=['flag','outline','postcard'].includes(topic);
     art.src=reverse ? geo.imageURL(topic==='postcard'?'outline':'postcard',code) : geo.imageURL(topic,code);
+    const conceal=questions.slice(current+1).some(q=>q.code===code&&q.topic==='postcard')&&(!visual||reverse);
+    art.classList.toggle('neutral-art',conceal);
+    if(conceal)art.src=asset('icon-192.png');
     art.alt=visual && !reverse ? clue(topic,code) : '';
     if(map)art.alt='';
     if(art.alt) prompt.setAttribute('aria-describedby','visual-clue');
@@ -231,6 +239,27 @@
     next.onclick=()=>++current<questions.length ? showQuestion() : results();
     again.hidden=true;
     choices.replaceChildren();
+    typing.hidden=!typed;
+    choices.hidden=typed;
+    if(typed) {
+      entry.value='';
+      entry.disabled=false;
+      for(const b of typing.querySelectorAll('button'))b.disabled=false;
+      function submit(pass) {
+        if(!next.disabled||(!pass&&!entry.value.trim()))return;
+        const right=!pass&&geo.matches(item,entry.value);
+        if(!right)missed.push(item);
+        feedback.textContent=right?labels.correct+' · '+answer:labels.incorrect.replace('{answer}',answer);
+        entry.disabled=true;
+        for(const b of typing.querySelectorAll('button'))b.disabled=true;
+        explain(item,-1);
+        next.disabled=false;next.focus();
+      }
+      typing.onsubmit=e=>{e.preventDefault();submit(false);};
+      typing.querySelector('[type=button]').onclick=()=>submit(true);
+      entry.focus({preventScroll:true});quiz.scrollTop=0;
+      return;
+    }
     for(const [i,option] of options.entries()) {
       const button=document.createElement('button');
       const letter=document.createElement('span');
@@ -355,6 +384,7 @@
 
   function results() {
     quiz.dataset.type='results';
+    typing.hidden=true;choices.hidden=false;
     explanation.hidden=true;
     mapBox.hidden=true;
     mapBox.replaceChildren();
@@ -362,6 +392,7 @@
     roundInfo.textContent='';
     const count=questions.length-missed.length;
     const id=questions.find(q=>q.topic==='postcard')?.code || questions[0].code;
+    art.classList.remove('neutral-art');
     art.src=asset('cards/'+id+'.webp');
     art.alt='';
     prompt.removeAttribute('aria-describedby');
@@ -381,7 +412,7 @@
     let comparison,attempt='';
     if(competing) {
       const result=count===invite.score?ui.draw:count>invite.score?ui.won:ui.lost;
-      const history=geo.book(),key=geo.encode(questions,0);
+      const history=geo.book(),key=geo.encode(questions,0).replace('#play=',typed?'#type=':'#play=');
       const first=history.attempts.find(r=>r.key===key);
       if(!first){
         history.attempts.push({key,score:count});
@@ -414,10 +445,16 @@
       roundInfo.textContent=attempt;
       geo.finish(day,count,level);
     }
+    if(!retrying) {
+      const mode=competing?'friend':trip?'trip':daily?'daily':special||
+        (questions.every(q=>q.topic==='map')?'map':'practice');
+      geo.record(mode,Math.round(count*100/questions.length),0,weekly);
+      if(weekly)roundInfo.textContent=weekly.title+' · '+(count>=8?'★ '+ui.earnedBadge:ui.weekHint);
+    }
     const {streak,persistent}=geo.stats(day);
     const date=geo.dateText(day);
-    const mode=[modeName(questions[0].options.length),attempt].filter(Boolean).join(' · ');
-    const title=competing?ui.sharedRound:trip?ui[trip]:daily?ui.daily:retrying?ui.retryLabel:deckTitle?ui.decks:ui.practice;
+    const mode=[typed?ui.typing:modeName(questions[0].options.length),attempt].filter(Boolean).join(' · ');
+    const title=competing?ui.sharedRound:trip?ui[trip]:daily?ui.daily:retrying?ui.retryLabel:special?deckTitle:deckTitle?ui.decks:ui.practice;
     quiz.querySelector('[data-stat=best]').textContent=(geo.stats(day,level).best??'–')+'/5';
     if(daily) status.textContent=ui.daily+' · '+date+' · '+mode;
     dailyScore.hidden=false;
@@ -427,7 +464,7 @@
     shareSummary=daily ? ui.shareText.replace('{date}',date).replace('{score}',count).replace('{streak}',streak)+' · '+mode
       : ['GeoLogic',title,date,count+'/'+questions.length,
           comparison && ui.versus+' '+comparison.score+'/'+questions.length,comparison?.result,attempt].filter(Boolean).join(' · ');
-    shareURL=new URL(document.body.dataset.base+geo.encode(questions,count),location.href);
+    shareURL=new URL(document.body.dataset.base+geo.encode(questions,count).replace('#play=',typed?'#type=':'#play='),location.href);
     shareURL.search='';
     const key=generation;
     card=null;
@@ -442,6 +479,7 @@
   }
 
   quiz.addEventListener('close',()=>{
+    if(quiz.open)return;
     generation++;
     questions=missed=card=null;
     choices.replaceChildren();
@@ -531,22 +569,40 @@
       replay=()=>start(list);
       if(list.length) replay();
     });
+    document.addEventListener('specialgame',e=>{
+      fresh();
+      special=e.detail;
+      typed=special==='typing';
+      if(special==='weekly')weekly=geo.week();
+      deckTitle=weekly?.title||({smart:ui.smartGame,typing:ui.typing,friend:ui.sharedRound})[special];
+      replay=()=>{
+        if(weekly)return start(weekly.list);
+        if(special==='smart')return start(geo.recommendations());
+        if(special==='friend')return start(geo.practice('','mix',4,5));
+        const pool=geo.shuffle(geo.catalog.filter(p=>p.quiz&&p.id.length===2));
+        const types=['capital','flag','outline','postcard'];
+        start(pool.slice(0,10).map((p,i)=>geo.question(types[i%4],p,4)));
+      };
+      replay();
+    });
     function followLink() {
       if(quiz.open || setup.open)return;
       if(location.hash==='#map-quiz')return mapGame();
       if(['#daily','#practice'].includes(location.hash)) configure(location.hash==='#daily');
-      if(!location.hash.startsWith('#play='))return;
+      if(!/^#(play|type)=/.test(location.hash))return;
       configure(false);
       setup.querySelector('[data-decks]').hidden=true;
-      invite=geo.decode(location.hash);
+      typed=location.hash.startsWith('#type=');
+      invite=geo.decode(location.hash.replace('#type=','#play='));
+      if(typed&&invite?.list.some(q=>q.reverse||q.regional||!['capital','postcard','flag','outline'].includes(q.topic)))invite=null;
       opponent.hidden=false;
-      if(!invite) {opponent.textContent=ui.invalid;return;}
+      if(!invite) {typed=false;opponent.textContent=ui.invalid;return;}
       setup.querySelector('h2').textContent=ui.sharedRound;
       setup.querySelector('.config-grid').hidden=true;
       setup.querySelector('[data-review]').hidden=true;
       setup.querySelector('.limit').hidden=true;
       config.level.value=String(invite.list[0].options.length);
-      opponent.textContent=ui.versus+' '+invite.score+'/'+invite.list.length+' · '+modeName(invite.list[0].options.length)+'. '+ui.sameRound;
+      opponent.textContent=ui.versus+' '+invite.score+'/'+invite.list.length+' · '+(typed?ui.typing:modeName(invite.list[0].options.length))+'. '+ui.sameRound;
     }
     window.addEventListener('hashchange',followLink);
     followLink();

@@ -35,6 +35,7 @@
       <a class="location" href="places/it/#landmark">{{pin}}<span aria-live="polite">{{location}}</span>{{chevron}}</a>
     </section>
 
+    {{hub}}
     {{discovery}}
     <section id="features" class="wrap grid gap-5 md:grid-cols-3" aria-label="{{features}}">
       {{featureCards}}
@@ -118,6 +119,7 @@
       <div data-pin-results hidden></div>
       <div class="pin-actions">
         <button class="button primary" data-pin-confirm>{{pinLock}}</button>
+        <button class="button secondary" data-pin-replay hidden>{{rematch}}</button>
         <button class="button secondary" data-pin-share hidden>{{shareIcon}}{{share}}</button>
       </div>
       <textarea hidden aria-label="{{share}}" readonly></textarea>

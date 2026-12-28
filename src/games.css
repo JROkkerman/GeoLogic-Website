@@ -1,0 +1,158 @@
+/* Game library */
+.play-hub { margin-block:clamp(38px,5vw,82px); scroll-margin-top:10px }
+.hub-heading,.hub-bottom,.atlas-tabs,.border-controls,.orb-opts,.orb-links,.player-list,.player-faves {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px
+}
+.hub-heading h2 { font-size:clamp(34px,4vw,56px); font-weight:790; letter-spacing:-.055em; line-height:1.12; margin-top:5px }
+.hub-heading button,.player-list button,.player-faves a,.neighbours button {
+  display:flex; align-items:center; gap:10px; text-align:left; font-weight:660; overflow-wrap:anywhere; background:var(--color-surface); border-radius:16px; padding:9px 14px 9px 9px
+}
+.hub-heading button { max-width:min(100%,360px); padding:10px 15px 10px 10px; border-radius:22px }
+.hub-heading button img { width:54px; height:54px; border-radius:15px; object-fit:cover }
+.hub-heading small { display:block; font-size:14px; color:var(--color-muted); font-weight:540 }
+.hub-heading button svg { margin-left:auto; color:var(--color-accent); flex:none }
+.game-grid { margin:26px 0 20px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px }
+.game-grid button { display:flex; flex-direction:column; text-align:left; border:1px solid var(--color-line); border-radius:24px; overflow:hidden; background:var(--color-paper); box-shadow:0 6px 20px #0827490a; transition:transform .23s,box-shadow .23s }
+.game-art { display:block; width:100%; position:relative; height:clamp(125px,12vw,175px); background:var(--color-surface); overflow:hidden }
+.game-art img,.border-image img { width:100%; height:100%; object-fit:cover; transition:transform .35s ease }
+.game-art small,.border-image span { position:absolute; bottom:12px; left:14px; max-width:calc(100% - 28px); background:#041f45de; color:white; font-size:12px; font-weight:700; padding:5px 10px; border:1px solid #fff4; border-radius:17px }
+.game-body { flex:1; display:flex; flex-direction:column; padding:18px 20px; gap:7px; color:var(--color-muted); font-size:15px; width:100%; line-height:1.44; overflow-wrap:anywhere }
+.game-body strong { font-size:clamp(20px,1.9vw,26px); line-height:1.17; color:var(--color-ink); letter-spacing:-.04em; font-weight:765 }
+.game-body b { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto; padding-top:6px; color:var(--color-accent); font-size:13px }
+.game-body b::after { content:'→'; flex:none; display:grid; place-items:center; border-radius:50%; width:32px; height:32px; background:var(--color-surface); font-size:19px }
+.game-grid [data-game=weekly] { background:#062e70; border-color:#062e70 }
+[data-game=weekly] .game-body,[data-game=weekly] .game-body strong { color:white }
+[data-game=weekly] .game-body b { color:#ffdf92 }
+[data-game=weekly] .game-body b::after { background:#ffdf92; color:#052963 }
+.hub-bottom { justify-content:center; gap:14px 34px }
+@media(hover:hover) {
+  .game-grid button:hover { transform:translateY(-4px); box-shadow:var(--shadow) }
+  .game-grid button:hover img { transform:scale(1.055) }
+  .hub-heading button:hover,.player-list button:hover,.player-faves a:hover,.neighbours button:hover { outline:2px solid var(--color-accent) }
+}
+@media(min-width:950px) {
+  .game-grid button:nth-child(n+4) { flex-direction:row }
+  .game-grid button:nth-child(n+4) .game-art { align-self:stretch; height:auto; width:32%; min-height:160px }
+  .game-grid button:nth-child(n+4) img { position:absolute; inset:0 }
+  .game-grid button:nth-child(n+4) small { font-size:11px; left:5px; max-width:calc(100% - 10px); text-align:center; padding:5px 6px }
+  .game-grid button:nth-child(n+4) .game-body { font-size:14px; padding:16px }
+  .game-grid button:nth-child(n+4) strong { font-size:21px }
+}
+
+/* Player, weekly badges and distance records */
+dialog.game-dialog { width:min(94vw,640px); padding:clamp(20px,3vw,32px); overflow:auto; overflow-wrap:anywhere }
+.game-dialog h2 { font-size:clamp(25px,3vw,34px); font-weight:770; line-height:1.15; letter-spacing:-.045em; padding-right:42px; margin-bottom:13px; outline:0 }
+.game-dialog p { font-size:15px; color:var(--color-muted); line-height:1.46; margin:9px 0 }
+.game-dialog p:empty { display:none }
+.game-dialog select,.game-dialog input,.type-form input {
+  width:100%; min-width:0; border-radius:14px; padding:12px 10px; color:var(--color-ink); background:var(--color-surface);
+  border:1px solid var(--color-line); font-size:16px; font-weight:590
+}
+.player-list,.player-faves { justify-content:flex-start; margin:16px 0; gap:9px }
+.player-list button,.player-faves a { min-height:44px; font-size:14px; border:2px solid transparent; padding:6px 10px }
+.player-list button img,.player-faves img { width:35px; height:35px; object-fit:cover; border-radius:10px }
+.player-list button[aria-pressed=true],.portraits button[aria-pressed=true] { border-color:var(--color-accent); color:var(--color-accent) }
+.game-dialog h3 { font-weight:750; font-size:18px; letter-spacing:-.02em; width:100% }
+.player-summary { background:var(--color-surface); border-radius:18px; padding:16px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px }
+.player-summary h3 { grid-column:1/-1 }
+.player-summary div { font-size:13px; font-weight:600; color:var(--color-muted) }
+.player-summary b { display:block; font-size:16px; color:var(--color-accent) }
+.player-settings { border-top:1px solid var(--color-line); padding-top:16px }
+.player-settings legend { padding:12px 0; font-size:15px; font-weight:650 }
+.portraits { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; margin-bottom:14px }
+.portraits button { border-radius:16px; padding:3px; border:2px solid transparent }
+.portraits img { border-radius:10px; width:100%; aspect-ratio:1; object-fit:cover }
+.pin-stats { background:var(--color-surface); margin-top:20px; border-radius:22px; display:grid; grid-template-columns:1.4fr repeat(3,1fr); gap:14px; padding:22px; font-weight:600 }
+.pin-stats b { display:block; margin-top:6px; color:var(--color-accent); font-size:24px; font-weight:770; letter-spacing:-.04em }
+.tracker .pin-stats p { font-size:14px; font-weight:480 }
+.tracker .pin-stats>p { grid-column:1/-1; margin:0 }
+.week-awards { margin:8px 0 16px }
+.week-awards>div { display:flex; overflow:auto; gap:12px; padding-block:14px }
+.week-awards>div>div { background:#fff1cd; color:#623809; flex:none; border-radius:18px; padding:14px; display:grid; text-align:center; gap:6px; font-size:14px }
+.week-awards img { width:84px; height:84px; object-fit:cover; border:4px double #f4bc29; border-radius:50%; margin:auto }
+
+/* Quiz, crossings and comparisons */
+.type-form { display:grid; gap:12px }
+.type-form input { padding:16px }
+.type-form .text-link { font-size:14px }
+.quiz:has(.type-form:not([hidden]) input:enabled) .continue { display:none }
+dialog.crossing { padding:0 }
+.border-image { position:relative; height:clamp(94px,18dvh,180px) }
+.border-image span { font-size:14px; left:22px }
+.crossing-body { padding:22px 26px }
+.crossing-body h2 { padding:0 }
+.border-controls { gap:8px; margin:12px 0 }
+.border-controls select { width:auto; max-width:100% }
+.border-controls button:disabled { opacity:.45 }
+.crossing .trail { color:var(--color-accent); font-weight:700; line-height:1.5 }
+.crossing [data-hops] { font-size:14px; font-weight:600 }
+.neighbours { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:14px 0 }
+.neighbours button { font-size:15px; min-height:46px; gap:9px }
+.neighbours img { width:32px; height:24px; object-fit:contain; filter:drop-shadow(0 1px 2px #04224122) }
+.neighbours .suggested { outline:2px solid var(--color-accent) }
+.crossing [data-solution] { color:var(--color-accent); font-size:19px; font-weight:710 }
+.compare-picker,.comp-art,.comparisons>div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; text-align:center }
+.comp-art { margin-top:12px }
+.comp-art a { position:relative }
+.comp-art img:first-child { width:100%; height:clamp(100px,16dvh,170px); object-fit:cover; border-radius:16px }
+.comp-art img+img { position:absolute; bottom:10px; left:12px; width:44px; box-shadow:0 2px 6px #041e4c33; border-radius:5px; background:white }
+.distance { border-radius:14px; margin:14px 0 2px; padding:10px 8px; color:var(--color-accent); background:var(--color-surface); font-weight:710; text-align:center }
+.comparisons strong { grid-column:1/-1; font-size:13px; color:var(--color-muted) }
+.comparisons>div { gap:3px 14px; padding:10px 0; font-size:16px; font-weight:630; border-bottom:1px solid var(--color-line) }
+.comparisons>div:last-child { border:0 }
+
+/* Globe */
+.atlas-tabs { margin-bottom:12px }
+.orb { background:radial-gradient(ellipse at 50% 40%,#12699f,#0a2b58 55%,#051630); color:white; padding:0 16px 18px }
+.orb-stage { position:relative; overflow:hidden; background-image:radial-gradient(#fff6 .8px,transparent 1px),radial-gradient(#fff3 1px,transparent 1.4px); background-size:99px 65px,67px 89px }
+.orb canvas { display:block; width:100%; height:clamp(305px,52vw,605px); touch-action:none; cursor:grab; outline-offset:-4px; filter:drop-shadow(0 0 12px #61cfff65) }
+.orb canvas:active { cursor:grabbing }
+.orb-zoom { display:grid; position:absolute; top:15px; right:0; gap:8px }
+.orb-zoom .round { color:#072958; background:white; font-size:22px; box-shadow:0 3px 8px #08163540 }
+.orb-opts { justify-content:center; gap:9px }
+.orb-opts button,.orb-links button { border:1px solid #ffffff65; border-radius:26px; padding:9px 14px; font-weight:670; font-size:14px; background:#05193260 }
+.orb-opts [aria-pressed=true] { background:white; color:#134391 }
+.orb p { color:#d5ebff; text-align:center; margin:13px auto 16px; font-size:14px }
+.orb-links { flex-wrap:nowrap; overflow:auto; padding:4px 3px 8px; gap:7px; scrollbar-width:thin }
+.orb-links button { flex:none; font-size:13px; padding:7px 12px }
+.orb-links [aria-pressed=true] { background:#ffcd66; color:#0a244c }
+.orb button:focus-visible { outline-color:#ffd049; outline-offset:1px }
+
+@media(max-width:949px) {
+  .game-grid { grid-template-columns:1fr 1fr; gap:12px }
+  .game-grid button:last-child { grid-column:1/-1; flex-direction:row }
+  .game-grid button:last-child .game-art { height:auto; width:35%; align-self:stretch }
+  .game-grid button:last-child img { position:absolute; inset:0 }
+  .pin-stats { grid-template-columns:1fr 1fr }
+}
+@media(max-width:620px) {
+  .game-grid { display:flex; flex-direction:column; gap:11px; margin-top:18px }
+  .game-grid button { border-radius:18px }
+  .game-grid button:not(:first-child) { flex-direction:row }
+  .game-grid button:not(:first-child) .game-art { width:31%; height:auto; align-self:stretch }
+  .game-grid button:not(:first-child) img { position:absolute; inset:0 }
+  .game-grid button:not(:first-child) small { font-size:11px; max-width:calc(100% - 10px); padding:5px; left:5px; overflow-wrap:anywhere; text-align:center }
+  .game-body { padding:12px 14px; font-size:14px; gap:4px }
+  .game-body b { font-size:12px }
+  .game-body b::after { width:25px; height:25px }
+  .hub-heading button { flex:1; min-width:175px; padding:8px 12px; border-radius:14px }
+  .hub-heading button img { width:36px; height:36px; border-radius:10px }
+  .hub-heading button small { display:inline; margin-left:8px; font-size:12px }
+  .game-grid [data-game=weekly] .game-art { height:140px }
+  .pin-stats { gap:12px; padding:14px; font-size:14px }
+  .pin-stats b { font-size:20px }
+  .player-summary { grid-template-columns:1fr 1fr }
+  .portraits { grid-template-columns:repeat(4,1fr) }
+  .crossing-body { padding:17px }
+  .neighbours button { font-size:14px; padding:9px }
+  .neighbours img { width:24px }
+  .comparisons>div { font-size:14px }
+  .atlas-tabs { justify-content:center; gap:10px }
+  .atlas-tabs .switch-map { width:100% }
+  .orb { padding:0 8px 10px }
+  .orb-zoom .round { width:33px; height:33px }
+  .orb p { font-size:13px }
+  .orb canvas { height:clamp(280px,94vw,488px) }
+}
+.quiz .question-art img.neutral-art { object-fit:contain; padding:16px 42px 45px }
+.question-art:has(img.neutral-art) { background:radial-gradient(ellipse at 50% 95%,#1b67c5,#05265c) }

@@ -32,6 +32,11 @@
         <h2 id="prompt" tabindex="-1"></h2>
         <div class="quiz-map" hidden></div>
         <div class="answers"></div>
+        <form class="type-form" hidden>
+          <input maxlength="100" placeholder="{{yourAnswer}}" aria-label="{{yourAnswer}}" autocomplete="off" autocorrect="off" spellcheck="false">
+          <button type="submit" class="button primary">{{checkAnswer}}</button>
+          <button type="button" class="text-link">{{passQuestion}}</button>
+        </form>
         <p class="feedback" role="status"></p>
         <div class="explain" hidden></div>
         <div class="match-result" hidden></div>

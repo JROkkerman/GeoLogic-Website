@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { existsSync } from 'node:fs';
 
-const source = readFileSync('assets/atlas.js','utf8');
+const source = readFileSync('assets/atlas.js','utf8')+'\n'+readFileSync('assets/games.js','utf8');
 function atlas(path = '', storage = new Map(), blocked = false) {
   const page = readFileSync(path+'index.html','utf8');
   const data = page.match(/id="app-data">(.+?)<\/script>/)[1];
@@ -364,4 +364,127 @@ test('backup moves progress across languages and rejects malformed data before w
     assert.throws(()=>b.restore(invalid));
     assert.equal(JSON.stringify(b.backup()),saved);
   }
+});
+
+test('local players preserve legacy progress and restore only the active set of keys',()=>{
+  const memory=new Map([['geologic.saved','["NL"]'],['geologic.daily.v1','{"21000":4}']]);
+  const first=atlas('',memory);
+  first.visit('FR');first.toggle('LU');first.record('typing',90,50);
+  const old=JSON.stringify(first.backup());
+  first.selectPlayer(1,{name:'Alex',avatar:'JP'});
+  const next=atlas('es/',memory);
+  assert.equal(next.active,1);
+  assert.equal(next.saved().size,0);
+  assert.equal(next.stats(21000).streak,0);
+  assert.equal(next.visits().size,0);
+  assert.equal(next.xp(),0);
+  next.toggle('JP');next.finish(21000,3);next.record('borders',100,50);
+  const copy=next.backup();
+  next.toggle('IE'); next.restore(copy);
+  assert.deepEqual([...next.saved()],['JP']);
+  next.selectPlayer(0);
+  assert.equal(JSON.stringify(atlas('',memory).backup()),old);
+  assert.equal(first.stats(21000).legacyBest,4);
+  first.selectPlayer(1);
+  assert.equal(atlas('nl/',memory).book().records.borders,100);
+});
+
+test('translation, accent, transposition, alias and near-country checks for typed answers',()=>{
+  const data=atlas();
+  const capital=code=>({topic:'capital',code});
+  const flag=code=>({topic:'flag',code});
+  for(const [item,text] of [[capital('JP'),'Tokio'],[capital('JP'),'TkoYo'],[capital('GB'),'Londres'],
+    [capital('BR'),'brasilia'],[capital('US'),'Washington DC'],[flag('NL'),'Niederlande'],
+    [flag('US'),'USA'],[flag('ES'),'espana'],[flag('CI'),'Ivory Coast']])assert.ok(data.matches(item,text),text);
+  for(const [item,text] of [[flag('NE'),'Nigeria'],[flag('IR'),'Iraq'],[flag('AT'),'Australia'],
+    [capital('JP'),''],[capital('JP'),'Japan'],[capital('BR'),'Rio de Janeiro']])assert.ok(!data.matches(item,text),text);
+  for(const p of data.catalog) {
+    for(const word of p.names)assert.ok(data.matches(flag(p.id),word),word);
+    for(const word of p.cities)assert.ok(data.matches(capital(p.id),word),word);
+  }
+});
+
+test('lesson captions withhold answers for later questions in every language',()=>{
+  for(const path of ['','es/','fr/','de/','nl/']){
+    const data=atlas(path);
+    for(const p of data.catalog){
+      const lesson=data.localLesson(p.id);
+      for(let i=0;i<lesson.length;i++){
+        const future=lesson.slice(i+1);
+        const caption=data.caption(p,future);
+        if(future.some(q=>q.topic==='continent')) {
+          assert.ok(!caption.split(' · ').slice(1).includes(data.continents[p.area]),path+p.id);
+        }
+      }
+    }
+    const jp=data.localLesson('JP');
+    assert.ok(!data.caption(data.byID.get('AZ'),jp.slice(1)).includes(data.continents[5]));
+  }
+});
+
+test('weekly games rotate on Mondays, match across languages and persist earned scores',()=>{
+  const locales=['','nl/','de/','fr/','es/'].map(path=>atlas(path));
+  const data=locales[0],monday=data.week().monday;
+  assert.equal(new Date(monday*86400000).getUTCDay(),1);
+  const seen=new Set();
+  for(let i=0;i<12;i++){
+    const day=monday+i*7,week=data.week(day);
+    seen.add(week.index);
+    assert.equal(week.list.length,10);
+    assert.equal(new Set(week.list.map(q=>q.code)).size,10);
+    const hash=data.encode(week.list,8);
+    for(const other of locales) {
+      assert.equal(other.encode(other.week(day+6).list,8),hash);
+      assert.ok(other.decode(hash));
+    }
+    data.record('weekly',80,0,week);
+    data.record('weekly',60,0,week);
+    assert.equal(data.book().weekly[day],8);
+  }
+  assert.equal(seen.size,6);
+  assert.ok(data.checkBackup(data.backup()));
+});
+
+test('regional border game has symmetric legal edges and solvable shortest routes',()=>{
+  const data=atlas();
+  for(let level=0;level<3;level++)for(let n=0;n<40;n++) {
+    const path=data.route(level);
+    assert.ok(path.length>=[3,5,7][level]&&path.length<=[4,6,10][level]);
+    assert.equal(path.length,new Set(path).size);
+    assert.equal(path.length,data.paths(path.at(-1)).get(path[0]).length);
+    for(let i=1;i<path.length;i++){
+      assert.ok(data.byID.get(path[i]).borders.includes(path[i-1]));
+      assert.equal(data.byID.get(path[i]).area,data.byID.get(path[0]).area);
+    }
+  }
+  assert.ok(!data.neighbors('FR').includes('BR'));
+  assert.equal(data.paths('NL').get('BE').length,2);
+  assert.equal(data.paths('NL').get('ES').length,4);
+});
+
+test('pinpoint metrics use complete rounds and improve with decreasing distances',()=>{
+  const data=atlas(),list=['JP','NL','FR','BR','IT'].map(id=>data.byID.get(id));
+  assert.equal(data.pinStats(),null);
+  for(const distance of [1200,400])data.pinHistory(list,list.map(()=>({distance,score:data.pinPoints(distance)})));
+  const stats=data.pinStats();
+  assert.equal(stats.count,10);assert.equal(stats.accuracy,50);
+  assert.equal(stats.improvement,800);assert.equal(stats.mean,800);
+  assert.equal(data.book().pinBest,5*data.pinPoints(400));
+  const file=JSON.parse(JSON.stringify(data.backup()));
+  assert.ok(data.checkBackup(file));file.values[7].pinLog[0].pins[1].km=-1;
+  assert.ok(!data.checkBackup(file));
+});
+
+test('recommendations cover reviews, neglected topics and distant guesses without repeating places',()=>{
+  const data=atlas(),day=data.today();
+  const lesson=data.localLesson('JP');
+  data.complete([lesson[0]],[lesson[0]],null,day-1);
+  data.complete(data.localLesson('NL'),[],null,day-14);
+  data.pinHistory(['BR','DE','FR','IT','AU'].map(id=>data.byID.get(id)),[2300,50,12,22,12].map(distance=>({distance,score:data.pinPoints(distance)})));
+  const smart=data.recommendations();
+  assert.equal(smart[0].code,'JP');
+  assert.ok(smart.some(q=>q.code==='BR'&&q.topic==='map'));
+  assert.ok(smart.some(q=>q.code==='NL'));
+  assert.equal(new Set(smart.map(q=>q.code)).size,smart.length);
+  assert.ok(data.checkBackup(data.backup()));
 });

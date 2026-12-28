@@ -25,6 +25,7 @@ const featured = 'IT JP CH GR FR BR EG KE AU PE CA IN'.split(' ');
 const facts = JSON.parse(read('facts.json'));
 const origin = 'https://jrokkerman.github.io/GeoLogic-Website/';
 const urls = [];
+const games=asset('games.js'), hub=asset('hub.js'), globeScript=asset('globe.js');
 const journal=asset('journal.js'), pinpoint=asset('pinpoint.js');
 const world=asset('world.js'), mapQuiz=asset('map-quiz.js'), progress=asset('progress.js'), offlineScript=asset('offline.js');
 const profiles=JSON.parse(read('profiles.json'));
@@ -35,7 +36,7 @@ const pagesOffline={};
 const mapFile = asset('world.json');
 const motion = asset('motion.js');
 const templates = Object.fromEntries([...Object.keys(pages),'destination'].map(page => [page,layout
-  .replace('{{content}}',read(page+'.html')).replace('{{discovery}}',read('discovery.html'))
+  .replace('{{content}}',read(page+'.html')).replace('{{discovery}}',read('discovery.html')).replace('{{hub}}',read('hub.html'))
   .replace('{{progressPanel}}',read('progress.html')).replace('{{mapView}}',read('map.html')).replace('{{quizDialogs}}',read('quiz.html'))
   .replace('{{phone}}',read('phone.html')).replace('{{gallery}}',read('gallery.html'))]));
 const rad = n => n * Math.PI / 180;
@@ -59,6 +60,7 @@ for (const id of featured) {
   }
 }
 const reference = JSON.parse(read('locales/en.json'));
+const regionsByLanguage=Object.keys(names).map(lang=>new Intl.DisplayNames(lang,{type:'region'}));
 const github = 'https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection';
 const mail = 'jarikokkerman@hotmail.nl';
 const languageDir = lang => lang === 'en' ? '' : lang + '/';
@@ -136,7 +138,9 @@ for (const [lang, native] of Object.entries(names)) {
       'Constitutional capital':'constitutional','Federal city':'seat','Capital island':'point'})[facts[id].role] || 'capital';
     return {id, name:localName, capital:translated, area, pin, quiz, role,
       lat:-facts[id].y,lon:facts[id].x,scene:lang==='en'?profiles[id].scene:captions[id][lang],
-      near:facts[id].borders[0]||nearest[id][0],
+      near:facts[id].borders[0]||nearest[id][0], borders:facts[id].borders,
+      names:[...new Set([name,...(id.length===2?regionsByLanguage.map(r=>r.of(id)):[])])],
+      cities:[...new Set([capital,...Object.values(capitals).map(c=>c[id])].filter(Boolean))],
       alias:[localName!==name && name, translated!==capital && capital].filter(Boolean).join(' ')};
   });
   const assets = (lang === 'en' ? './' : '../') + 'assets/';
@@ -148,7 +152,13 @@ for (const [lang, native] of Object.entries(names)) {
   }
   const destinations = featured.map(id => destination(id,false)).join('');
   const placeOptions = featured.map(id => destination(id,true)).join('');
-  const appData = JSON.stringify({tours, countries, quiz:copy.quiz, catalog, featured, landmarks, continents, mapFile, labels:copy.travel, again:copy.again}).replaceAll('<','\\u003c');
+  const compare=Object.fromEntries(catalog.map(({id})=>[id,{
+    people:facts[id].population, land:facts[id].area,
+    speech:profiles[id].languages.map(code=>new Intl.DisplayNames(lang,{type:'language'}).of(code)),
+    currency:profiles[id].currency.map(code=>new Intl.DisplayNames(lang,{type:'currency'}).of(code)+' ('+code+')'),
+    zones:profiles[id].zones
+  }]));
+  const appData = JSON.stringify({tours, countries, quiz:copy.quiz, catalog, featured, landmarks, compare, continents, mapFile, labels:copy.travel, again:copy.again}).replaceAll('<','\\u003c');
 
   const awardsMarkup=['first','ten','globeAward','ace','onFire'].map((key,i)=>
     '<span data-award="'+key+'">'+[icons.pin,icons.bookmark,icons.globe,icons.trophy,icons.fire][i]+strings[key]+'</span>').join('');
@@ -216,7 +226,7 @@ for (const [lang, native] of Object.entries(names)) {
       homeCurrent: current('home'), supportCurrent: current('support'), privacyCurrent: current('privacy'),
       supportSubject: encodeURIComponent(copy.supportMail),
       ...(id ? profile(id) : {}),
-      guideScript: (page==='home' || id) ? (id?[dataScript,atlas,mapQuiz,guide,world,progress]:[atlas,mapQuiz,guide,phone,world,progress,motion,journal,pinpoint]).map(file => `<script defer src="${root}${file}"></script>`).join('\n  ') : ''
+      guideScript: (page==='home' || id) ? (id?[dataScript,atlas,games,mapQuiz,guide,world,progress]:[atlas,games,mapQuiz,guide,phone,world,progress,motion,journal,pinpoint,hub,globeScript]).map(file => `<script defer src="${root}${file}"></script>`).join('\n  ') : ''
     };
     const html = templates[page]
       .replace(/{{(\w+)}}/g, (_, key) => {

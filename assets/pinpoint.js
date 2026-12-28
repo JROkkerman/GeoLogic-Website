@@ -17,6 +17,8 @@
   const xy=p=>[(180+p.lon)*100,(90-p.lat)*100];
   let targets,index,answers,guess,locked,zoom,cx,cy,origin,opponent,land,marks,token=0;
   let points=0;
+  const rematch=get('[data-pin-replay]');
+  rematch.onclick=()=>start(targets,opponent);
   const coords=p=>Math.abs(p.lat).toFixed(2)+'° '+(p.lat<0?'S':'N')+' · '+Math.abs(p.lon).toFixed(2)+'° '+(p.lon<0?'W':'E');
   function paint() {
     const w=36000/zoom,h=w/2;
@@ -109,9 +111,9 @@
   }
   function results() {
     stage.hidden=true;summary.hidden=false;share.hidden=false;
+    geo.pinHistory(targets,answers);
     const history=geo.book();
-    history.pinBest=Math.max(history.pinBest??0,points);
-    geo.saveBook(history);
+    rematch.hidden=false;
     title.textContent=number(points)+' / '+number(5000);
     counter.textContent=ui.best+' · '+number(history.pinBest);
     status.textContent=opponent===null?ui.closest+' · '+number(Math.min(...answers.map(a=>a.distance)))+' km':
@@ -124,7 +126,7 @@
       value.textContent='+'+number(score);
       row.append(image,label,value);summary.append(row);
     });
-    next.textContent=geo.again;
+    next.textContent=ui.newRound;
     title.focus({preventScroll:true});game.scrollTop=0;
   }
   next.onclick=()=>{
@@ -144,7 +146,7 @@
   async function start(list=geo.shuffle(possible).slice(0,5),score=null) {
     const request=++token;
     targets=list;opponent=score;index=points=0;answers=[];locked=true;
-    next.disabled=true;share.hidden=summary.hidden=get('textarea').hidden=true;
+    next.disabled=true;rematch.hidden=share.hidden=summary.hidden=get('textarea').hidden=true;
     share.textContent=ui.share;
     stage.hidden=true;counter.textContent='1 / 5';title.textContent=ui.pinTitle;
     status.textContent='…';

@@ -56,7 +56,9 @@
     }
     for (const node of svg.querySelectorAll('[data-id]')) node.classList.toggle('picked',node.dataset.id===id);
     if(center) focus(id);
+    if(panel)document.dispatchEvent(new CustomEvent('atlaschoice',{detail:id}));
   }
+  if(panel)geo.selectPlace=id=>select(id,true);
   function drawJournal() {
     const visited=geo.visits();
     const learning=geo.activity().places;

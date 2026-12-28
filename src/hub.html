@@ -1,0 +1,50 @@
+<section class="wrap play-hub" id="play" aria-labelledby="hub-title" hidden>
+      <div class="hub-heading">
+        <div><span class="kicker">{{playHub}}</span><h2 id="hub-title">{{chooseGame}}</h2></div>
+        <button data-players aria-haspopup="dialog"><img alt=""><span><b></b><small></small></span>{{chevron}}</button>
+      </div>
+      <div class="game-grid"></div>
+      <div class="hub-bottom"><button class="text-link" data-decks>{{book}}{{decks}}{{chevron}}</button><a class="text-link" href="#journey">{{journey}}{{arrow}}</a></div>
+    </section>
+    <dialog class="game-dialog explorer-dialog" aria-labelledby="player-title">
+      <button class="dismiss round" aria-label="{{close}}">{{cross}}</button>
+      <h2 id="player-title">{{players}}</h2>
+      <p>{{playerHelp}}</p>
+      <div class="player-list"></div>
+      <div class="player-summary"></div>
+      <div class="player-faves"></div>
+      <form class="player-settings">
+        <input aria-label="{{playerName}}" maxlength="26" placeholder="{{playerName}}" autocomplete="off" required>
+        <fieldset><legend>{{portrait}}</legend><div class="portraits"></div></fieldset>
+        <button type="submit" class="button primary">{{savePlayer}}</button>
+        <p role="status"></p>
+      </form>
+    </dialog>
+    <dialog class="game-dialog crossing" aria-labelledby="crossing-title">
+      <button class="dismiss round" aria-label="{{close}}">{{cross}}</button>
+      <div class="border-image"><img alt=""><span>{{borderGame}}</span></div>
+      <div class="crossing-body">
+        <h2 id="crossing-title" tabindex="-1"></h2>
+        <p>{{borderHelp}}</p>
+        <div class="border-controls">
+          <select aria-label="{{level}}"><option value="0">{{beginner}} · 2–3</option><option value="1" selected>{{regular}} · 4–5</option><option value="2">{{expert}} · 6–9</option></select>
+          <button class="text-link" data-reroute>{{newRound}}</button>
+        </div>
+        <div class="trail"></div>
+        <p data-hops aria-live="polite"></p>
+        <div class="neighbours"></div>
+        <div class="border-controls">
+          <button class="text-link" data-undo>{{backStep}}</button><button class="text-link" data-hint>{{routeHint}}</button>
+          <button class="button primary" data-another hidden>{{again}}</button>
+        </div>
+        <p data-solution role="status"></p>
+      </div>
+    </dialog>
+    <dialog class="game-dialog compare-dialog" aria-labelledby="compare-title">
+      <button class="dismiss round" aria-label="{{close}}">{{cross}}</button>
+      <h2 id="compare-title">{{compareTitle}}</h2>
+      <div class="compare-picker"><select aria-label="{{choose}} A"></select><select aria-label="{{choose}} B"></select></div>
+      <div class="comp-art"></div>
+      <div class="distance" aria-live="polite"></div>
+      <div class="comparisons"></div>
+    </dialog>

@@ -4,27 +4,54 @@ const geo = (() => {
   const byID = new Map(data.catalog.map(place => [place.id, place]));
   const base = document.currentScript.src;
   const asset = path => new URL(path, base).href;
+  // The original, unprefixed keys always belong to the first explorer.
+  let persistent=true;
+  const profilesKey='geologic.players.v1';
+  const original={active:0,players:[{name:'',avatar:'IT'}]};
+  function profiles() {
+    try {
+      const file=JSON.parse(localStorage.getItem(profilesKey));
+      if(file?.players?.[file.active])return file;
+    } catch { persistent=false; }
+    return original;
+  }
+  const active=profiles().active;
+  const prefix=active?'geologic.p'+active+'.':'';
+  function selectPlayer(index,player) {
+    const file=profiles();
+    if(!Number.isInteger(index)||index<0||index>file.players.length)throw Error();
+    if(player) {
+      if(!player.name.trim()||player.name.length>26||!data.featured.includes(player.avatar))throw Error();
+      file.players[index]={name:player.name.trim(),avatar:player.avatar};
+    }
+    if(!file.players[index])throw Error();
+    file.active=index;
+    localStorage.setItem(profilesKey,JSON.stringify(file));
+  }
   const savedKey = 'geologic.saved';
   const scoresKey = 'geologic.daily.v1';
   const levelsKey='geologic.levels.v1', activityKey='geologic.learning.v1';
   const firstKey='geologic.first.v1', bookKey='geologic.journal.v2';
   const levels=[3,4,6];
   const memory = new Map();
-  let persistent = true;
 
   function read(key) {
     if (persistent) {
-      try { return JSON.parse(localStorage.getItem(key)); } catch { persistent = false; }
+      try { return JSON.parse(localStorage.getItem(prefix+key)); } catch { persistent = false; }
     }
     return memory.get(key);
   }
 
   function write(key, value, notify=true) {
     memory.set(key, value);
-    try { localStorage.setItem(key, JSON.stringify(value)); } catch { persistent = false; }
+    try { localStorage.setItem(prefix+key, JSON.stringify(value)); } catch { persistent = false; }
     if (notify) document.dispatchEvent(new Event('progresschange'));
   }
+  // Never apply another tab's profile to an in-progress round.
+  const syncProfile=()=>{if(profiles().active!==active)window.location.reload();};
+  window.addEventListener('pageshow',syncProfile);
   window.addEventListener('storage', e => {
+    if(e.key===profilesKey||!e.key)syncProfile();
     if (!e.key || e.key.startsWith('geologic.')) document.dispatchEvent(new Event('progresschange'));
   });
 
@@ -124,7 +151,7 @@ const geo = (() => {
     return new Set(Array.isArray(ids) ? ids.filter(id=>byID.has(id)) : []);
   }
   function book() {
-    return {stamps:{},awards:{},attempts:[],decks:[],pinBest:null,...read(bookKey)};
+    return {stamps:{},awards:{},attempts:[],decks:[],pinBest:null,pinLog:[],records:{},weekly:{},bonus:0,...read(bookKey)};
   }
   const saveBook=(value,notify=true)=>write(bookKey,value,notify);
   function recordDates(earned,day=today()) {
@@ -184,6 +211,7 @@ const geo = (() => {
       const key=keyOf(q), right=!missed.includes(q);
       const row=update(info.places,q.code,right);
       (row.latest??={})[q.topic]=right;
+      (row.dates??={})[q.topic]=day;
       update(info.topics,q.topic,right);
       update(info.days,day,right);
       if(!right) {
@@ -353,6 +381,7 @@ const geo = (() => {
 
   // Import only known website progress. Never import arbitrary browser storage.
   const keys=[savedKey,scoresKey,levelsKey,firstKey,journal,queue,activityKey,bookKey];
+  const storageKeys=keys.map(k=>prefix+k);
   function backup() {
     return {format:'GeoLogic/1',date:dateText(today()),values:[
       [...saved()],validScores(read(scoresKey)),read(levelsKey)||{},read(firstKey)||{},
@@ -380,33 +409,38 @@ const geo = (() => {
       fields(a,['days','topics','places','schedule','trips'])&&
       dict(a.days,(k,v)=>day(k)&&counts(v))&&dict(a.topics,(k,v)=>topic(k)&&counts(v))&&
       dict(a.places,(k,v)=>ids(k)&&counts(v)&&(!('skills' in v)||unique(v.skills,topic))&&
-        (!('latest' in v)||dict(v.latest,(t,r)=>topic(t)&&typeof r==='boolean')))&&
+        (!('latest' in v)||dict(v.latest,(t,r)=>topic(t)&&typeof r==='boolean'))&&
+        (!('dates' in v)||dict(v.dates,(t,d)=>topic(t)&&number(d,99999))))&&
       dict(a.schedule,(k,v)=>allowedKey(k)&&number(v?.step,3)&&number(v.day,99999))&&
       dict(a.trips,(k,v)=>routes.some(r=>r.name===k&&unique(v,id=>r.stops.includes(id))))&&
-      fields(b,['stamps','awards','attempts','decks','pinBest'])&&
+      fields(b,['stamps','awards','attempts','decks','pinBest','pinLog','records','weekly','bonus'])&&
+      (!('pinLog' in b)||arr(b.pinLog,r=>number(r?.day,99999)&&arr(r.pins,p=>ids(p?.id)&&number(p.km,20016))&&r.pins.length===5))&&
+      (!('bonus' in b)||number(b.bonus))&&
+      (!('records' in b)||dict(b.records,(k,v)=>['daily','practice','typing','weekly','smart','friend','borders','trip','map'].includes(k)&&number(v,100)))&&
+      (!('weekly' in b)||dict(b.weekly,(k,v)=>day(k)&&number(v,10)))&&
       dict(b.stamps,(k,v)=>ids(k)&&number(v,99999))&&
       dict(b.awards,(k,v)=>['first','ten','globeAward','ace','onFire'].includes(k)&&number(v,99999))&&
-      arr(b.attempts,r=>typeof r?.key==='string'&&number(r.score,20)&&r.score<=decode(r.key)?.list.length)&&
+      arr(b.attempts,r=>typeof r?.key==='string'&&number(r.score,20)&&r.score<=decode(r.key.replace('#type=','#play='))?.list.length)&&
       arr(b.decks,d=>typeof d?.name==='string'&&d.name.trim()&&d.name.length<=48&&
         (d.topic==='mix'||topic(d.topic))&&unique(d.ids,ids)&&d.ids.length)&&
       (b.pinBest===null||number(b.pinBest,5000)));
   }
   function restore(file) {
     if(!checkBackup(file)||!persistent)throw Error('Invalid or unavailable');
-    const before=keys.map(k=>localStorage.getItem(k));
+    const before=storageKeys.map(k=>localStorage.getItem(k));
     let i=0;
     try {
-      for(;i<keys.length;i++)localStorage.setItem(keys[i],JSON.stringify(file.values[i]));
+      for(;i<keys.length;i++)localStorage.setItem(storageKeys[i],JSON.stringify(file.values[i]));
     } catch(error) {
       while(i-->0) {
-        if(before[i]===null)localStorage.removeItem(keys[i]);
-        else localStorage.setItem(keys[i],before[i]);
+        if(before[i]===null)localStorage.removeItem(storageKeys[i]);
+        else localStorage.setItem(storageKeys[i],before[i]);
       }
       throw error;
     }
     keys.forEach((key,i)=>memory.set(key,file.values[i]));
     document.dispatchEvent(new Event('progresschange'));
   }
-  return {...data,byID,asset,saved,toggle,today,dateText,stats,finish,shuffle,daily,topics,levels,
+  return {...data,byID,asset,profiles,selectPlayer,active,question,seeded,buildItem,saved,toggle,today,dateText,stats,finish,shuffle,daily,topics,levels,
     visits,visit,recall,book,saveBook,backup,restore,checkBackup,km,pinPoints,mistakes,complete,practice,review,localLesson,imageURL,activity,tier,due,routes,expedition,encode,decode};
 })();

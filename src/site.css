@@ -3,6 +3,7 @@
 @import "./journey.css";
 @import "./progress.css";
 @import "./journey-tools.css";
+@import "./games.css";
 @source "./*.html";
 
 @font-face {

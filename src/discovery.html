@@ -5,6 +5,10 @@
           <div class="matches" hidden></div>
         </div>
       </div>
+      <div class="atlas-tabs">
+        <div class="switch-map"><button data-flat aria-pressed="true">{{flatMap}}</button><button data-orb aria-pressed="false">{{globeTitle}}</button></div>
+        <button data-compare class="text-link">{{globe}} {{compareTitle}} {{chevron}}</button>
+      </div>
       <div class="map-tools">
         <div class="switch-map"><button aria-pressed="true" data-layer="visit">{{visited}}</button><button aria-pressed="false" data-layer="skill">{{medalsLabel}}</button></div>
         <div class="game-choices">
@@ -15,6 +19,15 @@
       <div class="legend" hidden><span data-tier="bronze">{{bronze}}</span><span data-tier="silver">{{silver}}</span><span data-tier="gold">{{gold}}</span></div>
       <div class="map-frame">
         {{mapView}}
+        <div class="orb" hidden>
+          <div class="orb-stage">
+            <canvas tabindex="0" role="application" aria-label="{{globeHint}}"></canvas>
+            <div class="orb-zoom"><button class="round" aria-label="{{moreZoom}}">+</button><button class="round" aria-label="{{lessZoom}}">−</button><button class="round" aria-label="{{resetMap}}">{{globe}}</button></div>
+          </div>
+          <div class="orb-opts"><button aria-pressed="false" data-spin>{{spin}}</button><button aria-pressed="true" data-sun>{{sunlight}}</button></div>
+          <p>{{globeHint}}</p>
+          <div class="orb-links" aria-label="{{onCard}}"></div>
+        </div>
         <div class="map-info" aria-live="polite">
           <img class="map-art" alt="" loading="lazy">
           <div><span class="kicker"></span><h3></h3><span data-city></span> <b class="place-rank"></b></div>
@@ -44,6 +57,7 @@
           <span aria-live="polite"></span><button class="round next" aria-label="{{next}}">{{arrow}}</button></div>
         <h3>{{awards}}</h3>
         <div class="achievements">{{awardsMarkup}}</div>
+        <div class="week-awards" hidden><h3>{{weekBadges}}</h3><div></div></div>
         <div class="reward-shelf" aria-label="{{rewards}}" hidden></div>
         <div class="journal-actions">
           <button class="button primary" data-quiz>{{book}}{{practiceTitle}}</button>

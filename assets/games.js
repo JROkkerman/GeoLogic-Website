@@ -1,0 +1,163 @@
+// Game rules shared by the hub, the quiz and destination pages.
+(() => {
+  const {byID,catalog,shuffle,question,labels}=geo;
+  const aliases={
+    GB:['UK','United Kingdom','Great Britain','Verenigd Koninkrijk'],US:['USA','United States of America','US','VS','EEUU'],
+    AE:['UAE'],NL:['Holland','The Netherlands'],CI:['Ivory Coast'],CZ:['Czech Republic'],
+    TR:['Turkey','Türkiye'],CV:['Cape Verde'],MM:['Burma'],KR:['Republic of Korea'],
+    VA:['Vatican'],CD:['DR Congo','DRC'],CG:['Republic of the Congo'],TL:['East Timor']
+  };
+  const cities={US:['Washington','Washington DC'],UA:['Kyiv','Kiev'],CN:['Peking','Beijing'],
+    MX:['Mexico City','Ciudad de México'],BR:['Brasilia'],KR:['Seoul','Seoel'],VN:['Ha Noi'],
+    IN:['New Delhi','Nueva Delhi','Neu Delhi'],EG:['Cairo','Kairo','Le Caire','El Cairo'],
+    BF:['Uagadugú','Ouagadougou'],DJ:['Yibuti','Dschibuti'],HT:['Puerto Príncipe'],CM:['Yaundé'],
+    EE:['Tallin'],KG:['Biskek','Bichkek','Bischkek'],KH:['Nom Pen','Phnom Penh'],KW:['Kuwait','Kuwait-Stadt','Ciudad de Kuwait'],
+    TJ:['Douchanbé','Duschanbe','Dusambé'],TM:['Asjabad','Achgabat','Aschgabat'],UZ:['Taskent','Tachkent','Taschkent'],
+    SO:['Mogadiscio','Mogadischu'],SI:['Liubliana','Laibach'],TT:['Puerto España'],ST:['Santo Tomé'],
+    MG:['Tananarive'],MD:['Kischinau','Kishinev'],NP:['Katmandú','Katmandou'],OM:['Mascate','Maskat'],
+    MN:['Oulan-Bator','Ulan Bator','Ulán Bator'],MM:['Naipyidó','Nay Pyi Taw'],KI:['Tarawa Sur','Zuid-Tarawa'],
+    KP:['Pjöngjang','Pionyang'],PG:['Puerto Moresby'],QA:['Doha','Doha Stadt'],AZ:['Bakú','Bakou','Baku'],
+    TH:['Bangkok','Krung Thep'],RU:['Moscow','Moskva','Moscou','Moskau','Moscú','Moskou']};
+  const normalize=s=>s.toLowerCase().normalize('NFKD').replace(/ß/g,'ss').replace(/ø/g,'o')
+    .replace(/ł/g,'l').replace(/æ/g,'ae').replace(/œ/g,'oe').replace(/[^\p{L}\p{N}]/gu,'');
+  function close(a,b) {
+    if(Math.min(a.length,b.length)<4||Math.abs(a.length-b.length)>1)return false;
+    let i=0;
+    while(a[i]===b[i]&&i<a.length)i++;
+    if(a.length!==b.length)return a.length>b.length?a.slice(i+1)===b.slice(i):a.slice(i)===b.slice(i+1);
+    return a.slice(i+1)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));
+  }
+  const dictionary={};
+  function matches(q,text) {
+    const city=q.topic==='capital',input=normalize(text);
+    if(!input)return false;
+    if(!dictionary[city]) {
+      const entries=new Map();
+      for(const p of catalog) {
+        const words=city?[...p.cities,...(cities[p.id]||[])]:[...p.names,...(aliases[p.id]||[])];
+        for(const word of words){
+          const key=normalize(word);
+          if(!entries.has(key))entries.set(key,new Set());
+          entries.get(key).add(p.id);
+        }
+      }
+      dictionary[city]=entries;
+    }
+    const words=dictionary[city];
+    if(words.has(input))return words.get(input).has(q.code);
+    const candidates=new Set();
+    for(const [word,ids] of words)if(close(input,word))for(const id of ids)candidates.add(id);
+    return candidates.size===1&&candidates.has(q.code);
+  }
+  // Withhold facts and comparisons that could give away a later question.
+  function caption(p,future) {
+    const pending=future.filter(q=>q.code===p.id);
+    return [p.name,!future.some(q=>q.topic==='continent'&&byID.get(q.code).area===p.area)&&geo.continents[p.area],
+      p.capital&&!pending.some(q=>q.topic==='capital')&&labels[p.role]+' · '+p.capital].filter(Boolean).join(' · ');
+  }
+  const themes=[
+    ['FJ','FJ TO WS KI VU TV MH PW FM SB PG GU CK NU','postcard'],
+    ['AT','FR DE GB IT ES PT NL AT SE NO CZ PL IE GR DK RO FI HU IS','capital'],
+    ['NL','NL LU IE CI PL ID AU NZ GR UY BE DE','flag'],
+    ['KE','EG KE MA ET ZA ZW TZ NA ZM BW SN GH MG TN','postcard'],
+    ['JP','JP KR VN IN TH NP PK BD CN MN PH LA MY LK','map'],
+    ['PE','AR BO BR CL CO EC GY PE PY SR UY VE','outline']
+  ];
+  function week(day=geo.today()) {
+    const monday=day-(day+3)%7;
+    const index=Math.floor(monday/7)%themes.length;
+    const [cover,places,topic]=themes[index];
+    const random=geo.seeded(monday+519);
+    const pool=places.split(' ');
+    const list=shuffle(pool,random).slice(0,10).map(code=>{
+      if(topic==='flag'){
+        const mate=pool[pool.indexOf(code)^1];
+        const others=shuffle(pool.filter(id=>id!==code&&id!==mate),random);
+        return geo.buildItem(topic,code,shuffle([code,mate,...others.slice(0,2)],random));
+      }
+      return question(topic,byID.get(code),4,random);
+    });
+    return {monday,cover,list,index,title:labels.themes[index]};
+  }
+  function record(mode,percent,bonus=0,event=null) {
+    const book=geo.book();
+    book.records[mode]=Math.max(book.records[mode]||0,percent);
+    book.bonus+=bonus;
+    if(event)book.weekly[event.monday]=Math.max(book.weekly[event.monday]||0,Math.round(percent/10));
+    geo.saveBook(book);
+  }
+  function xp(){
+    return geo.book().bonus+Object.values(geo.activity().topics).reduce((sum,t)=>sum+t.correct*10,0);
+  }
+  function pinHistory(list,answers) {
+    const book=geo.book(),points=answers.reduce((sum,a)=>sum+a.score,0);
+    book.pinBest=Math.max(book.pinBest??0,points);
+    book.pinLog.push({day:geo.today(),pins:list.map((p,i)=>({id:p.id,km:answers[i].distance}))});
+    book.pinLog=book.pinLog.slice(-100);
+    book.bonus+=Math.round(points/100);
+    geo.saveBook(book);
+  }
+  function pinStats(rounds=geo.book().pinLog) {
+    const pins=rounds.flatMap(r=>r.pins);
+    if(!pins.length)return null;
+    const avg=items=>items.reduce((sum,p)=>sum+p.km,0)/items.length;
+    const size=Math.min(5,Math.floor(rounds.length/2))*5;
+    return {count:pins.length,mean:Math.round(avg(pins)),accuracy:Math.round(100*pins.filter(p=>p.km<=500).length/pins.length),
+      improvement:size?Math.round(avg(pins.slice(-2*size,-size))-avg(pins.slice(-size))):null};
+  }
+  function recommendations(day=geo.today()) {
+    const info=geo.activity(),queue=[];
+    const add=(key,weight)=>queue.push({key,weight});
+    geo.due(day).forEach(key=>add(key,500+day-info.schedule[key].day));
+    geo.mistakes().forEach(key=>add(key,400));
+    for(const [code,row] of Object.entries(info.places)) {
+      for(const [topic,date] of Object.entries(row.dates||{})) {
+        const age=day-date;
+        if(!row.latest?.[topic]||age>=7)add(topic+'/'+code,row.latest?.[topic]?150+Math.min(age,100):330);
+      }
+    }
+    const checked=new Set();
+    for(const {day:d,pins} of geo.book().pinLog.slice(-5).reverse()) for(const pin of pins){
+      if(checked.has(pin.id))continue;
+      checked.add(pin.id);
+      if(pin.km>500&&(info.places[pin.id]?.dates?.map??-1)<d)add('map/'+pin.id,280+pin.km/1000);
+    }
+    const topics=geo.topics.filter(t=>info.topics[t]).sort((a,b)=>{
+      const rate=t=>info.topics[t].correct/info.topics[t].total;
+      return rate(a)-rate(b);
+    });
+    const used=new Set(),result=[];
+    for(const {key} of queue.sort((a,b)=>b.weight-a.weight)){
+      const [topic,id,flag]=key.split('/');
+      if(used.has(id))continue;
+      used.add(id);
+      result.push(question(topic,byID.get(id),4,Math.random,flag==='image',flag==='region'));
+      if(result.length===10)break;
+    }
+    const min=Math.max(5,result.length);
+    for(const q of geo.practice('',topics[0]||'mix',4,15)){
+      if(result.length>=min)break;
+      if(!used.has(q.code)){result.push(q);used.add(q.code);}
+    }
+    return result;
+  }
+
+  // The regional game follows mutual land borders only, with no virtual crossings.
+  const neighbors=id=>byID.get(id).borders.filter(other=>other.length===2&&
+    byID.get(other).area===byID.get(id).area&&byID.get(other).borders.includes(id));
+  function paths(start) {
+    const routes=new Map([[start,[start]]]);
+    for(const [id,path] of routes)for(const next of neighbors(id)) {
+      if(!routes.has(next))routes.set(next,[...path,next]);
+    }
+    return routes;
+  }
+  function route(level) {
+    const [min,max]=[[2,3],[4,5],[6,9]][level];
+    for(const p of shuffle(catalog.filter(p=>p.id.length===2&&p.borders.length))) {
+      const choices=[...paths(p.id).values()].filter(path=>path.length>min&&path.length<=max+1);
+      if(choices.length)return shuffle(choices)[0];
+    }
+  }
+  Object.assign(geo,{matches,caption,week,record,xp,pinHistory,pinStats,recommendations,neighbors,paths,route});
+})();
