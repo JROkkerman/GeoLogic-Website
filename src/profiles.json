@@ -1,0 +1,3220 @@
+{
+  "AD": {
+    "languages": [
+      "ca"
+    ],
+    "currency": [
+      "EUR"
+    ],
+    "zones": [
+      "Europe/Andorra"
+    ],
+    "scene": "A Pyrenean village"
+  },
+  "AE": {
+    "languages": [
+      "ar"
+    ],
+    "currency": [
+      "AED"
+    ],
+    "zones": [
+      "Asia/Dubai"
+    ],
+    "scene": "Dubai’s skyline"
+  },
+  "AF": {
+    "languages": [
+      "fa",
+      "ps",
+      "uz",
+      "tk"
+    ],
+    "currency": [
+      "AFN"
+    ],
+    "zones": [
+      "Asia/Kabul"
+    ],
+    "scene": "The lakes of Band-e Amir"
+  },
+  "AG": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "XCD"
+    ],
+    "zones": [
+      "America/Antigua"
+    ],
+    "scene": "English Harbour"
+  },
+  "AI": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "XCD"
+    ],
+    "zones": [
+      "America/Anguilla"
+    ],
+    "scene": "Catamarans at sunset"
+  },
+  "AL": {
+    "languages": [
+      "sq"
+    ],
+    "currency": [
+      "ALL"
+    ],
+    "zones": [
+      "Europe/Tirane"
+    ],
+    "scene": "Houses of Berat"
+  },
+  "AM": {
+    "languages": [
+      "hy"
+    ],
+    "currency": [
+      "AMD"
+    ],
+    "zones": [
+      "Asia/Yerevan"
+    ],
+    "scene": "Khor Virap"
+  },
+  "AO": {
+    "languages": [
+      "pt"
+    ],
+    "currency": [
+      "AOA"
+    ],
+    "zones": [
+      "Africa/Luanda"
+    ],
+    "scene": "Tundavala escarpment"
+  },
+  "AQ": {
+    "languages": [],
+    "currency": [],
+    "zones": [
+      "Antarctica/McMurdo",
+      "Antarctica/Casey",
+      "Antarctica/Davis",
+      "Antarctica/DumontDUrville",
+      "Antarctica/Mawson",
+      "Antarctica/Palmer",
+      "Antarctica/Rothera",
+      "Antarctica/Syowa",
+      "Antarctica/Troll",
+      "Antarctica/Vostok"
+    ],
+    "scene": "Icebergs and mountain peaks"
+  },
+  "AR": {
+    "languages": [
+      "es"
+    ],
+    "currency": [
+      "ARS"
+    ],
+    "zones": [
+      "America/Argentina/Buenos_Aires",
+      "America/Argentina/Cordoba",
+      "America/Argentina/Salta",
+      "America/Argentina/Jujuy",
+      "America/Argentina/Tucuman",
+      "America/Argentina/Catamarca",
+      "America/Argentina/La_Rioja",
+      "America/Argentina/San_Juan",
+      "America/Argentina/Mendoza",
+      "America/Argentina/San_Luis",
+      "America/Argentina/Rio_Gallegos",
+      "America/Argentina/Ushuaia"
+    ],
+    "scene": "Colours of Buenos Aires"
+  },
+  "AS": {
+    "languages": [
+      "sm",
+      "en"
+    ],
+    "currency": [
+      "USD"
+    ],
+    "zones": [
+      "Pacific/Pago_Pago"
+    ],
+    "scene": "Pago Pago harbour"
+  },
+  "AT": {
+    "languages": [
+      "de",
+      "hr",
+      "sl",
+      "hu"
+    ],
+    "currency": [
+      "EUR"
+    ],
+    "zones": [
+      "Europe/Vienna"
+    ],
+    "scene": "Hallstatt by the lake"
+  },
+  "ATC": {
+    "languages": [],
+    "currency": [],
+    "zones": [],
+    "scene": "A coral sand cay"
+  },
+  "AU": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "AUD"
+    ],
+    "zones": [
+      "Australia/Lord_Howe",
+      "Antarctica/Macquarie",
+      "Australia/Hobart",
+      "Australia/Melbourne",
+      "Australia/Sydney",
+      "Australia/Broken_Hill",
+      "Australia/Brisbane",
+      "Australia/Lindeman",
+      "Australia/Adelaide",
+      "Australia/Darwin",
+      "Australia/Perth",
+      "Australia/Eucla"
+    ],
+    "scene": "Sydney Harbour"
+  },
+  "AW": {
+    "languages": [
+      "nl",
+      "pap"
+    ],
+    "currency": [
+      "AWG"
+    ],
+    "zones": [
+      "America/Aruba"
+    ],
+    "scene": "A windswept divi-divi tree"
+  },
+  "AX": {
+    "languages": [
+      "sv"
+    ],
+    "currency": [
+      "EUR"
+    ],
+    "zones": [
+      "Europe/Mariehamn"
+    ],
+    "scene": "Red granite shores"
+  },
+  "AZ": {
+    "languages": [
+      "az"
+    ],
+    "currency": [
+      "AZN"
+    ],
+    "zones": [
+      "Asia/Baku"
+    ],
+    "scene": "Baku’s three Flame Towers"
+  },
+  "BA": {
+    "languages": [
+      "bs",
+      "hr",
+      "sr"
+    ],
+    "currency": [
+      "BAM"
+    ],
+    "zones": [
+      "Europe/Sarajevo"
+    ],
+    "scene": "The old bridge of Mostar"
+  },
+  "BB": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "BBD"
+    ],
+    "zones": [
+      "America/Barbados"
+    ],
+    "scene": "The rocks of Bathsheba"
+  },
+  "BD": {
+    "languages": [
+      "bn"
+    ],
+    "currency": [
+      "BDT"
+    ],
+    "zones": [
+      "Asia/Dhaka"
+    ],
+    "scene": "A fishing boat in the mangroves"
+  },
+  "BE": {
+    "languages": [
+      "nl",
+      "fr",
+      "de"
+    ],
+    "currency": [
+      "EUR"
+    ],
+    "zones": [
+      "Europe/Brussels"
+    ],
+    "scene": "Canals of Bruges"
+  },
+  "BF": {
+    "languages": [
+      "fr"
+    ],
+    "currency": [
+      "XOF"
+    ],
+    "zones": [
+      "Africa/Ouagadougou"
+    ],
+    "scene": "Bobo-Dioulasso"
+  },
+  "BG": {
+    "languages": [
+      "bg"
+    ],
+    "currency": [
+      "EUR"
+    ],
+    "zones": [
+      "Europe/Sofia"
+    ],
+    "scene": "Rila Monastery"
+  },
+  "BH": {
+    "languages": [
+      "ar"
+    ],
+    "currency": [
+      "BHD"
+    ],
+    "zones": [
+      "Asia/Bahrain"
+    ],
+    "scene": "Manama’s skyline"
+  },
+  "BI": {
+    "languages": [
+      "rn",
+      "fr",
+      "en"
+    ],
+    "currency": [
+      "BIF"
+    ],
+    "zones": [
+      "Africa/Bujumbura"
+    ],
+    "scene": "Lake Tanganyika"
+  },
+  "BJ": {
+    "languages": [
+      "fr"
+    ],
+    "currency": [
+      "XOF"
+    ],
+    "zones": [
+      "Africa/Porto-Novo"
+    ],
+    "scene": "The stilt houses of Ganvié"
+  },
+  "BL": {
+    "languages": [
+      "fr"
+    ],
+    "currency": [
+      "EUR"
+    ],
+    "zones": [
+      "America/St_Barthelemy"
+    ],
+    "scene": "Red roofs by the harbour"
+  },
+  "BM": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "BMD"
+    ],
+    "zones": [
+      "Atlantic/Bermuda"
+    ],
+    "scene": "Pink sand and white roofs"
+  },
+  "BN": {
+    "languages": [
+      "ms"
+    ],
+    "currency": [
+      "BND"
+    ],
+    "zones": [
+      "Asia/Brunei"
+    ],
+    "scene": "A golden dome"
+  },
+  "BO": {
+    "languages": [
+      "es",
+      "qu",
+      "ay"
+    ],
+    "currency": [
+      "BOB"
+    ],
+    "zones": [
+      "America/La_Paz"
+    ],
+    "scene": "Flamingos in the highlands"
+  },
+  "BR": {
+    "languages": [
+      "pt",
+      "vec"
+    ],
+    "currency": [
+      "BRL"
+    ],
+    "zones": [
+      "America/Noronha",
+      "America/Belem",
+      "America/Fortaleza",
+      "America/Recife",
+      "America/Araguaina",
+      "America/Maceio",
+      "America/Bahia",
+      "America/Sao_Paulo",
+      "America/Campo_Grande",
+      "America/Cuiaba",
+      "America/Santarem",
+      "America/Porto_Velho",
+      "America/Boa_Vista",
+      "America/Manaus",
+      "America/Eirunepe",
+      "America/Rio_Branco"
+    ],
+    "scene": "Sugarloaf Mountain"
+  },
+  "BS": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "BSD"
+    ],
+    "zones": [
+      "America/Nassau"
+    ],
+    "scene": "Turquoise shallows"
+  },
+  "BT": {
+    "languages": [
+      "dz"
+    ],
+    "currency": [
+      "BTN",
+      "INR"
+    ],
+    "zones": [
+      "Asia/Thimphu"
+    ],
+    "scene": "Tiger’s Nest Monastery"
+  },
+  "BW": {
+    "languages": [
+      "en",
+      "tn"
+    ],
+    "currency": [
+      "BWP"
+    ],
+    "zones": [
+      "Africa/Gaborone"
+    ],
+    "scene": "Okavango Delta"
+  },
+  "BY": {
+    "languages": [
+      "ru",
+      "be"
+    ],
+    "currency": [
+      "BYN"
+    ],
+    "zones": [
+      "Europe/Minsk"
+    ],
+    "scene": "Mir Castle in autumn"
+  },
+  "BZ": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "BZD"
+    ],
+    "zones": [
+      "America/Belize"
+    ],
+    "scene": "The Great Blue Hole"
+  },
+  "CA": {
+    "languages": [
+      "en",
+      "fr",
+      "iu",
+      "crk",
+      "chp"
+    ],
+    "currency": [
+      "CAD"
+    ],
+    "zones": [
+      "America/St_Johns",
+      "America/Halifax",
+      "America/Glace_Bay",
+      "America/Moncton",
+      "America/Goose_Bay",
+      "America/Blanc-Sablon",
+      "America/Toronto",
+      "America/Iqaluit",
+      "America/Atikokan",
+      "America/Winnipeg",
+      "America/Resolute",
+      "America/Rankin_Inlet",
+      "America/Regina",
+      "America/Swift_Current",
+      "America/Edmonton",
+      "America/Cambridge_Bay",
+      "America/Inuvik",
+      "America/Vancouver",
+      "America/Creston",
+      "America/Dawson_Creek",
+      "America/Fort_Nelson",
+      "America/Whitehorse",
+      "America/Dawson"
+    ],
+    "scene": "Moraine Lake"
+  },
+  "CD": {
+    "languages": [
+      "fr",
+      "sw",
+      "lua",
+      "ln",
+      "kg"
+    ],
+    "currency": [
+      "CDF"
+    ],
+    "zones": [
+      "Africa/Kinshasa",
+      "Africa/Lubumbashi"
+    ],
+    "scene": "A canoe on a rainforest river"
+  },
+  "CF": {
+    "languages": [
+      "sg",
+      "fr"
+    ],
+    "currency": [
+      "XAF"
+    ],
+    "zones": [
+      "Africa/Bangui"
+    ],
+    "scene": "Elephants of the savanna"
+  },
+  "CG": {
+    "languages": [
+      "fr"
+    ],
+    "currency": [
+      "XAF"
+    ],
+    "zones": [
+      "Africa/Brazzaville"
+    ],
+    "scene": "A gorilla in the forest"
+  },
+  "CH": {
+    "languages": [
+      "de",
+      "gsw",
+      "fr",
+      "it",
+      "rm"
+    ],
+    "currency": [
+      "CHF"
+    ],
+    "zones": [
+      "Europe/Zurich"
+    ],
+    "scene": "The Matterhorn"
+  },
+  "CI": {
+    "languages": [
+      "fr"
+    ],
+    "currency": [
+      "XOF"
+    ],
+    "zones": [
+      "Africa/Abidjan"
+    ],
+    "scene": "Abidjan’s skyline"
+  },
+  "CK": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "NZD"
+    ],
+    "zones": [
+      "Pacific/Rarotonga"
+    ],
+    "scene": "A canoe on the lagoon"
+  },
+  "CL": {
+    "languages": [
+      "es"
+    ],
+    "currency": [
+      "CLP"
+    ],
+    "zones": [
+      "America/Santiago",
+      "America/Coyhaique",
+      "America/Punta_Arenas",
+      "Pacific/Easter"
+    ],
+    "scene": "Torres del Paine"
+  },
+  "CM": {
+    "languages": [
+      "fr",
+      "en"
+    ],
+    "currency": [
+      "XAF"
+    ],
+    "zones": [
+      "Africa/Douala"
+    ],
+    "scene": "A volcanic landscape"
+  },
+  "CN": {
+    "languages": [
+      "zh",
+      "ug",
+      "za",
+      "mn",
+      "bo"
+    ],
+    "currency": [
+      "CNY"
+    ],
+    "zones": [
+      "Asia/Shanghai",
+      "Asia/Urumqi"
+    ],
+    "scene": "The Great Wall"
+  },
+  "CO": {
+    "languages": [
+      "es"
+    ],
+    "currency": [
+      "COP"
+    ],
+    "zones": [
+      "America/Bogota"
+    ],
+    "scene": "Balconies of Cartagena"
+  },
+  "CR": {
+    "languages": [
+      "es"
+    ],
+    "currency": [
+      "CRC"
+    ],
+    "zones": [
+      "America/Costa_Rica"
+    ],
+    "scene": "A keel-billed toucan by Arenal"
+  },
+  "CU": {
+    "languages": [
+      "es"
+    ],
+    "currency": [
+      "CUP"
+    ],
+    "zones": [
+      "America/Havana"
+    ],
+    "scene": "Havana’s waterfront"
+  },
+  "CV": {
+    "languages": [
+      "pt"
+    ],
+    "currency": [
+      "CVE"
+    ],
+    "zones": [
+      "Atlantic/Cape_Verde"
+    ],
+    "scene": "Colours along the waterfront"
+  },
+  "CW": {
+    "languages": [
+      "pap",
+      "nl"
+    ],
+    "currency": [
+      "XCG"
+    ],
+    "zones": [
+      "America/Curacao"
+    ],
+    "scene": "Willemstad’s waterfront"
+  },
+  "CY": {
+    "languages": [
+      "el",
+      "tr"
+    ],
+    "currency": [
+      "EUR"
+    ],
+    "zones": [
+      "Asia/Nicosia",
+      "Asia/Famagusta"
+    ],
+    "scene": "Aphrodite’s Rock"
+  },
+  "CYN": {
+    "languages": [],
+    "currency": [],
+    "zones": [],
+    "scene": "Kyrenia harbour"
+  },
+  "CZ": {
+    "languages": [
+      "cs"
+    ],
+    "currency": [
+      "CZK"
+    ],
+    "zones": [
+      "Europe/Prague"
+    ],
+    "scene": "A bridge over the Vltava"
+  },
+  "DE": {
+    "languages": [
+      "de",
+      "frr"
+    ],
+    "currency": [
+      "EUR"
+    ],
+    "zones": [
+      "Europe/Berlin",
+      "Europe/Busingen"
+    ],
+    "scene": "Neuschwanstein Castle"
+  },
+  "DJ": {
+    "languages": [
+      "fr",
+      "ar"
+    ],
+    "currency": [
+      "DJF"
+    ],
+    "zones": [
+      "Africa/Djibouti"
+    ],
+    "scene": "The salt shores of Lake Assal"
+  },
+  "DK": {
+    "languages": [
+      "da",
+      "de",
+      "kl"
+    ],
+    "currency": [
+      "DKK"
+    ],
+    "zones": [
+      "Europe/Copenhagen"
+    ],
+    "scene": "Nyhavn, Copenhagen"
+  },
+  "DM": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "XCD"
+    ],
+    "zones": [
+      "America/Dominica"
+    ],
+    "scene": "Emerald Pool"
+  },
+  "DO": {
+    "languages": [
+      "es"
+    ],
+    "currency": [
+      "DOP"
+    ],
+    "zones": [
+      "America/Santo_Domingo"
+    ],
+    "scene": "Punta Cana"
+  },
+  "DZ": {
+    "languages": [
+      "ar",
+      "fr"
+    ],
+    "currency": [
+      "DZD"
+    ],
+    "zones": [
+      "Africa/Algiers"
+    ],
+    "scene": "A Mediterranean hillside"
+  },
+  "EC": {
+    "languages": [
+      "es",
+      "qu"
+    ],
+    "currency": [
+      "USD"
+    ],
+    "zones": [
+      "America/Guayaquil",
+      "Pacific/Galapagos"
+    ],
+    "scene": "Cotopaxi"
+  },
+  "EE": {
+    "languages": [
+      "et"
+    ],
+    "currency": [
+      "EUR"
+    ],
+    "zones": [
+      "Europe/Tallinn"
+    ],
+    "scene": "The towers of Tallinn"
+  },
+  "EG": {
+    "languages": [
+      "ar"
+    ],
+    "currency": [
+      "EGP"
+    ],
+    "zones": [
+      "Africa/Cairo"
+    ],
+    "scene": "The pyramids of Giza"
+  },
+  "EH": {
+    "languages": [
+      "ar"
+    ],
+    "currency": [
+      "MAD"
+    ],
+    "zones": [
+      "Africa/El_Aaiun"
+    ],
+    "scene": "Dunes by the Atlantic"
+  },
+  "ER": {
+    "languages": [
+      "ti",
+      "en",
+      "ar"
+    ],
+    "currency": [
+      "ERN"
+    ],
+    "zones": [
+      "Africa/Asmara"
+    ],
+    "scene": "Avenue in Asmara"
+  },
+  "ES": {
+    "languages": [
+      "es",
+      "ca",
+      "gl",
+      "eu",
+      "ast"
+    ],
+    "currency": [
+      "EUR"
+    ],
+    "zones": [
+      "Europe/Madrid",
+      "Africa/Ceuta",
+      "Atlantic/Canary"
+    ],
+    "scene": "Barcelona’s skyline"
+  },
+  "ET": {
+    "languages": [
+      "am"
+    ],
+    "currency": [
+      "ETB"
+    ],
+    "zones": [
+      "Africa/Addis_Ababa"
+    ],
+    "scene": "Saint George’s Church, Lalibela"
+  },
+  "FI": {
+    "languages": [
+      "fi",
+      "sv",
+      "sms"
+    ],
+    "currency": [
+      "EUR"
+    ],
+    "zones": [
+      "Europe/Helsinki"
+    ],
+    "scene": "A lakeside sauna"
+  },
+  "FJ": {
+    "languages": [
+      "en",
+      "hif",
+      "fj"
+    ],
+    "currency": [
+      "FJD"
+    ],
+    "zones": [
+      "Pacific/Fiji"
+    ],
+    "scene": "Rafting through the rainforest"
+  },
+  "FK": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "FKP"
+    ],
+    "zones": [
+      "Atlantic/Stanley"
+    ],
+    "scene": "Penguins on the shore"
+  },
+  "FM": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "USD"
+    ],
+    "zones": [
+      "Pacific/Chuuk",
+      "Pacific/Pohnpei",
+      "Pacific/Kosrae"
+    ],
+    "scene": "Nan Madol"
+  },
+  "FO": {
+    "languages": [
+      "fo"
+    ],
+    "currency": [
+      "DKK"
+    ],
+    "zones": [
+      "Atlantic/Faroe"
+    ],
+    "scene": "The waterfall at Gásadalur"
+  },
+  "FR": {
+    "languages": [
+      "fr"
+    ],
+    "currency": [
+      "EUR"
+    ],
+    "zones": [
+      "Europe/Paris"
+    ],
+    "scene": "Paris from the Seine"
+  },
+  "GA": {
+    "languages": [
+      "fr"
+    ],
+    "currency": [
+      "XAF"
+    ],
+    "zones": [
+      "Africa/Libreville"
+    ],
+    "scene": "A hippo by the rainforest"
+  },
+  "GB": {
+    "languages": [
+      "en",
+      "cy",
+      "ga",
+      "gd"
+    ],
+    "currency": [
+      "GBP"
+    ],
+    "zones": [
+      "Europe/London"
+    ],
+    "scene": "Westminster on the Thames"
+  },
+  "GD": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "XCD"
+    ],
+    "zones": [
+      "America/Grenada"
+    ],
+    "scene": "St George’s harbour"
+  },
+  "GE": {
+    "languages": [
+      "ka",
+      "ab",
+      "os"
+    ],
+    "currency": [
+      "GEL"
+    ],
+    "zones": [
+      "Asia/Tbilisi"
+    ],
+    "scene": "Gergeti Trinity Church"
+  },
+  "GG": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "GBP"
+    ],
+    "zones": [
+      "Europe/Guernsey"
+    ],
+    "scene": "St Peter Port"
+  },
+  "GH": {
+    "languages": [
+      "en",
+      "ak",
+      "ee",
+      "gaa"
+    ],
+    "currency": [
+      "GHS"
+    ],
+    "zones": [
+      "Africa/Accra"
+    ],
+    "scene": "Cape Coast"
+  },
+  "GL": {
+    "languages": [
+      "kl"
+    ],
+    "currency": [
+      "DKK"
+    ],
+    "zones": [
+      "America/Nuuk",
+      "America/Danmarkshavn",
+      "America/Scoresbysund",
+      "America/Thule"
+    ],
+    "scene": "Icebergs in the bay"
+  },
+  "GM": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "GMD"
+    ],
+    "zones": [
+      "Africa/Banjul"
+    ],
+    "scene": "Painted fishing boats"
+  },
+  "GN": {
+    "languages": [
+      "fr"
+    ],
+    "currency": [
+      "GNF"
+    ],
+    "zones": [
+      "Africa/Conakry"
+    ],
+    "scene": "Fouta Djallon waterfalls"
+  },
+  "GQ": {
+    "languages": [
+      "es",
+      "fr",
+      "pt"
+    ],
+    "currency": [
+      "XAF"
+    ],
+    "zones": [
+      "Africa/Malabo"
+    ],
+    "scene": "Cathedral towers"
+  },
+  "GR": {
+    "languages": [
+      "el"
+    ],
+    "currency": [
+      "EUR"
+    ],
+    "zones": [
+      "Europe/Athens"
+    ],
+    "scene": "Santorini and the Aegean"
+  },
+  "GS": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "GBP"
+    ],
+    "zones": [
+      "Atlantic/South_Georgia"
+    ],
+    "scene": "A king penguin colony"
+  },
+  "GT": {
+    "languages": [
+      "es",
+      "cak",
+      "quc",
+      "ixl",
+      "caa"
+    ],
+    "currency": [
+      "GTQ"
+    ],
+    "zones": [
+      "America/Guatemala"
+    ],
+    "scene": "Lake Atitlán"
+  },
+  "GU": {
+    "languages": [
+      "en",
+      "ch"
+    ],
+    "currency": [
+      "USD"
+    ],
+    "zones": [
+      "Pacific/Guam"
+    ],
+    "scene": "Two Lovers Point"
+  },
+  "GW": {
+    "languages": [
+      "pt"
+    ],
+    "currency": [
+      "XOF"
+    ],
+    "zones": [
+      "Africa/Bissau"
+    ],
+    "scene": "The green archipelago"
+  },
+  "GY": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "GYD"
+    ],
+    "zones": [
+      "America/Guyana"
+    ],
+    "scene": "Kaieteur Falls"
+  },
+  "HK": {
+    "languages": [
+      "zh",
+      "en"
+    ],
+    "currency": [
+      "HKD"
+    ],
+    "zones": [
+      "Asia/Hong_Kong"
+    ],
+    "scene": "Victoria Harbour"
+  },
+  "HM": {
+    "languages": [],
+    "currency": [
+      "AUD"
+    ],
+    "zones": [],
+    "scene": "A snow-covered volcano"
+  },
+  "HN": {
+    "languages": [
+      "es"
+    ],
+    "currency": [
+      "HNL"
+    ],
+    "zones": [
+      "America/Tegucigalpa"
+    ],
+    "scene": "A carved stela at Copán"
+  },
+  "HR": {
+    "languages": [
+      "hr",
+      "it",
+      "vec"
+    ],
+    "currency": [
+      "EUR"
+    ],
+    "zones": [
+      "Europe/Zagreb"
+    ],
+    "scene": "Dubrovnik’s city walls"
+  },
+  "HT": {
+    "languages": [
+      "ht",
+      "fr"
+    ],
+    "currency": [
+      "HTG",
+      "USD"
+    ],
+    "zones": [
+      "America/Port-au-Prince"
+    ],
+    "scene": "A mountain fortress"
+  },
+  "HU": {
+    "languages": [
+      "hu"
+    ],
+    "currency": [
+      "HUF"
+    ],
+    "zones": [
+      "Europe/Budapest"
+    ],
+    "scene": "Budapest on the Danube"
+  },
+  "ID": {
+    "languages": [
+      "id"
+    ],
+    "currency": [
+      "IDR"
+    ],
+    "zones": [
+      "Asia/Jakarta",
+      "Asia/Pontianak",
+      "Asia/Makassar",
+      "Asia/Jayapura"
+    ],
+    "scene": "Rice terraces of Bali"
+  },
+  "IE": {
+    "languages": [
+      "en",
+      "ga"
+    ],
+    "currency": [
+      "EUR"
+    ],
+    "zones": [
+      "Europe/Dublin"
+    ],
+    "scene": "Cliffs of Moher"
+  },
+  "IL": {
+    "languages": [
+      "he",
+      "ar"
+    ],
+    "currency": [
+      "ILS"
+    ],
+    "zones": [
+      "Asia/Jerusalem"
+    ],
+    "scene": "Tel Aviv’s shoreline"
+  },
+  "IM": {
+    "languages": [
+      "en",
+      "gv"
+    ],
+    "currency": [
+      "GBP"
+    ],
+    "zones": [
+      "Europe/Isle_of_Man"
+    ],
+    "scene": "Steam through the hills"
+  },
+  "IN": {
+    "languages": [
+      "hi",
+      "en",
+      "bn",
+      "te",
+      "mr"
+    ],
+    "currency": [
+      "INR"
+    ],
+    "zones": [
+      "Asia/Kolkata"
+    ],
+    "scene": "Reflections at the Taj Mahal"
+  },
+  "IO": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "USD"
+    ],
+    "zones": [
+      "Indian/Chagos"
+    ],
+    "scene": "Palms over the water"
+  },
+  "IOA": {
+    "languages": [],
+    "currency": [],
+    "zones": [],
+    "scene": "Red crabs by the sea"
+  },
+  "IQ": {
+    "languages": [
+      "ar",
+      "ckb",
+      "az"
+    ],
+    "currency": [
+      "IQD"
+    ],
+    "zones": [
+      "Asia/Baghdad"
+    ],
+    "scene": "The spiral minaret of Samarra"
+  },
+  "IR": {
+    "languages": [
+      "fa"
+    ],
+    "currency": [
+      "IRR"
+    ],
+    "zones": [
+      "Asia/Tehran"
+    ],
+    "scene": "A tiled dome in Isfahan"
+  },
+  "IS": {
+    "languages": [
+      "is"
+    ],
+    "currency": [
+      "ISK"
+    ],
+    "zones": [
+      "Atlantic/Reykjavik"
+    ],
+    "scene": "Aurora over Kirkjufell"
+  },
+  "IT": {
+    "languages": [
+      "it",
+      "fr",
+      "vec"
+    ],
+    "currency": [
+      "EUR"
+    ],
+    "zones": [
+      "Europe/Rome"
+    ],
+    "scene": "Positano on the Amalfi Coast"
+  },
+  "JE": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "GBP"
+    ],
+    "zones": [
+      "Europe/Jersey"
+    ],
+    "scene": "La Corbière lighthouse"
+  },
+  "JM": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "JMD"
+    ],
+    "zones": [
+      "America/Jamaica"
+    ],
+    "scene": "Dunn’s River Falls"
+  },
+  "JO": {
+    "languages": [
+      "ar"
+    ],
+    "currency": [
+      "JOD"
+    ],
+    "zones": [
+      "Asia/Amman"
+    ],
+    "scene": "Petra’s Treasury"
+  },
+  "JP": {
+    "languages": [
+      "ja"
+    ],
+    "currency": [
+      "JPY"
+    ],
+    "zones": [
+      "Asia/Tokyo"
+    ],
+    "scene": "Mount Fuji in spring"
+  },
+  "KAS": {
+    "languages": [],
+    "currency": [],
+    "zones": [],
+    "scene": "The ice of the Karakoram"
+  },
+  "KE": {
+    "languages": [
+      "sw",
+      "en"
+    ],
+    "currency": [
+      "KES"
+    ],
+    "zones": [
+      "Africa/Nairobi"
+    ],
+    "scene": "Under the acacia"
+  },
+  "KG": {
+    "languages": [
+      "ky",
+      "ru"
+    ],
+    "currency": [
+      "KGS"
+    ],
+    "zones": [
+      "Asia/Bishkek"
+    ],
+    "scene": "A yurt in the high pastures"
+  },
+  "KH": {
+    "languages": [
+      "km"
+    ],
+    "currency": [
+      "KHR"
+    ],
+    "zones": [
+      "Asia/Phnom_Penh"
+    ],
+    "scene": "Angkor Wat"
+  },
+  "KI": {
+    "languages": [
+      "en",
+      "gil"
+    ],
+    "currency": [
+      "AUD"
+    ],
+    "zones": [
+      "Pacific/Tarawa",
+      "Pacific/Kanton",
+      "Pacific/Kiritimati"
+    ],
+    "scene": "Sunset on the atoll"
+  },
+  "KM": {
+    "languages": [
+      "ar",
+      "zdj",
+      "wni",
+      "fr"
+    ],
+    "currency": [
+      "KMF"
+    ],
+    "zones": [
+      "Indian/Comoro"
+    ],
+    "scene": "A volcanic island"
+  },
+  "KN": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "XCD"
+    ],
+    "zones": [
+      "America/St_Kitts"
+    ],
+    "scene": "Brimstone Hill"
+  },
+  "KP": {
+    "languages": [
+      "ko"
+    ],
+    "currency": [
+      "KPW"
+    ],
+    "zones": [
+      "Asia/Pyongyang"
+    ],
+    "scene": "Pyongyang’s riverside"
+  },
+  "KR": {
+    "languages": [
+      "ko"
+    ],
+    "currency": [
+      "KRW"
+    ],
+    "zones": [
+      "Asia/Seoul"
+    ],
+    "scene": "Rooftops of Seoul"
+  },
+  "KW": {
+    "languages": [
+      "ar"
+    ],
+    "currency": [
+      "KWD"
+    ],
+    "zones": [
+      "Asia/Kuwait"
+    ],
+    "scene": "Kuwait Towers"
+  },
+  "KY": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "KYD"
+    ],
+    "zones": [
+      "America/Cayman"
+    ],
+    "scene": "A stingray in the shallows"
+  },
+  "KZ": {
+    "languages": [
+      "ru",
+      "kk"
+    ],
+    "currency": [
+      "KZT"
+    ],
+    "zones": [
+      "Asia/Almaty",
+      "Asia/Qyzylorda",
+      "Asia/Qostanay",
+      "Asia/Aqtobe",
+      "Asia/Aqtau",
+      "Asia/Atyrau",
+      "Asia/Oral"
+    ],
+    "scene": "The skyline of Astana"
+  },
+  "LA": {
+    "languages": [
+      "lo"
+    ],
+    "currency": [
+      "LAK"
+    ],
+    "zones": [
+      "Asia/Vientiane"
+    ],
+    "scene": "Luang Prabang"
+  },
+  "LB": {
+    "languages": [
+      "ar"
+    ],
+    "currency": [
+      "LBP"
+    ],
+    "zones": [
+      "Asia/Beirut"
+    ],
+    "scene": "Mountain cedars"
+  },
+  "LC": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "XCD"
+    ],
+    "zones": [
+      "America/St_Lucia"
+    ],
+    "scene": "The Pitons"
+  },
+  "LI": {
+    "languages": [
+      "de",
+      "gsw"
+    ],
+    "currency": [
+      "CHF"
+    ],
+    "zones": [
+      "Europe/Vaduz"
+    ],
+    "scene": "Vaduz Castle"
+  },
+  "LK": {
+    "languages": [
+      "si",
+      "ta"
+    ],
+    "currency": [
+      "LKR"
+    ],
+    "zones": [
+      "Asia/Colombo"
+    ],
+    "scene": "A train in the hill country"
+  },
+  "LR": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "LRD"
+    ],
+    "zones": [
+      "Africa/Monrovia"
+    ],
+    "scene": "Palm-fringed headland"
+  },
+  "LS": {
+    "languages": [
+      "st",
+      "en"
+    ],
+    "currency": [
+      "ZAR",
+      "LSL"
+    ],
+    "zones": [
+      "Africa/Maseru"
+    ],
+    "scene": "The Maloti Mountains"
+  },
+  "LT": {
+    "languages": [
+      "lt"
+    ],
+    "currency": [
+      "EUR"
+    ],
+    "zones": [
+      "Europe/Vilnius"
+    ],
+    "scene": "Trakai Island Castle"
+  },
+  "LU": {
+    "languages": [
+      "fr",
+      "lb",
+      "de"
+    ],
+    "currency": [
+      "EUR"
+    ],
+    "zones": [
+      "Europe/Luxembourg"
+    ],
+    "scene": "The viaduct"
+  },
+  "LV": {
+    "languages": [
+      "lv"
+    ],
+    "currency": [
+      "EUR"
+    ],
+    "zones": [
+      "Europe/Riga"
+    ],
+    "scene": "Riga’s rooftops"
+  },
+  "LY": {
+    "languages": [
+      "ar"
+    ],
+    "currency": [
+      "LYD"
+    ],
+    "zones": [
+      "Africa/Tripoli"
+    ],
+    "scene": "Leptis Magna"
+  },
+  "MA": {
+    "languages": [
+      "ar",
+      "fr",
+      "tzm"
+    ],
+    "currency": [
+      "MAD"
+    ],
+    "zones": [
+      "Africa/Casablanca"
+    ],
+    "scene": "Streets of Chefchaouen"
+  },
+  "MC": {
+    "languages": [
+      "fr"
+    ],
+    "currency": [
+      "EUR"
+    ],
+    "zones": [
+      "Europe/Monaco"
+    ],
+    "scene": "Monte Carlo"
+  },
+  "MD": {
+    "languages": [
+      "ro"
+    ],
+    "currency": [
+      "MDL"
+    ],
+    "zones": [
+      "Europe/Chisinau"
+    ],
+    "scene": "Vineyards and limestone cliffs"
+  },
+  "ME": {
+    "languages": [
+      "sr"
+    ],
+    "currency": [
+      "EUR"
+    ],
+    "zones": [
+      "Europe/Podgorica"
+    ],
+    "scene": "Bay of Kotor"
+  },
+  "MF": {
+    "languages": [
+      "fr"
+    ],
+    "currency": [
+      "EUR"
+    ],
+    "zones": [
+      "America/Marigot"
+    ],
+    "scene": "Market colours"
+  },
+  "MG": {
+    "languages": [
+      "mg",
+      "fr",
+      "en"
+    ],
+    "currency": [
+      "MGA"
+    ],
+    "zones": [
+      "Indian/Antananarivo"
+    ],
+    "scene": "Avenue of the Baobabs"
+  },
+  "MH": {
+    "languages": [
+      "en",
+      "mh"
+    ],
+    "currency": [
+      "USD"
+    ],
+    "zones": [
+      "Pacific/Majuro",
+      "Pacific/Kwajalein"
+    ],
+    "scene": "An atoll from above"
+  },
+  "MK": {
+    "languages": [
+      "mk",
+      "sq"
+    ],
+    "currency": [
+      "MKD"
+    ],
+    "zones": [
+      "Europe/Skopje"
+    ],
+    "scene": "Lake Ohrid"
+  },
+  "ML": {
+    "languages": [
+      "fr"
+    ],
+    "currency": [
+      "XOF"
+    ],
+    "zones": [
+      "Africa/Bamako"
+    ],
+    "scene": "The Great Mosque of Djenné"
+  },
+  "MM": {
+    "languages": [
+      "my"
+    ],
+    "currency": [
+      "MMK"
+    ],
+    "zones": [
+      "Asia/Yangon"
+    ],
+    "scene": "Temples of Bagan"
+  },
+  "MN": {
+    "languages": [
+      "mn"
+    ],
+    "currency": [
+      "MNT"
+    ],
+    "zones": [
+      "Asia/Ulaanbaatar",
+      "Asia/Hovd"
+    ],
+    "scene": "Horses on the steppe"
+  },
+  "MO": {
+    "languages": [
+      "zh",
+      "yue",
+      "pt"
+    ],
+    "currency": [
+      "MOP"
+    ],
+    "zones": [
+      "Asia/Macau"
+    ],
+    "scene": "The ruins of St Paul’s"
+  },
+  "MP": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "USD"
+    ],
+    "zones": [
+      "Pacific/Saipan"
+    ],
+    "scene": "Mañagaha Island"
+  },
+  "MR": {
+    "languages": [
+      "ar"
+    ],
+    "currency": [
+      "MRU"
+    ],
+    "zones": [
+      "Africa/Nouakchott"
+    ],
+    "scene": "A desert railway"
+  },
+  "MS": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "XCD"
+    ],
+    "zones": [
+      "America/Montserrat"
+    ],
+    "scene": "A volcanic skyline"
+  },
+  "MT": {
+    "languages": [
+      "mt",
+      "en"
+    ],
+    "currency": [
+      "EUR"
+    ],
+    "zones": [
+      "Europe/Malta"
+    ],
+    "scene": "Valletta harbour"
+  },
+  "MU": {
+    "languages": [
+      "fr",
+      "en"
+    ],
+    "currency": [
+      "MUR"
+    ],
+    "zones": [
+      "Indian/Mauritius"
+    ],
+    "scene": "Le Morne Brabant"
+  },
+  "MV": {
+    "languages": [
+      "dv"
+    ],
+    "currency": [
+      "MVR"
+    ],
+    "zones": [
+      "Indian/Maldives"
+    ],
+    "scene": "A coral lagoon"
+  },
+  "MW": {
+    "languages": [
+      "en",
+      "ny"
+    ],
+    "currency": [
+      "MWK"
+    ],
+    "zones": [
+      "Africa/Blantyre"
+    ],
+    "scene": "Lake Malawi"
+  },
+  "MX": {
+    "languages": [
+      "es"
+    ],
+    "currency": [
+      "MXN"
+    ],
+    "zones": [
+      "America/Mexico_City",
+      "America/Cancun",
+      "America/Merida",
+      "America/Monterrey",
+      "America/Matamoros",
+      "America/Chihuahua",
+      "America/Ciudad_Juarez",
+      "America/Ojinaga",
+      "America/Mazatlan",
+      "America/Bahia_Banderas",
+      "America/Hermosillo",
+      "America/Tijuana"
+    ],
+    "scene": "Chichén Itzá"
+  },
+  "MY": {
+    "languages": [
+      "ms"
+    ],
+    "currency": [
+      "MYR"
+    ],
+    "zones": [
+      "Asia/Kuala_Lumpur",
+      "Asia/Kuching"
+    ],
+    "scene": "The Petronas Towers"
+  },
+  "MZ": {
+    "languages": [
+      "pt"
+    ],
+    "currency": [
+      "MZN"
+    ],
+    "zones": [
+      "Africa/Maputo"
+    ],
+    "scene": "A dhow under sail"
+  },
+  "NA": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "NAD",
+      "ZAR"
+    ],
+    "zones": [
+      "Africa/Windhoek"
+    ],
+    "scene": "Desert dunes and clay pans"
+  },
+  "NC": {
+    "languages": [
+      "fr"
+    ],
+    "currency": [
+      "XPF"
+    ],
+    "zones": [
+      "Pacific/Noumea"
+    ],
+    "scene": "Coastal mangroves"
+  },
+  "NE": {
+    "languages": [
+      "fr"
+    ],
+    "currency": [
+      "XOF"
+    ],
+    "zones": [
+      "Africa/Niamey"
+    ],
+    "scene": "Camels at the water’s edge"
+  },
+  "NF": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "AUD"
+    ],
+    "zones": [
+      "Pacific/Norfolk"
+    ],
+    "scene": "Norfolk pines"
+  },
+  "NG": {
+    "languages": [
+      "en",
+      "yo"
+    ],
+    "currency": [
+      "NGN"
+    ],
+    "zones": [
+      "Africa/Lagos"
+    ],
+    "scene": "Zuma Rock"
+  },
+  "NI": {
+    "languages": [
+      "es"
+    ],
+    "currency": [
+      "NIO"
+    ],
+    "zones": [
+      "America/Managua"
+    ],
+    "scene": "Granada’s cathedral"
+  },
+  "NL": {
+    "languages": [
+      "nl",
+      "fy"
+    ],
+    "currency": [
+      "EUR"
+    ],
+    "zones": [
+      "Europe/Amsterdam"
+    ],
+    "scene": "Tulips by the canal"
+  },
+  "NO": {
+    "languages": [
+      "nb",
+      "no",
+      "nn",
+      "se"
+    ],
+    "currency": [
+      "NOK"
+    ],
+    "zones": [
+      "Europe/Oslo"
+    ],
+    "scene": "Fishing cabins in Lofoten"
+  },
+  "NP": {
+    "languages": [
+      "ne"
+    ],
+    "currency": [
+      "NPR"
+    ],
+    "zones": [
+      "Asia/Kathmandu"
+    ],
+    "scene": "Himalayan prayer flags"
+  },
+  "NR": {
+    "languages": [
+      "en",
+      "na"
+    ],
+    "currency": [
+      "AUD"
+    ],
+    "zones": [
+      "Pacific/Nauru"
+    ],
+    "scene": "Limestone pinnacles"
+  },
+  "NU": {
+    "languages": [
+      "en",
+      "niu"
+    ],
+    "currency": [
+      "NZD"
+    ],
+    "zones": [
+      "Pacific/Niue"
+    ],
+    "scene": "A limestone arch"
+  },
+  "NZ": {
+    "languages": [
+      "en",
+      "mi"
+    ],
+    "currency": [
+      "NZD"
+    ],
+    "zones": [
+      "Pacific/Auckland",
+      "Pacific/Chatham"
+    ],
+    "scene": "Milford Sound"
+  },
+  "OM": {
+    "languages": [
+      "ar"
+    ],
+    "currency": [
+      "OMR"
+    ],
+    "zones": [
+      "Asia/Muscat"
+    ],
+    "scene": "Mutrah waterfront"
+  },
+  "PA": {
+    "languages": [
+      "es"
+    ],
+    "currency": [
+      "PAB",
+      "USD"
+    ],
+    "zones": [
+      "America/Panama"
+    ],
+    "scene": "The Panama Canal"
+  },
+  "PE": {
+    "languages": [
+      "es",
+      "qu"
+    ],
+    "currency": [
+      "PEN"
+    ],
+    "zones": [
+      "America/Lima"
+    ],
+    "scene": "The terraces of Machu Picchu"
+  },
+  "PF": {
+    "languages": [
+      "fr",
+      "ty"
+    ],
+    "currency": [
+      "XPF"
+    ],
+    "zones": [
+      "Pacific/Tahiti",
+      "Pacific/Marquesas",
+      "Pacific/Gambier"
+    ],
+    "scene": "Bora Bora"
+  },
+  "PG": {
+    "languages": [
+      "tpi",
+      "en",
+      "ho"
+    ],
+    "currency": [
+      "PGK"
+    ],
+    "zones": [
+      "Pacific/Port_Moresby",
+      "Pacific/Bougainville"
+    ],
+    "scene": "Along the Sepik River"
+  },
+  "PH": {
+    "languages": [
+      "en",
+      "fil",
+      "ceb",
+      "ilo",
+      "hil"
+    ],
+    "currency": [
+      "PHP"
+    ],
+    "zones": [
+      "Asia/Manila"
+    ],
+    "scene": "The cliffs of El Nido"
+  },
+  "PK": {
+    "languages": [
+      "ur",
+      "en"
+    ],
+    "currency": [
+      "PKR"
+    ],
+    "zones": [
+      "Asia/Karachi"
+    ],
+    "scene": "Faisal Mosque"
+  },
+  "PL": {
+    "languages": [
+      "pl",
+      "de",
+      "csb",
+      "lt"
+    ],
+    "currency": [
+      "PLN"
+    ],
+    "zones": [
+      "Europe/Warsaw"
+    ],
+    "scene": "Kraków’s market square"
+  },
+  "PM": {
+    "languages": [
+      "fr"
+    ],
+    "currency": [
+      "EUR"
+    ],
+    "zones": [
+      "America/Miquelon"
+    ],
+    "scene": "Painted harbour houses"
+  },
+  "PN": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "NZD"
+    ],
+    "zones": [
+      "Pacific/Pitcairn"
+    ],
+    "scene": "Steep island cliffs"
+  },
+  "PR": {
+    "languages": [
+      "es",
+      "en"
+    ],
+    "currency": [
+      "USD"
+    ],
+    "zones": [
+      "America/Puerto_Rico"
+    ],
+    "scene": "The walls of Old San Juan"
+  },
+  "PS": {
+    "languages": [
+      "ar"
+    ],
+    "currency": [
+      "ILS",
+      "JOD"
+    ],
+    "zones": [
+      "Asia/Gaza",
+      "Asia/Hebron"
+    ],
+    "scene": "Terraced olive groves"
+  },
+  "PT": {
+    "languages": [
+      "pt"
+    ],
+    "currency": [
+      "EUR"
+    ],
+    "zones": [
+      "Europe/Lisbon",
+      "Atlantic/Madeira",
+      "Atlantic/Azores"
+    ],
+    "scene": "The hills of Lisbon"
+  },
+  "PW": {
+    "languages": [
+      "pau",
+      "en"
+    ],
+    "currency": [
+      "USD"
+    ],
+    "zones": [
+      "Pacific/Palau"
+    ],
+    "scene": "The Rock Islands"
+  },
+  "PY": {
+    "languages": [
+      "gn",
+      "es"
+    ],
+    "currency": [
+      "PYG"
+    ],
+    "zones": [
+      "America/Asuncion"
+    ],
+    "scene": "The arches of Trinidad"
+  },
+  "QA": {
+    "languages": [
+      "ar"
+    ],
+    "currency": [
+      "QAR"
+    ],
+    "zones": [
+      "Asia/Qatar"
+    ],
+    "scene": "Doha’s harbour"
+  },
+  "RO": {
+    "languages": [
+      "ro"
+    ],
+    "currency": [
+      "RON"
+    ],
+    "zones": [
+      "Europe/Bucharest"
+    ],
+    "scene": "Bran Castle"
+  },
+  "RS": {
+    "languages": [
+      "sr",
+      "hu",
+      "ro",
+      "hr",
+      "sk"
+    ],
+    "currency": [
+      "RSD"
+    ],
+    "zones": [
+      "Europe/Belgrade"
+    ],
+    "scene": "Belgrade’s fortress"
+  },
+  "RU": {
+    "languages": [
+      "ru",
+      "tt",
+      "ce",
+      "ba",
+      "av"
+    ],
+    "currency": [
+      "RUB"
+    ],
+    "zones": [
+      "Europe/Kaliningrad",
+      "Europe/Moscow",
+      "Europe/Kirov",
+      "Europe/Volgograd",
+      "Europe/Astrakhan",
+      "Europe/Saratov",
+      "Europe/Ulyanovsk",
+      "Europe/Samara",
+      "Asia/Yekaterinburg",
+      "Asia/Omsk",
+      "Asia/Novosibirsk",
+      "Asia/Barnaul",
+      "Asia/Tomsk",
+      "Asia/Novokuznetsk",
+      "Asia/Krasnoyarsk",
+      "Asia/Irkutsk",
+      "Asia/Chita",
+      "Asia/Yakutsk",
+      "Asia/Khandyga",
+      "Asia/Vladivostok",
+      "Asia/Ust-Nera",
+      "Asia/Magadan",
+      "Asia/Sakhalin",
+      "Asia/Srednekolymsk",
+      "Asia/Kamchatka",
+      "Asia/Anadyr"
+    ],
+    "scene": "Saint Basil’s Cathedral"
+  },
+  "RW": {
+    "languages": [
+      "rw",
+      "en",
+      "fr"
+    ],
+    "currency": [
+      "RWF"
+    ],
+    "zones": [
+      "Africa/Kigali"
+    ],
+    "scene": "Terraced hills"
+  },
+  "SA": {
+    "languages": [
+      "ar"
+    ],
+    "currency": [
+      "SAR"
+    ],
+    "zones": [
+      "Asia/Riyadh"
+    ],
+    "scene": "A rock-cut tomb at Hegra"
+  },
+  "SB": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "SBD"
+    ],
+    "zones": [
+      "Pacific/Guadalcanal"
+    ],
+    "scene": "A village on the lagoon"
+  },
+  "SC": {
+    "languages": [
+      "fr",
+      "en"
+    ],
+    "currency": [
+      "SCR"
+    ],
+    "zones": [
+      "Indian/Mahe"
+    ],
+    "scene": "Granite and turquoise water"
+  },
+  "SD": {
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "currency": [
+      "SDG"
+    ],
+    "zones": [
+      "Africa/Khartoum"
+    ],
+    "scene": "Nubian pyramids"
+  },
+  "SE": {
+    "languages": [
+      "sv",
+      "fi"
+    ],
+    "currency": [
+      "SEK"
+    ],
+    "zones": [
+      "Europe/Stockholm"
+    ],
+    "scene": "Stockholm’s old town"
+  },
+  "SG": {
+    "languages": [
+      "en",
+      "zh",
+      "ms",
+      "ta"
+    ],
+    "currency": [
+      "SGD"
+    ],
+    "zones": [
+      "Asia/Singapore"
+    ],
+    "scene": "Gardens by the Bay"
+  },
+  "SH": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "SHP"
+    ],
+    "zones": [
+      "Atlantic/St_Helena"
+    ],
+    "scene": "Jamestown in the valley"
+  },
+  "SI": {
+    "languages": [
+      "sl",
+      "vec"
+    ],
+    "currency": [
+      "EUR"
+    ],
+    "zones": [
+      "Europe/Ljubljana"
+    ],
+    "scene": "Lake Bled"
+  },
+  "SK": {
+    "languages": [
+      "sk"
+    ],
+    "currency": [
+      "EUR"
+    ],
+    "zones": [
+      "Europe/Bratislava"
+    ],
+    "scene": "Bratislava Castle"
+  },
+  "SL": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "SLE"
+    ],
+    "zones": [
+      "Africa/Freetown"
+    ],
+    "scene": "Hills of Freetown"
+  },
+  "SM": {
+    "languages": [
+      "it"
+    ],
+    "currency": [
+      "EUR"
+    ],
+    "zones": [
+      "Europe/San_Marino"
+    ],
+    "scene": "A hilltop tower"
+  },
+  "SN": {
+    "languages": [
+      "wo",
+      "fr",
+      "ff",
+      "srr",
+      "dyo"
+    ],
+    "currency": [
+      "XOF"
+    ],
+    "zones": [
+      "Africa/Dakar"
+    ],
+    "scene": "Gorée Island"
+  },
+  "SO": {
+    "languages": [
+      "so",
+      "ar"
+    ],
+    "currency": [
+      "SOS"
+    ],
+    "zones": [
+      "Africa/Mogadishu"
+    ],
+    "scene": "A whitewashed waterfront"
+  },
+  "SOL": {
+    "languages": [],
+    "currency": [],
+    "zones": [],
+    "scene": "The rocky highlands"
+  },
+  "SR": {
+    "languages": [
+      "nl"
+    ],
+    "currency": [
+      "SRD"
+    ],
+    "zones": [
+      "America/Paramaribo"
+    ],
+    "scene": "Houses of Paramaribo"
+  },
+  "SS": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "SSP"
+    ],
+    "zones": [
+      "Africa/Juba"
+    ],
+    "scene": "The White Nile"
+  },
+  "ST": {
+    "languages": [
+      "pt"
+    ],
+    "currency": [
+      "STN"
+    ],
+    "zones": [
+      "Africa/Sao_Tome"
+    ],
+    "scene": "Pico Cão Grande"
+  },
+  "SV": {
+    "languages": [
+      "es"
+    ],
+    "currency": [
+      "USD"
+    ],
+    "zones": [
+      "America/El_Salvador"
+    ],
+    "scene": "Santa Ana crater lake"
+  },
+  "SX": {
+    "languages": [
+      "en",
+      "nl"
+    ],
+    "currency": [
+      "XCG"
+    ],
+    "zones": [
+      "America/Lower_Princes"
+    ],
+    "scene": "An island landing"
+  },
+  "SY": {
+    "languages": [
+      "ar"
+    ],
+    "currency": [
+      "SYP"
+    ],
+    "zones": [
+      "Asia/Damascus"
+    ],
+    "scene": "Palmyra before 2015"
+  },
+  "SZ": {
+    "languages": [
+      "en",
+      "ss"
+    ],
+    "currency": [
+      "SZL"
+    ],
+    "zones": [
+      "Africa/Mbabane"
+    ],
+    "scene": "Rhino on the savanna"
+  },
+  "TC": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "USD"
+    ],
+    "zones": [
+      "America/Grand_Turk"
+    ],
+    "scene": "Sandbanks from above"
+  },
+  "TD": {
+    "languages": [
+      "ar",
+      "fr"
+    ],
+    "currency": [
+      "XAF"
+    ],
+    "zones": [
+      "Africa/Ndjamena"
+    ],
+    "scene": "The sandstone of Ennedi"
+  },
+  "TF": {
+    "languages": [
+      "fr"
+    ],
+    "currency": [
+      "EUR"
+    ],
+    "zones": [
+      "Indian/Kerguelen"
+    ],
+    "scene": "A seal on a windswept shore"
+  },
+  "TG": {
+    "languages": [
+      "fr"
+    ],
+    "currency": [
+      "XOF"
+    ],
+    "zones": [
+      "Africa/Lome"
+    ],
+    "scene": "The towers of Koutammakou"
+  },
+  "TH": {
+    "languages": [
+      "th"
+    ],
+    "currency": [
+      "THB"
+    ],
+    "zones": [
+      "Asia/Bangkok"
+    ],
+    "scene": "The cliffs of Krabi"
+  },
+  "TJ": {
+    "languages": [
+      "tg"
+    ],
+    "currency": [
+      "TJS"
+    ],
+    "zones": [
+      "Asia/Dushanbe"
+    ],
+    "scene": "The Pamir Highway"
+  },
+  "TL": {
+    "languages": [
+      "pt",
+      "tet"
+    ],
+    "currency": [
+      "USD"
+    ],
+    "zones": [
+      "Asia/Dili"
+    ],
+    "scene": "Mountains above the reef"
+  },
+  "TM": {
+    "languages": [
+      "tk"
+    ],
+    "currency": [
+      "TMT"
+    ],
+    "zones": [
+      "Asia/Ashgabat"
+    ],
+    "scene": "Darvaza at night"
+  },
+  "TN": {
+    "languages": [
+      "ar",
+      "fr"
+    ],
+    "currency": [
+      "TND"
+    ],
+    "zones": [
+      "Africa/Tunis"
+    ],
+    "scene": "The blue doors of Sidi Bou Saïd"
+  },
+  "TO": {
+    "languages": [
+      "to",
+      "en"
+    ],
+    "currency": [
+      "TOP"
+    ],
+    "zones": [
+      "Pacific/Tongatapu"
+    ],
+    "scene": "Blowholes on the coast"
+  },
+  "TR": {
+    "languages": [
+      "tr"
+    ],
+    "currency": [
+      "TRY"
+    ],
+    "zones": [
+      "Europe/Istanbul"
+    ],
+    "scene": "Istanbul on the Bosporus"
+  },
+  "TT": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "TTD"
+    ],
+    "zones": [
+      "America/Port_of_Spain"
+    ],
+    "scene": "Scarlet ibises in the mangroves"
+  },
+  "TV": {
+    "languages": [
+      "tvl",
+      "en"
+    ],
+    "currency": [
+      "AUD"
+    ],
+    "zones": [
+      "Pacific/Funafuti"
+    ],
+    "scene": "A ribbon of islands"
+  },
+  "TW": {
+    "languages": [
+      "zh",
+      "nan",
+      "hak"
+    ],
+    "currency": [
+      "TWD"
+    ],
+    "zones": [
+      "Asia/Taipei"
+    ],
+    "scene": "Taipei 101"
+  },
+  "TZ": {
+    "languages": [
+      "sw",
+      "en"
+    ],
+    "currency": [
+      "TZS"
+    ],
+    "zones": [
+      "Africa/Dar_es_Salaam"
+    ],
+    "scene": "Mount Kilimanjaro"
+  },
+  "UA": {
+    "languages": [
+      "uk",
+      "ru"
+    ],
+    "currency": [
+      "UAH"
+    ],
+    "zones": [
+      "Europe/Simferopol",
+      "Europe/Kyiv"
+    ],
+    "scene": "Golden domes of Kyiv"
+  },
+  "UG": {
+    "languages": [
+      "sw",
+      "en"
+    ],
+    "currency": [
+      "UGX"
+    ],
+    "zones": [
+      "Africa/Kampala"
+    ],
+    "scene": "A gorilla in the misty forest"
+  },
+  "US": {
+    "languages": [
+      "en",
+      "es",
+      "haw"
+    ],
+    "currency": [
+      "USD"
+    ],
+    "zones": [
+      "America/New_York",
+      "America/Detroit",
+      "America/Kentucky/Louisville",
+      "America/Kentucky/Monticello",
+      "America/Indiana/Indianapolis",
+      "America/Indiana/Vincennes",
+      "America/Indiana/Winamac",
+      "America/Indiana/Marengo",
+      "America/Indiana/Petersburg",
+      "America/Indiana/Vevay",
+      "America/Chicago",
+      "America/Indiana/Tell_City",
+      "America/Indiana/Knox",
+      "America/Menominee",
+      "America/North_Dakota/Center",
+      "America/North_Dakota/New_Salem",
+      "America/North_Dakota/Beulah",
+      "America/Denver",
+      "America/Boise",
+      "America/Phoenix",
+      "America/Los_Angeles",
+      "America/Anchorage",
+      "America/Juneau",
+      "America/Sitka",
+      "America/Metlakatla",
+      "America/Yakutat",
+      "America/Nome",
+      "America/Adak",
+      "Pacific/Honolulu"
+    ],
+    "scene": "New York Harbor"
+  },
+  "UY": {
+    "languages": [
+      "es"
+    ],
+    "currency": [
+      "UYU"
+    ],
+    "zones": [
+      "America/Montevideo"
+    ],
+    "scene": "Colonia del Sacramento"
+  },
+  "UZ": {
+    "languages": [
+      "uz"
+    ],
+    "currency": [
+      "UZS"
+    ],
+    "zones": [
+      "Asia/Samarkand",
+      "Asia/Tashkent"
+    ],
+    "scene": "The Registan, Samarkand"
+  },
+  "VA": {
+    "languages": [
+      "it"
+    ],
+    "currency": [
+      "EUR"
+    ],
+    "zones": [
+      "Europe/Vatican"
+    ],
+    "scene": "Saint Peter’s Square"
+  },
+  "VC": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "XCD"
+    ],
+    "zones": [
+      "America/St_Vincent"
+    ],
+    "scene": "A black sand beach"
+  },
+  "VE": {
+    "languages": [
+      "es"
+    ],
+    "currency": [
+      "VES"
+    ],
+    "zones": [
+      "America/Caracas"
+    ],
+    "scene": "Angel Falls"
+  },
+  "VG": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "USD"
+    ],
+    "zones": [
+      "America/Tortola"
+    ],
+    "scene": "Boulders of Virgin Gorda"
+  },
+  "VI": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "USD"
+    ],
+    "zones": [
+      "America/St_Thomas"
+    ],
+    "scene": "Trunk Bay"
+  },
+  "VN": {
+    "languages": [
+      "vi"
+    ],
+    "currency": [
+      "VND"
+    ],
+    "zones": [
+      "Asia/Ho_Chi_Minh"
+    ],
+    "scene": "Hạ Long Bay"
+  },
+  "VU": {
+    "languages": [
+      "bi",
+      "en",
+      "fr"
+    ],
+    "currency": [
+      "VUV"
+    ],
+    "zones": [
+      "Pacific/Efate"
+    ],
+    "scene": "Volcanic dusk on Tanna"
+  },
+  "WF": {
+    "languages": [
+      "fr"
+    ],
+    "currency": [
+      "XPF"
+    ],
+    "zones": [
+      "Pacific/Wallis"
+    ],
+    "scene": "A crater lake"
+  },
+  "WS": {
+    "languages": [
+      "sm",
+      "en"
+    ],
+    "currency": [
+      "WST"
+    ],
+    "zones": [
+      "Pacific/Apia"
+    ],
+    "scene": "To Sua Ocean Trench"
+  },
+  "XK": {
+    "languages": [
+      "sq",
+      "sr"
+    ],
+    "currency": [
+      "EUR"
+    ],
+    "zones": [],
+    "scene": "The stone bridge of Prizren"
+  },
+  "YE": {
+    "languages": [
+      "ar"
+    ],
+    "currency": [
+      "YER"
+    ],
+    "zones": [
+      "Asia/Aden"
+    ],
+    "scene": "The towers of Sana’a"
+  },
+  "ZA": {
+    "languages": [
+      "en",
+      "zu",
+      "xh",
+      "af",
+      "nso"
+    ],
+    "currency": [
+      "ZAR"
+    ],
+    "zones": [
+      "Africa/Johannesburg"
+    ],
+    "scene": "Table Mountain"
+  },
+  "ZM": {
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "ZMW"
+    ],
+    "zones": [
+      "Africa/Lusaka"
+    ],
+    "scene": "Elephants on the Zambezi"
+  },
+  "ZW": {
+    "languages": [
+      "sn",
+      "en",
+      "nd"
+    ],
+    "currency": [
+      "ZWG",
+      "USD"
+    ],
+    "zones": [
+      "Africa/Harare"
+    ],
+    "scene": "Victoria Falls"
+  }
+}

@@ -28,10 +28,24 @@
     zoom=clamp(11200/Math.max(1,extent),1.25,44);
     redraw();
   }
+  function rank(learning) {
+    const badge=$('.place-rank');
+    const tier=geo.tier(learning[chosen]);
+    badge.dataset.tier=tier;
+    badge.textContent=labels[tier]||'';
+    badge.hidden=!tier;
+  }
+  for(const button of document.querySelectorAll('[data-layer]'))button.onclick=()=>{
+    for(const other of document.querySelectorAll('[data-layer]'))other.setAttribute('aria-pressed',String(other===button));
+    const show=button.dataset.layer==='skill';
+    svg.classList.toggle('skills-map',show);
+    $('.legend').hidden=!show;
+  };
   function select(id, center=false) {
     chosen=id;
     const item=byID.get(id);
     if(panel) {
+      rank(geo.activity().places);
       $('.map-art').src=asset('cards/'+id+'.webp');
       $('.map-info .kicker').textContent=continents[item.area];
       $('.map-info h3').textContent=item.name;
@@ -43,6 +57,9 @@
   }
   function drawJournal() {
     const visited=geo.visits();
+    const learning=geo.activity().places;
+    for(const shape of svg.querySelectorAll('[data-id]'))shape.dataset.tier=geo.tier(learning[shape.dataset.id]);
+    if(panel)rank(learning);
     for(const shape of svg.querySelectorAll('[data-id]')) shape.classList.toggle('seen',visited.has(shape.dataset.id));
     if(local) {
       const button=$('[data-keep]');
@@ -69,7 +86,7 @@
     }
     const stats=geo.stats();
     const areas=new Set([...visited].map(id=>byID.get(id).area));
-    const earned={first:visited.size>=1,ten:visited.size>=10,globeAward:areas.size>=6,ace:stats.best===5,onFire:stats.record>=7};
+    const earned={first:visited.size>=1,ten:visited.size>=10,globeAward:areas.size>=6,ace:stats.perfect,onFire:stats.record>=7};
     for (const badge of document.querySelectorAll('[data-award]')) {
       const active=earned[badge.dataset.award];
       badge.classList.toggle('earned',active);
@@ -121,9 +138,7 @@
   }
   async function load() {
     try {
-      const response=await fetch(asset(geo.mapFile.replace('assets/','')));
-      if(!response.ok) throw Error();
-      render(await response.json());
+      render(await geo.geometry());
     } catch {
       const retry=document.createElement('button');
       retry.className='button secondary map-retry';

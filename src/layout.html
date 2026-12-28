@@ -19,6 +19,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="{{social}}">
+  <link rel="manifest" href="{{base}}manifest.webmanifest">
   {{alternates}}
   <link rel="icon" href="{{root}}assets/terrain.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{{root}}assets/app-icon.png">
@@ -27,6 +28,7 @@
   <link rel="stylesheet" href="{{root}}{{stylesheet}}">
   <noscript><style>.gallery-link { display:none }</style></noscript>
   {{guideScript}}
+  <script defer src="{{root}}{{offlineScript}}"></script>
 </head>
 <body data-base="{{base}}" class="bg-paper text-ink antialiased {{page}}">
   <a class="skip" href="#main">{{skip}}</a>

@@ -19,6 +19,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://jrokkerman.github.io/GeoLogic-Website/assets/social/CA.jpg">
+  <link rel="manifest" href="../../manifest.webmanifest">
   <link rel="alternate" hreflang="en" href="../../../places/ca/">
   <link rel="alternate" hreflang="nl" href="../../../nl/places/ca/">
   <link rel="alternate" hreflang="de" href="../../../de/places/ca/">
@@ -27,13 +28,16 @@
   <link rel="icon" href="../../../assets/terrain.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../../assets/app-icon.png">
   <link rel="preload" href="../../../assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="../../../assets/preferences.js?v=c1828b2e8283"></script>
-  <link rel="stylesheet" href="../../../assets/site.css?v=4e85f9cb34ba">
+  <script src="../../../assets/preferences.js?v=c1e20778bc33"></script>
+  <link rel="stylesheet" href="../../../assets/site.css?v=8bd80d28d665">
   <noscript><style>.gallery-link { display:none }</style></noscript>
-  <script defer src="../../../assets/catalog-fr.js?v=2f6716f4ae1a"></script>
-  <script defer src="../../../assets/atlas.js?v=1633cb8535cf"></script>
-  <script defer src="../../../assets/guide.js?v=956bbe033942"></script>
-  <script defer src="../../../assets/world.js?v=bc0f24ca36f5"></script>
+  <script defer src="../../../assets/catalog-fr.js?v=ab54e85ac2c4"></script>
+  <script defer src="../../../assets/atlas.js?v=5a8fd60850ca"></script>
+  <script defer src="../../../assets/map-quiz.js?v=2899ecc8e290"></script>
+  <script defer src="../../../assets/guide.js?v=487b7668c7c3"></script>
+  <script defer src="../../../assets/world.js?v=412c9cd0780b"></script>
+  <script defer src="../../../assets/progress.js?v=471971736f60"></script>
+  <script defer src="../../../assets/offline.js?v=8791147a5475"></script>
 </head>
 <body data-base="../../" class="bg-paper text-ink antialiased destination">
   <a class="skip" href="#main">Aller au contenu</a>
@@ -43,7 +47,7 @@
     </a>
     <nav class="navigation" aria-label="Navigation principale">
       <a href="../../#map">Carte du monde</a>
-      <a href="../../#passport">Mon passeport</a>
+      <a href="../../#journey">Votre voyage</a>
       <a class="gallery-link" href="../../#postcards">Cartes postales</a>
       <a href="../../#practice">Jouer</a>
       <a href="../../support/">Assistance</a>
@@ -70,7 +74,7 @@
         <summary aria-label="Menu"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></summary>
         <nav class="choices" aria-label="Navigation principale">
           <a href="../../#map">Carte du monde</a>
-      <a href="../../#passport">Mon passeport</a>
+      <a href="../../#journey">Votre voyage</a>
       <a class="gallery-link" href="../../#postcards">Cartes postales</a>
       <a href="../../#practice">Jouer</a>
       <a href="../../support/">Assistance</a>
@@ -94,7 +98,12 @@
           <button class="round" data-keep aria-label="Ajouter aux favoris" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5L5 21Z"/></svg></button>
           <a class="text-link" href="../../#passport">Mon passeport<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
         </div>
+        <div class="detail-rank"><span>Maîtrise</span> <b></b></div>
       </div>
+    </section>
+    <section class="place-notes">
+      <div class="landmark"><span class="kicker">Sur la carte postale</span><h2>Le lac Moraine</h2><p>Un canoë rouge flotte sur l’eau turquoise. Les conifères soulignent le pied des sommets enneigés.</p><p>Autre repère à une latitude proche, à environ 6 700 km · Croatie</p></div>
+      <div class="field-notes"><dl><div><dt>Langues principales</dt><dd>anglais, français, inuktitut, cri des plaines et chipewyan</dd></div><div><dt>Monnaie</dt><dd>dollar canadien (CAD)</dd></div><div class="time-list"><dt>Fuseaux horaires</dt><dd data-zones="America/St_Johns America/Halifax America/Glace_Bay America/Moncton America/Goose_Bay America/Blanc-Sablon America/Toronto America/Iqaluit America/Atikokan America/Winnipeg America/Resolute America/Rankin_Inlet America/Regina America/Swift_Current America/Edmonton America/Cambridge_Bay America/Inuvik America/Vancouver America/Creston America/Dawson_Creek America/Fort_Nelson America/Whitehorse America/Dawson">America/St_Johns, America/Halifax, America/Glace_Bay, America/Moncton, America/Goose_Bay, America/Blanc-Sablon, America/Toronto, America/Iqaluit, America/Atikokan, America/Winnipeg, America/Resolute, America/Rankin_Inlet, America/Regina, America/Swift_Current, America/Edmonton, America/Cambridge_Bay, America/Inuvik, America/Vancouver, America/Creston, America/Dawson_Creek, America/Fort_Nelson, America/Whitehorse, America/Dawson</dd></div></dl></div>
     </section>
     <section class="detail-map">
       <div class="world-stage">
@@ -112,7 +121,8 @@
           <p><a href="https://data.worldbank.org/indicator/SP.POP.TOTL">World Bank · Population</a> ·
           <a href="https://data.worldbank.org/indicator/AG.LND.TOTL.K2">FAO · Superficie terrestre</a> ·
           <a href="https://www.geonames.org/">GeoNames</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
-          <a href="https://www.naturalearthdata.com/">Natural Earth</a> · <a href="https://github.com/lipis/flag-icons">flag-icons</a></p>
+          <a href="https://www.naturalearthdata.com/">Natural Earth</a> · <a href="https://github.com/lipis/flag-icons">flag-icons</a> ·
+          <a href="https://cldr.unicode.org/">Unicode CLDR</a> · <a href="https://www.iana.org/time-zones">IANA</a></p>
         </details>
       </div>
     </section>
@@ -121,16 +131,18 @@
       <div class="setup-cover"><img src="../../../assets/cards/PE.webp" alt="" loading="lazy"></div>
       <form class="quiz-config">
         <h2 id="setup-title">Créer un quiz</h2>
+        <p class="opponent" hidden></p>
         <p data-route>Cinq questions sur cinq continents. Le niveau modifie les choix de réponse.</p>
         <div class="config-grid">
           <label data-custom>Région<select name="region"><option value="">Toutes les régions</option><option value="0">Afrique</option><option value="1">Amérique du Sud</option><option value="2">Amérique du Nord</option><option value="3">Océanie</option><option value="4">Europe</option><option value="5">Asie</option><option value="6">Antarctique</option></select></label>
           <label data-custom>Thème<select name="topic">
-            <option value="mix">Tous les thèmes</option><option value="capital">Capitales</option><option value="flag">Drapeaux</option>
+            <option value="mix">Tous les thèmes</option><option value="map">Repérage sur carte</option><option value="capital">Capitales</option><option value="flag">Drapeaux</option>
             <option value="continent">Continents</option><option value="outline">Contours</option><option value="postcard">Cartes postales</option>
           </select></label>
           <label>Difficulté<select name="level"><option value="3">Facile · 3</option><option value="4" selected>Normal · 4</option><option value="6">Expert · 6</option></select></label>
           <label data-custom>Questions<select name="count"><option>5</option><option>10</option><option>15</option><option>20</option></select></label>
         </div>
+        <p class="config-best" hidden></p>
         <p class="limit" role="status" hidden></p>
         <button class="button primary launch"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M5 4.9A2 2 0 0 1 8 3.2l12 7.1a2 2 0 0 1 0 3.4L8 20.8A2 2 0 0 1 5 19Z"/></svg>Jouer</button>
         <button class="text-link" type="button" data-review hidden>Revoir mes erreurs <span></span></button>
@@ -143,7 +155,9 @@
         <div class="scoreline"></div>
       </div>
       <div class="question-body">
+        <p class="round-info"></p>
         <h2 id="prompt" tabindex="-1"></h2>
+        <div class="quiz-map" hidden></div>
         <div class="answers"></div>
         <p class="feedback" role="status"></p>
         <div class="daily-score" hidden>
@@ -151,6 +165,7 @@
             <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2c1 6-5 6-4 12-2-1-3-3-3-5-6 9 2 15 9 12 6-2 6-10 2-14 0 2-1 3-2 4 1-3 0-6-2-9Z"/></svg> Jours de suite <b data-stat="streak"></b></span>
             <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v6a5 5 0 1 1-10 0ZM7 5H2v1c0 3.4 2 5 5.3 5M17 5h5v1c0 3.4-2 5-5.3 5M12 14v4m-4 3h8m-6-3h4l2 3H8Z"/></svg> Record <b data-stat="best"></b></span>
           </div>
+          <button class="text-link duel-button" data-copy-link><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M3 9h3l3 3-1 2 4 2v5M9 3.2l2 3.3L9 8 7 7M20.5 8h-5l-2 3 2 3h2l1 5"/></svg>Défier un ami</button>
           <div class="share-actions">
             <button type="button" class="text-link" data-download><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Télécharger ma carte</button>
             <button class="text-link" data-share><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M7 10H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2"/></svg>Partager le résultat</button></div>

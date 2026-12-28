@@ -1,0 +1,38 @@
+{
+  "id": "../",
+  "start_url": "./",
+  "scope": "../",
+  "name": "GeoLogic — La géographie sur iPhone",
+  "short_name": "GeoLogic",
+  "lang": "fr",
+  "description": "Découvrez GeoLogic 5 sur iPhone. Explorez l’atlas et répondez à cinq questions de géographie sur les cartes postales, les drapeaux et les contours des pays.",
+  "theme_color": "#0757d5",
+  "background_color": "#f3f8ff",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "../assets/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "../assets/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Défi du jour",
+      "url": "./#daily"
+    },
+    {
+      "name": "Jouer",
+      "url": "./#practice"
+    },
+    {
+      "name": "Votre voyage",
+      "url": "./#journey"
+    }
+  ]
+}

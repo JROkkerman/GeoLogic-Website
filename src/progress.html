@@ -1,0 +1,39 @@
+<section class="wrap tracker" id="journey" aria-labelledby="journey-heading">
+      <div class="journey-header">
+        <h2 id="journey-heading">{{journey}}</h2>
+        <div><a href="#passport">{{passport}}</a><a href="#expeditions">{{expeditions}}</a><a href="#offline">{{offline}}</a></div>
+      </div>
+      <div class="dashboard">
+        <div class="week-panel">
+          <h3>{{activity}}</h3>
+          <div class="week"></div>
+          <div class="week-summary"></div>
+          <h3>{{records}}</h3>
+          <div class="records"></div>
+        </div>
+        <div class="topics-panel">
+          <h3>{{byTopic}}</h3>
+          <div class="topic-stats"></div>
+        </div>
+        <div class="review-panel">
+          <h3>{{weak}}</h3>
+          <div class="to-practice"></div>
+          <button type="button" class="button primary" data-recall hidden>{{book}}{{reviewNow}} <b></b></button>
+          <p class="scheduled"></p>
+          <p>{{reviewHelp}}</p>
+        </div>
+      </div>
+      <div class="mastery-panel">
+        <div><h3>{{mastery}}</h3><p>{{rankHint}}</p></div>
+        <div class="medals">
+          <a data-tier="bronze" href="#map">{{bronze}} <b></b></a>
+          <a data-tier="silver" href="#map">{{silver}} <b></b></a>
+          <a data-tier="gold" href="#map">{{gold}} <b></b></a>
+        </div>
+      </div>
+    </section>
+    <section class="wrap expeditions" id="expeditions" aria-labelledby="trips-heading">
+      <h2 id="trips-heading">{{expeditions}}</h2>
+      <p>{{tripHint}}</p>
+      <div class="routes"></div>
+    </section>

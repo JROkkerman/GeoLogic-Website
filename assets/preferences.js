@@ -15,7 +15,7 @@
   }
 
   // Localized paths are direct links. Only the original English URLs negotiate language.
-  if (root.lang === 'en') {
+  if (root.lang === 'en' && navigator.onLine !== false) {
     const preferred = (navigator.languages || [navigator.language]).map(tag => tag.split('-')[0]);
     const lang = read(languageKey) || preferred.find(code => alternates.has(code));
     if (lang && lang !== 'en' && alternates.has(lang) && !document.referrer.startsWith(location.origin + '/')) {

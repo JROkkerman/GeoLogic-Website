@@ -5,22 +5,28 @@
           <div class="matches" hidden></div>
         </div>
       </div>
+      <div class="map-tools">
+        <div class="switch-map"><button aria-pressed="true" data-layer="visit">{{visited}}</button><button aria-pressed="false" data-layer="skill">{{mastery}}</button></div>
+        <button class="button primary" data-map-game>{{pin}}{{tMap}}</button>
+      </div>
+      <div class="legend" hidden><span data-tier="bronze">{{bronze}}</span><span data-tier="silver">{{silver}}</span><span data-tier="gold">{{gold}}</span></div>
       <div class="map-frame">
         {{mapView}}
         <div class="map-info" aria-live="polite">
           <img class="map-art" alt="" loading="lazy">
-          <div><span class="kicker"></span><h3></h3><span data-city></span></div>
+          <div><span class="kicker"></span><h3></h3><span data-city></span> <b class="place-rank"></b></div>
           <a class="button primary" href="places/it/">{{detailsLink}}{{arrow}}</a>
         </div>
       </div>
     </section>
+    {{progressPanel}}
     <section class="wrap journal" id="passport" aria-labelledby="journal-title">
       <div class="book-cover">
         <div class="book-top">{{globe}} GeoLogic</div>
         <h2 id="journal-title">{{passport}}</h2>
         <strong class="stamp-total">0 / 242</strong> <span>{{visited}}</span>
         <progress value="0" max="242" aria-label="{{visited}}"></progress>
-        <div class="book-stats"><span>{{streak}}<b data-stat="streak">0</b></span><span>{{best}}<b data-stat="best">–</b></span></div>
+        <div class="book-stats"><span>{{streak}}<b data-stat="streak">0</b></span><span><span data-current-level>{{best}}</span><b data-stat="best">–</b></span></div>
       </div>
       <div class="book-page">
         <h3>{{stamps}}</h3>
@@ -28,6 +34,7 @@
         <div class="stamps"></div>
         <h3>{{awards}}</h3>
         <div class="achievements">{{awardsMarkup}}</div>
+        <div class="reward-shelf" aria-label="{{rewards}}" hidden></div>
         <div class="journal-actions">
           <button class="button primary" data-quiz>{{book}}{{practiceTitle}}</button>
           <button class="text-link" data-review hidden>{{retryQueue}} <span></span></button>

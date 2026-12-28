@@ -47,6 +47,15 @@
       </div>
     </section>
 
+    <section id="offline" class="wrap offline-box" aria-labelledby="offline-title">
+      <div><h2 id="offline-title">{{offline}}</h2><p>{{offlineHint}}</p><p class="install-hint">{{installHint}}</p></div>
+      <div class="offline-actions">
+        <button class="button primary" data-pack disabled>{{download}}<span>{{getOffline}}</span></button>
+        <button class="button secondary" data-install hidden>{{install}}</button>
+        <progress value="0" max="1" aria-label="{{getOffline}}" hidden></progress>
+        <span class="pack-status" role="status"></span>
+      </div>
+    </section>
     <aside class="release wrap flex flex-wrap items-center justify-between gap-5">
       <p>{{release}}</p>
       <a class="text-link" href="{{base}}support/">{{help}} {{arrow}}</a>

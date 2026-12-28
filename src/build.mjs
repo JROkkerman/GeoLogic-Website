@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, statSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { strict as assert } from 'node:assert';
 import { createHash } from 'node:crypto';
 
@@ -25,12 +25,16 @@ const featured = 'IT JP CH GR FR BR EG KE AU PE CA IN'.split(' ');
 const facts = JSON.parse(read('facts.json'));
 const origin = 'https://jrokkerman.github.io/GeoLogic-Website/';
 const urls = [];
-const world = asset('world.js');
+const world=asset('world.js'), mapQuiz=asset('map-quiz.js'), progress=asset('progress.js'), offlineScript=asset('offline.js');
+const profiles=JSON.parse(read('profiles.json'));
+const captions=JSON.parse(read('captions.json'));
+const notes=JSON.parse(read('landmarks.json'));
+const pagesOffline={};
 const mapFile = asset('world.json');
 const motion = asset('motion.js');
 const templates = Object.fromEntries([...Object.keys(pages),'destination'].map(page => [page,layout
   .replace('{{content}}',read(page+'.html')).replace('{{discovery}}',read('discovery.html'))
-  .replace('{{mapView}}',read('map.html')).replace('{{quizDialogs}}',read('quiz.html'))
+  .replace('{{progressPanel}}',read('progress.html')).replace('{{mapView}}',read('map.html')).replace('{{quizDialogs}}',read('quiz.html'))
   .replace('{{phone}}',read('phone.html')).replace('{{gallery}}',read('gallery.html'))]));
 const rad = n => n * Math.PI / 180;
 function distance(p,q) {
@@ -149,6 +153,9 @@ for (const [lang, native] of Object.entries(names)) {
   const dataScript=asset(dataName);
   const items = Object.fromEntries(catalog.map(p=>[p.id,p]));
   const number = new Intl.NumberFormat(lang,{maximumFractionDigits:2});
+  const languagesOf=new Intl.DisplayNames(lang,{type:'language',fallback:'none'});
+  const currencyOf=new Intl.DisplayNames(lang,{type:'currency'});
+  const join=list=>new Intl.ListFormat(lang,{style:'long',type:'conjunction'}).format(list);
   function profile(id) {
     const p=items[id], f=facts[id];
     const neighbors=f.borders.length ? f.borders : nearest[id];
@@ -157,15 +164,35 @@ for (const [lang, native] of Object.entries(names)) {
     const fact=(key,value)=>value?'<div><dt>'+strings[key]+'</dt><dd>'+markup(value)+'</dd></div>':'';
     const factsList=fact(p.capital ? p.role : 'point',p.capital || f.reference)+
       fact('population',f.population && number.format(f.population))+fact('land',f.area && number.format(f.area)+' km²')+fact('coords',coords);
-    return {id,longitude:f.x,latitude:f.y,placeName:markup(p.name),regionName:markup(continents[p.area]),factsList,
+    const info=profiles[id];
+    const tongues=info.languages.map(code=>languagesOf.of(code)||({zdj:'Shingazidja',wni:'Shindzuani'})[code]).filter(Boolean);
+    const cash=info.currency.map(code=>currencyOf.of(code)+' ('+code+')');
+    const clocks=info.zones.length?'<div class="time-list"><dt>'+strings.timeZone+'</dt><dd data-zones="'+info.zones.join(' ')+'">'+markup(info.zones.join(', '))+'</dd></div>':'';
+    const extras='<dl>'+fact('languagesLabel',join(tongues))+fact('money',join(cash))+clocks+'</dl>';
+    const other=Object.keys(facts).filter(k=>Math.abs(f.y-facts[k].y)<.5 && distance(f,facts[k])>.03)
+      .sort((a,b)=>Math.abs(f.y-facts[a].y)-Math.abs(f.y-facts[b].y))[0];
+    const km=other ? 12742*Math.asin(Math.min(1,Math.sqrt(distance(f,facts[other])))) : Math.abs(f.y)*111.195;
+    const geoFact=markup((other?copy.travel.latitudePair:copy.travel.latitudeFact)
+      .replace('{place}',other?items[other].name:'').replace('{km}',number.format(Math.round(km))));
+    return {id,geoFact,extras,sceneNote:notes[id]?'<p>'+markup(notes[id][lang])+'</p>':'',sceneName:markup(lang==='en'?info.scene:captions[id][lang]),longitude:f.x,latitude:f.y,placeName:markup(p.name),regionName:markup(continents[p.area]),factsList,
       flagImage:id.length===2?'<img src="{{root}}assets/flags/'+id+'.svg" alt="">':'',
       nearTitle:f.borders.length?strings.borders:strings.near, nearList,
       title:markup(p.name)+' · '+strings.mapName+' · GeoLogic',
       description:markup([p.name,continents[p.area],p.capital,copy.travel.mapName,copy.travel.practice,'GeoLogic'].filter(Boolean).join(' · '))};
   }
+  const home=languageDir(lang);
+  const rootPrefix=home?'../':'./';
+  const manifest={id:rootPrefix,start_url:'./',scope:rootPrefix,name:strings.homeMeta,short_name:'GeoLogic',
+    lang,description:copy.homeDescription,theme_color:'#0757d5',background_color:'#f3f8ff',display:'standalone',
+    icons:[192,512].map(size=>({src:rootPrefix+'assets/icon-'+size+'.png',type:'image/png',sizes:size+'x'+size})),
+    shortcuts:[['daily','daily'],['practice','practice'],['journey','journey']].map(([key,path])=>({name:copy.travel[key],url:'./#'+path}))};
+  mkdirSync(home||'.',{recursive:true});
+  writeFileSync(home+'manifest.webmanifest',JSON.stringify(manifest,null,2)+'\n');
+  pagesOffline[lang]=[home+'manifest.webmanifest','assets/'+dataName];
   for (const [page, path, id] of [...Object.entries(pages),...places.map(({id})=>['destination','places/'+id.toLowerCase()+'/',id])]) {
     const dir = languageDir(lang) + path;
     const base = '../'.repeat(path.split('/').length-1) || './';
+    pagesOffline[lang].push(dir||'./');
     const canonical=origin+dir;
     urls.push(canonical);
     const social=origin+'assets/social/'+(id || 'preview')+'.jpg';
@@ -179,13 +206,13 @@ for (const [lang, native] of Object.entries(names)) {
     ).join('\n          ');
     const current = name => page === name ? ' aria-current="page"' : '';
     const values = {
-      ...strings, ...icons, awardsMarkup, canonical, social, featureCards, questions, steps, mail, appData, store, lang, native, page, code: lang.toUpperCase(), root, base, alternates, languages,
+      ...strings, ...icons, offlineScript, awardsMarkup, canonical, social, featureCards, questions, steps, mail, appData, store, lang, native, page, code: lang.toUpperCase(), root, base, alternates, languages,
       stylesheet, preferencesScript, destinations, placeOptions, regions,
       title: strings[page + 'Meta'], description: strings[page + 'Description'],
       homeCurrent: current('home'), supportCurrent: current('support'), privacyCurrent: current('privacy'),
       supportSubject: encodeURIComponent(copy.supportMail),
       ...(id ? profile(id) : {}),
-      guideScript: (page==='home' || id) ? (id?[dataScript,atlas,guide,world]:[atlas,guide,phone,world,motion]).map(file => `<script defer src="${root}${file}"></script>`).join('\n  ') : ''
+      guideScript: (page==='home' || id) ? (id?[dataScript,atlas,mapQuiz,guide,world,progress]:[atlas,mapQuiz,guide,phone,world,progress,motion]).map(file => `<script defer src="${root}${file}"></script>`).join('\n  ') : ''
     };
     const html = templates[page]
       .replace(/{{(\w+)}}/g, (_, key) => {
@@ -201,3 +228,12 @@ for (const [lang, native] of Object.entries(names)) {
 writeFileSync('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
   urls.map(url=>'  <url><loc>'+url+'</loc></url>').join('\n')+'\n</urlset>\n');
 console.log('Built',urls.length,'localized pages');
+
+const common=readdirSync('assets',{recursive:true}).sort()
+  .filter(f=>!f.startsWith('social/')&&!f.startsWith('catalog-')&&!f.endsWith('.txt')&&statSync('assets/'+f).isFile())
+  .map(f=>'assets/'+f);
+const release=createHash('sha256');
+const disk=f=>f.endsWith('/')?f+'index.html':f;
+for(const file of [...common,...Object.values(pagesOffline).flat()])release.update(file).update(readFileSync(disk(file)));
+const size=Math.ceil([...common,...pagesOffline.en].reduce((n,f)=>n+statSync(disk(f)).size,0)/1e6);
+writeFileSync('offline.json',JSON.stringify({version:release.digest('hex').slice(0,14),size,common,pages:pagesOffline},null,2)+'\n');

@@ -21,6 +21,8 @@
 
   function scoreLabels() {
     const stats = geo.stats();
+    const levelName=({3:labels.beginner,4:labels.regular,6:labels.expert})[stats.level];
+    for (const node of all('[data-current-level]'))node.textContent=labels.best+' · '+levelName;
     for (const node of all('[data-stat]')) {
       const field = node.dataset.stat;
       const score = stats[field];

@@ -19,7 +19,7 @@ function atlas(path = '', storage = new Map(), blocked = false) {
       getItem:key=>{ if(blocked) throw Error(); return storage.get(key) ?? null; },
       setItem:(key,value)=>{ if(blocked) throw Error(); storage.set(key,value); }
     },
-    URL,Event
+    URL,Event,atob,btoa
   });
 }
 
@@ -185,5 +185,91 @@ test('sitemap, internal links, canonical URLs and social images resolve on GitHu
       const file=resolved.pathname.slice(new URL(base).pathname.length);
       assert.ok(existsSync(file+(file.endsWith('/')||!file?'index.html':'')),path+' '+file);
     }
+  }
+});
+
+test('filtered continent practice asks for the place, including in mixed practice',()=>{
+  const data=atlas();
+  for(let area=0;area<=6;area++)for(const level of data.levels) {
+    const list=data.practice(String(area),'continent',level,20);
+    assert.ok(list.length);
+    assert.equal(new Set(list.map(q=>q.answer)).size,list.length);
+    for(const q of [...list,...data.practice(String(area),'mix',level,20).filter(q=>q.topic==='continent')]){
+      assert.ok(q.regional);
+      assert.equal(q.options.length,level);
+      assert.equal(q.refs.filter(id=>data.byID.get(id).area===area).length,1);
+      assert.equal(data.byID.get(q.code).name,q.answer);
+    }
+  }
+});
+test('daily records separate levels and preserve unranked streaks',()=>{
+  const data=atlas('',new Map([['geologic.daily.v1','{"21000":5}']]));
+  data.finish(21001,4,3);
+  data.finish(21001,3,6);
+  data.finish(21001,0,6);
+  data.finish(21002,1,4);
+  const stats=data.stats(21002,6);
+  assert.equal(stats.record,3);
+  assert.equal(stats.legacyBest,5);
+  assert.equal(stats.best,3);
+  assert.equal(stats.bests[3],4);
+  assert.equal(stats.bests[4],1);
+  assert.equal(stats.today,undefined);
+});
+test('friend links reproduce original choices, variants and order in all languages',()=>{
+  const data=atlas();
+  for(const list of [data.daily(20899,3),data.practice('4','mix',6,20),data.practice('','map',4,10),
+      data.localLesson('FR'),data.expedition('safari')]) {
+    const hash=data.encode(list,3);
+    for(const path of ['','es/','nl/','de/','fr/']){
+      const replay=atlas(path).decode(hash);
+      assert.ok(replay);
+      assert.equal(replay.score,3);
+      assert.equal(data.encode(replay.list,replay.score),hash);
+      for(const [i,q] of replay.list.entries())assert.equal(q.options.indexOf(q.answer),list[i].options.indexOf(list[i].answer));
+    }
+  }
+  for(const hash of ['#play=bad','#play='+btoa('1.10.0-n-IT-FR-FR-FR'),'#play='+btoa('1.1.9-n-JP-X-Y-Z')])assert.equal(data.decode(hash),null);
+});
+test('mastery, scheduling and expedition rewards only change on completed rounds',()=>{
+  const data=atlas();
+  const day=data.today();
+  const q=data.localLesson('JP');
+  data.complete([q[0]],[q[0]],null,day-1);
+  assert.equal(data.due(day-1).length,0);
+  assert.equal(data.due(day).length,1);
+  assert.equal(data.practice('','capital',3,5)[0].code,'JP');
+  data.complete([q[0]],[],null,day);
+  assert.equal(data.tier(data.activity().places.JP),'bronze');
+  assert.equal(data.due(day+2).length,0);
+  assert.equal(data.due(day+3).length,1);
+  data.complete([q[0],q[1]],[],null,day+3);
+  assert.equal(data.tier(data.activity().places.JP),'silver');
+  assert.equal(data.due(day+10).length,1);
+  data.complete(q,[],null,day+10);
+  assert.equal(data.tier(data.activity().places.JP),'gold');
+  assert.equal(data.due(day+24).length,1);
+  data.complete(q,[],null,day+24);
+  assert.equal(data.due(day+50).length,0);
+  for(const route of data.routes) {
+    const game=data.expedition(route.name);
+    data.complete(game,[game[0]],route.name);
+    assert.equal(data.expedition(route.name).length,1);
+    data.complete([game[0]],[],route.name);
+    assert.equal(data.activity().trips[route.name].length,5);
+  }
+  assert.equal(data.stats().streak,0);
+});
+test('offline manifests only include project assets, localized pages and install icons',()=>{
+  const snapshot=JSON.parse(readFileSync('offline.json'));
+  for(const [lang,pages] of Object.entries(snapshot.pages)) {
+    assert.equal(pages.filter(p=>p.includes('places/')).length,242);
+    for(const file of [...pages,...snapshot.common]){
+      assert.ok(!file.startsWith('/') && !file.includes('..'));
+      assert.ok(existsSync(file.endsWith('/')?file+'index.html':file));
+    }
+    const manifest=JSON.parse(readFileSync((lang==='en'?'':lang+'/')+'manifest.webmanifest'));
+    assert.equal(manifest.display,'standalone');
+    assert.equal(manifest.lang,lang);
   }
 });
