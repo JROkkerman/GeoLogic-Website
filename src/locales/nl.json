@@ -1,0 +1,196 @@
+{
+  "skip": "Naar de inhoud",
+  "homeLabel": "GeoLogic startpagina",
+  "main": "Hoofdnavigatie",
+  "footer": "Voettekst",
+  "language": "Taal",
+  "dark": "Donkere modus inschakelen",
+  "light": "Lichte modus inschakelen",
+  "menu": "Menu",
+  "overview": "Overzicht",
+  "play": "Speluitleg",
+  "support": "Hulp",
+  "privacy": "Privacy",
+  "policy": "Privacybeleid",
+  "close": "Sluiten",
+  "previous": "Vorige",
+  "next": "Volgende",
+  "homeMeta": "GeoLogic — Leer topografie op je iPhone",
+  "homeDescription": "Ontdek GeoLogic 5 voor iPhone. Verken de atlas en probeer vijf vragen over topografie met ansichtkaarten, vlaggen en landsgrenzen.",
+  "preview": "GeoLogic 5-preview",
+  "line1": "De wereld",
+  "line2": "in je zak.",
+  "intro": "Verken interactieve kaarten, leer vlaggen en hoofdsteden kennen en test je kennis met dagelijkse uitdagingen.",
+  "try": "Start de quiz",
+  "seeExplore": "Bekijk de rondleiding door de kaart",
+  "exploreAlt": "Italië op de kaart van GeoLogic met een speld bij Rome en een ansichtkaart van Positano.",
+  "location": "Positano, Italië",
+  "features": "Ontdek GeoLogic",
+  "explore": "Verkennen",
+  "learn": "Leren",
+  "challenge": "Uitdaging",
+  "tours": {
+    "explore": [
+      [
+        "Zoek een land",
+        "Zoom in met twee vingers of typ een land of hoofdstad in de zoekbalk. Zoek naar Rome om Italië op de kaart te zien."
+      ],
+      [
+        "Kies je kaart",
+        "Wissel via de lagenknop tussen reliëf, landsgrenzen en de nachtkaart."
+      ],
+      [
+        "Blader door 242 kaarten",
+        "Tik in Learn op het fotosymbool. Kies een regio of zoek op hoofdstad. Open een ansichtkaart om te oefenen of de plek op de kaart te bekijken."
+      ],
+      [
+        "Op reis met ansichtkaarten",
+        "Open een kaart om de hoofdstad te zien. Tik op de bladwijzer om de bestemming in je profiel te bewaren."
+      ]
+    ],
+    "learn": [
+      [
+        "Kies een onderwerp",
+        "Oefen hoofdsteden, vlaggen, werelddelen of de vorm van landen. Elke ronde telt zes vragen, één per werelddeel."
+      ],
+      [
+        "Oefen met één land",
+        "Kies Japan en tik op Practice. Herken je de hoofdstad tussen de vier steden?"
+      ],
+      [
+        "Herken de vorm",
+        "Herken je Italië alleen aan de vorm? Kies een antwoord om het land te onthullen."
+      ],
+      [
+        "Probeer het opnieuw",
+        "Herhaal na de ronde alleen de vragen die je fout had. Beantwoord een vraag goed en maak de ronde af om die vraag uit de herhaling te halen."
+      ]
+    ],
+    "challenge": [
+      [
+        "Volg de route van vandaag",
+        "Bezoek vijf landen in vijf werelddelen. De route en de volgorde van de antwoorden blijven de hele dag gelijk. Kun jij je beste score verbeteren?"
+      ],
+      [
+        "Vul je paspoort",
+        "In Profile vind je je afgeronde rondes, je goede antwoorden en je voortgang per land. Hier staan ook je bladwijzers."
+      ]
+    ]
+  },
+  "step1": "Kies een land",
+  "copy1": "Zoek in **Explore** naar een plaats of tik op de kaart. Open de ansichtkaart om meer te lezen en tik op **Practice**.",
+  "stepAlt1": "De ansichtkaart, hoofdstad en oefenonderwerpen van Italië.",
+  "step2": "Kies een antwoord",
+  "copy2": "Kies een van de vier antwoorden. Je ziet meteen welk antwoord goed is. Tik op **Continue** om verder te gaan.",
+  "stepAlt2": "Rome is het juiste antwoord op de vraag over de hoofdstad van Italië.",
+  "step3": "Leer van je fouten",
+  "copy3": "Maak de ronde af om je score op te slaan. Tik bij de uitslag op **Retry missed questions** of ga naar **Review mistakes** in Learn om opnieuw te oefenen.",
+  "stepAlt3": "Een afgeronde les over Italië met één vraag om opnieuw te proberen.",
+  "release": "Je bekijkt een voorproefje van GeoLogic 5. In de App Store staat versie 4.2.0.",
+  "help": "Hulp nodig?",
+  "again": "Opnieuw spelen",
+  "quiz": {
+    "capital": "Wat is de hoofdstad van {place}?",
+    "continent": "In welk werelddeel ligt {place}?",
+    "flag": "Van welk land is deze vlag?",
+    "outline": "Welk land heeft deze vorm?",
+    "postcard": "Welk land zie je op deze ansichtkaart?",
+    "capitals": [
+      "Tokio",
+      "Bangkok",
+      "New Delhi",
+      "Seoel"
+    ],
+    "continents": [
+      "Afrika",
+      "Zuid-Amerika",
+      "Noord-Amerika",
+      "Oceanië",
+      "Europa",
+      "Azië"
+    ],
+    "correct": "Helemaal goed!",
+    "incorrect": "Het juiste antwoord is {answer}.",
+    "next": "Volgende vraag",
+    "results": "Bekijk de uitslag",
+    "score": "{points} van de {total} goed",
+    "retry": "Fouten opnieuw oefenen",
+    "perfect": "Je hebt alles goed!",
+    "question": "Vraag",
+    "clues": {
+      "flagFR": "Drie verticale banen in blauw, wit en rood.",
+      "flagGR": "Wit kruis op blauw met negen blauwe en witte strepen.",
+      "flagNL": "Drie horizontale banen in rood, wit en blauw.",
+      "outlineIT": "Een laars met een eiland bij de punt.",
+      "outlineBR": "Breed in het noorden, naar het zuiden smaller langs de Atlantische Oceaan.",
+      "outlineAU": "Eilandcontinent met een klein eiland ten zuidoosten.",
+      "postcardCH": "De Matterhorn boven een bergmeer",
+      "postcardMX": "Piramide van Chichén Itzá",
+      "postcardGR": "Witte huizen met blauwe koepels op Santorini",
+      "postcardAU": "De haven en het operagebouw van Sydney",
+      "postcardFR": "De Eiffeltoren aan de Seine",
+      "postcardBR": "De Suikerbroodberg boven Rio",
+      "postcardJP": "De berg Fuji en een pagode",
+      "postcardNL": "Molen bij tulpenvelden",
+      "postcardIT": "Huizen tegen de rotsen in Positano",
+      "postcardIN": "De Taj Mahal",
+      "postcardTH": "Langstaartboot bij Krabi",
+      "postcardPE": "Machu Picchu in de Andes",
+      "postcardKE": "Giraffe op de Oost-Afrikaanse savanne",
+      "postcardCA": "Kano op een bergmeer in Banff",
+      "postcardNZ": "Milford Sound en Mitre Peak"
+    }
+  },
+  "supportMeta": "Hulp — GeoLogic",
+  "supportTitle": "Hulp bij GeoLogic",
+  "supportDescription": "Hulp bij GeoLogic 4.2.0 en de preview van GeoLogic 5.",
+  "supportMail": "Hulp bij GeoLogic",
+  "contactTitle": "Neem contact op",
+  "report": "Vermeld bij een foutmelding je apparaatmodel, de appversie en wat er gebeurde. Laat wachtwoorden en betaalgegevens weg.",
+  "faq": "Veelgestelde vragen",
+  "questions": [
+    [
+      "Waarom ziet mijn app er anders uit?",
+      "De afbeeldingen tonen **GeoLogic 5**. Deze versie is nog in ontwikkeling. De App Store biedt nu **4.2.0** voor iPhone en iPad. Op deze website kun je een quiz uitproberen."
+    ],
+    [
+      "Welke apparaten worden ondersteund?",
+      "Voor de App Store-versie heb je iOS 16 of iPadOS 16 of hoger nodig. De preview van GeoLogic 5 toont een iPhone met iOS 26."
+    ],
+    [
+      "Hoe krijg ik hulp bij een aankoop?",
+      "Mail ons de naam van je aankoop en vertel wat je in de app ziet. Hoe aankopen en voortgang naar GeoLogic 5 worden overgezet, is nog niet bekend."
+    ],
+    [
+      "Kan ik de atlas offline gebruiken?",
+      "De preview van GeoLogic 5 bevat de kaarten, ansichtkaarten en oefenvragen. Je hebt hiervoor geen internet of account nodig."
+    ],
+    [
+      "Hoe vind ik een ansichtkaart?",
+      "Open in de preview **Learn** en tik op het fotosymbool of op **See all**. Zoek op land of hoofdstad of kies een regio. Open een kaart en tik op de bladwijzer om die te bewaren."
+    ],
+    [
+      "Wanneer verandert de dagelijkse uitdaging?",
+      "GeoLogic 5 gebruikt de datum op je apparaat. Elke nieuwe dag krijg je een andere route. Speel de route van vandaag opnieuw om je score te verbeteren."
+    ],
+    [
+      "Waar vind ik mijn resultaten?",
+      "In **Profile** zie je alle rondes die je in GeoLogic 5 op dit apparaat hebt afgerond. Als je eerder stopt, vervalt de ronde. De websitequiz telt niet mee in de app."
+    ]
+  ],
+  "privacyMeta": "Privacybeleid — GeoLogic",
+  "privacyDescription": "De App Store-versie, de preview van GeoLogic 5 en deze website gaan elk anders met gegevens om. Hier lees je welke gegevens ze gebruiken.",
+  "updated": "Bijgewerkt op",
+  "date": "28 december 2026",
+  "contents": "Op deze pagina",
+  "storeData": "Volgens de privacyinformatie voor versie 4.2.0 in de App Store kunnen gebruiksgegevens worden gebruikt om je te volgen. Je aankoopgeschiedenis kan aan jou worden gekoppeld voor analyses en appfuncties. Interacties met de app kunnen zonder koppeling aan je identiteit worden gebruikt voor advertenties, marketing en personalisatie.",
+  "storeLink": "Bekijk de privacyinformatie in de App Store",
+  "local": "De preview werkt offline zonder account, advertenties, tracking of analyses. De kaart en de zoekfunctie werken op je apparaat zonder je locatie te gebruiken. Je laatst gekozen land, bladwijzers, oefengeschiedenis, dagscores en herhalingsvragen blijven op je apparaat staan, zodat je later verder kunt.",
+  "controls": "Tik nogmaals op een bladwijzer om die te verwijderen. Beantwoord een vraag goed en rond de oefening af om die vraag uit de herhaling te halen. Als je de app verwijdert, verwijder je ook de lokale gegevens. Reservekopieën van je apparaat kunnen nog gegevens bevatten.",
+  "website": "Deze website",
+  "hosting": "GitHub Pages host deze website. [GitHub registreert IP-adressen voor de beveiliging]. We gebruiken geen advertentiecookies, volgscripts of analyses. De quiz draait in je browser. We ontvangen of bewaren je antwoorden niet.",
+  "preferences": "Je browser onthoudt je taal en weergave op dit apparaat. Wis de websitegegevens in je browser om deze voorkeuren te verwijderen.",
+  "contact": "Contact",
+  "privacyMail": "Privacy bij GeoLogic",
+  "emailContact": "Mail voor privacyvragen of verzoeken naar Jarik Okkerman via {email}. We gebruiken je adres en de informatie die je meestuurt om te antwoorden. Je kunt ons vragen om de correspondentie te verwijderen. We hebben geen toegang tot je lokale voortgang."
+}

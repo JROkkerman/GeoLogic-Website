@@ -1,0 +1,196 @@
+{
+  "skip": "Skip to content",
+  "homeLabel": "GeoLogic home",
+  "main": "Main navigation",
+  "footer": "Footer",
+  "language": "Language",
+  "dark": "Switch to dark mode",
+  "light": "Switch to light mode",
+  "menu": "Menu",
+  "overview": "Overview",
+  "play": "How to play",
+  "support": "Support",
+  "privacy": "Privacy",
+  "policy": "Privacy policy",
+  "close": "Close",
+  "previous": "Previous",
+  "next": "Next",
+  "homeMeta": "GeoLogic — Learn geography on iPhone",
+  "homeDescription": "Preview GeoLogic 5 for iPhone. Explore the atlas and try five geography questions with illustrated postcards, flags and country outlines.",
+  "preview": "GeoLogic 5 preview",
+  "line1": "The world in",
+  "line2": "your pocket.",
+  "intro": "Explore interactive maps, learn flags and capitals, and test your geography with daily challenges.",
+  "try": "Try a quiz",
+  "seeExplore": "Take a tour of the map",
+  "exploreAlt": "Italy highlighted on the GeoLogic map, with a pin on Rome and a postcard of Positano.",
+  "location": "Positano, Italy",
+  "features": "Inside GeoLogic",
+  "explore": "Explore",
+  "learn": "Learn",
+  "challenge": "Challenge",
+  "tours": {
+    "explore": [
+      [
+        "Find a country",
+        "Pinch to zoom or type a country or capital in the search bar. Search for Rome to see Italy highlighted on the map."
+      ],
+      [
+        "Change the map",
+        "Use the layers button to switch between terrain, borders and the night map."
+      ],
+      [
+        "Browse 242 postcards",
+        "In Learn, tap the photo icon to browse by region or search by capital. Open a postcard to start a lesson or find that place on the map."
+      ],
+      [
+        "Travel by postcard",
+        "Open a country card to see its capital. Tap the bookmark to save the destination to your profile."
+      ]
+    ],
+    "learn": [
+      [
+        "Choose a topic",
+        "Pick capitals, flags, continents or outlines for a six-question round. Each question takes you to a different continent."
+      ],
+      [
+        "Try a local lesson",
+        "Choose Japan and tap Practice. Pick a city to see whether you know the capital."
+      ],
+      [
+        "Read the outline",
+        "Can you spot Italy by its shape alone? Choose an answer to reveal the country."
+      ],
+      [
+        "Retry a question",
+        "At the end of a round, revisit just the questions you missed. Answer correctly and finish the round to clear them from review."
+      ]
+    ],
+    "challenge": [
+      [
+        "Follow today’s route",
+        "Visit five countries across five continents. The route and answer order stay the same all day, so you can try to beat your best score."
+      ],
+      [
+        "Fill your passport",
+        "Open Profile to see your completed sessions, correct answers and progress by country. Revisit places you’ve bookmarked here."
+      ]
+    ]
+  },
+  "step1": "Pick a country",
+  "copy1": "In **Explore**, search for a place or tap it on the map. Open its postcard to learn about the country, then tap **Practice**.",
+  "stepAlt1": "Italy’s postcard, capital and practice topics.",
+  "step2": "Choose an answer",
+  "copy2": "Choose one of four answers. GeoLogic shows the correct one straight away. Tap **Continue** to move on.",
+  "stepAlt2": "Rome marked as the correct answer for Italy’s capital.",
+  "step3": "Review your mistakes",
+  "copy3": "Finish the round to save your score. Tap **Retry missed questions** on the results screen or **Review mistakes** in Learn to give them another go.",
+  "stepAlt3": "A completed Italy lesson with one missed question to retry.",
+  "release": "This is a preview of GeoLogic 5. The App Store version is 4.2.0.",
+  "help": "Get support",
+  "again": "Play again",
+  "quiz": {
+    "capital": "What is the capital of {place}?",
+    "continent": "Which continent is {place} in?",
+    "flag": "Which country flies this flag?",
+    "outline": "Which country has this outline?",
+    "postcard": "Which country is on this postcard?",
+    "capitals": [
+      "Tokyo",
+      "Bangkok",
+      "New Delhi",
+      "Seoul"
+    ],
+    "continents": [
+      "Africa",
+      "South America",
+      "North America",
+      "Oceania",
+      "Europe",
+      "Asia"
+    ],
+    "correct": "That’s right!",
+    "incorrect": "The answer is {answer}.",
+    "next": "Next question",
+    "results": "See results",
+    "score": "{points} out of {total} correct",
+    "retry": "Retry missed questions",
+    "perfect": "You got every question right!",
+    "question": "Question",
+    "clues": {
+      "flagFR": "Three vertical bands in blue, white and red.",
+      "flagGR": "White cross on blue with nine alternating blue and white stripes.",
+      "flagNL": "Three horizontal bands in red, white and blue.",
+      "outlineIT": "A boot with an island just off its toe.",
+      "outlineBR": "A broad northern region tapering south along the Atlantic.",
+      "outlineAU": "An island continent with a small island off its southeast coast.",
+      "postcardCH": "Snowy Matterhorn above an alpine lake",
+      "postcardMX": "Pyramid of Chichén Itzá",
+      "postcardGR": "White houses with blue domes on Santorini",
+      "postcardAU": "Sydney Harbour and its opera house",
+      "postcardFR": "Eiffel Tower beside the Seine",
+      "postcardBR": "Sugarloaf Mountain overlooking Rio",
+      "postcardJP": "Mount Fuji and a pagoda",
+      "postcardNL": "Windmill above tulip fields",
+      "postcardIT": "Clifftop houses in Positano",
+      "postcardIN": "The Taj Mahal",
+      "postcardTH": "Long-tail boat off the coast of Krabi",
+      "postcardPE": "Machu Picchu in the Andes",
+      "postcardKE": "Giraffe on the savanna in East Africa",
+      "postcardCA": "Canoe on a lake among peaks in Banff",
+      "postcardNZ": "Milford Sound and Mitre Peak"
+    }
+  },
+  "supportMeta": "Support — GeoLogic",
+  "supportTitle": "GeoLogic support",
+  "supportDescription": "Get help with GeoLogic 4.2.0 and the GeoLogic 5 preview.",
+  "supportMail": "GeoLogic support",
+  "contactTitle": "Contact support",
+  "report": "For a bug report, include your device model, the app version and what happened. Leave out passwords and payment details.",
+  "faq": "Common questions",
+  "questions": [
+    [
+      "Why does my app look different?",
+      "The screenshots show **GeoLogic 5**, which is still in development. The App Store currently offers **4.2.0** for iPhone and iPad. You can try a sample quiz on this website."
+    ],
+    [
+      "Which devices can run the app?",
+      "The App Store release requires iOS 16 or iPadOS 16 or later. The GeoLogic 5 preview shows an iPhone running iOS 26."
+    ],
+    [
+      "What if I need help with a purchase?",
+      "Email support with the name of the purchase and what you see in the app. We can’t confirm how purchases or progress will transfer to GeoLogic 5 yet."
+    ],
+    [
+      "Can I use the atlas offline?",
+      "In the GeoLogic 5 preview, the maps, postcards and practice questions come with the app. They work offline without an account."
+    ],
+    [
+      "How do I find a postcard?",
+      "In the preview, open **Learn** and tap the photo icon or **See all**. Search by country or capital, or choose a region. Open a card and tap the bookmark to save it."
+    ],
+    [
+      "When does the daily challenge change?",
+      "GeoLogic 5 uses the date on your device. Each new local day brings a new route. Replay today’s route to improve your best score."
+    ],
+    [
+      "Where are my results?",
+      "In GeoLogic 5, **Profile** shows completed rounds on this device. Leaving a round early discards it. Website quizzes are separate and do not update the app."
+    ]
+  ],
+  "privacyMeta": "Privacy policy — GeoLogic",
+  "privacyDescription": "The App Store release, the GeoLogic 5 preview and this website handle data differently. Here’s what each one uses.",
+  "updated": "Updated",
+  "date": "December 28, 2026",
+  "contents": "On this page",
+  "storeData": "The App Store disclosure for version 4.2.0 says usage data may be used for tracking. Purchase history may be linked to you for analytics and app features. Interactions with the app may be used for advertising, marketing and personalization without being linked to you.",
+  "storeLink": "View App Privacy on the App Store",
+  "local": "The preview works offline without an account. It does not use advertising, tracking or analytics. Maps and searches run on your device without using your location. Your last country, bookmarks, practice history, daily scores and questions to review are saved on your device so you can pick up where you left off.",
+  "controls": "Tap a bookmark again to remove it. Answer a missed question correctly and finish the round to clear it from review. Deleting the app removes its local data. Device backups may still contain copies.",
+  "website": "This website",
+  "hosting": "GitHub Pages hosts this website. [GitHub logs IP addresses for security]. We use no advertising cookies, tracking scripts or analytics. The quiz runs in your browser. We do not receive or save your answers.",
+  "preferences": "Your browser remembers your language and appearance choices on this device. Clear site data in your browser to remove these preferences.",
+  "contact": "Contact",
+  "privacyMail": "GeoLogic privacy",
+  "emailContact": "For privacy questions or requests, email Jarik Okkerman at {email}. We use your address and the information you send to respond. You can ask us to delete the correspondence. We cannot access your device’s local progress."
+}

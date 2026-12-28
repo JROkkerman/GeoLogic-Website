@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 71 71">
+  <mask id="terrain">
+    <circle cx="35.5" cy="35.5" r="35.5" fill="#fff"/>
+    <g stroke="black" stroke-width="4.65" fill="none" transform="translate(-14.5 -14.5)">
+      <path d="M10 63 C30 63 28 30 55 30 C69 30 72 22 75 13"/>
+      <path d="M12 78 C40 78 38 46 58 46 C75 46 81 33 91 33"/>
+      <path d="M22 94 C54 86 48 62 65 62 C75 62 80 50 91 51"/>
+    </g>
+  </mask>
+  <rect width="71" height="71" mask="url(#terrain)" fill="#0852e3"/>
+</svg>

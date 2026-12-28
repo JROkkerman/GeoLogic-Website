@@ -1,0 +1,121 @@
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { strict as assert } from 'node:assert';
+import { createHash } from 'node:crypto';
+
+import { icons } from './icons.mjs';
+
+const names = { en: 'English', nl: 'Nederlands', de: 'Deutsch', fr: 'Français', es: 'Español' };
+const pages = { home: '', privacy: 'privacy/', support: 'support/' };
+const read = file => readFileSync('src/' + file, 'utf8').trim();
+// Give each changed stylesheet or script a fresh cache key on GitHub Pages.
+function asset(name) {
+  const file = 'assets/' + name;
+  const version = createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 12);
+  return file + '?v=' + version;
+}
+
+const layout = read('layout.html').replaceAll('{{links}}', read('links.html'));
+const stylesheet = asset('site.css');
+const preferencesScript = asset('preferences.js');
+const guide = asset('guide.js');
+const reference = JSON.parse(read('locales/en.json'));
+const github = 'https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection';
+const mail = 'jarikokkerman@hotmail.nl';
+const languageDir = lang => lang === 'en' ? '' : lang + '/';
+
+// Locale files contain plain text, emphasized app labels and two fixed links.
+function format(text, subject) {
+  return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[(.+?)\]/g, '<a href="' + github + '">$1</a>')
+    .replace('{email}', '<a href="mailto:' + mail + '?subject=' + subject + '">' + mail + '</a>');
+}
+
+for (const [lang, native] of Object.entries(names)) {
+  const copy = JSON.parse(read('locales/' + lang + '.json'));
+  function validate(value, ref, key) {
+    if (typeof ref === 'string') {
+      assert(typeof value === 'string' && value.trim(), lang + ' missing ' + key);
+      const tokens = s => [...s.matchAll(/{\w+}/g)].map(m => m[0]).sort();
+      assert.deepEqual(tokens(value), tokens(ref), lang + ' placeholders in ' + key);
+      return;
+    }
+    assert.deepEqual(Object.keys(value).sort(), Object.keys(ref).sort(), lang + ' ' + key);
+    for (const [k,v] of Object.entries(ref)) validate(value[k], v, key + '.' + k);
+  }
+  validate(copy, reference, lang);
+  const strings = {};
+  const markup = text => format(text, encodeURIComponent(copy.privacyMail));
+  for (const [key, text] of Object.entries(copy)) {
+    if (typeof text === 'string') strings[key] = markup(text);
+  }
+  const store = 'https://apps.apple.com/app/id1538766182';
+  const check = file => assert(existsSync(file), 'Missing asset ' + file);
+  const features = {
+    explore: ['globe', 'JP', ['explore', 'night', 'postcards', 'japan']],
+    learn: ['book', 'FR', ['learn', 'japanquiz', 'outline', 'corrections']],
+    challenge: ['trophy', 'CH', ['challenge', 'profile']]
+  };
+  const tours = {};
+  const featureCards = Object.entries(features).map(([name,[icon,art,slides]]) => {
+    assert.equal(copy.tours[name].length, slides.length);
+    tours[name] = {name:copy[name], slides:slides.map((slide,i) => {
+      check('assets/screens/' + slide + '.webp');
+      return [slide,...copy.tours[name][i]];
+    })};
+    return `<a href="#how-to-play" class="feature" data-tour="${name}">
+        <img src="${languageDir(lang) ? '../' : './'}assets/cards/${art}.webp" alt="">
+        <span class="badge">${icons[icon]}</span>
+        <h2>${strings[name]}</h2><span class="open">${icons.arrow}</span>
+      </a>`;
+  }).join('\n      ');
+  const steps = ['country','feedback','corrections'].map((screen,i) => {
+    check('assets/screens/' + screen + '.webp');
+    return `<details name="guide" data-image="${screen}" data-alt="${strings['stepAlt'+(i+1)]}"${!i?' open':''}>
+          <summary><span>${i+1}</span>${strings['step'+(i+1)]}</summary>
+          <p>${strings['copy'+(i+1)]}</p>
+          <div class="phone"><img class="screen" src="${lang === 'en' ? './' : '../'}assets/screens/${screen}.webp" width="660" height="1435" loading="lazy" alt="${strings['stepAlt'+(i+1)]}"></div>
+        </details>`;
+  }).join('\n        ');
+  const questions = copy.questions.map(([q,a],i) =>
+    `<details${i===0?' open':''}><summary>${markup(q)}</summary><p>${markup(a)}</p></details>`
+  ).join('\n        ');
+  const region = new Intl.DisplayNames(lang, {type:'region'});
+  const countries = {};
+  for (const code of 'IT FR CH GR JP BR AU KE CA PE MX NL NZ IN TH'.split(' ')) {
+    check('assets/cards/' + code + '.webp');
+    countries[code] = region.of(code);
+  }
+  for (const code of ['AU','IT','BR','FR','GR','NL']) check('assets/quiz/' + code + '.svg');
+  const appData = JSON.stringify({tours, countries, quiz:copy.quiz}).replaceAll('<','\\u003c');
+
+  for (const [page, path] of Object.entries(pages)) {
+    const dir = languageDir(lang) + path;
+    const base = path ? '../' : './';
+    const root = '../'.repeat(dir.split('/').length - 1) || './';
+    const url = code => root + languageDir(code) + path;
+    const alternates = Object.keys(names).map(code =>
+      `<link rel="alternate" hreflang="${code}" href="${url(code)}">`
+    ).join('\n  ');
+    const languages = Object.entries(names).map(([code, name]) =>
+      `<a href="${url(code)}" hreflang="${code}" lang="${code}"${lang === code ? ' aria-current="true"' : ''}>${name}</a>`
+    ).join('\n          ');
+    const current = name => page === name ? ' aria-current="page"' : '';
+    const values = {
+      ...strings, ...icons, featureCards, questions, steps, mail, appData, store, lang, native, page, code: lang.toUpperCase(), root, base, alternates, languages,
+      stylesheet, preferencesScript,
+      title: strings[page + 'Meta'], description: strings[page + 'Description'],
+      homeCurrent: current('home'), supportCurrent: current('support'), privacyCurrent: current('privacy'),
+      supportSubject: encodeURIComponent(copy.supportMail),
+      guideScript: page === 'home' ? `<script defer src="${root}${guide}"></script>` : ''
+    };
+    const html = layout.replace('{{content}}', read(page + '.html'))
+      .replace(/{{(\w+)}}/g, (_, key) => {
+        assert(Object.hasOwn(values, key), 'Unknown template key ' + key);
+        return values[key];
+      }).replace(/^ +$/gm, '');
+    for (const [, file] of html.matchAll(/(?:src|href)="(?:\.\.?\/)+(assets\/[^"?]+)/g)) check(file);
+    mkdirSync(dir || '.', { recursive: true });
+    writeFileSync(dir + 'index.html', html + '\n');
+  }
+}

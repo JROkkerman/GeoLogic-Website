@@ -1,0 +1,196 @@
+{
+  "skip": "Zum Inhalt",
+  "homeLabel": "GeoLogic Startseite",
+  "main": "Hauptnavigation",
+  "footer": "Fußzeile",
+  "language": "Sprache",
+  "dark": "Dunklen Modus aktivieren",
+  "light": "Hellen Modus aktivieren",
+  "menu": "Menü",
+  "overview": "Überblick",
+  "play": "Anleitung",
+  "support": "Hilfe",
+  "privacy": "Datenschutz",
+  "policy": "Datenschutzerklärung",
+  "close": "Schließen",
+  "previous": "Zurück",
+  "next": "Weiter",
+  "homeMeta": "GeoLogic — Geografie lernen auf dem iPhone",
+  "homeDescription": "Entdecke die Vorschau auf GeoLogic 5 fürs iPhone. Erkunde den Atlas und löse fünf Geografiefragen mit Postkarten, Flaggen und Länderumrissen.",
+  "preview": "Vorschau auf GeoLogic 5",
+  "line1": "Die Welt in",
+  "line2": "deiner Hand.",
+  "intro": "Erkunde interaktive Karten, lerne Flaggen und Hauptstädte kennen und teste dein Wissen bei täglichen Herausforderungen.",
+  "try": "Quiz starten",
+  "seeExplore": "Kartenrundgang starten",
+  "exploreAlt": "Italien auf der GeoLogic-Karte mit einer Markierung bei Rom und einer Postkarte aus Positano.",
+  "location": "Positano, Italien",
+  "features": "GeoLogic entdecken",
+  "explore": "Entdecken",
+  "learn": "Lernen",
+  "challenge": "Tagestour",
+  "tours": {
+    "explore": [
+      [
+        "Ein Land finden",
+        "Zoome mit zwei Fingern oder gib ein Land oder eine Hauptstadt in die Suche ein. Suche nach Rom, um Italien auf der Karte hervorzuheben."
+      ],
+      [
+        "Kartenansicht wechseln",
+        "Mit der Ebenentaste wechselst du zwischen Gelände, Ländergrenzen und Nachtansicht."
+      ],
+      [
+        "242 Postkarten",
+        "Tippe unter Learn auf das Fotosymbol. Wähle eine Region oder suche nach einer Hauptstadt. Öffne eine Postkarte, um zu üben oder den Ort auf der Karte zu finden."
+      ],
+      [
+        "Mit Postkarten reisen",
+        "Öffne eine Länderkarte, um die Hauptstadt zu sehen. Tippe auf das Lesezeichen, um das Ziel in deinem Profil zu speichern."
+      ]
+    ],
+    "learn": [
+      [
+        "Ein Thema wählen",
+        "Übe Hauptstädte, Flaggen, Kontinente oder Länderumrisse. In jeder Runde erwarten dich sechs Fragen zu sechs Kontinenten."
+      ],
+      [
+        "Ein Land kennenlernen",
+        "Wähle Japan und tippe auf Practice. Erkennst du die Hauptstadt unter den vier Städten?"
+      ],
+      [
+        "Umrisse erkennen",
+        "Erkennst du Italien allein am Umriss? Wähle eine Antwort, um zu erfahren, welches Land es ist."
+      ],
+      [
+        "Fehler wiederholen",
+        "Übe nach der Runde gezielt die Fragen, die du falsch beantwortet hast. Richtig beantwortete Fragen verschwinden nach Abschluss der Runde aus der Wiederholung."
+      ]
+    ],
+    "challenge": [
+      [
+        "Die heutige Route",
+        "Besuche fünf Länder auf fünf Kontinenten. Route und Antwortreihenfolge bleiben den ganzen Tag gleich. Kannst du deinen Rekord schlagen?"
+      ],
+      [
+        "Dein Reisepass",
+        "Unter Profile findest du abgeschlossene Runden, richtige Antworten und den Fortschritt pro Land. Hier kommst du auch zu deinen Lesezeichen."
+      ]
+    ]
+  },
+  "step1": "Ein Land wählen",
+  "copy1": "Suche unter **Explore** einen Ort oder tippe auf die Karte. Öffne die Postkarte, um mehr zu erfahren, und tippe auf **Practice**.",
+  "stepAlt1": "Postkarte, Hauptstadt und Übungsthemen zu Italien.",
+  "step2": "Eine Antwort wählen",
+  "copy2": "Wähle eine von vier Antworten. Du siehst sofort die richtige Lösung. Tippe auf **Continue**, um weiterzuspielen.",
+  "stepAlt2": "Rom ist als richtige Antwort zur Hauptstadt Italiens markiert.",
+  "step3": "Aus Fehlern lernen",
+  "copy3": "Schließe die Runde ab, um den Punktestand zu speichern. Übe mit **Retry missed questions** im Ergebnis oder mit **Review mistakes** unter Learn weiter.",
+  "stepAlt3": "Abgeschlossene Italien-Lektion mit einer Frage zum Wiederholen.",
+  "release": "Dies ist eine Vorschau auf GeoLogic 5. Im App Store ist Version 4.2.0 erhältlich.",
+  "help": "Hilfe erhalten",
+  "again": "Erneut spielen",
+  "quiz": {
+    "capital": "Wie heißt die Hauptstadt von {place}?",
+    "continent": "Auf welchem Kontinent liegt {place}?",
+    "flag": "Zu welchem Land gehört diese Flagge?",
+    "outline": "Welches Land hat diesen Umriss?",
+    "postcard": "Welches Land zeigt die Postkarte?",
+    "capitals": [
+      "Tokio",
+      "Bangkok",
+      "Neu-Delhi",
+      "Seoul"
+    ],
+    "continents": [
+      "Afrika",
+      "Südamerika",
+      "Nordamerika",
+      "Ozeanien",
+      "Europa",
+      "Asien"
+    ],
+    "correct": "Genau richtig!",
+    "incorrect": "Richtig ist {answer}.",
+    "next": "Nächste Frage",
+    "results": "Zum Ergebnis",
+    "score": "{points} von {total} richtig",
+    "retry": "Fehler wiederholen",
+    "perfect": "Alles richtig!",
+    "question": "Frage",
+    "clues": {
+      "flagFR": "Drei senkrechte Streifen in Blau, Weiß und Rot.",
+      "flagGR": "Weißes Kreuz auf Blau mit neun blau-weißen Streifen.",
+      "flagNL": "Drei waagerechte Streifen in Rot, Weiß und Blau.",
+      "outlineIT": "Ein Stiefel mit einer Insel vor der Spitze.",
+      "outlineBR": "Im Norden breit, am Atlantik nach Süden schmaler werdend.",
+      "outlineAU": "Inselkontinent mit einer kleinen Insel vor der Südostküste.",
+      "postcardCH": "Das Matterhorn über einem Bergsee",
+      "postcardMX": "Pyramide von Chichén Itzá",
+      "postcardGR": "Weiße Häuser mit blauen Kuppeln auf Santorin",
+      "postcardAU": "Sydney mit Hafen und Opernhaus",
+      "postcardFR": "Eiffelturm an der Seine",
+      "postcardBR": "Zuckerhut über Rio",
+      "postcardJP": "Der Fuji und eine Pagode",
+      "postcardNL": "Windmühle an Tulpenfeldern",
+      "postcardIT": "Häuser an der Steilküste von Positano",
+      "postcardIN": "Taj Mahal",
+      "postcardTH": "Langheckboot vor Krabi",
+      "postcardPE": "Machu Picchu in den Anden",
+      "postcardKE": "Giraffe in der ostafrikanischen Savanne",
+      "postcardCA": "Kanu auf einem Bergsee in Banff",
+      "postcardNZ": "Milford Sound und Mitre Peak"
+    }
+  },
+  "supportMeta": "Hilfe — GeoLogic",
+  "supportTitle": "Hilfe zu GeoLogic",
+  "supportDescription": "Hilfe zu GeoLogic 4.2.0 und zur Vorschau auf GeoLogic 5.",
+  "supportMail": "Hilfe zu GeoLogic",
+  "contactTitle": "Kontakt",
+  "report": "Nenne bei einem Fehler dein Gerätemodell, die App-Version und was passiert ist. Lass Passwörter und Zahlungsdaten weg.",
+  "faq": "Häufige Fragen",
+  "questions": [
+    [
+      "Warum sieht meine App anders aus?",
+      "Die Bilder zeigen **GeoLogic 5**, das noch in Entwicklung ist. Im App Store gibt es derzeit **4.2.0** für iPhone und iPad. Auf dieser Website kannst du ein Quiz ausprobieren."
+    ],
+    [
+      "Welche Geräte werden unterstützt?",
+      "Für die App aus dem App Store brauchst du mindestens iOS 16 oder iPadOS 16. Die Vorschau zeigt ein iPhone mit iOS 26."
+    ],
+    [
+      "Wie erhalte ich Hilfe zu einem Kauf?",
+      "Schreib uns per E-Mail, was du gekauft hast und was du in der App siehst. Wie Käufe und Fortschritte in GeoLogic 5 übernommen werden, steht noch nicht fest."
+    ],
+    [
+      "Kann ich den Atlas offline nutzen?",
+      "Die Vorschau auf GeoLogic 5 enthält Karten, Postkarten und Übungsfragen. Alles funktioniert offline ohne Konto."
+    ],
+    [
+      "Wie finde ich eine Postkarte?",
+      "Öffne in der Vorschau **Learn** und tippe auf das Fotosymbol oder auf **See all**. Suche nach Land oder Hauptstadt oder wähle eine Region aus. Öffne die Karte und tippe auf das Lesezeichen, um sie zu speichern."
+    ],
+    [
+      "Wann wechselt die Tagestour?",
+      "GeoLogic 5 nutzt das Datum deines Geräts. An jedem neuen Tag gibt es eine neue Route. Wiederhole die heutige Route, um deinen Rekord zu verbessern."
+    ],
+    [
+      "Wo sind meine Ergebnisse?",
+      "Unter **Profile** siehst du die auf diesem Gerät abgeschlossenen Runden in GeoLogic 5. Vorzeitig beendete Runden verfallen. Das Quiz auf der Website zählt in der App nicht mit."
+    ]
+  ],
+  "privacyMeta": "Datenschutz — GeoLogic",
+  "privacyDescription": "Die App Store-Version, die Vorschau auf GeoLogic 5 und diese Website verarbeiten Daten unterschiedlich. Hier erfährst du, welche Daten sie jeweils nutzen.",
+  "updated": "Aktualisiert am",
+  "date": "28. Dezember 2026",
+  "contents": "Auf dieser Seite",
+  "storeData": "Laut den Datenschutzangaben zu Version 4.2.0 im App Store können Nutzungsdaten zum Tracking verwendet werden. Die Kaufhistorie kann für Analysen und App-Funktionen mit dir verknüpft werden. Interaktionen mit der App können ohne Verknüpfung mit deiner Identität für Werbung, Marketing und Personalisierung genutzt werden.",
+  "storeLink": "Datenschutzangaben im App Store ansehen",
+  "local": "Die Vorschau funktioniert offline ohne Konto, Werbung, Tracking oder Analysedienste. Karte und Suche laufen auf deinem Gerät ohne Standortzugriff. Das zuletzt gewählte Land, Lesezeichen, Übungsverlauf, Tagesergebnisse und Wiederholungsfragen bleiben auf deinem Gerät, damit du später weitermachen kannst.",
+  "controls": "Tippe erneut auf ein Lesezeichen, um es zu entfernen. Beantworte eine Frage richtig und schließe die Runde ab, um sie aus der Wiederholung zu entfernen. Wenn du die App löschst, werden ihre lokalen Daten gelöscht. Gerätebackups können weiterhin Kopien enthalten.",
+  "website": "Diese Website",
+  "hosting": "Diese Website liegt auf GitHub Pages. [GitHub protokolliert IP-Adressen zu Sicherheitszwecken]. Wir verwenden keine Werbecookies, Trackingskripte oder Analysedienste. Das Quiz läuft in deinem Browser. Wir erhalten und speichern keine Antworten.",
+  "preferences": "Dein Browser merkt sich Sprache und Darstellung auf diesem Gerät. Lösche die Websitedaten im Browser, um diese Einstellungen zu entfernen.",
+  "contact": "Kontakt",
+  "privacyMail": "Datenschutz bei GeoLogic",
+  "emailContact": "Bei Fragen oder Anliegen zum Datenschutz erreichst du Jarik Okkerman unter {email}. Wir verwenden deine Adresse und deine Angaben zur Beantwortung deiner Anfrage. Du kannst uns bitten, den Schriftwechsel zu löschen. Auf deinen lokalen Fortschritt haben wir keinen Zugriff."
+}

@@ -1,0 +1,19 @@
+<main id="main">
+    <div class="page-intro"><div class="wrap">
+      <h1>{{supportTitle}}</h1>
+      <p>{{supportDescription}}</p>
+    </div></div>
+    <div class="wrap page-grid">
+      <section class="contact" aria-labelledby="contact-title">
+        {{mailIcon}}
+        <h2 id="contact-title">{{contactTitle}}</h2>
+        <a class="text-link" href="mailto:{{mail}}?subject={{supportSubject}}">{{mail}} {{external}}</a>
+        <p>{{report}}</p>
+      </section>
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">{{faq}}</h2>
+        {{questions}}
+        <a class="text-link mt-7" href="{{base}}#how-to-play">{{play}} {{arrow}}</a>
+      </section>
+    </div>
+  </main>

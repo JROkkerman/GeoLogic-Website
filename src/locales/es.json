@@ -1,0 +1,196 @@
+{
+  "skip": "Ir al contenido",
+  "homeLabel": "Inicio de GeoLogic",
+  "main": "Navegación principal",
+  "footer": "Pie de página",
+  "language": "Idioma",
+  "dark": "Activar modo oscuro",
+  "light": "Activar modo claro",
+  "menu": "Menú",
+  "overview": "Inicio",
+  "play": "Cómo jugar",
+  "support": "Ayuda",
+  "privacy": "Privacidad",
+  "policy": "Política de privacidad",
+  "close": "Cerrar",
+  "previous": "Anterior",
+  "next": "Siguiente",
+  "homeMeta": "GeoLogic — Aprende geografía en el iPhone",
+  "homeDescription": "Descubre GeoLogic 5 para iPhone. Explora el atlas y responde a cinco preguntas de geografía con postales, banderas y siluetas de países.",
+  "preview": "Avance de GeoLogic 5",
+  "line1": "El mundo en",
+  "line2": "tu bolsillo.",
+  "intro": "Explora mapas interactivos, aprende banderas y capitales y pon a prueba tus conocimientos con retos diarios.",
+  "try": "Probar el quiz",
+  "seeExplore": "Descubre el mapa",
+  "exploreAlt": "Italia en el mapa de GeoLogic con un marcador en Roma y una postal de Positano.",
+  "location": "Positano, Italia",
+  "features": "Descubre GeoLogic",
+  "explore": "Explora",
+  "learn": "Aprende",
+  "challenge": "Reto diario",
+  "tours": {
+    "explore": [
+      [
+        "Busca un país",
+        "Amplía el mapa con dos dedos o escribe un país o una capital en el buscador. Busca Roma para ver Italia resaltada."
+      ],
+      [
+        "Cambia de mapa",
+        "Usa el botón de capas para ver el relieve, las fronteras o el mapa nocturno."
+      ],
+      [
+        "Explora 242 postales",
+        "En Learn, toca el icono de fotos para explorar por región o buscar una capital. Abre una postal para practicar o encontrar el lugar en el mapa."
+      ],
+      [
+        "Viaja con las postales",
+        "Abre la ficha de un país para ver su capital. Toca el marcador para guardar el destino en tu perfil."
+      ]
+    ],
+    "learn": [
+      [
+        "Elige un tema",
+        "Practica capitales, banderas, continentes o siluetas. Cada ronda incluye seis preguntas, una por continente."
+      ],
+      [
+        "Conoce un país",
+        "Elige Japón y toca Practice. ¿Reconoces su capital entre las cuatro ciudades?"
+      ],
+      [
+        "Reconoce la silueta",
+        "¿Reconoces Italia solo por su forma? Elige una respuesta para descubrir el país."
+      ],
+      [
+        "Repasa tus errores",
+        "Al final de la ronda puedes repetir las preguntas que has fallado. Si aciertas una y terminas la ronda, desaparecerá de la lista de repaso."
+      ]
+    ],
+    "challenge": [
+      [
+        "Sigue la ruta de hoy",
+        "Visita cinco países en cinco continentes. La ruta y el orden de las respuestas se mantienen durante todo el día para que puedas superar tu récord."
+      ],
+      [
+        "Completa tu pasaporte",
+        "Abre Profile para ver las rondas completadas, los aciertos y el progreso por país. Desde allí también puedes volver a los destinos guardados."
+      ]
+    ]
+  },
+  "step1": "Elige un país",
+  "copy1": "Busca un lugar en **Explore** o toca un país en el mapa. Abre su postal para saber más y toca **Practice**.",
+  "stepAlt1": "Postal, capital y temas para practicar sobre Italia.",
+  "step2": "Elige una respuesta",
+  "copy2": "Elige una de las cuatro opciones. Verás la respuesta correcta de inmediato. Toca **Continue** para avanzar.",
+  "stepAlt2": "Roma aparece como respuesta correcta a la pregunta sobre la capital de Italia.",
+  "step3": "Repasa tus errores",
+  "copy3": "Completa la ronda para guardar tu puntuación. Toca **Retry missed questions** en los resultados o **Review mistakes** en Learn para intentarlo de nuevo.",
+  "stepAlt3": "Lección de Italia completada con una pregunta por repasar.",
+  "release": "Este es un avance de GeoLogic 5. La versión disponible en el App Store es la 4.2.0.",
+  "help": "Obtener ayuda",
+  "again": "Volver a jugar",
+  "quiz": {
+    "capital": "¿Cuál es la capital de {place}?",
+    "continent": "¿En qué continente está {place}?",
+    "flag": "¿A qué país pertenece esta bandera?",
+    "outline": "¿Qué país tiene esta silueta?",
+    "postcard": "¿Qué país aparece en esta postal?",
+    "capitals": [
+      "Tokio",
+      "Bangkok",
+      "Nueva Delhi",
+      "Seúl"
+    ],
+    "continents": [
+      "África",
+      "América del Sur",
+      "América del Norte",
+      "Oceanía",
+      "Europa",
+      "Asia"
+    ],
+    "correct": "¡Correcto!",
+    "incorrect": "La respuesta es {answer}.",
+    "next": "Siguiente pregunta",
+    "results": "Ver resultados",
+    "score": "{points} de {total} aciertos",
+    "retry": "Repasar errores",
+    "perfect": "¡Has acertado todas!",
+    "question": "Pregunta",
+    "clues": {
+      "flagFR": "Tres franjas verticales en azul, blanco y rojo.",
+      "flagGR": "Cruz blanca sobre azul con nueve franjas azules y blancas.",
+      "flagNL": "Tres franjas horizontales en rojo, blanco y azul.",
+      "outlineIT": "Una bota con una isla junto a la punta.",
+      "outlineBR": "Ancho en el norte, se estrecha al sur junto al Atlántico.",
+      "outlineAU": "Continente insular con una isla pequeña al sureste.",
+      "postcardCH": "El Cervino sobre un lago alpino",
+      "postcardMX": "Pirámide de Chichén Itzá",
+      "postcardGR": "Casas blancas con cúpulas azules en Santorini",
+      "postcardAU": "El puerto y la ópera de Sídney",
+      "postcardFR": "La torre Eiffel junto al Sena",
+      "postcardBR": "El Pan de Azúcar sobre Río",
+      "postcardJP": "El monte Fuji y una pagoda",
+      "postcardNL": "Molino junto a campos de tulipanes",
+      "postcardIT": "Casas en el acantilado de Positano",
+      "postcardIN": "El Taj Mahal",
+      "postcardTH": "Barco de cola larga junto a Krabi",
+      "postcardPE": "Machu Picchu en los Andes",
+      "postcardKE": "Una jirafa en la sabana de África oriental",
+      "postcardCA": "Canoa en un lago de Banff",
+      "postcardNZ": "Milford Sound y Mitre Peak"
+    }
+  },
+  "supportMeta": "Ayuda — GeoLogic",
+  "supportTitle": "Ayuda de GeoLogic",
+  "supportDescription": "Resuelve tus dudas sobre GeoLogic 4.2.0 y el avance de GeoLogic 5.",
+  "supportMail": "Ayuda de GeoLogic",
+  "contactTitle": "Contactar con soporte",
+  "report": "Si detectas un error, incluye el modelo de tu dispositivo, la versión de la app y lo que ha ocurrido. Omite las contraseñas y los datos de pago.",
+  "faq": "Preguntas frecuentes",
+  "questions": [
+    [
+      "¿Por qué mi app se ve distinta?",
+      "Las capturas muestran **GeoLogic 5**, aún en desarrollo. En el App Store está disponible la versión **4.2.0** para iPhone y iPad. Puedes probar un quiz en esta web."
+    ],
+    [
+      "¿Qué dispositivos son compatibles?",
+      "La versión del App Store requiere iOS 16, iPadOS 16 o posterior. El avance de GeoLogic 5 muestra un iPhone con iOS 26."
+    ],
+    [
+      "¿Cómo puedo pedir ayuda con una compra?",
+      "Escríbenos por correo con el nombre de la compra y lo que ves en la app. Aún no se ha confirmado cómo se transferirán las compras y el progreso a GeoLogic 5."
+    ],
+    [
+      "¿Puedo usar el atlas sin conexión?",
+      "El avance de GeoLogic 5 incluye los mapas, las postales y las preguntas de práctica. Puedes usarlos sin conexión y sin cuenta."
+    ],
+    [
+      "¿Cómo encuentro una postal?",
+      "En el avance, abre **Learn** y toca el icono de fotos o **See all**. Busca por país o capital o elige una región. Abre una postal y toca el marcador para guardarla."
+    ],
+    [
+      "¿Cuándo cambia el reto diario?",
+      "GeoLogic 5 usa la fecha de tu dispositivo. Cada día tienes una nueva ruta. Repite la de hoy para mejorar tu récord."
+    ],
+    [
+      "¿Dónde están mis resultados?",
+      "En GeoLogic 5, **Profile** muestra las rondas completadas en este dispositivo. Las rondas que abandonas se descartan. El quiz de la web no modifica los resultados de la app."
+    ]
+  ],
+  "privacyMeta": "Privacidad — GeoLogic",
+  "privacyDescription": "La versión del App Store, el avance de GeoLogic 5 y esta web tratan los datos de forma distinta. Aquí puedes consultar qué datos utiliza cada uno.",
+  "updated": "Actualizado el",
+  "date": "28 de diciembre de 2026",
+  "contents": "En esta página",
+  "storeData": "La ficha de la versión 4.2.0 en el App Store indica que los datos de uso pueden utilizarse para el seguimiento. El historial de compras puede vincularse a tu identidad para análisis y funciones de la app. Las interacciones con la app pueden usarse para publicidad, marketing y personalización sin vincularse a tu identidad.",
+  "storeLink": "Ver la privacidad de la app en el App Store",
+  "local": "El avance funciona sin conexión, sin cuenta, sin anuncios y sin herramientas de seguimiento ni análisis. Los mapas y las búsquedas se ejecutan en tu dispositivo sin acceder a tu ubicación. Para que puedas retomar las lecciones, el dispositivo guarda el último país, los marcadores, el historial de práctica, las puntuaciones diarias y las preguntas pendientes de repaso.",
+  "controls": "Toca de nuevo un marcador para quitarlo. Acierta una pregunta y termina la ronda para quitarla del repaso. Si eliminas la app se borrarán sus datos locales. Las copias de seguridad del dispositivo podrían conservarlos.",
+  "website": "Esta web",
+  "hosting": "GitHub Pages aloja esta web. [GitHub registra las direcciones IP por motivos de seguridad]. No usamos cookies publicitarias, scripts de seguimiento ni herramientas de análisis. El quiz se ejecuta en tu navegador. No recibimos ni guardamos tus respuestas.",
+  "preferences": "Tu navegador recuerda el idioma y la apariencia que eliges en este dispositivo. Borra los datos del sitio en el navegador para eliminar estas preferencias.",
+  "contact": "Contacto",
+  "privacyMail": "Privacidad de GeoLogic",
+  "emailContact": "Para consultas y solicitudes de privacidad, escribe a Jarik Okkerman a {email}. Usamos tu dirección y la información que nos envías para responder. Puedes pedirnos que eliminemos la correspondencia. No tenemos acceso al progreso guardado en tu dispositivo."
+}
