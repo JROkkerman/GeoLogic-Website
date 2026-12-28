@@ -35,8 +35,18 @@
       <a class="location" href="places/it/#landmark">{{pin}}<span aria-live="polite">{{location}}</span>{{chevron}}</a>
     </section>
 
+    <nav class="dock" aria-label="{{main}}" hidden>
+      <a href="#play">{{triangle}}{{playHub}}</a><a href="#map">{{globe}}{{explore}}</a>
+      <a href="#journey">{{trophy}}{{progressName}}</a><a href="#iphone">{{appPhone}}iPhone</a>
+    </nav>
     {{hub}}
+    {{library}}
     {{discovery}}
+    <section id="iphone" class="wrap app-intro">
+      <img src="{{root}}assets/icon-192.png" width="82" height="82" alt="">
+      <div><span class="kicker">{{preview}}</span><h2>GeoLogic · iPhone &amp; iPad</h2><p>{{release}}</p></div>
+      <a class="button primary" href="{{store}}" aria-label="{{storeAction}}">{{download}} App Store 4.2.0</a>
+    </section>
     <section id="features" class="wrap grid gap-5 md:grid-cols-3" aria-label="{{features}}">
       {{featureCards}}
     </section>
@@ -64,7 +74,6 @@
       </div>
     </section>
     <aside class="release wrap flex flex-wrap items-center justify-between gap-5">
-      <p>{{release}}</p>
       <a class="text-link" href="{{base}}support/">{{help}} {{arrow}}</a>
     </aside>
 

@@ -20,6 +20,9 @@
   const xpLevel=()=>ui.rankLevel+' '+(1+Math.floor(Math.sqrt(geo.xp()/100)))+' · '+format(geo.xp())+' XP';
   const hub=$('.play-hub'),grid=$('.game-grid');
   const games=[
+    ['mystery','mystery','mysteryInfo','EG','adaptive'],
+    ['conquest','conquest','conquestInfo','CA','regular'],
+    ['party','party','partyInfo','MX','regular'],
     ['weekly','weekGame','weekHint','FJ','regular'],['daily','daily','dailyBlurb','CH','level'],
     ['smart','smartGame','smartHelp','JP','adaptive'],['practice','practice','practiceBlurb','IT','level'],
     ['pin','pinTitle','pinBlurb','AU','expert'],['borders','borderGame','borderHelp','PE','level'],
@@ -27,6 +30,9 @@
     ['trip','expeditions','tripBlurb','GR','regular']
   ];
   const score=(id,log)=>{
+    if(id==='party')return '2 – 6';
+    if(id==='conquest')return Object.keys(log.conquests).length+' / '+catalog.length;
+    if(id==='mystery')return log.records.mystery===undefined?'–':(log.records.mystery/20)+'/5';
     if(id==='pin')return log.pinBest===null?'–':format(log.pinBest)+' / '+format(5000);
     if(id==='daily'){
       const stats=geo.stats();
@@ -39,7 +45,8 @@
     if(id==='daily')return $('.hero [data-daily]').click();
     if(id==='practice')return $('.journal [data-quiz]').click();
     if(id==='pin')return $('[data-pin-game]').click();
-    if(id==='trip')return $('#expeditions').scrollIntoView();
+    if(id==='trip')return geo.navigate('expeditions');
+    if(['conquest','mystery','party'].includes(id))return geo.navigate(id);
     if(id==='borders')return borderGame();
     document.dispatchEvent(new CustomEvent('specialgame',{detail:id}));
   }
@@ -69,7 +76,7 @@
     grid.querySelector('[data-game=daily] small').textContent=({3:ui.beginner,4:ui.regular,6:ui.expert})[level];
     for(const button of grid.children){
       const id=button.dataset.game;
-      button.querySelector('b').textContent=ui.personalBest+' · '+score(id,log);
+      button.querySelector('b').textContent=(id==='party'?ui.playersLabel:id==='conquest'?ui.unlocked:ui.personalBest)+' · '+score(id,log);
     }
     const awards=$('.week-awards'),shelf=awards.querySelector('div');
     shelf.replaceChildren();
@@ -131,7 +138,14 @@
     add.onclick=()=>{edit(names.length);name.focus();};list.append(add);
     summary.replaceChildren(el('h3',xpLevel()));
     for(const [id,title] of games){
-      const row=el('div',ui[title]);row.append(el('b',score(id,history)));summary.append(row);
+      if(id==='party')continue;
+      const row=el('div',ui[title]+(id==='borders'?' · '+ui.independent:''));row.append(el('b',score(id,history)));summary.append(row);
+    }
+    const assistedRow=el('div',ui.borderGame+' · '+ui.assisted);
+    assistedRow.append(el('b',score('assisted',history)));summary.append(assistedRow);
+    if(history.records.legacyBorder!==undefined){
+      const older=el('div',ui.borderGame+' · '+ui.older);
+      older.append(el('b',score('legacyBorder',history)));summary.append(older);
     }
     const faves=$('.player-faves');
     faves.replaceChildren(el('h3',ui.favourites));
@@ -161,10 +175,10 @@
   };
 
   const border=$('.crossing'),difficulty=border.querySelector('select');
-  let route,trail;
+  let route,trail,assisted;
   function borderGame(){
     route=geo.route(Number(difficulty.value));
-    trail=[route[0]];
+    trail=[route[0]];assisted=false;
     border.querySelector('img').src=geo.imageURL('postcard',route.at(-1));
     if(!border.open)border.showModal();
     renderRoute();
@@ -174,18 +188,17 @@
     const title=$('#crossing-title');
     title.textContent=byID.get(current).name+(done?' ✓':' → '+byID.get(end).name);
     $('.trail').textContent=trail.map(id=>byID.get(id).name).join(' → ');
-    $('[data-hops]').textContent=ui.crossings+' · '+(trail.length-1)+'     /     '+ui.optimal+' · '+(route.length-1);
+    $('[data-hops]').textContent=(assisted?ui.assisted+' · ':'')+ui.crossings+' · '+(trail.length-1)+'     /     '+ui.optimal+' · '+(route.length-1);
     const box=$('.neighbours'),hint=$('[data-solution]');
     box.replaceChildren();hint.textContent='';
     $('[data-undo]').disabled=trail.length<=1;
     $('[data-undo]').hidden=$('[data-hint]').hidden=done;
     $('[data-another]').hidden=!done;
     if(done) {
-      const best=trail.length===route.length;
-      const amount=best?100:Math.floor(100*(route.length-1)/(trail.length-1));
-      hint.textContent=(best?'★ ':'')+ui.yours+' · '+amount+'% · +'+(best?50:20)+' XP';
-      if(!best)hint.append(el('p',ui.optimal+' · '+route.map(id=>byID.get(id).name).join(' → ')));
-      geo.record('borders',amount,best?50:20);
+      const {star,points,score}=geo.finishBorder(trail,route.length,assisted);
+      hint.textContent=(star?'★ ':'')+(assisted?ui.assisted:ui.independent)+' · '+score+'% · +'+points+' XP';
+      if(trail.length!==route.length)hint.append(el('p',ui.optimal+' · '+route.map(id=>byID.get(id).name).join(' → ')));
+      geo.cue(star?'award':'right');
       geo.visit(...trail);
     }else{
       for(const id of geo.neighbors(current)){
@@ -196,11 +209,15 @@
         box.append(button);
       }
     }
+    const log=geo.book();
+    $('[data-border-best]').textContent=ui.personalBest+' · '+ui.independent+' '+score('borders',log)+' / '+ui.assisted+' '+score('assisted',log);
     title.focus({preventScroll:true});
     border.scrollTop=0;
   }
   $('[data-undo]').onclick=()=>{if(trail.length>1){trail.pop();renderRoute();}};
   $('[data-hint]').onclick=()=>{
+    assisted=true;
+    $('[data-hops]').textContent=ui.assisted+' · '+ui.crossings+' · '+(trail.length-1);
     const recommended=geo.paths(trail.at(-1)).get(route.at(-1))[1];
     const button=border.querySelector('[data-cross="'+recommended+'"]');
     button.classList.add('suggested');

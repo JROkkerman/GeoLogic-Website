@@ -252,6 +252,7 @@
         feedback.textContent=right?labels.correct+' · '+answer:labels.incorrect.replace('{answer}',answer);
         entry.disabled=true;
         for(const b of typing.querySelectorAll('button'))b.disabled=true;
+        geo.cue(right?'right':'wrong');
         explain(item,-1);
         next.disabled=false;next.focus();
       }
@@ -292,6 +293,7 @@
           markMap?.(option);
           feedback.textContent+=' · '+(correct?place.name:geo.byID.get(option).name+' → '+place.name);
         }
+        geo.cue(correct?'right':'wrong');
         explain(item,i);
         next.disabled=false;
         next.focus();
@@ -408,7 +410,22 @@
     };
     again.hidden=!missed.length;
     again.onclick=()=>{retrying=false;replay();};
-    geo.complete(questions,missed,trip);
+    const daily=challengeDay!==null;
+    const day=daily ? challengeDay : geo.today();
+    const category=competing?'friend':trip?'trip':daily?'daily':special||
+      (questions.every(q=>q.topic==='map')?'map':'practice');
+    const previous=geo.activity().trips[trip]?.length||0;
+    let gained=geo.complete(questions,missed,trip,geo.today(),category);
+    if(special==='conquest'){
+      again.hidden=true;
+      next.textContent=missed.length?labels.retry:ui.conquest;
+      next.onclick=missed.length?replay:()=>quiz.close();
+      if(!missed.length){
+        gained+=geo.conquer(id);
+        roundInfo.textContent=ui.conquest+' · '+geo.byID.get(id).name+' ✓';
+      }
+    }
+    feedback.textContent=[feedback.textContent,'+'+gained+' XP'].filter(Boolean).join(' · ');
     let comparison,attempt='';
     if(competing) {
       const result=count===invite.score?ui.draw:count>invite.score?ui.won:ui.lost;
@@ -434,11 +451,10 @@
     if(trip) {
       const route=geo.routes.find(r=>r.name===trip);
       const amount=geo.activity().trips[trip]?.length||0;
+      if(previous<amount&&amount===route.stops.length)geo.cue('trip');
       roundInfo.textContent=ui[trip]+' · '+amount+'/'+route.stops.length+
         (amount===route.stops.length?' · '+ui.earnedBadge:'');
     }
-    const daily=challengeDay!==null;
-    const day=daily ? challengeDay : geo.today();
     if(daily) {
       const prior=geo.stats(day,level);
       attempt=prior.today===undefined?ui.firstTry:ui.replayLabel+(prior.first===undefined?'':' · '+ui.firstTry+' '+prior.first+'/5');
@@ -446,9 +462,7 @@
       geo.finish(day,count,level);
     }
     if(!retrying) {
-      const mode=competing?'friend':trip?'trip':daily?'daily':special||
-        (questions.every(q=>q.topic==='map')?'map':'practice');
-      geo.record(mode,Math.round(count*100/questions.length),0,weekly);
+      geo.record(category,Math.round(count*100/questions.length),0,weekly);
       if(weekly)roundInfo.textContent=weekly.title+' · '+(count>=8?'★ '+ui.earnedBadge:ui.weekHint);
     }
     const {streak,persistent}=geo.stats(day);
@@ -559,8 +573,16 @@
     document.querySelector('[data-map-game]').onclick=mapGame;
     document.addEventListener('playroute',e=>{
       fresh();
-      trip=e.detail;
-      replay=()=>start(geo.expedition(trip));
+      const route=typeof e.detail==='string'?{name:e.detail}:e.detail;
+      trip=route.name;
+      replay=()=>start(geo.expedition(trip,route.stop,route.stage));
+      replay();
+    });
+    document.addEventListener('conquestquiz',e=>{
+      fresh();
+      special='conquest';
+      deckTitle=ui.conquest;
+      replay=()=>start(geo.conquestQuiz(e.detail));
       replay();
     });
     document.addEventListener('recall',()=>{

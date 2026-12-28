@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { existsSync } from 'node:fs';
 
-const source = readFileSync('assets/atlas.js','utf8')+'\n'+readFileSync('assets/games.js','utf8');
+const source = readFileSync('assets/atlas.js','utf8')+'\n'+readFileSync('assets/games.js','utf8')+'\n'+readFileSync('assets/adventure.js','utf8');
 function atlas(path = '', storage = new Map(), blocked = false) {
   const page = readFileSync(path+'index.html','utf8');
   const data = page.match(/id="app-data">(.+?)<\/script>/)[1];
@@ -254,9 +254,18 @@ test('mastery, scheduling and expedition rewards only change on completed rounds
   for(const route of data.routes) {
     const game=data.expedition(route.name);
     data.complete(game,[game[0]],route.name);
-    assert.equal(data.expedition(route.name).length,1);
+    assert.equal(data.expedition(route.name,null,0).length,1);
+    assert.equal(data.expedition(route.name,game[0].code).length,1);
     data.complete([game[0]],[],route.name);
     assert.equal(data.activity().trips[route.name].length,5);
+    assert.equal(new Set(route.stops).size,route.name==='eighty'?80:5);
+    for(let i=5;i<route.stops.length;i+=5){
+      const stage=data.expedition(route.name);
+      assert.equal(stage.length,5);
+      assert.ok(data.decode(data.encode(stage,5)));
+      data.complete(stage,[],route.name);
+    }
+    assert.equal(data.activity().trips[route.name].length,route.stops.length);
   }
   assert.equal(data.stats().streak,0);
 });
@@ -424,7 +433,7 @@ test('lesson captions withhold answers for later questions in every language',()
 
 test('weekly games rotate on Mondays, match across languages and persist earned scores',()=>{
   const locales=['','nl/','de/','fr/','es/'].map(path=>atlas(path));
-  const data=locales[0],monday=data.week().monday;
+  const data=locales[0],monday=data.week(20815).monday;
   assert.equal(new Date(monday*86400000).getUTCDay(),1);
   const seen=new Set();
   for(let i=0;i<12;i++){
@@ -441,7 +450,7 @@ test('weekly games rotate on Mondays, match across languages and persist earned 
     data.record('weekly',60,0,week);
     assert.equal(data.book().weekly[day],8);
   }
-  assert.equal(seen.size,6);
+  assert.equal(seen.size,12);
   assert.ok(data.checkBackup(data.backup()));
 });
 
@@ -486,5 +495,137 @@ test('recommendations cover reviews, neglected topics and distant guesses withou
   assert.ok(smart.some(q=>q.code==='BR'&&q.topic==='map'));
   assert.ok(smart.some(q=>q.code==='NL'));
   assert.equal(new Set(smart.map(q=>q.code)).size,smart.length);
+  assert.ok(data.checkBackup(data.backup()));
+});
+
+test('daily replays preserve old XP but award only 10, 2 and 0 per place and topic per day',()=>{
+  const storage=new Map(),data=atlas('',storage),day=data.today(),list=data.daily(day,4);
+  const old=data.activity();old.topics.outline={correct:15,total:21};
+  storage.set('geologic.learning.v1',JSON.stringify(old));
+  assert.equal(data.xp(),150);
+  for(let i=0;i<10;i++)assert.equal(data.complete(list,[],null,day,'daily'),[50,10][i]||0);
+  assert.equal(data.xp(),210);
+  assert.equal(data.complete(list,[],null,day+1,'daily'),50);
+  assert.equal(data.xp(),260);
+  assert.equal(data.book().history[day].xp,60);
+  assert.equal(data.book().history[day].rounds,10);
+  assert.ok(data.checkBackup(data.backup()));
+});
+
+test('guided border routes cannot farm rewards or grant an unaided record or star',()=>{
+  const data=atlas(),route=['NL','BE','FR'];
+  let win=data.finishBorder(route,3,true);
+  assert.equal(win.star,false);
+  assert.equal(win.points,10);
+  assert.equal(data.book().records.assisted,100);
+  assert.equal(data.book().records.borders,undefined);
+  assert.equal(data.finishBorder(route,3,true).points,0);
+  win=data.finishBorder(route,3,false);
+  assert.equal(win.star,true);
+  assert.equal(win.points,40);
+  assert.equal(data.book().records.borders,100);
+  assert.equal(data.finishBorder(route,3,false).points,0);
+  assert.equal(data.xp(),50);
+  assert.ok(data.checkBackup(data.backup()));
+});
+
+test('weekly rotation avoids the previous ten targets for every theme, including the transition',()=>{
+  const data=atlas(),translation=atlas('es/'),seen=new Map();
+  for(let day=20815-35;day<=20815+210*7;day+=7){
+    const event=data.week(day);
+    const ids=event.list.map(q=>q.code);
+    assert.equal(new Set(ids).size,10);
+    if(seen.has(event.index))assert.deepEqual([...ids.filter(id=>seen.get(event.index).includes(id))],[]);
+    seen.set(event.index,ids);
+    assert.ok(translation.decode(data.encode(event.list,8)));
+    assert.ok(event.list.every(q=>q.options.length===4&&new Set(q.options).size===4));
+  }
+  assert.equal(seen.size,12);
+});
+
+test('all conquest targets are playable, each continent pays once and trophy tiers reach platinum',()=>{
+  const data=atlas();
+  for(const ids of data.countries){
+    assert.ok(ids.length);
+    let total=0;
+    for(const id of ids){
+      const game=data.conquestQuiz(id);
+      assert.equal(new Set(game.map(q=>q.topic)).size,3);
+      assert.ok(game.every(q=>q.code===id&&q.options.includes(q.answer)));
+      assert.ok(data.decode(data.encode(game,3)));
+      total+=data.conquer(id);
+    }
+    assert.equal(total,100);
+    assert.equal(data.conquer(ids.at(-1)),0);
+    assert.ok(data.finished(ids,data.book()));
+  }
+  assert.equal(data.xp(),700);
+  assert.equal(data.trophies().find(t=>t.key==='conquest').tier,4);
+  assert.ok(data.checkBackup(data.backup()));
+});
+
+test('party players receive equal topics per round and distinct places without profile changes',()=>{
+  const data=atlas();
+  for(let n=2;n<=6;n++){
+    const game=data.partyRound(n,10);
+    assert.equal(game.length,10*n);
+    assert.equal(new Set(game.map(q=>q.code)).size,10*n);
+    for(let i=0;i<game.length;i+=n){
+      const batch=game.slice(i,i+n);
+      assert.equal(new Set(batch.map(q=>q.topic)).size,1);
+      assert.ok(batch.every(q=>q.options.includes(q.answer)&&q.options.length===4&&q.answer));
+    }
+  }
+  assert.equal(data.xp(),0);
+  assert.equal(data.visits().size,0);
+});
+
+test('mysteries persist per local day across languages, deduct clues and guesses, then lock',()=>{
+  const storage=new Map(),data=atlas('',storage),other=atlas('nl/',storage),day=data.today();
+  const id=data.mystery().place.id;
+  assert.notEqual(data.mystery(day+1).place.id,id);
+  assert.equal(other.mystery().place.id,id);
+  data.guess(null);data.guess('wrong');
+  assert.equal(other.mystery().step,2);
+  assert.equal(other.guess(id).score,3);
+  assert.equal(data.guess(id).score,3);
+  assert.equal(data.xp(),30);
+  assert.ok(data.visits().has(id));
+  assert.ok(data.checkBackup(data.backup()));
+  const failed=atlas();
+  for(let i=0;i<5;i++)failed.guess('wrong');
+  assert.equal(failed.guess(id).score,0);
+  assert.equal(failed.xp(),0);
+});
+
+test('yearbook aggregates only matching periods, counts saved places, and validates new backup fields',()=>{
+  const data=atlas(),a=Date.UTC(2026,1,1)/86400000,list=data.localLesson('JP');
+  data.toggle('JP');
+  data.complete(list,list,null,a,'practice');data.complete(list,[],null,a+8,'practice');
+  data.complete(list,[],null,a+40,'practice');
+  const feb=data.yearbook('2026-02'),year=data.yearbook('2026');
+  assert.equal(feb.rounds,2);assert.equal(year.rounds,3);
+  assert.equal(feb.change,100);assert.equal(feb.xp,10*list.length);
+  assert.equal(feb.favourites[0],'JP');assert.equal(feb.best,String(data.byID.get('JP').area));
+  assert.equal(data.yearbook('2025').change,null);
+  assert.ok(data.checkBackup(data.backup()));
+  for(const bad of [{quizXP:-1},{conquests:{XX:a}},{preferences:{audio:'yes'}},{history:{[a]:{xp:5}}},{mysteries:{[a]:{step:8,score:9}}}]){
+    const file=data.backup();Object.assign(file.values.at(-1),bad);
+    assert.equal(data.checkBackup(file),false);
+  }
+});
+
+test('scores earned before hint tracking remain visible as earlier records',()=>{
+  const storage=new Map(),data=atlas('',storage),old=data.backup();
+  const book=old.values.at(-1);
+  delete book.history;
+  book.records.borders=100;
+  data.restore(old);
+  assert.equal(data.book().records.legacyBorder,100);
+  assert.equal(data.book().records.borders,undefined);
+  data.finishBorder(['BE','FR','ES'],3,true);
+  assert.equal(data.book().records.assisted,100);
+  assert.equal(data.book().records.borders,undefined);
+  assert.equal(data.book().records.legacyBorder,100);
   assert.ok(data.checkBackup(data.backup()));
 });

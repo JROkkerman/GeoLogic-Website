@@ -93,6 +93,7 @@
   function reveal() {
     locked=true;
     const p=targets[index], distance=geo.km(p,guess),score=geo.pinPoints(distance);
+    geo.cue(score>=500?'right':'wrong');
     answers.push({distance,score});points+=score;
     const [x,y]=xy(guess),[a,b]=xy(p);
     const wrap=Math.abs(a-x)>18000;

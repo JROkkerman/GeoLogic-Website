@@ -144,18 +144,30 @@ const geo = (() => {
   const routes=[
     {name:'alps',cover:'CH',stops:['FR','CH','IT','AT','SI']},
     {name:'safari',cover:'KE',stops:['KE','TZ','ZM','BW','ZA']},
-    {name:'med',cover:'GR',stops:['ES','TN','MT','GR','EG']}
+    {name:'med',cover:'GR',stops:['ES','TN','MT','GR','EG']},
+    {name:'silk',cover:'CN',stops:['CN','KG','UZ','IR','TR']},
+    {name:'caribbean',cover:'CU',stops:['CU','JM','DO','PR','BB']},
+    {name:'nordic',cover:'NO',stops:['DK','NO','SE','FI','IS']},
+    {name:'amazon',cover:'BR',stops:['EC','PE','BO','CO','BR']},
+    {name:'eighty',cover:'JP',stops:'PT ES FR GB IE IS NO SE FI EE LV LT PL DE NL BE CH AT CZ HU RO GR TR GE AM AZ KZ UZ IN NP BT BD TH KH VN MY SG ID PH TW JP KR AU NZ FJ WS TO CL AR UY BR PY BO PE EC CO PA CR NI HN GT MX US CA CU JM DO TT CV SN GH MA EG ET KE TZ ZM ZW BW ZA'.split(' ')}
   ];
   function visits() {
     const ids = read(journal);
     return new Set(Array.isArray(ids) ? ids.filter(id=>byID.has(id)) : []);
   }
   function book() {
-    return {stamps:{},awards:{},attempts:[],decks:[],pinBest:null,pinLog:[],records:{},weekly:{},bonus:0,...read(bookKey)};
+    const stored=read(bookKey);
+    const log={stamps:{},awards:{},attempts:[],decks:[],pinBest:null,pinLog:[],records:{},weekly:{},bonus:0,history:{},conquests:{},mysteries:{},replays:{},badges:{},preferences:{},...stored};
+    // Earlier rounds didn't store hint usage, so keep that best score in its own row.
+    if(!stored?.history&&log.records.borders!==undefined){
+      log.records.legacyBorder=log.records.borders;
+      delete log.records.borders;
+    }
+    return log;
   }
   const saveBook=(value,notify=true)=>write(bookKey,value,notify);
-  function recordDates(earned,day=today()) {
-    const history=book(), prior=visits();
+  function recordDates(earned,day=today(),history=book()) {
+    const prior=visits();
     for(const id of earned) if(!prior.has(id))history.stamps[id]=day;
     const awardsFor=list=>({first:list.size>=1,ten:list.size>=10,
       globeAward:new Set([...list].map(id=>byID.get(id).area)).size>=6});
@@ -199,8 +211,27 @@ const geo = (() => {
   }
   // An immediate retry clears the mistake list. Later successful recalls advance the schedule.
   const intervals=[1,3,7,14];
-  function complete(list, missed, trip, day=today()) {
+  function ledger(history,day=today()){
+    return history.history[day]??={rounds:0,xp:0,places:{},areas:{},modes:{}};
+  }
+  // An old journal has only cumulative topic counts. Keep that XP as a baseline.
+  function experience(history=book(),info=activity()) {
+    return history.bonus+(history.quizXP??Object.values(info.topics).reduce((sum,t)=>sum+t.correct*10,0));
+  }
+  function credit(history,day,key,amount) {
+    const log=history.replays[day]??={};
+    const delta=Math.max(0,amount-(log[key]||0));
+    log[key]=(log[key]||0)+delta;
+    for(const d of Object.keys(history.replays))if(+d<day-7)delete history.replays[d];
+    return delta;
+  }
+  function complete(list, missed, trip, day=today(), mode='practice') {
     const info=activity(), items=new Set(mistakes()), earned=visits();
+    const history=book(),entry=ledger(history,day);
+    history.quizXP??=experience(history,info)-history.bonus;
+    entry.rounds++;
+    entry.modes[mode]=(entry.modes[mode]||0)+1;
+    let gained=0;
     const update=(record,key,right)=>{
       const row=record[key]??={correct:0,total:0};
       row.total++;
@@ -214,11 +245,16 @@ const geo = (() => {
       (row.dates??={})[q.topic]=day;
       update(info.topics,q.topic,right);
       update(info.days,day,right);
+      entry.places[q.code]=(entry.places[q.code]||0)+1;
+      update(entry.areas,byID.get(q.code).area,right);
       if(!right) {
         items.add(key);
         info.schedule[key]={step:0,day:day+1};
         continue;
       }
+      const taskKey=q.topic+'/'+q.code;
+      const previous=history.replays[day]?.[taskKey]||0;
+      gained+=credit(history,day,taskKey,previous?12:10);
       earned.add(q.code);
       items.delete(key);
       row.skills=[...new Set([...(row.skills||[]),q.topic])];
@@ -232,11 +268,13 @@ const geo = (() => {
         info.trips[trip]=[...new Set([...(info.trips[trip]||[]),q.code])];
       }
     }
-    for(const key of Object.keys(info.days))if(+key<day-365)delete info.days[key];
-    recordDates(earned,day);
+    history.quizXP+=gained;
+    entry.xp+=gained;
+    recordDates(earned,day,history);
     write(queue,[...items],false);
     write(journal,[...earned],false);
     write(activityKey,info);
+    return gained;
   }
   const imageURL=(topic,id)=>asset(topic==='flag'?'flags/'+id+'.svg':topic==='outline'?'outlines/'+id+'.svg':'cards/'+id+'.webp');
   const flagFamilies = ['FR TF PM WF','US UM','GB SH','NO BV SJ','AU HM','FI AX','NZ CK','NL BQ','MC ID','RO TD'];
@@ -333,12 +371,16 @@ const geo = (() => {
       return question(t,byID.get(id),4,Math.random,variant==='image',variant==='region');
     });
   }
-  function expedition(name) {
+  function expedition(name,stop=null,stage=null) {
     const route=routes.find(r=>r.name===name);
     const done=activity().trips[name]||[];
-    return route.stops.flatMap((id,i)=>{
-      if(done.length<route.stops.length && done.includes(id))return [];
-      const topic=['map','flag','capital','outline','postcard'][i];
+    const stops=stage===null?route.stops:route.stops.slice(stage*5,stage*5+5);
+    const replay=stops.every(id=>done.includes(id));
+    const pending=stops.filter(id=>stop?id===stop:replay||!done.includes(id));
+    return pending.slice(0,5).flatMap(id=>{
+      const i=route.stops.indexOf(id);
+      let topic=['map','flag','capital','outline','postcard'][i%5];
+      if(!allowed(byID.get(id),topic))topic='outline';
       return [question(topic,byID.get(id),4,Math.random,['flag','outline','postcard'].includes(topic))];
     });
   }
@@ -413,10 +455,19 @@ const geo = (() => {
         (!('dates' in v)||dict(v.dates,(t,d)=>topic(t)&&number(d,99999))))&&
       dict(a.schedule,(k,v)=>allowedKey(k)&&number(v?.step,3)&&number(v.day,99999))&&
       dict(a.trips,(k,v)=>routes.some(r=>r.name===k&&unique(v,id=>r.stops.includes(id))))&&
-      fields(b,['stamps','awards','attempts','decks','pinBest','pinLog','records','weekly','bonus'])&&
+      fields(b,['stamps','awards','attempts','decks','pinBest','pinLog','records','weekly','bonus','history','conquests','mysteries','replays','badges','preferences','quizXP'])&&
       (!('pinLog' in b)||arr(b.pinLog,r=>number(r?.day,99999)&&arr(r.pins,p=>ids(p?.id)&&number(p.km,20016))&&r.pins.length===5))&&
       (!('bonus' in b)||number(b.bonus))&&
-      (!('records' in b)||dict(b.records,(k,v)=>['daily','practice','typing','weekly','smart','friend','borders','trip','map'].includes(k)&&number(v,100)))&&
+      (!('quizXP' in b)||number(b.quizXP))&&
+      (!('history' in b)||dict(b.history,(d,e)=>day(d)&&number(e?.rounds)&&number(e.xp)&&
+        dict(e.places,(id,v)=>ids(id)&&number(v))&&dict(e.areas,(k,v)=>/^[0-6]$/.test(k)&&counts(v))&&
+        dict(e.modes,(k,v)=>/^[a-z]{2,18}$/.test(k)&&k!=='constructor'&&number(v))))&&
+      (!('replays' in b)||dict(b.replays,(d,log)=>day(d)&&dict(log,(k,v)=>/^[A-Za-z/.-]{1,60}$/.test(k)&&number(v,100))))&&
+      (!('conquests' in b)||dict(b.conquests,(id,d)=>ids(id)&&number(d,99999)))&&
+      (!('badges' in b)||dict(b.badges,(k,d)=>/^[a-z]+[1-4]$/.test(k)&&number(d,99999)))&&
+      (!('mysteries' in b)||dict(b.mysteries,(d,v)=>day(d)&&number(v?.step,4)&&(v.score===null||number(v.score,5))))&&
+      (!('preferences' in b)||dict(b.preferences,(k,v)=>['audio','vibration'].includes(k)&&typeof v==='boolean'))&&
+      (!('records' in b)||dict(b.records,(k,v)=>['daily','practice','typing','weekly','smart','friend','borders','legacyBorder','assisted','trip','map','conquest','mystery'].includes(k)&&number(v,100)))&&
       (!('weekly' in b)||dict(b.weekly,(k,v)=>day(k)&&number(v,10)))&&
       dict(b.stamps,(k,v)=>ids(k)&&number(v,99999))&&
       dict(b.awards,(k,v)=>['first','ten','globeAward','ace','onFire'].includes(k)&&number(v,99999))&&
@@ -441,6 +492,6 @@ const geo = (() => {
     keys.forEach((key,i)=>memory.set(key,file.values[i]));
     document.dispatchEvent(new Event('progresschange'));
   }
-  return {...data,byID,asset,profiles,selectPlayer,active,question,seeded,buildItem,saved,toggle,today,dateText,stats,finish,shuffle,daily,topics,levels,
+  return {...data,byID,asset,experience,ledger,credit,profiles,selectPlayer,active,question,seeded,buildItem,saved,toggle,today,dateText,stats,finish,shuffle,daily,topics,levels,
     visits,visit,recall,book,saveBook,backup,restore,checkBackup,km,pinPoints,mistakes,complete,practice,review,localLesson,imageURL,activity,tier,due,routes,expedition,encode,decode};
 })();

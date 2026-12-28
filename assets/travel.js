@@ -117,6 +117,7 @@
       const choice = document.createElement('button');
       choice.textContent = byID.get(code).capital;
       choice.onclick = () => {
+        geo.cue(code===id?'right':'wrong');
         for (const option of box.children) {
           option.disabled = true;
           if (option.textContent === capital) {
@@ -201,7 +202,7 @@
     search.value = region.value = '';
     savedOnly = onlySaved;
     refresh();
-    gallery.scrollIntoView();
+    geo.navigate('postcards');
     (onlySaved ? savedFilter : search).focus({preventScroll:true});
   }
 
@@ -268,7 +269,7 @@
   $('.visit').onclick = () => {
     viewer.close();
     place(cardID);
-    $('.hero').scrollIntoView();
+    geo.navigate('home');
     phone('.place-menu').focus({preventScroll:true});
   };
   $('.save-place',viewer).onclick = () => geo.toggle(cardID);

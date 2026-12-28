@@ -25,6 +25,7 @@ const featured = 'IT JP CH GR FR BR EG KE AU PE CA IN'.split(' ');
 const facts = JSON.parse(read('facts.json'));
 const origin = 'https://jrokkerman.github.io/GeoLogic-Website/';
 const urls = [];
+const awards=asset('awards.js'),adventure=asset('adventure.js'),library=asset('library.js'),views=asset('views.js'),party=asset('party.js'),journeys=asset('journeys.js');
 const games=asset('games.js'), hub=asset('hub.js'), globeScript=asset('globe.js');
 const journal=asset('journal.js'), pinpoint=asset('pinpoint.js');
 const world=asset('world.js'), mapQuiz=asset('map-quiz.js'), progress=asset('progress.js'), offlineScript=asset('offline.js');
@@ -36,7 +37,7 @@ const pagesOffline={};
 const mapFile = asset('world.json');
 const motion = asset('motion.js');
 const templates = Object.fromEntries([...Object.keys(pages),'destination'].map(page => [page,layout
-  .replace('{{content}}',read(page+'.html')).replace('{{discovery}}',read('discovery.html')).replace('{{hub}}',read('hub.html'))
+  .replace('{{content}}',read(page+'.html')).replace('{{discovery}}',read('discovery.html')).replace('{{hub}}',read('hub.html')).replace('{{library}}',read('library.html'))
   .replace('{{progressPanel}}',read('progress.html')).replace('{{mapView}}',read('map.html')).replace('{{quizDialogs}}',read('quiz.html'))
   .replace('{{phone}}',read('phone.html')).replace('{{gallery}}',read('gallery.html'))]));
 const rad = n => n * Math.PI / 180;
@@ -226,7 +227,7 @@ for (const [lang, native] of Object.entries(names)) {
       homeCurrent: current('home'), supportCurrent: current('support'), privacyCurrent: current('privacy'),
       supportSubject: encodeURIComponent(copy.supportMail),
       ...(id ? profile(id) : {}),
-      guideScript: (page==='home' || id) ? (id?[dataScript,atlas,games,mapQuiz,guide,world,progress]:[atlas,games,mapQuiz,guide,phone,world,progress,motion,journal,pinpoint,hub,globeScript]).map(file => `<script defer src="${root}${file}"></script>`).join('\n  ') : ''
+      guideScript: (page==='home' || id) ? (id?[dataScript,atlas,games,adventure,awards,mapQuiz,guide,world,progress]:[atlas,games,adventure,awards,views,mapQuiz,guide,phone,world,progress,motion,journal,pinpoint,hub,globeScript,library,party,journeys]).map(file => `<script defer src="${root}${file}"></script>`).join('\n  ') : ''
     };
     const html = templates[page]
       .replace(/{{(\w+)}}/g, (_, key) => {

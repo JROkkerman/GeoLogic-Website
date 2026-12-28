@@ -1,0 +1,69 @@
+<section class="wrap atlas-game" id="conquest" hidden>
+      <a class="text-link section-back" href="#play">{{arrow}}{{playHub}}</a>
+      <div class="section-title"><h2>{{conquest}}</h2><b data-world-count></b></div>
+      <p>{{conquestInfo}} {{regionPrize}}</p>
+      <div class="claim-map"></div>
+      <div class="claim-toolbar">
+        <select aria-label="{{choose}}" data-target></select>
+        <button class="button primary" data-claim>{{triangle}}{{start}}</button>
+        <button class="text-link" data-unclaimed>{{nextPlace}}{{arrow}}</button>
+      </div>
+      <div class="region-scores"></div>
+    </section>
+    <section class="wrap atlas-game" id="mystery" hidden>
+      <a class="text-link section-back" href="#play">{{arrow}}{{playHub}}</a>
+      <div class="section-title"><h2>{{mystery}}</h2><b data-mystery-date></b></div>
+      <p>{{mysteryInfo}} {{mysteryHelp}}</p>
+      <div class="mystery-card">
+        <div class="clue-picture"><img alt=""><b></b></div>
+        <div class="clue-content">
+          <ol></ol><h3 role="status"></h3>
+          <form><select aria-label="{{yourAnswer}}" required></select>
+          <button type="submit" class="button primary">{{checkAnswer}}</button>
+          <button type="button" class="text-link">{{anotherClue}}</button></form>
+          <a class="text-link" hidden>{{detailsLink}}{{arrow}}</a>
+        </div>
+      </div>
+    </section>
+    <section class="wrap atlas-game" id="party" hidden>
+      <a class="text-link section-back" href="#play">{{arrow}}{{playHub}}</a>
+      <div class="section-title"><h2>{{party}}</h2></div>
+      <p>{{partyInfo}} {{partyLocal}}</p>
+      <form class="party-settings">
+        <div class="party-count"><label>{{playersLabel}}<select name="size"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+        <label>{{rounds}}<select name="rounds"><option>3</option><option selected>5</option><option>10</option></select></label></div>
+        <div class="player-slots"></div>
+        <p role="status"></p><button class="button primary" type="submit">{{triangle}}{{start}}</button>
+      </form>
+      <div class="party-live" hidden>
+        <div class="party-standings"></div>
+        <div class="party-question">
+          <img alt=""><div><span class="kicker"></span><h3 tabindex="-1"></h3>
+          <div class="party-options"></div><p role="status"></p>
+          <button class="button primary" data-turn></button></div>
+        </div>
+        <div class="podium" hidden></div>
+        <button class="text-link" data-end>{{endMatch}}</button>
+      </div>
+    </section>
+    <section class="wrap atlas-game" id="trophies" hidden>
+      <div class="section-title"><h2>{{trophies}}</h2><a class="text-link" href="#journey">{{journey}}{{arrow}}</a></div>
+      <p>{{trophyHelp}}</p><div class="cabinet"></div>
+    </section>
+    <section class="wrap atlas-game" id="yearbook" hidden>
+      <div class="section-title"><h2>{{yearbook}}</h2><a class="text-link" href="#journey">{{journey}}{{arrow}}</a></div>
+      <div class="period"><select aria-label="{{yearbook}}" data-period><option value="month">{{monthly}}</option><option value="year">{{annual}}</option></select>
+        <select aria-label="{{periodLabel}}" data-period-choice></select></div>
+      <div class="recap"><div class="recap-art"></div><div class="recap-copy"></div></div>
+      <p>{{yearHelp}}</p>
+      <button class="button primary" data-year-poster>{{download}}{{poster}}</button>
+      <p data-export-note role="status"></p>
+    </section>
+    <dialog class="game-dialog sound-settings" aria-labelledby="prefs-title">
+      <button class="dismiss round" aria-label="{{close}}">{{cross}}</button>
+      <h2 id="prefs-title">{{preferencesLabel}}</h2>
+      <label>{{sounds}}<input type="checkbox" name="audio"></label>
+      <label>{{haptics}}<input type="checkbox" name="vibration"></label>
+      <p data-unavailable hidden>{{noHaptics}}</p>
+      <p>{{xpHelp}}</p>
+    </dialog>

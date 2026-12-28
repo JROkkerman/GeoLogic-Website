@@ -120,9 +120,6 @@ dialog.crossing { padding:0 }
 
 @media(max-width:949px) {
   .game-grid { grid-template-columns:1fr 1fr; gap:12px }
-  .game-grid button:last-child { grid-column:1/-1; flex-direction:row }
-  .game-grid button:last-child .game-art { height:auto; width:35%; align-self:stretch }
-  .game-grid button:last-child img { position:absolute; inset:0 }
   .pin-stats { grid-template-columns:1fr 1fr }
 }
 @media(max-width:620px) {

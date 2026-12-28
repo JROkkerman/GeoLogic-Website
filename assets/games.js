@@ -55,7 +55,7 @@
     return [p.name,!future.some(q=>q.topic==='continent'&&byID.get(q.code).area===p.area)&&geo.continents[p.area],
       p.capital&&!pending.some(q=>q.topic==='capital')&&labels[p.role]+' · '+p.capital].filter(Boolean).join(' · ');
   }
-  const themes=[
+  const classic=[
     ['FJ','FJ TO WS KI VU TV MH PW FM SB PG GU CK NU','postcard'],
     ['AT','FR DE GB IT ES PT NL AT SE NO CZ PL IE GR DK RO FI HU IS','capital'],
     ['NL','NL LU IE CI PL ID AU NZ GR UY BE DE','flag'],
@@ -63,21 +63,53 @@
     ['JP','JP KR VN IN TH NP PK BD CN MN PH LA MY LK','map'],
     ['PE','AR BO BR CL CO EC GY PE PY SR UY VE','outline']
   ];
+  const area=(ids,quiz=false)=>catalog.filter(p=>ids.includes(p.area)&&p.id.length===2&&(!quiz||p.quiz)).map(p=>p.id);
+  const expanded=[
+    ['FJ','AS CK FJ FM GU KI MH MP NC NF NR NU NZ PF PG PN PW SB TO TV VU WF WS'.split(' '),'postcard'],
+    ['AT',area([4],true),'capital'],
+    ['NL','NL LU IE CI PL ID AU NZ GR UY BE DE RO TD NO IS FI SE DK CH US MY CO EC IT MX HU BG SI SK CR TH'.split(' '),'flag'],
+    ['KE',area([0]),'postcard'],
+    ['JP',area([5]),'map'],
+    ['PE',area([1,2]),'outline'],
+    ['CA',area([2],true),'capital'],
+    ['IT',area([4]),'map'],
+    ['IN',area([5]),'flag'],
+    ['EG',area([0],true),'capital'],
+    ['AU',area([3]),'outline'],
+    ['BR',area([1,2]),'postcard']
+  ];
+  // Keep the published Dec 28, 2026 round and its previously earned badges.
+  const transition=20815;
   function week(day=geo.today()) {
     const monday=day-(day+3)%7;
-    const index=Math.floor(monday/7)%themes.length;
-    const [cover,places,topic]=themes[index];
+    const old=monday<=transition;
+    const offset=(monday-transition)/7-1;
+    const index=old?Math.floor(monday/7)%classic.length:(offset+4)%expanded.length;
+    const [cover,places,topic]=(old?classic:expanded)[index];
     const random=geo.seeded(monday+519);
-    const pool=places.split(' ');
-    const list=shuffle(pool,random).slice(0,10).map(code=>{
-      if(topic==='flag'){
+    const pool=old?places.split(' '):places;
+    let targets;
+    if(old)targets=shuffle(pool,random).slice(0,10);
+    else {
+      // Deal ten consecutive entries from a stable, circular deck for each theme.
+      const deck=shuffle(pool,geo.seeded(4201+index));
+      if(index<classic.length){
+        const prev=transition-((3-index+6)%6)*7;
+        const seen=new Set(week(prev).list.map(q=>q.code));
+        deck.sort((a,b)=>Number(seen.has(a))-Number(seen.has(b)));
+      }
+      const start=Math.floor(offset/expanded.length)*10;
+      targets=Array.from({length:10},(_,i)=>deck[(start+i)%deck.length]);
+    }
+    const list=targets.map(code=>{
+      if(topic==='flag'&&index===2){
         const mate=pool[pool.indexOf(code)^1];
         const others=shuffle(pool.filter(id=>id!==code&&id!==mate),random);
         return geo.buildItem(topic,code,shuffle([code,mate,...others.slice(0,2)],random));
       }
       return question(topic,byID.get(code),4,random);
     });
-    return {monday,cover,list,index,title:labels.themes[index]};
+    return {monday,cover,list,index,title:!old&&index===5?labels.americas:labels.themes[index]};
   }
   function record(mode,percent,bonus=0,event=null) {
     const book=geo.book();
@@ -86,15 +118,33 @@
     if(event)book.weekly[event.monday]=Math.max(book.weekly[event.monday]||0,Math.round(percent/10));
     geo.saveBook(book);
   }
-  function xp(){
-    return geo.book().bonus+Object.values(geo.activity().topics).reduce((sum,t)=>sum+t.correct*10,0);
+  function xp(){return geo.experience();}
+  function reward(history,mode,amount,day=geo.today(),places=[]){
+    const entry=geo.ledger(history,day);
+    entry.rounds++;
+    entry.modes[mode]=(entry.modes[mode]||0)+1;
+    for(const id of new Set(places))entry.places[id]=(entry.places[id]||0)+1;
+    entry.xp+=amount;
+    history.bonus+=amount;
+  }
+  function finishBorder(trail,ideal,assisted,day=geo.today()){
+    const log=geo.book(),best=ideal===trail.length;
+    const score=Math.floor(100*(ideal-1)/(trail.length-1));
+    const key='border/'+trail[0]+'/'+trail.at(-1);
+    const points=geo.credit(log,day,key,assisted?10:best?50:20);
+    const mode=assisted?'assisted':'borders';
+    log.records[mode]=Math.max(log.records[mode]??0,score);
+    reward(log,mode,points,day,trail);
+    geo.saveBook(log);
+    return {points,score,star:best&&!assisted};
   }
   function pinHistory(list,answers) {
     const book=geo.book(),points=answers.reduce((sum,a)=>sum+a.score,0);
     book.pinBest=Math.max(book.pinBest??0,points);
     book.pinLog.push({day:geo.today(),pins:list.map((p,i)=>({id:p.id,km:answers[i].distance}))});
     book.pinLog=book.pinLog.slice(-100);
-    book.bonus+=Math.round(points/100);
+    const key='pin/'+list.map(p=>p.id).sort().join('.');
+    reward(book,'pin',geo.credit(book,geo.today(),key,Math.round(points/100)),geo.today(),list.map(p=>p.id));
     geo.saveBook(book);
   }
   function pinStats(rounds=geo.book().pinLog) {
@@ -159,5 +209,5 @@
       if(choices.length)return shuffle(choices)[0];
     }
   }
-  Object.assign(geo,{matches,caption,week,record,xp,pinHistory,pinStats,recommendations,neighbors,paths,route});
+  Object.assign(geo,{matches,caption,week,record,xp,reward,finishBorder,pinHistory,pinStats,recommendations,neighbors,paths,route});
 })();

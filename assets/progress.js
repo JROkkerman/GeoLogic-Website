@@ -119,35 +119,13 @@
       button.querySelector('b').textContent=tiers.filter(t=>t===button.dataset.tier).length;
       button.onclick=()=>$('[data-layer=skill]').click();
     }
-    const shelf=$('.reward-shelf'),routes=$('.routes');
-    shelf.replaceChildren();routes.replaceChildren();
+    const shelf=$('.reward-shelf');
+    shelf.replaceChildren();
     for(const {name,cover,stops} of geo.routes) {
-      const done=info.trips[name]||[],complete=done.length===stops.length;
-      const card=create('article'),img=new Image();
-      img.src=geo.imageURL('postcard',cover);img.alt='';img.loading='lazy';
-      const ribbon=create('div',undefined,'route-art');
-      ribbon.append(img,create('h3',ui[name]));
-      const controls=create('div',undefined,'route-controls');
-      const list=create('ol');
-      for(const id of stops) {
-        const li=create('li');
-        if(done.includes(id))li.className='done';
-        const a=create('a',byID.get(id).name);
-        a.href='places/'+id.toLowerCase()+'/';
-        li.append(a); list.append(li);
-      }
-      const play=create('button',complete?geo.again:done.length?geo.quiz.next:ui.start,'text-link');
-      play.dataset.trip=name;
-      play.onclick=()=>launch('playroute',name);
-      controls.append(create('b',complete?'✓ '+ui.earnedBadge:ui.stops+' · '+done.length+'/'+stops.length),play);
-      card.append(ribbon,list,controls);
-      routes.append(card);
-      if(complete){
-        const badge=create('a',undefined,'route-badge');
-        badge.href='#expeditions';
-        badge.append(img.cloneNode(),create('span',ui[name]));
-        shelf.append(badge);
-      }
+      if(info.trips[name]?.length!==stops.length)continue;
+      const badge=create('a',undefined,'route-badge'),img=new Image();
+      badge.href='#expeditions-'+name;img.alt='';img.src=geo.imageURL('postcard',cover);
+      badge.append(img,create('span',ui[name]));shelf.append(badge);
     }
     shelf.hidden=!shelf.childElementCount;
   }

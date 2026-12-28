@@ -1,5 +1,6 @@
 const icon = content => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + content + '</svg>';
 export const icons = {
+  appPhone: icon('<rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/>'),
   chevron: icon('<path d="m9 6 6 6-6 6"/>'),
   magnify: icon('<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>'),
   bookmark: icon('<path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5L5 21Z"/>'),

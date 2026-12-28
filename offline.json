@@ -1,10 +1,12 @@
 {
-  "version": "14e7fb48526638",
+  "version": "2fe1c53479f01f",
   "size": 30,
   "common": [
+    "assets/adventure.js",
     "assets/amalfi.webp",
     "assets/app-icon.png",
     "assets/atlas.js",
+    "assets/awards.js",
     "assets/cards/AD.webp",
     "assets/cards/AE.webp",
     "assets/cards/AF.webp",
@@ -492,6 +494,8 @@
     "assets/icon-192.png",
     "assets/icon-512.png",
     "assets/journal.js",
+    "assets/journeys.js",
+    "assets/library.js",
     "assets/map-quiz.js",
     "assets/maps/AU-night.webp",
     "assets/maps/AU.webp",
@@ -761,6 +765,7 @@
     "assets/outlines/ZA.svg",
     "assets/outlines/ZM.svg",
     "assets/outlines/ZW.svg",
+    "assets/party.js",
     "assets/pinpoint.js",
     "assets/preferences.js",
     "assets/progress.js",
@@ -808,6 +813,7 @@
     "assets/site.css",
     "assets/terrain.svg",
     "assets/travel.js",
+    "assets/views.js",
     "assets/world.js",
     "assets/world.json"
   ],

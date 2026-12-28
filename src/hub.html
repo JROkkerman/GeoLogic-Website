@@ -3,6 +3,11 @@
         <div><span class="kicker">{{playHub}}</span><h2 id="hub-title">{{chooseGame}}</h2></div>
         <button data-players aria-haspopup="dialog"><img alt=""><span><b></b><small></small></span>{{chevron}}</button>
       </div>
+      <div class="play-tools">
+        <a class="text-link" href="#trophies">{{trophy}}{{trophies}}</a>
+        <a class="text-link" href="#yearbook">{{book}}{{yearbook}}</a>
+        <button class="text-link" data-preferences>{{preferencesLabel}}</button>
+      </div>
       <div class="game-grid"></div>
       <div class="hub-bottom"><button class="text-link" data-decks>{{book}}{{decks}}{{chevron}}</button><a class="text-link" href="#journey">{{journey}}{{arrow}}</a></div>
     </section>
@@ -25,7 +30,7 @@
       <div class="border-image"><img alt=""><span>{{borderGame}}</span></div>
       <div class="crossing-body">
         <h2 id="crossing-title" tabindex="-1"></h2>
-        <p>{{borderHelp}}</p>
+        <p>{{borderHelp}} {{hintCost}}</p>
         <div class="border-controls">
           <select aria-label="{{level}}"><option value="0">{{beginner}} · 2–3</option><option value="1" selected>{{regular}} · 4–5</option><option value="2">{{expert}} · 6–9</option></select>
           <button class="text-link" data-reroute>{{newRound}}</button>
@@ -38,6 +43,7 @@
           <button class="button primary" data-another hidden>{{again}}</button>
         </div>
         <p data-solution role="status"></p>
+        <p data-border-best></p>
       </div>
     </dialog>
     <dialog class="game-dialog compare-dialog" aria-labelledby="compare-title">

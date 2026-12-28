@@ -29,15 +29,17 @@
   <link rel="apple-touch-icon" href="../../../assets/app-icon.png">
   <link rel="preload" href="../../../assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <script src="../../../assets/preferences.js?v=c1e20778bc33"></script>
-  <link rel="stylesheet" href="../../../assets/site.css?v=249bfdd0d3b8">
+  <link rel="stylesheet" href="../../../assets/site.css?v=923b12f732c0">
   <noscript><style>.gallery-link { display:none }</style></noscript>
-  <script defer src="../../../assets/catalog-es.js?v=14a3e76d9dbf"></script>
-  <script defer src="../../../assets/atlas.js?v=8f4387615eaf"></script>
-  <script defer src="../../../assets/games.js?v=980b1d3f4c0b"></script>
+  <script defer src="../../../assets/catalog-es.js?v=2bd4c203529b"></script>
+  <script defer src="../../../assets/atlas.js?v=709e19926b90"></script>
+  <script defer src="../../../assets/games.js?v=684e8ec1b912"></script>
+  <script defer src="../../../assets/adventure.js?v=e32bf42bc4f1"></script>
+  <script defer src="../../../assets/awards.js?v=d360ae64578f"></script>
   <script defer src="../../../assets/map-quiz.js?v=2899ecc8e290"></script>
-  <script defer src="../../../assets/guide.js?v=b1665fc542ed"></script>
+  <script defer src="../../../assets/guide.js?v=ec48bddca05f"></script>
   <script defer src="../../../assets/world.js?v=d2ad66ea11e2"></script>
-  <script defer src="../../../assets/progress.js?v=311f76cc0366"></script>
+  <script defer src="../../../assets/progress.js?v=f93e3292dc95"></script>
   <script defer src="../../../assets/offline.js?v=8791147a5475"></script>
 </head>
 <body data-base="../../" class="bg-paper text-ink antialiased destination">
@@ -48,9 +50,9 @@
     </a>
     <nav class="navigation" aria-label="Navegación principal">
       <a href="../../#play">Jugar</a>
-      <a href="../../#map">Mapa mundial</a>
-      <a href="../../#journey">Tu viaje</a>
-      <a class="gallery-link" href="../../#postcards">Postales</a>
+      <a href="../../#map">Explora</a>
+      <a href="../../#journey">Progreso</a>
+      <a href="../../#iphone">iPhone</a>
       <a href="../../support/">Ayuda</a>
       <a href="../../privacy/">Privacidad</a>
     </nav>
@@ -75,9 +77,9 @@
         <summary aria-label="Menú"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></summary>
         <nav class="choices" aria-label="Navegación principal">
           <a href="../../#play">Jugar</a>
-      <a href="../../#map">Mapa mundial</a>
-      <a href="../../#journey">Tu viaje</a>
-      <a class="gallery-link" href="../../#postcards">Postales</a>
+      <a href="../../#map">Explora</a>
+      <a href="../../#journey">Progreso</a>
+      <a href="../../#iphone">iPhone</a>
       <a href="../../support/">Ayuda</a>
       <a href="../../privacy/">Privacidad</a>
         </nav>
@@ -194,6 +196,7 @@
         </div>
       </div>
     </dialog>
+    <div class="prize-toast" role="status" hidden></div>
   </main>
   <footer class="wrap flex flex-col gap-5 border-t border-ink/10 py-9 text-sm text-muted md:flex-row md:items-center md:justify-between">
     <a class="inline-flex items-center gap-2 font-semibold" href="../../">
