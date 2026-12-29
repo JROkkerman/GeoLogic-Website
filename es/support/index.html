@@ -29,8 +29,8 @@
   <link rel="icon" href="../../assets/terrain.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../assets/app-icon.png">
   <link rel="preload" href="../../assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="../../assets/preferences.js?v=c1e20778bc33"></script>
-  <link rel="stylesheet" href="../../assets/site.css?v=6ab958ff9846">
+  <script src="../../assets/preferences.js?v=e4f11e477a66"></script>
+  <link rel="stylesheet" href="../../assets/site.css?v=39a93687e196">
 </head>
 <body data-base="../" class="bg-paper text-ink antialiased support">
   <a class="skip" href="#main">Ir al contenido</a>
@@ -56,10 +56,17 @@
           <a href="../../es/support/" hreflang="es" lang="es" aria-current="true">Español</a>
         </div>
       </details>
-      <button type="button" class="theme" hidden data-dark="Activar modo oscuro" data-light="Activar modo claro">
+      <details class="picker appearance" hidden>
+        <summary class="theme" aria-label="Aspecto" title="Aspecto">
         <svg class="sun size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
         <svg class="moon size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.1 9.1 0 0 1 9.9 3.2a9.1 9.1 0 1 0 10.9 10.9Z"/></svg>
-      </button>
+        </summary>
+        <div class="choices">
+          <button type="button" data-mode="system">Sistema</button>
+          <button type="button" data-mode="light">Claro</button>
+          <button type="button" data-mode="dark">Oscuro</button>
+        </div>
+      </details>
       <details class="picker compact">
         <summary aria-label="Menú"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></summary>
         <nav class="choices" aria-label="Navegación principal">
@@ -72,7 +79,10 @@
   </header>
   <main id="main">
     <div class="page-intro"><div class="wrap with-pip">
-      <img src="../../assets/pip-hello.png" alt="" width="660" height="690">
+      <picture>
+        <source media="(prefers-reduced-motion: no-preference)" srcset="../../assets/pip-wave.webp?v=090fe7629560" type="image/webp">
+        <img src="../../assets/pip-hello.png" alt="" width="660" height="690">
+      </picture>
       <h1>Ayuda de GeoLogic</h1>
       <p>Resuelve tus dudas sobre GeoLogic 4.2.0 y el avance de GeoLogic 5.</p>
     </div></div>
@@ -88,7 +98,7 @@
         <details open><summary>¿Dónde está Pip?</summary><p>Pip aparece en el avance de GeoLogic 5. La versión 4.2.0 disponible en el App Store aún no incluye a Pip.</p></details>
         <details><summary>¿Qué dispositivos son compatibles?</summary><p>GeoLogic 4.2.0 funciona en iPhone con iOS 16 o posterior y en iPad con iPadOS 16 o posterior.</p></details>
         <details><summary>¿Puedo usar el atlas sin conexión?</summary><p>El avance de GeoLogic 5 incluye los mapas, las postales y las preguntas de práctica. Puedes usarlos sin conexión y sin cuenta.</p></details>
-        <details><summary>¿Cómo sincronizo mi progreso en la versión preliminar?</summary><p>Usa la misma cuenta de Apple en ambos dispositivos. En GeoLogic 5, abre el perfil, toca la nube y activa la sincronización con iCloud en ambos dispositivos.</p></details>
+        <details><summary>¿Cómo sincronizo mi progreso en la versión preliminar?</summary><p>Usa la misma cuenta de Apple en ambos dispositivos. En cada uno, abre GeoLogic 5 y ve a Perfil → Ajustes → Sincronización con iCloud para activarla.</p></details>
         <details><summary>¿Cómo puedo pedir ayuda con una compra?</summary><p>Escríbenos por correo con el nombre de la compra y lo que ves en la app.</p></details>
         <a class="text-link mt-7" href="https://apps.apple.com/app/id1538766182">GeoLogic 4.2.0 · App Store <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </section>

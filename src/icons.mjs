@@ -6,6 +6,8 @@ export const icons = {
   mailIcon: icon('<rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 7.2 6a2.8 2.8 0 0 0 3.6 0L21 6"/>'),
   tablet: icon('<rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M10 19h4"/>'),
   duo: icon('<rect x="1.5" y="4" width="21" height="16" rx="3"/><path d="M12 4v16"/>'),
-  atlasMap: icon('<path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2zM8 3v15m8-12v15"/>'),
+  trophy: icon('<path d="M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2v1q0 5 5 5m11-6h4v1q0 5-5 5m-5 3v4m-5 3h10m-9 0 2-3h4l2 3"/>'),
+  expand: icon('<path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/>'),
+  closeIcon: icon('<path d="m6 6 12 12M6 18 18 6"/>'),
   cloud: icon('<path d="M6 19a4.7 4.7 0 0 1-.5-9.4 7 7 0 0 1 13.6 1.1A4.2 4.2 0 0 1 18 19Z"/>')
 };

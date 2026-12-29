@@ -14,11 +14,11 @@ GeoLogic is a geography app for iPhone and iPad. This site introduces Pip in the
 | Français | [Home](https://jrokkerman.github.io/GeoLogic-Website/fr/) | [Support](https://jrokkerman.github.io/GeoLogic-Website/fr/support/) | [Privacy](https://jrokkerman.github.io/GeoLogic-Website/fr/privacy/) |
 | Español | [Home](https://jrokkerman.github.io/GeoLogic-Website/es/) | [Support](https://jrokkerman.github.io/GeoLogic-Website/es/support/) | [Privacy](https://jrokkerman.github.io/GeoLogic-Website/es/privacy/) |
 
-Direct localized paths use the language in the URL. The English entry points consult saved preferences and the browser language. Explicit choices are stored locally under `geologic.language` and `geologic.theme`. The simulator screenshots show the English app. Screen descriptions follow the website language.
+Direct localized paths use the language in the URL. The English entry points consult saved preferences and the browser language. Explicit choices are stored locally under `geologic.language` and `geologic.theme`. Appearance follows system changes until the visitor chooses Light or Dark. Choose System to follow the device again.
 
 ## Website
 
-The overview, support and privacy pages are available in five languages. The device selector switches between iPhone, iPad and iPhone Duo using native radio controls and CSS. The only JavaScript on these pages handles language, appearance and navigation preferences.
+The overview, support and privacy pages are available in five languages. The device selector switches between iPhone, iPad and iPhone Duo using native radio controls and CSS. The homepage adds a native full-screen dialog with tap-to-zoom and a replay button for Pip. The screenshot links work without JavaScript. Other pages load only the preferences and navigation script.
 
 The former browser games are preserved in [the previous release](https://github.com/JROkkerman/GeoLogic-Website/tree/da487bb5464f55335d82d527bd33f655f23556c2). Old game fragments open the app homepage. Legacy place URLs redirect to the homepage in their original language. These redirects stay out of the sitemap. The new site leaves earlier progress on the visitor’s device and does not register a service worker. The existing network-first worker remains available for earlier offline installations.
 
@@ -26,13 +26,17 @@ The former browser games are preserved in [the previous release](https://github.
 
 GitHub Pages serves the root of `main`. Use Node.js 22 or later. Run `npm ci`, edit the templates and translations under `src/`, then run `npm run build` and `npm test`. Commit the generated HTML, CSS and sitemap. To preview, run `python3 -m http.server 8000 --bind 127.0.0.1` from the project directory and open [localhost](http://127.0.0.1:8000/).
 
-`src/build.mjs` generates 15 pages and uses the IDs from `src/places.json` for the 1,210 old bookmarks. The CSS and language script use content hashes. The native app and its project files are maintained separately.
+`src/build.mjs` generates 15 pages and uses the IDs from `src/places.json` for the 1,210 old bookmarks. The CSS, JavaScript and animated artwork use content hashes. The native app and its project files are maintained separately.
 
 Before a release, review the support answers and privacy text against the shipping build and update every language. In particular, recheck purchases, analytics, ads, account or cloud features and data retention. The preview and version 4.2.0 have different data practices. The website itself is hosted under the [GitHub Pages data collection policy](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection).
 
 ## Assets
 
-Pip is rendered directly from the app’s SwiftUI artwork in `Phone/UI/PipArt.swift` using the standard compass and yellow scarf. The homepage uses the curious pose and the support page uses the delighted pose. The iPhone shows the Italian map. The portrait iPad capture comes from `Docs/Map46/NorwayPad.png` (1640 × 2360). The iPhone Duo preview uses `Docs/MapTesting/Atlas-Japan.png` (1536 × 1080 after orientation). The Duo view represents the simulator’s inner display. All three are English screenshots of the preview. The five official black [App Store badges](https://developer.apple.com/app-store/marketing/guidelines/) are served locally in their original languages.
+Pip’s 49-frame greeting comes from the app’s SwiftUI artwork in `Phone/UI/PipArt.swift` using the delighted pose, compass and yellow scarf at 20 frames per second. It plays once on the overview and support pages. Selecting Pip on the overview replays the wave. Reduce Motion keeps the static artwork.
+
+The four `assets/screens/{language}-{view}.webp` files per language show GeoLogic 5’s Explore and introduction views. The iPhone shows Italy, the portrait iPad shows Norway, and the iPhone Duo shows Japan. The Duo preview is a SwiftUI rendering at the open inner display size (951 × 669 points) using the simulator. It excludes the OS status area. The other views were captured directly from the iPhone 17 and iPad (A16) simulators. English and Dutch use the prototype’s translations. German, French and Spanish use website-only translations in a separate simulator build. The viewer identifies these previews and the two supported prototype languages.
+
+The five official black [App Store badges](https://developer.apple.com/app-store/marketing/guidelines/) are served locally in their original languages.
 
 ## Artwork archive
 

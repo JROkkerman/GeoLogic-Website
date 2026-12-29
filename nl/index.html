@@ -29,8 +29,8 @@
   <link rel="icon" href="../assets/terrain.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/app-icon.png">
   <link rel="preload" href="../assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="../assets/preferences.js?v=c1e20778bc33"></script>
-  <link rel="stylesheet" href="../assets/site.css?v=6ab958ff9846">
+  <script src="../assets/preferences.js?v=e4f11e477a66"></script>
+  <link rel="stylesheet" href="../assets/site.css?v=39a93687e196">
 </head>
 <body data-base="./" class="bg-paper text-ink antialiased home">
   <a class="skip" href="#main">Naar de inhoud</a>
@@ -56,10 +56,17 @@
           <a href="../es/" hreflang="es" lang="es">Español</a>
         </div>
       </details>
-      <button type="button" class="theme" hidden data-dark="Donkere modus inschakelen" data-light="Lichte modus inschakelen">
+      <details class="picker appearance" hidden>
+        <summary class="theme" aria-label="Weergave" title="Weergave">
         <svg class="sun size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
         <svg class="moon size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.1 9.1 0 0 1 9.9 3.2a9.1 9.1 0 1 0 10.9 10.9Z"/></svg>
-      </button>
+        </summary>
+        <div class="choices">
+          <button type="button" data-mode="system">Systeem</button>
+          <button type="button" data-mode="light">Licht</button>
+          <button type="button" data-mode="dark">Donker</button>
+        </div>
+      </details>
       <details class="picker compact">
         <summary aria-label="Menu"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></summary>
         <nav class="choices" aria-label="Hoofdnavigatie">
@@ -82,16 +89,21 @@
           <legend class="sr-only">Bekijk de app per apparaat</legend>
           <div class="showcase">
             <div class="landscape" aria-hidden="true"></div>
-            <div class="device phone">
-              <img src="../assets/screens/explore.webp" width="660" height="1435" alt="Italië op de kaart van GeoLogic met een speld bij Rome en een ansichtkaart van Positano." fetchpriority="high">
-            </div>
-            <div class="device tablet">
-              <img src="../assets/screens/ipad-norway.webp" width="1640" height="2360" alt="GeoLogic op een staande iPad met Noorwegen op de kaart en een speld bij Oslo." loading="lazy">
-            </div>
-            <div class="device duo">
-              <img src="../assets/screens/duo.webp" width="1536" height="1080" alt="GeoLogic op iPhone Duo met Japan op de kaart en de gegevens van het land ernaast." loading="lazy">
-            </div>
-            <img class="pip" src="../assets/pip.png" width="660" height="690" alt="Pip, een blauwe papegaaiduiker met een gele sjaal en een kompas." fetchpriority="high">
+            <a class="device phone" href="../assets/screens/nl-iphone.webp" data-screen="iPhone" aria-label="Schermvullend bekijken · iPhone">
+              <img src="../assets/screens/nl-iphone.webp" width="1000" height="2174" alt="Italië op de kaart van GeoLogic met een speld bij Rome en een ansichtkaart van Positano." fetchpriority="high">
+              <span class="expand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></svg></span>
+            </a>
+            <a class="device tablet" href="../assets/screens/nl-ipad.webp" data-screen="iPad" aria-label="Schermvullend bekijken · iPad">
+              <img src="../assets/screens/nl-ipad.webp" width="1640" height="2360" alt="GeoLogic op een staande iPad met Noorwegen op de kaart en een speld bij Oslo." loading="lazy">
+              <span class="expand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></svg></span>
+            </a>
+            <a class="device duo" href="../assets/screens/nl-duo.webp" data-screen="iPhone Duo" aria-label="Schermvullend bekijken · iPhone Duo">
+              <img src="../assets/screens/nl-duo.webp" width="1820" height="1280" alt="GeoLogic op iPhone Duo met Japan op de kaart en de gegevens van het land ernaast." loading="lazy">
+              <span class="expand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></svg></span>
+            </a>
+            <button type="button" class="pip" data-wave="../assets/pip-wave.webp?v=090fe7629560" data-label="Zwaai naar Pip" disabled>
+              <img src="../assets/pip.png" width="660" height="690" alt="Pip, een blauwe papegaaiduiker met een gele sjaal en een kompas." fetchpriority="high">
+            </button>
           </div>
           <div class="switch">
             <label><input class="sr-only" type="radio" name="device" value="iphone" checked><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/></svg>iPhone</span></label>
@@ -106,11 +118,34 @@
       </div>
     </section>
     <section class="highlights" aria-label="Ontdek GeoLogic">
-      <article><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2zM8 3v15m8-12v15"/></svg><h2>Een atlas op zak</h2><p>Tik op een land voor de hoofdstad en een ansichtkaart. Ontdek 242 landen en gebieden.</p></article>
-      <article><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 4.8V20Q7 18 12 21Q17 18 22 20V4.8Q16 3 12 6ZM12 6v15"/></svg><h2>Offline oefenen</h2><p>Los een raadsel van Pip op of zoek het land bij de vlag, zelfs in vliegtuigmodus.</p></article>
       <article><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19a4.7 4.7 0 0 1-.5-9.4 7 7 0 0 1 13.6 1.1A4.2 4.2 0 0 1 18 19Z"/></svg><h2>iCloud-synchronisatie</h2><p>Met GeoLogic 5 kun je je voortgang via iCloud synchroniseren tussen iPhone en iPad.</p></article>
+      <article><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2v1q0 5 5 5m11-6h4v1q0 5-5 5m-5 3v4m-5 3h10m-9 0 2-3h4l2 3"/></svg><h2>Game Center</h2><p>Vergelijk je score voor de dagelijkse wereldreis met die van vrienden in Game Center.</p></article>
+      <article><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 4.8V20Q7 18 12 21Q17 18 22 20V4.8Q16 3 12 6ZM12 6v15"/></svg><h2>Offline oefenen</h2><p>Los een raadsel van Pip op of zoek het land bij de vlag, zelfs in vliegtuigmodus.</p></article>
     </section>
+    <section class="next" aria-labelledby="whats-new">
+      <a class="welcome" href="../assets/screens/nl-welcome.webp" data-screen="Dit is Pip" aria-label="Schermvullend bekijken · Dit is Pip">
+        <img src="../assets/screens/nl-welcome.webp" width="1000" height="2174" alt="Pip heet je welkom in GeoLogic op een ansichtkaart van de Fuji in Japan." loading="lazy">
+        <span class="expand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></svg></span>
+      </a>
+      <div>
+        <p class="eyebrow" id="whats-new">Nieuw in GeoLogic 5</p>
+        <h2>Dit is Pip</h2>
+        <p>Pip wil een paspoort vol stempels. Jij kiest de eerste bestemming uit 242 landen en gebieden.</p>
+        <p>Raad welk land op de mysterieuze ansichtkaart staat, ga mee op een wekelijkse expeditie en verdien stempels voor je paspoort.</p>
+      </div>
+    </section>
+    <dialog class="viewer" aria-labelledby="screen-title" aria-describedby="screen-note">
+      <div class="viewer-bar">
+        <h2 id="screen-title"></h2>
+        <form method="dialog"><button aria-label="Voorbeeld sluiten" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+      </div>
+      <div class="viewport">
+        <button type="button" aria-label="Zoomen" aria-pressed="false" aria-describedby="full-photo"><img id="full-photo" alt=""></button>
+      </div>
+      <p id="screen-note">Voorproefje van GeoLogic 5 · Tik op de afbeelding om in te zoomen.</p>
+    </dialog>
   </main>
+  <script src="../assets/preview.js?v=10a643373b99" defer></script>
   <footer class="wrap flex flex-col gap-5 border-t border-ink/10 py-9 text-sm text-muted md:flex-row md:items-center md:justify-between">
     <a class="inline-flex items-center gap-2 font-semibold" href="./">
       <img src="../assets/terrain.svg" width="20" height="20" alt="">© 2026 Jarik Okkerman

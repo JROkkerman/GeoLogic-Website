@@ -10,16 +10,21 @@
           <legend class="sr-only">{{deviceLabel}}</legend>
           <div class="showcase">
             <div class="landscape" aria-hidden="true"></div>
-            <div class="device phone">
-              <img src="{{root}}assets/screens/explore.webp" width="660" height="1435" alt="{{exploreAlt}}" fetchpriority="high">
-            </div>
-            <div class="device tablet">
-              <img src="{{root}}assets/screens/ipad-norway.webp" width="1640" height="2360" alt="{{tabletAlt}}" loading="lazy">
-            </div>
-            <div class="device duo">
-              <img src="{{root}}assets/screens/duo.webp" width="1536" height="1080" alt="{{duoAlt}}" loading="lazy">
-            </div>
-            <img class="pip" src="{{root}}assets/pip.png" width="660" height="690" alt="{{pipAlt}}" fetchpriority="high">
+            <a class="device phone" href="{{root}}assets/screens/{{lang}}-iphone.webp" data-screen="iPhone" aria-label="{{enlarge}} · iPhone">
+              <img src="{{root}}assets/screens/{{lang}}-iphone.webp" width="1000" height="2174" alt="{{exploreAlt}}" fetchpriority="high">
+              <span class="expand">{{expand}}</span>
+            </a>
+            <a class="device tablet" href="{{root}}assets/screens/{{lang}}-ipad.webp" data-screen="iPad" aria-label="{{enlarge}} · iPad">
+              <img src="{{root}}assets/screens/{{lang}}-ipad.webp" width="1640" height="2360" alt="{{tabletAlt}}" loading="lazy">
+              <span class="expand">{{expand}}</span>
+            </a>
+            <a class="device duo" href="{{root}}assets/screens/{{lang}}-duo.webp" data-screen="iPhone Duo" aria-label="{{enlarge}} · iPhone Duo">
+              <img src="{{root}}assets/screens/{{lang}}-duo.webp" width="1820" height="1280" alt="{{duoAlt}}" loading="lazy">
+              <span class="expand">{{expand}}</span>
+            </a>
+            <button type="button" class="pip" data-wave="{{root}}{{wave}}" data-label="{{waveLabel}}" disabled>
+              <img src="{{root}}assets/pip.png" width="660" height="690" alt="{{pipAlt}}" fetchpriority="high">
+            </button>
           </div>
           <div class="switch">
             <label><input class="sr-only" type="radio" name="device" value="iphone" checked><span>{{appPhone}}iPhone</span></label>
@@ -34,8 +39,31 @@
       </div>
     </section>
     <section class="highlights" aria-label="{{features}}">
-      <article>{{atlasMap}}<h2>{{atlasTitle}}</h2><p>{{atlasText}}</p></article>
-      <article>{{book}}<h2>{{practiceTitle}}</h2><p>{{practiceText}}</p></article>
       <article>{{cloud}}<h2>{{syncTitle}}</h2><p>{{syncText}}</p></article>
+      <article>{{trophy}}<h2>Game Center</h2><p>{{gameText}}</p></article>
+      <article>{{book}}<h2>{{practiceTitle}}</h2><p>{{practiceText}}</p></article>
     </section>
+    <section class="next" aria-labelledby="whats-new">
+      <a class="welcome" href="{{root}}assets/screens/{{lang}}-welcome.webp" data-screen="{{meet}}" aria-label="{{enlarge}} · {{meet}}">
+        <img src="{{root}}assets/screens/{{lang}}-welcome.webp" width="1000" height="2174" alt="{{welcomeAlt}}" loading="lazy">
+        <span class="expand">{{expand}}</span>
+      </a>
+      <div>
+        <p class="eyebrow" id="whats-new">{{whatsNew}}</p>
+        <h2>{{meet}}</h2>
+        <p>{{guide}}</p>
+        <p>{{journeys}}</p>
+      </div>
+    </section>
+    <dialog class="viewer" aria-labelledby="screen-title" aria-describedby="screen-note">
+      <div class="viewer-bar">
+        <h2 id="screen-title"></h2>
+        <form method="dialog"><button aria-label="{{close}}" autofocus>{{closeIcon}}</button></form>
+      </div>
+      <div class="viewport">
+        <button type="button" aria-label="{{zoom}}" aria-pressed="false" aria-describedby="full-photo"><img id="full-photo" alt=""></button>
+      </div>
+      <p id="screen-note">{{previewNote}}</p>
+    </dialog>
   </main>
+  <script src="{{root}}{{previewScript}}" defer></script>

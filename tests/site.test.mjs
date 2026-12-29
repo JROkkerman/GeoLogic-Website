@@ -38,13 +38,18 @@ test('every internal page link, fragment, image and stylesheet resolves under th
   }
 });
 
-test('the only site script handles preferences and navigation, leaving old browser progress alone',()=>{
+test('only homepages load preview controls, leaving old browser progress alone',()=>{
   for(const dir of paths){
     const html=index(dir);
-    assert.equal((html.match(/<script/g)||[]).length,1);
+    const home=languages.some(lang=>folder(lang)===dir);
+    assert.equal((html.match(/<script/g)||[]).length,home?2:1);
+    assert.equal(html.includes('assets/preview.js?v='),home);
+    for(const mode of ['system','light','dark'])assert.ok(html.includes('data-mode="'+mode+'"'));
     assert.match(html,/assets\/preferences\.js\?v=/);
     assert.doesNotMatch(html,/webmanifest|data-game|id="app-data"|#play|#journey|serviceWorker|{{|undefined/);
   }
+  assert.match(read('assets/preferences.js'),/prefers-color-scheme: dark/);
+  assert.doesNotMatch(read('assets/preview.js'),/localStorage|https?:/);
   assert.doesNotMatch(read('assets/preferences.js'),/serviceWorker|removeItem\(|localStorage\.clear|geologic\.(?!theme|language)/);
 });
 
@@ -75,20 +80,28 @@ for(const lang of languages){
     assert.ok(html.includes('assets/store/'+lang+'.svg'));
     assert.match(read('assets/store/'+lang+'.svg'),/<svg[^>]*viewBox=/);
     const screens=[
-      ['iphone','phone','explore',660,1435],
-      ['ipad','tablet','ipad-norway',1640,2360],
-      ['duo','duo','duo',1536,1080]
+      ['iphone','phone',1000,2174],
+      ['ipad','tablet',1640,2360],
+      ['duo','duo',1820,1280]
     ];
     assert.equal((html.match(/type="radio" name="device"/g)||[]).length,screens.length);
     assert.ok(html.includes('aria-label="iPhone Duo"'));
-    for(const [device,cls,asset,width,height] of screens){
+    for(const [device,cls,width,height] of screens){
       assert.ok(html.includes('type="radio" name="device" value="'+device+'"'));
-      const block=html.split('<div class="device '+cls+'">')[1].split('</div>')[0];
-      assert.ok(block.includes('assets/screens/'+asset+'.webp" width="'+width+'" height="'+height+'"'));
+      const block=html.split('<a class="device '+cls+'"')[1].split('</a>')[0];
+      const asset='assets/screens/'+lang+'-'+device+'.webp';
+      assert.ok(block.includes(asset+'" width="'+width+'" height="'+height+'"'));
+      assert.ok(block.split('data-screen=')[0].includes(asset));
       assert.match(block,/alt="[^"]+"/);
       if(device==='duo')assert.match(block,/iPhone Duo/);
       if(device==='ipad')assert.match(block,/iPad.*Oslo/);
     }
+    assert.equal(html.split('assets/screens/'+lang+'-welcome.webp').length,3);
+    assert.match(html,/class="viewer" aria-labelledby="screen-title"/);
+    assert.match(html,/id="whats-new">[^<]*GeoLogic 5/);
+    assert.match(html,/class="next"[\s\S]*<h2>[^<]*Pip/);
+    assert.ok(html.includes('Game Center') && html.includes('iCloud'));
+    assert.match(html,/data-wave="[^"]*assets\/pip-wave\.webp\?v=/);
   });
   test(lang+' support and privacy cover the current app, preview and contact options',()=>{
     const support=index(dir+'support/'),privacy=index(dir+'privacy/');
@@ -114,3 +127,38 @@ for(const lang of languages){
     }
   });
 }
+
+test('Pip waves once for less than three seconds and has a motion-free fallback',()=>{
+  const data=readFileSync('assets/pip-wave.webp');
+  assert.equal(data.toString('ascii',8,12),'WEBP');
+  let loops, frames=0, duration=0;
+  // Read the loop count and every frame delay from the actual WebP container.
+  for(let offset=12;offset<data.length;){
+    const type=data.toString('ascii',offset,offset+4);
+    const length=data.readUInt32LE(offset+4);
+    if(type==='ANIM')loops=data.readUInt16LE(offset+12);
+    if(type==='ANMF'){
+      frames++;
+      duration+=data.readUIntLE(offset+20,3);
+    }
+    offset+=8+length+(length%2);
+  }
+  assert.equal(loops,1);
+  assert.ok(frames>1 && duration>0 && duration<3000);
+  assert.match(read('assets/preview.js'),/prefers-reduced-motion: reduce/);
+  for(const lang of languages){
+    const support=index(folder(lang)+'support/');
+    assert.match(support,/prefers-reduced-motion: no-preference/);
+    assert.ok(support.includes('assets/pip-hello.png'));
+  }
+});
+
+test('each preview has five distinct localizations',()=>{
+  for(const view of ['iphone','ipad','duo','welcome']){
+    const images=languages.map(lang=>readFileSync('assets/screens/'+lang+'-'+view+'.webp'));
+    for(const [i,image] of images.entries()){
+      assert.equal(image.toString('ascii',8,12),'WEBP');
+      assert.ok(images.slice(0,i).every(other=>!other.equals(image)));
+    }
+  }
+});

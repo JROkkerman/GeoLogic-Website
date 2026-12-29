@@ -27,23 +27,30 @@
     }
   }
 
-  function applyTheme(theme) {
-    const light = theme !== 'dark';
-    root.dataset.theme = light ? 'light' : 'dark';
-    document.querySelector('meta[name="theme-color"]').content = light ? '#ffffff' : '#081728';
-    const button = document.querySelector('.theme');
-    if (!button) return;
-    button.title = light ? button.dataset.dark : button.dataset.light;
-    button.setAttribute('aria-label', button.title);
-    button.hidden = false;
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  let mode;
+  function applyTheme(choice) {
+    mode = ['light', 'dark'].includes(choice) ? choice : 'system';
+    const dark = mode === 'system' ? system.matches : mode === 'dark';
+    root.dataset.theme = dark ? 'dark' : 'light';
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#081728' : '#ffffff';
+    for (const option of document.querySelectorAll('[data-mode]')) {
+      option.setAttribute('aria-pressed', String(mode === option.dataset.mode));
+    }
   }
 
   applyTheme(read(themeKey));
+  system.addEventListener('change', () => applyTheme(mode));
   document.addEventListener('DOMContentLoaded', () => {
-    applyTheme(root.dataset.theme);
-    document.querySelector('.theme').addEventListener('click', () => {
-      applyTheme(root.dataset.theme === 'light' ? 'dark' : 'light');
-      save(themeKey, root.dataset.theme);
+    applyTheme(mode);
+    const appearance = document.querySelector('.appearance');
+    appearance.hidden = false;
+    appearance.addEventListener('click', event => {
+      const option = event.target.closest('[data-mode]');
+      if (!option) return;
+      applyTheme(option.dataset.mode);
+      save(themeKey, mode);
+      appearance.querySelector('summary').focus();
     });
     const menus = document.querySelectorAll('.picker');
     function closeMenus(except) {
@@ -68,11 +75,11 @@
     window.addEventListener('pageshow', event => {
       if (event.persisted) {
         closeMenus();
-        applyTheme(read(themeKey) || root.dataset.theme);
+        applyTheme(read(themeKey) || mode);
       }
     });
     window.addEventListener('storage', event => {
-      if (event.key === themeKey) applyTheme(event.newValue);
+      if (event.key === themeKey || event.key === null) applyTheme(event.newValue);
     });
   });
 })();

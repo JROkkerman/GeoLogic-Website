@@ -29,8 +29,8 @@
   <link rel="icon" href="../../assets/terrain.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../assets/app-icon.png">
   <link rel="preload" href="../../assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="../../assets/preferences.js?v=c1e20778bc33"></script>
-  <link rel="stylesheet" href="../../assets/site.css?v=6ab958ff9846">
+  <script src="../../assets/preferences.js?v=e4f11e477a66"></script>
+  <link rel="stylesheet" href="../../assets/site.css?v=39a93687e196">
 </head>
 <body data-base="../" class="bg-paper text-ink antialiased privacy">
   <a class="skip" href="#main">Naar de inhoud</a>
@@ -56,10 +56,17 @@
           <a href="../../es/privacy/" hreflang="es" lang="es">Español</a>
         </div>
       </details>
-      <button type="button" class="theme" hidden data-dark="Donkere modus inschakelen" data-light="Lichte modus inschakelen">
+      <details class="picker appearance" hidden>
+        <summary class="theme" aria-label="Weergave" title="Weergave">
         <svg class="sun size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
         <svg class="moon size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.1 9.1 0 0 1 9.9 3.2a9.1 9.1 0 1 0 10.9 10.9Z"/></svg>
-      </button>
+        </summary>
+        <div class="choices">
+          <button type="button" data-mode="system">Systeem</button>
+          <button type="button" data-mode="light">Licht</button>
+          <button type="button" data-mode="dark">Donker</button>
+        </div>
+      </details>
       <details class="picker compact">
         <summary aria-label="Menu"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></summary>
         <nav class="choices" aria-label="Hoofdnavigatie">

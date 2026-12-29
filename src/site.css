@@ -65,14 +65,16 @@ a,button,summary { -webkit-tap-highlight-color: transparent; transition: backgro
 .languages summary { padding-inline:5px }
 .theme::before { content:""; height:23px; width:1px; background:var(--color-line); margin-right:12px }
 .theme { padding-right:4px }
-.compact, .sun, [data-theme=dark] .moon { display:none }
-[data-theme=dark] .sun { display:block }
+.compact, .moon, [data-theme=dark] .sun { display:none }
+[data-theme=dark] .moon { display:block }
 .choices {
   position:absolute; top:calc(100% + 8px); right:0; width:max-content; min-width:160px;
   padding:7px; border-radius:18px; box-shadow:var(--shadow); background:var(--color-paper); border:1px solid var(--color-line);
 }
-.choices a { display:block; padding:11px 16px; border-radius:11px }
-.choices a[aria-current], .choices a:hover { background:var(--color-surface) }
+.choices a, .choices button { display:block; width:100%; text-align:left; padding:11px 16px; border-radius:11px }
+.choices [aria-current], .choices button[aria-pressed=true], .choices :is(a,button):hover { background:var(--color-surface); color:var(--color-accent) }
+.choices button { display:flex; gap:20px; justify-content:space-between }
+.choices button[aria-pressed=true]::after { content:"✓" }
 
 .faq details { border-bottom:1px solid var(--color-line) }
 .faq summary { display:flex; align-items:center; gap:14px; font-size:19px; font-weight:650; letter-spacing:-.025em; padding-block:20px }
@@ -166,6 +168,46 @@ fieldset { min-width:0 }
 .highlights h2 { font-size:clamp(20px,1.65vw,24px); font-weight:720; letter-spacing:-.04em; line-height:1.2 }
 .highlights p { align-self:start; grid-column:2; font-size:16px; line-height:1.55; color:var(--color-muted); text-wrap:pretty }
 
+/* A short introduction with Pip’s welcome screen. */
+.next {
+  display:grid; grid-template-columns:154px minmax(0,480px); justify-content:center;
+  gap:clamp(35px,6vw,88px); align-items:center; background:var(--color-surface);
+  border-radius:32px; padding:36px 6%; margin-bottom:52px
+}
+.next h2 { font-size:clamp(36px,3.8vw,52px); font-weight:770; letter-spacing:-.055em; line-height:1.04; margin:9px 0 18px }
+.next p:not(.eyebrow) { font-size:clamp(16px,1.42vw,19px); line-height:1.55; color:var(--color-muted); margin-top:12px; text-wrap:pretty }
+.welcome { display:block; position:relative; border-radius:18% / 8.5%; box-shadow:var(--shadow); background:var(--color-paper) }
+.welcome img { border-radius:inherit }
+.pip img { width:100%; height:auto }
+.pip { border-radius:50% }
+[data-screen] { cursor:zoom-in }
+.expand {
+  position:absolute; top:15%; right:-15px; border-radius:50%; width:36px; height:36px;
+  background:var(--color-paper); color:var(--color-ink); box-shadow:0 2px 12px #03173b38;
+  border:1px solid var(--color-line); display:grid; place-items:center
+}
+.expand svg { width:18px; height:18px }
+[data-screen]:is(:focus-visible,:hover) .expand { color:var(--color-accent) }
+
+/* Keep the preview in the page so Escape, focus and touch work on iOS. */
+html:has(.viewer[open]) { overflow:hidden }
+.viewer {
+  margin:0; width:100%; max-width:none; height:100vh; height:100dvh; max-height:none;
+  color:#fff; background:#060b13f7; padding:12px clamp(14px,3vw,48px) max(16px,env(safe-area-inset-bottom))
+}
+.viewer[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto; gap:14px }
+.viewer::backdrop { background:#060b13 }
+.viewer-bar { display:flex; align-items:center; justify-content:space-between; font-size:18px; font-weight:650 }
+.viewer-bar button { display:grid; place-items:center; padding:11px; background:#ffffff20; border-radius:50% }
+.viewer-bar button:hover { background:#ffffff38 }
+.viewport { display:flex; overflow:auto; overscroll-behavior:contain; container-type:size }
+.viewport button { display:block; margin:auto; flex:none; cursor:zoom-in }
+.viewport button:focus-visible { outline-offset:-4px; outline-color:#488aff }
+.viewport img { max-width:100cqw; max-height:100cqh; height:auto; width:auto }
+.viewport [aria-pressed=true] { cursor:zoom-out }
+.viewport [aria-pressed=true] img { max-width:none; max-height:none; min-width:var(--zoom-width) }
+#screen-note { text-align:center; font-size:14px; color:#ccd7e4; text-wrap:balance }
+
 /* Support and privacy use the same navigation and typography. */
 .page-intro { padding:clamp(34px,5vw,74px) 0; background:var(--color-surface) }
 .page-intro h1 { font-size:clamp(36px,5.1vw,68px); overflow-wrap:anywhere; hyphens:auto }
@@ -217,6 +259,12 @@ fieldset { min-width:0 }
   .highlights { display:flex; flex-direction:column; padding:28px 0 35px; gap:23px }
   .highlights article { display:grid; gap:5px 15px }
   .highlights h2 { margin:0 }
+  .next { grid-template-columns:115px minmax(0,1fr); gap:26px; border-radius:24px; padding:28px 5%; margin-bottom:32px }
+  .next h2 { font-size:32px; margin-bottom:12px }
+  .expand { width:30px; height:30px; right:-12px }
+  .expand svg { width:16px; height:16px }
+  .viewer[open] { gap:8px }
+  #screen-note { font-size:13px }
   .with-pip { padding-right:0 }
   .with-pip img { float:right; position:static; transform:none; margin:-8px 0 5px 8px; width:88px }
   .page-intro h1 { font-size:clamp(31px,8.5vw,46px) }
@@ -224,6 +272,10 @@ fieldset { min-width:0 }
   .policy p.lead { font-size:19px }
   .faq summary { font-size:18px }
   footer { padding-block:25px }
+}
+@media (max-width:510px) {
+  .next { grid-template-columns:1fr; gap:20px; text-align:center; padding:28px 6% }
+  .welcome { width:136px; justify-self:center; grid-row:2 }
 }
 @media (max-width:365px) {
   .switch span { font-size:13px }

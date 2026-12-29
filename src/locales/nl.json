@@ -4,8 +4,8 @@
   "main": "Hoofdnavigatie",
   "footer": "Voettekst",
   "language": "Taal",
-  "dark": "Donkere modus inschakelen",
-  "light": "Lichte modus inschakelen",
+  "dark": "Donker",
+  "light": "Licht",
   "menu": "Menu",
   "overview": "Overzicht",
   "support": "Hulp",
@@ -44,8 +44,6 @@
   "pipAlt": "Pip, een blauwe papegaaiduiker met een gele sjaal en een kompas.",
   "badge": "Download GeoLogic 4.2.0 in de App Store",
   "release": "GeoLogic 4.2.0 is nu verkrijgbaar. Pip komt erbij in versie 5.",
-  "atlasTitle": "Een atlas op zak",
-  "atlasText": "Tik op een land voor de hoofdstad en een ansichtkaart. Ontdek 242 landen en gebieden.",
   "practiceTitle": "Offline oefenen",
   "practiceText": "Los een raadsel van Pip op of zoek het land bij de vlag, zelfs in vliegtuigmodus.",
   "syncTitle": "iCloud-synchronisatie",
@@ -53,6 +51,19 @@
   "local": "In GeoLogic 5 werken kaarten en quizzen offline. De app bewaart bladwijzers en oefenresultaten op je apparaat. Voor de kaart is je locatie niet nodig.",
   "controls": "iCloud-synchronisatie staat standaard uit. Als je deze aanzet, worden je voortgang en paspoort in je persoonlijke iCloud-account bewaard. Als je synchronisatie uitzet, blijven bestaande kopieën behouden. Als je Game Center koppelt, stuurt de app scores en prestaties naar Apple. Apple verwerkt aankopen in de app.",
   "preferences": "Deze website onthoudt je taal en weergave in je browser. Je voortgang uit eerdere webspelletjes blijft in je browser en synchroniseert niet met de app. Je kunt deze verwijderen door de websitegegevens te wissen.",
+  "appearance": "Weergave",
+  "system": "Systeem",
+  "enlarge": "Schermvullend bekijken",
+  "close": "Voorbeeld sluiten",
+  "zoom": "Zoomen",
+  "waveLabel": "Zwaai naar Pip",
+  "welcomeAlt": "Pip heet je welkom in GeoLogic op een ansichtkaart van de Fuji in Japan.",
+  "whatsNew": "Nieuw in GeoLogic 5",
+  "meet": "Dit is Pip",
+  "guide": "Pip wil een paspoort vol stempels. Jij kiest de eerste bestemming uit 242 landen en gebieden.",
+  "journeys": "Raad welk land op de mysterieuze ansichtkaart staat, ga mee op een wekelijkse expeditie en verdien stempels voor je paspoort.",
+  "gameText": "Vergelijk je score voor de dagelijkse wereldreis met die van vrienden in Game Center.",
+  "previewNote": "Voorproefje van GeoLogic 5 · Tik op de afbeelding om in te zoomen.",
   "questions": [
     [
       "Waar vind ik Pip?",
@@ -68,7 +79,7 @@
     ],
     [
       "Hoe synchroniseer ik mijn voortgang in de preview?",
-      "Gebruik op beide apparaten dezelfde Apple Account. Tik in GeoLogic 5 in Profiel op het wolkje en zet iCloud-synchronisatie op beide apparaten aan."
+      "Gebruik op beide apparaten dezelfde Apple Account. Ga op elk apparaat in GeoLogic 5 naar Profiel → Instellingen → iCloud-synchronisatie en zet synchronisatie met iCloud aan."
     ],
     [
       "Hoe krijg ik hulp bij een aankoop?",

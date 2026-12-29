@@ -4,8 +4,8 @@
   "main": "Navigation principale",
   "footer": "Pied de page",
   "language": "Langue",
-  "dark": "Passer en mode sombre",
-  "light": "Passer en mode clair",
+  "dark": "Sombre",
+  "light": "Clair",
   "menu": "Menu",
   "overview": "Accueil",
   "support": "Assistance",
@@ -44,8 +44,6 @@
   "pipAlt": "Pip, un macareux bleu avec une écharpe jaune et une boussole.",
   "badge": "Télécharger GeoLogic 4.2.0 dans l’App Store",
   "release": "GeoLogic 4.2.0 est disponible sur l’App Store. Pip fait partie de l’aperçu de GeoLogic 5.",
-  "atlasTitle": "Un atlas de poche",
-  "atlasText": "Touchez un pays pour voir sa capitale et sa carte postale. Explorez 242 pays et territoires.",
   "practiceTitle": "Des quiz hors ligne",
   "practiceText": "Résolvez une énigme de Pip ou associez les drapeaux aux pays, même en mode Avion.",
   "syncTitle": "Synchro iCloud",
@@ -53,6 +51,19 @@
   "local": "Dans GeoLogic 5, les cartes et les quiz fonctionnent hors ligne. L’app enregistre vos favoris et vos exercices sur votre appareil. La carte ne nécessite pas votre position.",
   "controls": "La synchronisation iCloud est désactivée par défaut. Si vous l’activez, vos progrès et votre passeport sont enregistrés dans votre compte iCloud privé. Les copies existantes sont conservées si vous la désactivez. Si vous connectez Game Center, l’app peut envoyer vos scores et vos réalisations à Apple. Apple traite les achats intégrés.",
   "preferences": "Le site mémorise votre langue et l’apparence choisie dans le navigateur. Les progrès des anciens jeux du site restent dans le navigateur, sans synchronisation avec l’app. Vous pouvez les supprimer en effaçant les données du site.",
+  "appearance": "Apparence",
+  "system": "Système",
+  "enlarge": "Afficher en plein écran",
+  "close": "Fermer l’aperçu",
+  "zoom": "Zoom",
+  "waveLabel": "Faire coucou à Pip",
+  "welcomeAlt": "Pip vous accueille dans GeoLogic sur une carte postale du mont Fuji, au Japon.",
+  "whatsNew": "Les nouveautés de GeoLogic 5",
+  "meet": "Voici Pip",
+  "guide": "Pip a un passeport à remplir. À vous de choisir la première étape parmi 242 pays et territoires.",
+  "journeys": "Devinez le pays d’une carte postale mystère, partez en expédition chaque semaine et collectionnez les tampons dans votre passeport.",
+  "gameText": "Comparez votre score du tour du monde quotidien à ceux de vos amis dans Game Center.",
+  "previewNote": "Aperçu traduit · Le prototype est disponible en anglais et en néerlandais.",
   "questions": [
     [
       "Où trouver Pip ?",
@@ -68,7 +79,7 @@
     ],
     [
       "Comment synchroniser mes progrès dans l’aperçu ?",
-      "Utilisez le même compte Apple sur vos deux appareils. Dans GeoLogic 5, ouvrez le profil, touchez le nuage et activez la synchronisation iCloud sur chaque appareil."
+      "Utilisez le même compte Apple sur les deux appareils. Sur chacun, ouvrez GeoLogic 5 et accédez à Profil → Réglages → Synchronisation iCloud pour activer la synchronisation."
     ],
     [
       "Comment obtenir de l’aide pour un achat ?",

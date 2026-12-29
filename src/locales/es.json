@@ -4,8 +4,8 @@
   "main": "Navegación principal",
   "footer": "Pie de página",
   "language": "Idioma",
-  "dark": "Activar modo oscuro",
-  "light": "Activar modo claro",
+  "dark": "Oscuro",
+  "light": "Claro",
   "menu": "Menú",
   "overview": "Inicio",
   "support": "Ayuda",
@@ -44,8 +44,6 @@
   "pipAlt": "Pip, un frailecillo azul con bufanda amarilla y brújula.",
   "badge": "Descarga GeoLogic 4.2.0 en el App Store",
   "release": "GeoLogic 4.2.0 está en el App Store. Pip forma parte del avance de GeoLogic 5.",
-  "atlasTitle": "Un atlas de bolsillo",
-  "atlasText": "Toca un país para ver su capital y su postal. Explora 242 países y territorios.",
   "practiceTitle": "Práctica sin conexión",
   "practiceText": "Resuelve un acertijo de Pip o asocia las banderas con sus países, incluso en modo avión.",
   "syncTitle": "Sincronización con iCloud",
@@ -53,6 +51,19 @@
   "local": "En GeoLogic 5, los mapas y las preguntas funcionan sin conexión. La app guarda los favoritos y el historial de práctica en tu dispositivo. El mapa no necesita tu ubicación.",
   "controls": "La sincronización con iCloud está desactivada de forma predeterminada. Si la activas, tu progreso y tu pasaporte se guardan en tu cuenta privada de iCloud. Al desactivarla se conservan las copias existentes. Si conectas Game Center, la app puede enviar puntuaciones y logros a Apple. Apple procesa las compras dentro de la app.",
   "preferences": "La web recuerda el idioma y la apariencia en el navegador. El progreso de los juegos anteriores de la web permanece en el navegador y no se sincroniza con la app. Puedes eliminarlo borrando los datos del sitio.",
+  "appearance": "Aspecto",
+  "system": "Sistema",
+  "enlarge": "Ver a pantalla completa",
+  "close": "Cerrar vista previa",
+  "zoom": "Zoom",
+  "waveLabel": "Saluda a Pip",
+  "welcomeAlt": "Pip te da la bienvenida a GeoLogic en una postal del monte Fuji, en Japón.",
+  "whatsNew": "Novedades de GeoLogic 5",
+  "meet": "Conoce a Pip",
+  "guide": "Pip tiene un pasaporte por llenar. Elige la primera parada entre 242 países y territorios.",
+  "journeys": "Adivina qué país esconde una postal misteriosa, únete a la expedición semanal y consigue sellos para tu pasaporte.",
+  "gameText": "Compara tu puntuación de la vuelta al mundo diaria con la de tus amigos en Game Center.",
+  "previewNote": "Vista previa traducida · El prototipo está disponible en inglés y neerlandés.",
   "questions": [
     [
       "¿Dónde está Pip?",
@@ -68,7 +79,7 @@
     ],
     [
       "¿Cómo sincronizo mi progreso en la versión preliminar?",
-      "Usa la misma cuenta de Apple en ambos dispositivos. En GeoLogic 5, abre el perfil, toca la nube y activa la sincronización con iCloud en ambos dispositivos."
+      "Usa la misma cuenta de Apple en ambos dispositivos. En cada uno, abre GeoLogic 5 y ve a Perfil → Ajustes → Sincronización con iCloud para activarla."
     ],
     [
       "¿Cómo puedo pedir ayuda con una compra?",

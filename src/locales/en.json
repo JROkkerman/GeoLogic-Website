@@ -4,8 +4,8 @@
   "main": "Main navigation",
   "footer": "Footer",
   "language": "Language",
-  "dark": "Switch to dark mode",
-  "light": "Switch to light mode",
+  "dark": "Dark",
+  "light": "Light",
   "menu": "Menu",
   "overview": "Overview",
   "support": "Support",
@@ -44,8 +44,6 @@
   "pipAlt": "Pip, a blue puffin with a yellow scarf and compass.",
   "badge": "Download GeoLogic 4.2.0 on the App Store",
   "release": "GeoLogic 4.2.0 is available now. Pip joins in version 5.",
-  "atlasTitle": "A pocket atlas",
-  "atlasText": "Tap a country to see its capital and postcard. Explore 242 countries and territories.",
   "practiceTitle": "Offline practice",
   "practiceText": "Solve a riddle from Pip or match flags to countries, even in airplane mode.",
   "syncTitle": "iCloud sync",
@@ -53,6 +51,19 @@
   "local": "In GeoLogic 5, maps and quizzes work offline. The app saves bookmarks and practice history on your device. It doesn’t need your location to show the map.",
   "controls": "iCloud sync is off by default. If you enable it, your learning progress and passport are stored in your private iCloud account. Turning sync off leaves existing copies in place. Connecting Game Center lets the app send scores and achievements to Apple. Apple processes in-app purchases.",
   "preferences": "This site remembers your language and appearance in your browser. Progress from earlier website games stays in your browser and doesn’t sync with the app. You can remove it by clearing site data.",
+  "appearance": "Appearance",
+  "system": "System",
+  "enlarge": "View full screen",
+  "close": "Close preview",
+  "zoom": "Zoom",
+  "waveLabel": "Wave to Pip",
+  "welcomeAlt": "Pip welcomes you to GeoLogic on an illustrated postcard of Mount Fuji in Japan.",
+  "whatsNew": "What’s new in GeoLogic 5",
+  "meet": "Meet Pip",
+  "guide": "Pip has a passport to fill. You choose the first stop from 242 countries and territories.",
+  "journeys": "Guess the country on a Mystery Postcard, follow a weekly expedition and earn stamps for your passport.",
+  "gameText": "Compare Daily World Tour scores with friends on Game Center leaderboards.",
+  "previewNote": "GeoLogic 5 preview · Select the image to zoom.",
   "questions": [
     [
       "Where can I find Pip?",
@@ -68,7 +79,7 @@
     ],
     [
       "How do I sync my progress in the preview?",
-      "In GeoLogic 5, sign in with the same Apple Account on both devices. In Profile, tap the cloud and enable iCloud sync on each device."
+      "Use the same Apple Account on both devices. In GeoLogic 5, open Profile → Settings → iCloud sync on each device and turn on Sync with iCloud."
     ],
     [
       "What if I need help with a purchase?",
