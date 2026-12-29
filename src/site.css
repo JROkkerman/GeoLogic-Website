@@ -101,7 +101,7 @@ strong { color:var(--color-ink); font-weight:670 }
 .policy p { overflow-wrap:anywhere }
 
 
-/* One app introduction, two native screenshots. */
+/* Native app previews */
 body { display:flex; flex-direction:column; min-height:100vh }
 main { flex:1 }
 .hero {
@@ -130,25 +130,31 @@ fieldset { min-width:0 }
   position:absolute; border:1px solid #222528; background:linear-gradient(125deg,#cacbd1,#494a51 38%,#e0e1e5 70%,#505257);
   box-shadow:inset 0 0 2px 1px #fff9,0 25px 35px -10px #07143055,0 3px 8px #08152930
 }
-.device img { height:100%; width:100%; display:block; object-fit:cover }
+.device img { height:auto; width:100%; display:block }
 .phone {
-  height:97%; left:51%; top:1.5%; aspect-ratio:0.482; padding:1.85%;
+  width:41.8%; left:51%; top:1.5%; padding:1.85%;
   transform:translateX(-50%); border-radius:21% / 10%
 }
-.phone::before,.tablet::before { content:""; position:absolute; inset:.5% 1%; background:#090a0d; border-radius:inherit; z-index:-1 }
+.device::before { content:""; position:absolute; inset:.5% 1%; background:#090a0d; border-radius:inherit; z-index:-1 }
 .phone img { border-radius:19% / 8.8%; position:relative }
 .phone::after { content:""; position:absolute; width:29%; height:4%; left:35.5%; top:3%; background:#050609; border-radius:999px }
-.tablet { display:none; width:87%; left:7%; top:50%; transform:translateY(-50%); aspect-ratio:1.393; padding:2.7%; border-radius:5.5% / 7.7% }
-.tablet::before { inset:.7% .5% }
-.tablet img { border-radius:3% / 4.3%; position:relative }
+.tablet { display:none; width:60.3%; left:56%; top:2.5%; padding:2.2%; transform:translateX(-50%); border-radius:6.7% / 4.8% }
+.tablet::before { inset:.55% .8% }
+.tablet img { border-radius:3.6% / 2.5%; position:relative }
+.duo { display:none; width:89%; left:6%; top:49%; transform:translateY(-50%); padding:1.8%; border-radius:7% / 9.8% }
+.duo::before { inset:.7% .5% }
+.duo img { border-radius:5.2% / 7.4%; position:relative }
 .pip { position:absolute; bottom:-1%; left:1%; width:35%; height:auto; filter:drop-shadow(0 7px 7px #03173919) }
-.preview:has([value="ipad"]:checked) .phone { display:none }
-.preview:has([value="ipad"]:checked) .tablet { display:block }
-.preview:has([value="ipad"]:checked) .landscape { background-image:url("cards/JP.webp"); right:10% }
-.preview:has([value="ipad"]:checked) .pip { width:26%; left:0; bottom:-2% }
-.switch { display:flex; gap:3px; margin:clamp(18px,2.2vw,30px) auto 0; width:max-content; background:var(--color-surface); padding:4px; border-radius:25px }
+.preview:has([value="ipad"]:checked, [value="duo"]:checked) .phone { display:none }
+.preview:has([value="ipad"]:checked) .tablet,
+.preview:has([value="duo"]:checked) .duo { display:block }
+.preview:has([value="ipad"]:checked) .landscape { background-image:url("cards/NO.webp"); right:6% }
+.preview:has([value="ipad"]:checked) .pip { width:30%; left:0 }
+.preview:has([value="duo"]:checked) .landscape { background-image:url("cards/JP.webp"); right:10% }
+.preview:has([value="duo"]:checked) .pip { width:24%; left:0; bottom:-2% }
+.switch { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px; margin:clamp(18px,2.2vw,30px) auto 0; width:min(100%,330px); background:var(--color-surface); padding:4px; border-radius:25px }
 .switch label { position:relative; cursor:pointer }
-.switch span { display:flex; align-items:center; justify-content:center; gap:6px; min-height:36px; width:103px; border-radius:22px; font-size:14px; font-weight:650; color:var(--color-muted) }
+.switch span { display:flex; align-items:center; justify-content:center; gap:6px; min-height:40px; border-radius:22px; font-size:14px; font-weight:650; color:var(--color-muted) }
 .switch svg { width:18px; height:18px }
 .switch input:checked+span { color:var(--color-ink); background:var(--color-paper); box-shadow:0 1px 5px #11284925 }
 .switch label:hover span { color:var(--color-accent) }
@@ -204,7 +210,7 @@ fieldset { min-width:0 }
   .summary { font-size:17px; line-height:1.45; margin-inline:auto; max-width:24em }
   .preview { margin:23px auto 0; width:min(100%,395px) }
   .switch { margin-top:15px }
-  .switch span { width:95px; min-height:34px }
+  .switch span { min-height:40px; gap:4px }
   .download { margin-top:24px }
   .download p { margin:12px auto 0; max-width:22em; font-size:14px }
   .download img { height:48px }
@@ -220,6 +226,7 @@ fieldset { min-width:0 }
   footer { padding-block:25px }
 }
 @media (max-width:365px) {
+  .switch span { font-size:13px }
   .wordmark { font-size:21px }
   .wordmark img { width:28px; height:28px }
   .tools .languages svg:first-child { display:none }

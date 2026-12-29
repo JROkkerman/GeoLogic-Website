@@ -14,13 +14,17 @@
               <img src="{{root}}assets/screens/explore.webp" width="660" height="1435" alt="{{exploreAlt}}" fetchpriority="high">
             </div>
             <div class="device tablet">
-              <img src="{{root}}assets/screens/ipad.webp" width="1536" height="1080" alt="{{tabletAlt}}" loading="lazy">
+              <img src="{{root}}assets/screens/ipad-norway.webp" width="1640" height="2360" alt="{{tabletAlt}}" loading="lazy">
+            </div>
+            <div class="device duo">
+              <img src="{{root}}assets/screens/duo.webp" width="1536" height="1080" alt="{{duoAlt}}" loading="lazy">
             </div>
             <img class="pip" src="{{root}}assets/pip.png" width="660" height="690" alt="{{pipAlt}}" fetchpriority="high">
           </div>
           <div class="switch">
             <label><input class="sr-only" type="radio" name="device" value="iphone" checked><span>{{appPhone}}iPhone</span></label>
             <label><input class="sr-only" type="radio" name="device" value="ipad"><span>{{tablet}}iPad</span></label>
+            <label title="iPhone Duo"><input class="sr-only" type="radio" name="device" value="duo" aria-label="iPhone Duo"><span>{{duo}}Duo</span></label>
           </div>
         </fieldset>
       </figure>

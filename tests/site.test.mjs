@@ -65,7 +65,7 @@ for(const lang of languages){
       }
     }
   });
-  test(lang+' homepage distinguishes the preview and shipping app, with two accessible screen choices',()=>{
+  test(lang+' homepage distinguishes the preview and shipping app, with three accessible screen choices',()=>{
     const html=index(dir);
     assert.ok(html.includes('assets/pip.png'));
     assert.match(html,/<p class="eyebrow">[^<]*GeoLogic 5/);
@@ -74,8 +74,21 @@ for(const lang of languages){
     assert.ok(html.includes('href="'+store+'" aria-describedby="release"'));
     assert.ok(html.includes('assets/store/'+lang+'.svg'));
     assert.match(read('assets/store/'+lang+'.svg'),/<svg[^>]*viewBox=/);
-    for(const device of ['iphone','ipad'])assert.ok(html.includes('type="radio" name="device" value="'+device+'"'));
-    assert.equal((html.match(/<img [^>]+assets\/screens\/[^>]+alt="[^"]+"/g)||[]).length,2);
+    const screens=[
+      ['iphone','phone','explore',660,1435],
+      ['ipad','tablet','ipad-norway',1640,2360],
+      ['duo','duo','duo',1536,1080]
+    ];
+    assert.equal((html.match(/type="radio" name="device"/g)||[]).length,screens.length);
+    assert.ok(html.includes('aria-label="iPhone Duo"'));
+    for(const [device,cls,asset,width,height] of screens){
+      assert.ok(html.includes('type="radio" name="device" value="'+device+'"'));
+      const block=html.split('<div class="device '+cls+'">')[1].split('</div>')[0];
+      assert.ok(block.includes('assets/screens/'+asset+'.webp" width="'+width+'" height="'+height+'"'));
+      assert.match(block,/alt="[^"]+"/);
+      if(device==='duo')assert.match(block,/iPhone Duo/);
+      if(device==='ipad')assert.match(block,/iPad.*Oslo/);
+    }
   });
   test(lang+' support and privacy cover the current app, preview and contact options',()=>{
     const support=index(dir+'support/'),privacy=index(dir+'privacy/');

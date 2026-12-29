@@ -14,11 +14,11 @@ GeoLogic is a geography app for iPhone and iPad. This site introduces Pip in the
 | Français | [Home](https://jrokkerman.github.io/GeoLogic-Website/fr/) | [Support](https://jrokkerman.github.io/GeoLogic-Website/fr/support/) | [Privacy](https://jrokkerman.github.io/GeoLogic-Website/fr/privacy/) |
 | Español | [Home](https://jrokkerman.github.io/GeoLogic-Website/es/) | [Support](https://jrokkerman.github.io/GeoLogic-Website/es/support/) | [Privacy](https://jrokkerman.github.io/GeoLogic-Website/es/privacy/) |
 
-Direct localized paths use the language in the URL. The English entry points consult saved preferences and the browser language. Explicit choices are stored locally under `geologic.language` and `geologic.theme`. The simulator screenshots show the English app. The interactive phone, tour captions, gallery and quizzes follow the website language.
+Direct localized paths use the language in the URL. The English entry points consult saved preferences and the browser language. Explicit choices are stored locally under `geologic.language` and `geologic.theme`. The simulator screenshots show the English app. Screen descriptions follow the website language.
 
 ## Website
 
-The overview, support and privacy pages are available in five languages. The iPhone and iPad selector switches between static app screenshots using native radio controls and CSS. The only JavaScript on these pages handles language, appearance and navigation preferences.
+The overview, support and privacy pages are available in five languages. The device selector switches between iPhone, iPad and iPhone Duo using native radio controls and CSS. The only JavaScript on these pages handles language, appearance and navigation preferences.
 
 The former browser games are preserved in [the previous release](https://github.com/JROkkerman/GeoLogic-Website/tree/da487bb5464f55335d82d527bd33f655f23556c2). Old game fragments open the app homepage. Legacy place URLs redirect to the homepage in their original language. These redirects stay out of the sitemap. The new site leaves earlier progress on the visitor’s device and does not register a service worker. The existing network-first worker remains available for earlier offline installations.
 
@@ -32,7 +32,7 @@ Before a release, review the support answers and privacy text against the shippi
 
 ## Assets
 
-Pip is rendered directly from the app’s SwiftUI artwork in `Phone/UI/PipArt.swift` using the standard compass and yellow scarf. The homepage uses the curious pose and the support page uses the delighted pose. The iPad preview is the app’s `Docs/MapTesting/Atlas-Japan.png` encoded as WebP. The iPhone preview shows the Italian map. Both screenshots are in English. The five official black [App Store badges](https://developer.apple.com/app-store/marketing/guidelines/) are served locally in their original languages.
+Pip is rendered directly from the app’s SwiftUI artwork in `Phone/UI/PipArt.swift` using the standard compass and yellow scarf. The homepage uses the curious pose and the support page uses the delighted pose. The iPhone shows the Italian map. The portrait iPad capture comes from `Docs/Map46/NorwayPad.png` (1640 × 2360). The iPhone Duo preview uses `Docs/MapTesting/Atlas-Japan.png` (1536 × 1080 after orientation). The Duo view represents the simulator’s inner display. All three are English screenshots of the preview. The five official black [App Store badges](https://developer.apple.com/app-store/marketing/guidelines/) are served locally in their original languages.
 
 ## Artwork archive
 
