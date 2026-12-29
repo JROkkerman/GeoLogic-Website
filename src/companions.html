@@ -1,0 +1,66 @@
+<dialog class="sheet" id="watch" aria-labelledby="watch-title" data-assets="{{root}}assets/" data-atlas="{{root}}{{watchFile}}">
+      <div>
+        {{sheetBar}}
+        <div class="sheet-content">
+          <h2 id="watch-title">Apple Watch</h2>
+          <div class="wrist-case">
+            <span class="crown" aria-hidden="true"></span>
+            <div class="wrist-display"></div>
+          </div>
+          <section class="faces" aria-labelledby="face-heading">
+            <h3 id="face-heading">{{complications}}</h3>
+            <div class="face-choices">
+              <button type="button" aria-label="{{circular}} · {{sampleRing}} · {{dailyStop}}" title="{{dailyStop}}">
+                <span class="xp-ring" aria-hidden="true"><span>5</span></span>
+              </button>
+              <button type="button" aria-label="{{rectangular}} · {{sampleRing}} · {{dailyStop}}" title="{{dailyStop}}">
+                <span class="xp-ring" aria-hidden="true"><span>5</span></span>
+                <span class="wide-face"><strong></strong><span>75/100 XP</span></span>
+              </button>
+            </div>
+            <p>{{sampleRing}}</p>
+          </section>
+          <template>{{watchDeck}}</template>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="sheet" id="messages" aria-labelledby="messages-title" data-assets="{{root}}assets/">
+      <div>
+        {{sheetBar}}
+        <div class="sheet-content">
+          <h2 id="messages-title">{{messagesLink}}</h2>
+          <fieldset class="message-mode">
+            <legend class="sr-only">{{conversation}}</legend>
+            <label><input class="sr-only" type="radio" name="attachment" value="sticker" checked><span>{{stickers}}</span></label>
+            <label><input class="sr-only" type="radio" name="attachment" value="card"><span>{{printCard}}</span></label>
+          </fieldset>
+          <div class="conversation" role="group" aria-label="{{conversation}}">
+            <span>iMessage</span>
+            <p class="incoming" data-card="{{bubbleCard}}" data-sticker="{{bubbleHello}}"></p>
+            <button type="button" class="reaction-toggle" data-pause="{{pauseSticker}}" data-play="{{playSticker}}">
+              <img class="reaction" alt="" width="300" height="300">
+              <span aria-hidden="true"></span>
+            </button>
+            <canvas width="1244" height="940" class="outgoing" role="img" aria-label="{{printCard}}" hidden></canvas>
+          </div>
+          <fieldset class="sticker-pack">
+            <legend class="sr-only">Pip • GeoLogic</legend>
+            {{pack}}
+          </fieldset>
+          <div class="card-editor" data-greetings="{{greetings}}" hidden>
+            <input autocomplete="off" type="text" spellcheck="false" maxlength="72" placeholder="{{noteHint}}" aria-label="{{noteHint}}">
+            <div class="card-pickers">
+              <label>{{chooseStop}}<select name="destination">{{windowOptions}}</select></label>
+              <label>{{chooseLook}}<select name="costume"><option value="pip">{{basicPip}}</option>{{accessories}}</select></label>
+            </div>
+            <div class="card-switches">
+              <label>{{addFact}}<input type="checkbox" name="with-fact" role="switch"></label>
+              <label>{{addStamp}}<input type="checkbox" name="with-stamp" role="switch" checked></label>
+            </div>
+          </div>
+          <button type="button" class="export-image" data-card="{{sendCard}}" data-sticker="{{shareSticker}}" data-save="{{saveImage}}" disabled>{{shareIcon}}{{saveIcon}}<span>{{shareSticker}}</span></button>
+          <p role="status" class="export-note" data-share="{{shareHint}}" data-save="{{saveHint}}" data-error="{{loadError}}"></p>
+          <template>{{cardRegions}}</template>
+        </div>
+      </div>
+    </dialog>

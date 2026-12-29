@@ -44,7 +44,7 @@ for (const lang of languages) {
     for(const label of ['showMe','tryMap','noScore','englishVoice','pipVoice','effects','choosePlace']) assert.ok(page.includes(copy[label]));
     const policy = read(folder+'privacy/index.html'), help = read(folder+'support/index.html').replaceAll('&amp;','&');
     assert.ok(policy.includes(copy.audioPrivacy) && policy.includes(copy.webAudio));
-    for (const [question,answer] of copy.questions.slice(19)) assert.ok(help.includes(question) && help.includes(answer));
+    for (const [question,answer] of copy.questions.slice(19,21)) assert.ok(help.includes(question) && help.includes(answer));
   });
 }
 

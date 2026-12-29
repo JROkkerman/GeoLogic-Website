@@ -45,7 +45,7 @@
 
   // Keep the selected device on internal navigation without storing device data.
   function linkDevice(device) {
-    if (!['iphone','ipad','duo'].includes(device)) return;
+    if (!['iphone','ipad','duo','watch'].includes(device)) return;
     for (const link of document.querySelectorAll('header a, footer a')) {
       const url = new URL(link.href);
       url.searchParams.set('device',device);

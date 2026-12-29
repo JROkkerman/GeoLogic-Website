@@ -1,5 +1,8 @@
 const icon = content => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + content + '</svg>';
 export const icons = {
+  wrist: icon('<rect x="5" y="5" width="14" height="14" rx="4"/><path d="m8 5 1-3h6l1 3M8 19l1 3h6l1-3m5-10v3"/>'),
+  messagesIcon: icon('<path d="M21.5 11.2c0 4.5-4.1 8.2-9.5 8.2-1.3 0-2.6-.2-3.7-.6L3 21l1.6-4.5a7.5 7.5 0 0 1-2.1-5.3C2.5 6.7 6.6 3 12 3s9.5 3.7 9.5 8.2Z"/>'),
+  saveIcon: icon('<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>'),
   playIcon: icon('<circle cx="12" cy="12" r="9.5"/><path d="M10 8v8l6-4Z" fill="currentColor" stroke-linejoin="round"/>'),
   house: icon('<path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/>'),
   globeIcon: icon('<circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/>'),
