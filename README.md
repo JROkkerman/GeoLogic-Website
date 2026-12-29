@@ -18,7 +18,7 @@ Direct localized paths use the language in the URL. The English entry points con
 
 ## Website
 
-The overview, support and privacy pages are available in five languages. The device selector switches between iPhone, iPad and iPhone Duo using native radio controls and CSS. The homepage adds a native full-screen dialog with tap-to-zoom and a replay button for Pip. The screenshot links work without JavaScript. Other pages load only the preferences and navigation script.
+The overview, support and privacy pages are available in five languages. The device selector uses native radio controls and CSS. Swipe the showcase or use the selector to change devices. In the full-screen viewer, swipe or press the left and right arrow keys to browse devices. Zooming lets you pan the image. Without JavaScript, the links still open the full-size screenshots and the thumbnails follow the system appearance. Other pages load only the preferences and navigation script.
 
 The former browser games are preserved in [the previous release](https://github.com/JROkkerman/GeoLogic-Website/tree/da487bb5464f55335d82d527bd33f655f23556c2). Old game fragments open the app homepage. Legacy place URLs redirect to the homepage in their original language. These redirects stay out of the sitemap. The new site leaves earlier progress on the visitor’s device and does not register a service worker. The existing network-first worker remains available for earlier offline installations.
 
@@ -32,9 +32,9 @@ Before a release, review the support answers and privacy text against the shippi
 
 ## Assets
 
-Pip’s 49-frame greeting comes from the app’s SwiftUI artwork in `Phone/UI/PipArt.swift` using the delighted pose, compass and yellow scarf at 20 frames per second. It plays once on the overview and support pages. Selecting Pip on the overview replays the wave. Reduce Motion keeps the static artwork.
+Pip’s greeting, blink and nod are single-play WebP clips rendered from the app’s SwiftUI drawing in `Phone/UI/PipArt.swift`. The 36-frame wave plays once on the overview and support pages. Selecting Pip on the overview replays the wave. While visible, Pip blinks occasionally and nods when the visitor changes devices. Reduce Motion uses still artwork.
 
-The four `assets/screens/{language}-{view}.webp` files per language show GeoLogic 5’s Explore and introduction views. The iPhone shows Italy, the portrait iPad shows Norway, and the iPhone Duo shows Japan. The Duo preview is a SwiftUI rendering at the open inner display size (951 × 669 points) using the simulator. It excludes the OS status area. The other views were captured directly from the iPhone 17 and iPad (A16) simulators. English and Dutch use the prototype’s translations. German, French and Spanish use website-only translations in a separate simulator build. The viewer identifies these previews and the two supported prototype languages.
+Each language has five pairs of screenshots in `assets/screens/` with the suffix `-dark` for Dark Mode. The website loads the selected device thumbnail from `assets/screens/small/` and the two Meet Pip thumbnails as that section approaches the viewport. The full-size files load when opened. The passport shows six sample visits created in the temporary simulator build. The iPhone shows Italy, the portrait iPad shows Norway, and the iPhone Duo shows Japan. The Duo preview is a SwiftUI rendering at the open inner display size (951 × 669 points) using the simulator. It excludes the OS status area. The other views were captured directly from the iPhone 17 and iPad (A16) simulators. English and Dutch use the prototype’s translations. German, French and Spanish use website-only translations in a separate simulator build. The viewer identifies these previews and the two supported prototype languages.
 
 The five official black [App Store badges](https://developer.apple.com/app-store/marketing/guidelines/) are served locally in their original languages.
 

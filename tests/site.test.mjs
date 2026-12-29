@@ -60,7 +60,8 @@ for(const lang of languages){
       const html=index(dir+page);
       assert.ok(html.includes('<html lang="'+lang+'">'));
       assert.ok(html.includes('name="apple-itunes-app" content="app-id=1538766182"'));
-      assert.ok(html.includes('href="'+store+'"'));
+      assert.equal(html.split('href="'+store+'"').length,2);
+      assert.ok(!html.split('<footer')[1].includes(store));
       assert.equal((html.match(/<h1\b/g)||[]).length,1);
       if(page!=='privacy/')assert.ok(html.includes('Pip'));
       for(const alt of languages){
@@ -72,31 +73,41 @@ for(const lang of languages){
   });
   test(lang+' homepage distinguishes the preview and shipping app, with three accessible screen choices',()=>{
     const html=index(dir);
-    assert.ok(html.includes('assets/pip.png'));
+    assert.ok(html.includes('assets/pip.webp'));
     assert.match(html,/<p class="eyebrow">[^<]*GeoLogic 5/);
     const release=html.match(/<p id="release">(.*?)<\/p>/)[1];
+    assert.match(html,/<p class="summary">[^<]*242[^<]*<\/p>/);
+    assert.match(html,/Game Center <span class="planned">[^<]+<\/span>/);
+    assert.match(release,/<strong>[^<]*4\.2\.0[^<]*<\/strong>/);
+    assert.match(release,/GeoLogic 5/);
     assert.match(release,/4\.2\.0/);assert.match(release,/Pip/);
     assert.ok(html.includes('href="'+store+'" aria-describedby="release"'));
     assert.ok(html.includes('assets/store/'+lang+'.svg'));
     assert.match(read('assets/store/'+lang+'.svg'),/<svg[^>]*viewBox=/);
     const screens=[
-      ['iphone','phone',1000,2174],
-      ['ipad','tablet',1640,2360],
-      ['duo','duo',1820,1280]
+      ['iphone','phone'],
+      ['ipad','tablet'],
+      ['duo','duo']
     ];
     assert.equal((html.match(/type="radio" name="device"/g)||[]).length,screens.length);
     assert.ok(html.includes('aria-label="iPhone Duo"'));
-    for(const [device,cls,width,height] of screens){
+    for(const [device,cls] of screens){
       assert.ok(html.includes('type="radio" name="device" value="'+device+'"'));
       const block=html.split('<a class="device '+cls+'"')[1].split('</a>')[0];
       const asset='assets/screens/'+lang+'-'+device+'.webp';
-      assert.ok(block.includes(asset+'" width="'+width+'" height="'+height+'"'));
+      assert.ok(block.includes('data-view="'+device+'"'));
+      assert.ok(block.includes('small/'+lang+'-'+device+'-dark.webp'));
+      assert.ok(block.includes('<noscript><picture>'));
       assert.ok(block.split('data-screen=')[0].includes(asset));
       assert.match(block,/alt="[^"]+"/);
       if(device==='duo')assert.match(block,/iPhone Duo/);
       if(device==='ipad')assert.match(block,/iPad.*Oslo/);
     }
-    assert.equal(html.split('assets/screens/'+lang+'-welcome.webp').length,3);
+    for(const id of ['welcome','passport']){
+      assert.ok(html.includes('data-view="'+id+'"'));
+      assert.ok(html.includes('assets/screens/'+lang+'-'+id+'.webp'));
+    }
+    for(const clip of ['wave','blink','nod'])assert.ok(html.includes('data-'+clip+'="'));
     assert.match(html,/class="viewer" aria-labelledby="screen-title"/);
     assert.match(html,/id="whats-new">[^<]*GeoLogic 5/);
     assert.match(html,/class="next"[\s\S]*<h2>[^<]*Pip/);
@@ -128,8 +139,9 @@ for(const lang of languages){
   });
 }
 
-test('Pip waves once for less than three seconds and has a motion-free fallback',()=>{
-  const data=readFileSync('assets/pip-wave.webp');
+for(const clip of ['wave','nod','blink'])test('Pip animation plays once with a still fallback · '+clip,()=>{
+  const data=readFileSync('assets/pip-'+clip+'.webp');
+  assert.ok(data.length<400*1024);
   assert.equal(data.toString('ascii',8,12),'WEBP');
   let loops, frames=0, duration=0;
   // Read the loop count and every frame delay from the actual WebP container.
@@ -149,13 +161,20 @@ test('Pip waves once for less than three seconds and has a motion-free fallback'
   for(const lang of languages){
     const support=index(folder(lang)+'support/');
     assert.match(support,/prefers-reduced-motion: no-preference/);
-    assert.ok(support.includes('assets/pip-hello.png'));
+    assert.ok(support.includes('assets/pip-hello.webp'));
   }
 });
 
-test('each preview has five distinct localizations',()=>{
-  for(const view of ['iphone','ipad','duo','welcome']){
-    const images=languages.map(lang=>readFileSync('assets/screens/'+lang+'-'+view+'.webp'));
+test('each light and dark preview has five localizations and a smaller thumbnail',()=>{
+  for(const view of ['iphone','ipad','duo','welcome','passport']){
+    const images=languages.flatMap(lang=>['','-dark'].map(suffix=>{
+      const file=lang+'-'+view+suffix+'.webp';
+      const original=readFileSync('assets/screens/'+file);
+      const thumb=readFileSync('assets/screens/small/'+file);
+      assert.equal(thumb.toString('ascii',8,12),'WEBP');
+      assert.ok(thumb.length<original.length && thumb.length<120*1024,file);
+      return original;
+    }));
     for(const [i,image] of images.entries()){
       assert.equal(image.toString('ascii',8,12),'WEBP');
       assert.ok(images.slice(0,i).every(other=>!other.equals(image)));

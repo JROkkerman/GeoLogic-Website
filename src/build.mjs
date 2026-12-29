@@ -16,6 +16,7 @@ const templates = Object.fromEntries(Object.keys(pages).map(page => [page,layout
 const redirects = JSON.parse(read('places.json')).map(place=>place.id.toLowerCase());
 const reference = JSON.parse(read('locales/en.json'));
 const urls = [];
+const blink=asset('pip-blink.webp'), nod=asset('pip-nod.webp');
 
 function asset(name) {
   const file = 'assets/' + name;
@@ -45,6 +46,21 @@ for(const [lang,native] of Object.entries(names)){
   const questions=copy.questions.map(([q,a],i)=>
     '<details'+(i===0?' open':'')+'><summary>'+format(q)+'</summary><p>'+format(a)+'</p></details>').join('\n        ');
   const home=languageDir(lang);
+  // Only the active thumbnail is loaded by the viewer. Keep usable links and
+  // a system-aware picture for visitors browsing without JavaScript.
+  const screen=(cls,id,label,alt)=>{
+    const prefix=(home?'../':'./')+'assets/screens/';
+    const file=lang+'-'+id;
+    const light=file+'.webp', dark=file+'-dark.webp';
+    for(const src of [light,dark]){
+      assert.ok(existsSync('assets/screens/'+src),src);
+      assert.ok(existsSync('assets/screens/small/'+src),src);
+    }
+    return `<a class="${cls}" href="${prefix}${light}" data-screen="${label}" data-view="${id}" data-alt="${alt}" aria-label="${strings.enlarge} · ${label}">
+          <noscript><picture><source media="(prefers-color-scheme: dark)" srcset="${prefix}small/${dark}"><img src="${prefix}small/${light}" alt="${alt}" loading="lazy"></picture></noscript>
+          <span class="expand">${icons.expand}</span>
+        </a>`;
+  };
   for(const [page,path] of Object.entries(pages)){
     const dir=home+path,root='../'.repeat(dir.split('/').length-1)||'./',base=path?'../':'./';
     const url=code=>origin+languageDir(code)+path;
@@ -55,7 +71,12 @@ for(const [lang,native] of Object.entries(names)){
     const languages=Object.entries(names).map(([code,name])=>
       '<a href="'+root+languageDir(code)+path+'" hreflang="'+code+'" lang="'+code+'"'+(code===lang?' aria-current="true"':'')+'>'+name+'</a>').join('\n          ');
     const values={...strings,...icons,lang,native,code:lang.toUpperCase(),page,root,base,questions,canonical,
-      alternates,languages,mail,store,stylesheet,preferencesScript,previewScript,wave,appIcon,badgeWidth:lang==='fr'?127:120,
+      alternates,languages,mail,store,stylesheet,preferencesScript,previewScript,wave,blink,nod,appIcon,badgeWidth:lang==='fr'?127:120,
+      phoneScreen:screen('device phone','iphone','iPhone',strings.exploreAlt),
+      tabletScreen:screen('device tablet','ipad','iPad',strings.tabletAlt),
+      duoScreen:screen('device duo','duo','iPhone Duo',strings.duoAlt),
+      welcomeScreen:screen('welcome','welcome',strings.meet,strings.welcomeAlt),
+      passportScreen:screen('passport','passport',strings.passport,strings.passportAlt),
       title:strings[page+'Meta'],description:strings[page+'Description'],supportSubject:encodeURIComponent(copy.supportMail),
       homeCurrent:current('home'),privacyCurrent:current('privacy'),supportCurrent:current('support'),social:origin+'assets/social/geologic-pip.jpg'};
     const html=templates[page].replace(/{{(\w+)}}/g,(_,key)=>{

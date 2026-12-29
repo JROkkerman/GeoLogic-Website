@@ -1,23 +1,83 @@
 (() => {
+  const root = document.documentElement;
+  const showcase = document.querySelector('.showcase');
+  const choices = [...document.querySelectorAll('input[name=device]')];
+  const screens = [...document.querySelectorAll('[data-screen]')];
   const viewer = document.querySelector('.viewer');
   const viewport = viewer.querySelector('.viewport');
   const zoom = viewport.querySelector('button');
   const photo = zoom.querySelector('img');
+  let opened;
 
-  // The links still open the full-size images in browsers without dialog support.
+  function selected() {
+    return choices.find(input => input.checked).value;
+  }
+
+  // Keep the full-size file on the link. Only request the visible thumbnails.
+  for (const link of screens) {
+    link.dataset.light = link.getAttribute('href');
+    link.draggable = false;
+    const image = new Image();
+    image.draggable = false;
+    image.alt = link.dataset.alt;
+    image.decoding = 'async';
+    if (link.classList.contains('device')) image.fetchPriority = 'high';
+    link.prepend(image);
+  }
+
+  function updateScreens() {
+    const dark = root.dataset.theme === 'dark';
+    for (const link of screens) {
+      const file = link.dataset.light.replace('.webp', dark ? '-dark.webp' : '.webp');
+      link.setAttribute('href', file);
+      const active = link.classList.contains('device') ? link.dataset.view === selected() : storyVisible;
+      if (!active) continue;
+      const image = link.querySelector('img');
+      const thumbnail = file.replace('/screens/', '/screens/small/');
+      if (image.getAttribute('src') !== thumbnail) image.src = thumbnail;
+    }
+    if (opened && viewer.open && photo.src !== opened.href) photo.src = opened.href;
+  }
+
+  let storyVisible = false;
+  const story = new IntersectionObserver(([entry]) => {
+    storyVisible = entry.isIntersecting;
+    if (storyVisible) updateScreens();
+  }, {rootMargin:'360px 0px'});
+  story.observe(document.querySelector('.pip-screens'));
+  new MutationObserver(updateScreens).observe(root, {attributeFilter:['data-theme']});
+  updateScreens();
+  window.addEventListener('pageshow', updateScreens);
+
+  function show(link) {
+    opened = link;
+    document.getElementById('screen-title').textContent = link.dataset.screen;
+    photo.src = link.href;
+    photo.alt = link.dataset.alt;
+    zoom.setAttribute('aria-pressed', 'false');
+    if (!viewer.open) {
+      viewer.showModal();
+      pause();
+    }
+  }
+
   if (viewer.showModal) {
-    for (const link of document.querySelectorAll('[data-screen]')) {
+    for (const link of screens) {
       link.setAttribute('aria-haspopup', 'dialog');
       link.addEventListener('click', event => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        document.getElementById('screen-title').textContent = link.dataset.screen;
-        photo.src = link.href;
-        photo.alt = link.querySelector('img').alt;
-        zoom.setAttribute('aria-pressed', 'false');
-        viewer.showModal();
+        show(link);
       });
     }
+    viewer.addEventListener('close', () => {
+      if (viewer.open) return;
+      if (document.activeElement === document.body && opened?.classList.contains('device')) {
+        document.querySelector('.device[data-view="' + selected() + '"]').focus({preventScroll:true});
+      }
+      opened = null;
+      photo.removeAttribute('src');
+    });
     viewer.addEventListener('click', event => {
       if (event.target === viewport || event.target === viewer) viewer.close();
     });
@@ -35,38 +95,128 @@
     });
   }
 
+  function step(direction) {
+    const index = choices.findIndex(input => input.checked);
+    const next = choices[(index + direction + choices.length) % choices.length];
+    // The device controls are inert while the dialog is open.
+    next.checked = true;
+    next.dispatchEvent(new Event('change', {bubbles:true}));
+  }
+
+  for (const input of choices) input.addEventListener('change', () => {
+    updateScreens();
+    if (viewer.open) show(screens.find(link => link.dataset.view === selected()));
+    if (!viewer.open) play('nod');
+  });
+
+  function canBrowse() {
+    return opened?.classList.contains('device') && zoom.getAttribute('aria-pressed') === 'false';
+  }
+  viewer.addEventListener('keydown', event => {
+    if (!canBrowse() || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    step(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+
+  // Preserve vertical page scrolling, pinch gestures and panning while zoomed.
+  for (const area of [showcase, viewport]) {
+    let start, swiped;
+    area.addEventListener('pointerdown', event => {
+      start = null;
+      swiped = false;
+      if (!event.isPrimary || event.button !== 0 || event.target.closest('.pip')) return;
+      if (area === viewport && !canBrowse()) return;
+      start = event;
+      event.target.setPointerCapture(event.pointerId);
+    });
+    area.addEventListener('pointercancel', () => { start = null; });
+    area.addEventListener('pointerup', event => {
+      if (start?.pointerId !== event.pointerId) return;
+      const dx = event.clientX - start.clientX, dy = event.clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) < Math.max(42, Math.abs(dy) * 1.4)) return;
+      swiped = true;
+      step(dx < 0 ? 1 : -1);
+    });
+    area.addEventListener('click', event => {
+      if (!swiped || !event.detail) return;
+      event.preventDefault();
+      event.stopPropagation();
+      swiped = false;
+    }, true);
+  }
+
   const pip = document.querySelector('.pip');
   const bird = pip.querySelector('img');
   const still = bird.src;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let clip, url;
-  // A fresh object URL restarts the single-play WebP without another download.
-  async function wave() {
+  const clips = new Map();
+  let visible = false, greeted = false, timer, url, sequence = 0;
+
+  function pause() {
+    clearTimeout(timer);
+    sequence++;
     if (url) URL.revokeObjectURL(url);
-    if (reduced.matches) {
-      bird.src = still;
-      pip.disabled = true;
-      pip.removeAttribute('aria-label');
-      pip.removeAttribute('title');
-      return;
-    }
-    try {
-      if (!clip) {
-        const response = await fetch(pip.dataset.wave);
-        if (!response.ok) return;
-        clip = await response.blob();
-      }
-      if (reduced.matches) return;
-      url = URL.createObjectURL(clip);
-      bird.src = url;
-      pip.disabled = false;
-      pip.title = pip.dataset.label;
-      pip.setAttribute('aria-label', pip.title);
-    } catch {
-      bird.src = still;
+    url = null;
+    bird.src = still;
+  }
+
+  function scheduleBlink() {
+    clearTimeout(timer);
+    if (!reduced.matches && visible && !document.hidden) {
+      timer = setTimeout(() => play('blink'), 8000 + Math.random() * 5000);
     }
   }
-  pip.addEventListener('click', wave);
-  reduced.addEventListener('change', wave);
-  if (!reduced.matches) wave();
+
+  // Each short animation plays once. Replays reuse the blob already in memory.
+  async function play(name) {
+    if (reduced.matches || document.hidden || !visible || viewer.open) return;
+    clearTimeout(timer);
+    const request = ++sequence;
+    if (!clips.has(name)) {
+      clips.set(name, fetch(pip.dataset[name]).then(response => {
+        if (!response.ok) throw new Error('Missing animation');
+        return response.blob();
+      }));
+    }
+    try {
+      const clip = await clips.get(name);
+      if (request !== sequence || viewer.open) return;
+      if (url) URL.revokeObjectURL(url);
+      url = URL.createObjectURL(clip);
+      bird.src = url;
+    } catch {
+      clips.delete(name);
+      if (request === sequence) bird.src = still;
+    } finally {
+      if (request === sequence) scheduleBlink();
+    }
+  }
+
+  function updateMotion() {
+    pip.disabled = reduced.matches;
+    if (reduced.matches) {
+      pip.removeAttribute('aria-label');
+      pip.removeAttribute('title');
+    } else {
+      pip.title = pip.dataset.label;
+      pip.setAttribute('aria-label', pip.title);
+    }
+    if (reduced.matches || document.hidden || !visible || viewer.open) {
+      pause();
+    } else if (!greeted) {
+      greeted = true;
+      play('wave');
+    } else {
+      scheduleBlink();
+    }
+  }
+  pip.addEventListener('click', () => play('wave'));
+  reduced.addEventListener('change', () => { greeted = false; updateMotion(); });
+  document.addEventListener('visibilitychange', updateMotion);
+  viewer.addEventListener('close', updateMotion);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    updateMotion();
+  }).observe(pip);
 })();

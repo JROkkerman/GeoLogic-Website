@@ -10,20 +10,11 @@
           <legend class="sr-only">{{deviceLabel}}</legend>
           <div class="showcase">
             <div class="landscape" aria-hidden="true"></div>
-            <a class="device phone" href="{{root}}assets/screens/{{lang}}-iphone.webp" data-screen="iPhone" aria-label="{{enlarge}} · iPhone">
-              <img src="{{root}}assets/screens/{{lang}}-iphone.webp" width="1000" height="2174" alt="{{exploreAlt}}" fetchpriority="high">
-              <span class="expand">{{expand}}</span>
-            </a>
-            <a class="device tablet" href="{{root}}assets/screens/{{lang}}-ipad.webp" data-screen="iPad" aria-label="{{enlarge}} · iPad">
-              <img src="{{root}}assets/screens/{{lang}}-ipad.webp" width="1640" height="2360" alt="{{tabletAlt}}" loading="lazy">
-              <span class="expand">{{expand}}</span>
-            </a>
-            <a class="device duo" href="{{root}}assets/screens/{{lang}}-duo.webp" data-screen="iPhone Duo" aria-label="{{enlarge}} · iPhone Duo">
-              <img src="{{root}}assets/screens/{{lang}}-duo.webp" width="1820" height="1280" alt="{{duoAlt}}" loading="lazy">
-              <span class="expand">{{expand}}</span>
-            </a>
-            <button type="button" class="pip" data-wave="{{root}}{{wave}}" data-label="{{waveLabel}}" disabled>
-              <img src="{{root}}assets/pip.png" width="660" height="690" alt="{{pipAlt}}" fetchpriority="high">
+            {{phoneScreen}}
+            {{tabletScreen}}
+            {{duoScreen}}
+            <button type="button" class="pip" data-wave="{{root}}{{wave}}" data-blink="{{root}}{{blink}}" data-nod="{{root}}{{nod}}" data-label="{{waveLabel}}" disabled>
+              <img src="{{root}}assets/pip.webp" width="308" height="322" alt="{{pipAlt}}">
             </button>
           </div>
           <div class="switch">
@@ -35,20 +26,20 @@
       </figure>
       <div class="download">
         <a href="{{store}}" aria-describedby="release"><img src="{{root}}assets/store/{{lang}}.svg" alt="{{badge}}" width="{{badgeWidth}}" height="40"></a>
-        <p id="release">{{release}}</p>
+        <p id="release"><strong>{{available}}</strong>{{release}}</p>
       </div>
     </section>
     <section class="highlights" aria-label="{{features}}">
       <article>{{cloud}}<h2>{{syncTitle}}</h2><p>{{syncText}}</p></article>
-      <article>{{trophy}}<h2>Game Center</h2><p>{{gameText}}</p></article>
+      <article>{{trophy}}<h2>Game Center <span class="planned">{{planned}}</span></h2><p>{{gameText}}</p></article>
       <article>{{book}}<h2>{{practiceTitle}}</h2><p>{{practiceText}}</p></article>
     </section>
     <section class="next" aria-labelledby="whats-new">
-      <a class="welcome" href="{{root}}assets/screens/{{lang}}-welcome.webp" data-screen="{{meet}}" aria-label="{{enlarge}} · {{meet}}">
-        <img src="{{root}}assets/screens/{{lang}}-welcome.webp" width="1000" height="2174" alt="{{welcomeAlt}}" loading="lazy">
-        <span class="expand">{{expand}}</span>
-      </a>
-      <div>
+      <div class="pip-screens">
+        {{welcomeScreen}}
+        {{passportScreen}}
+      </div>
+      <div class="story">
         <p class="eyebrow" id="whats-new">{{whatsNew}}</p>
         <h2>{{meet}}</h2>
         <p>{{guide}}</p>
