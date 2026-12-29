@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 
 const base = 'https://jrokkerman.github.io/GeoLogic-Website/';
 const store = 'https://apps.apple.com/app/id1538766182';
@@ -340,16 +341,38 @@ test('each light and dark preview has five localizations and a smaller thumbnail
   }
 });
 
+test('all pages reference the current Pip favicon in vector and tab-sized PNG formats',()=>{
+  const icons=[16,32,64].map(size=>['favicon-'+size+'.png','image/png',size+'x'+size]);
+  icons.push(['favicon.svg','image/svg+xml','any']);
+  for(const [name,type,sizes] of icons){
+    const file='assets/'+name;
+    const bytes=readFileSync(file);
+    if(type==='image/png'){
+      const size=Number(sizes.split('x')[0]);
+      assert.equal(bytes.readUInt32BE(16),size);
+      assert.equal(bytes.readUInt32BE(20),size);
+    }else{
+      assert.match(bytes.toString(),/<svg [^>]+viewBox="0 0 64 64"/);
+    }
+    const version=createHash('sha256').update(bytes).digest('hex').slice(0,12);
+    for(const dir of paths){
+      const tag=index(dir).match(new RegExp('<link rel="icon" href="([^"]+)" type="'+type.replace('+','\\+')+'" sizes="'+sizes+'">'));
+      assert.ok(tag,dir+' '+name);
+      assert.equal(new URL(tag[1],base+dir).href,base+file+'?v='+version);
+    }
+  }
+});
+
 test('all pages use the Pip app icon and the new sharing preview',()=>{
   for(const path of paths){
     const html=index(path);
     assert.doesNotMatch(html,/terrain\.svg/);
     assert.equal(html.split('assets/app-icon.png?v=').length,4);
-    assert.match(html,/rel="icon" href="[^"]+pip-icon\.png" type="image\/png" sizes="64x64"/);
+    assert.doesNotMatch(html,/assets\/pip-icon\.png/);
     assert.match(html,/rel="apple-touch-icon" href="[^"]+app-icon\.png\?v=[a-f0-9]+" sizes="180x180"/);
     assert.equal(html.split('assets/social/geologic-pip.jpg').length,3);
   }
-  for(const [name,size] of [['pip-icon',64],['app-icon',180],['icon-192',192],['icon-512',512]]){
+  for(const [name,size] of [['app-icon',180],['icon-192',192],['icon-512',512]]){
     const png=readFileSync('assets/'+name+'.png');
     assert.equal(png.readUInt32BE(16),size);
     assert.equal(png.readUInt32BE(20),size);

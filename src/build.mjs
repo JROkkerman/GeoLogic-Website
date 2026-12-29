@@ -48,6 +48,8 @@ function asset(name) {
   return file+'?v='+createHash('sha256').update(readFileSync(file)).digest('hex').slice(0,12);
 }
 const stylesheet=asset('site.css'), preferencesScript=asset('preferences.js');
+const favicons={favicon:asset('favicon.svg'),favicon16:asset('favicon-16.png'),
+  favicon32:asset('favicon-32.png'),favicon64:asset('favicon-64.png')};
 const previewScript=asset('preview.js'), wave=asset('pip-wave.webp'), appIcon=asset('app-icon.png');
 function write(dir,html){
   mkdirSync(dir||'.',{recursive:true});
@@ -154,7 +156,7 @@ for(const [lang,native] of Object.entries(names)){
     const current=name=>name===page?' aria-current="page"':'';
     const languages=Object.entries(names).map(([code,name])=>
       '<a href="'+root+languageDir(code)+path+'" hreflang="'+code+'" lang="'+code+'"'+(code===lang?' aria-current="true"':'')+'>'+name+'</a>').join('\n          ');
-    const values={...strings,...icons,lang,native,stamps,spread,factOptions,regions,stops,routeLabels,outfits,week,code:lang.toUpperCase(),page,root,base,questions,canonical,
+    const values={...strings,...icons,...favicons,lang,native,stamps,spread,factOptions,regions,stops,routeLabels,outfits,week,code:lang.toUpperCase(),page,root,base,questions,canonical,
       alternates,languages,mail,store,stylesheet,preferencesScript,previewScript,wave,blink,nod,appIcon,badgeWidth:lang==='fr'?127:120,
       phoneScreen:screen('device phone','iphone','iPhone',strings.exploreAlt),
       tabletScreen:screen('device tablet','ipad','iPad',strings.tabletAlt),

@@ -46,6 +46,8 @@ Before a release, review the support answers and privacy text against the shippi
 
 ## Assets
 
+Browser tabs use a simplified close-up of Pip from `assets/favicon.svg`. The 16, 32 and 64 px PNG fallbacks use the same artwork. When refreshing the icon, export all three PNGs before rebuilding the pages to update their content hashes. The 180 px Apple touch icon keeps Pip’s passport.
+
 Pip’s greeting, blink and nod are single-play WebP clips rendered from the app’s SwiftUI drawing in `Phone/UI/PipArt.swift`. The 36-frame wave plays once on the overview and support pages. Selecting Pip on the overview replays the wave. While visible, Pip blinks occasionally and nods when the visitor changes devices. Reduce Motion uses still artwork.
 
 Each language uses five pairs of screenshots in `assets/screens/` with the suffix `-dark` for Dark Mode. The website loads the selected device thumbnail from `assets/screens/small/` and the two Meet Pip thumbnails as that section approaches the viewport. The full-size files load when opened. The capitals quiz shows Pip explaining the correct answer for Italy in a temporary Build 56 simulator session. The illustrated passport shows six sample visits in a separate Build 56 simulator session. The iPhone shows Italy, the portrait iPad shows Norway, and the iPhone Duo shows Japan. The Duo preview is a SwiftUI rendering at the open inner display size (951 × 669 points) using the simulator. It excludes the OS status area. The other views were captured directly from the iPhone 17 and iPad (A16) simulators. English and Dutch use the prototype’s translations. German, French and Spanish use website-only translations in a separate simulator build. The viewer identifies these previews and the two supported prototype languages.
