@@ -32,7 +32,7 @@
   <link rel="icon" href="../assets/favicon.svg?v=326262d857f0" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="../assets/app-icon.png?v=7f6ac3e10b30" sizes="180x180">
   <script src="../assets/preferences.js?v=b45f65a08475"></script>
-  <link rel="stylesheet" href="../assets/site.css?v=86cb87d7db62">
+  <link rel="stylesheet" href="../assets/site.css?v=aaf254ba87ac">
 </head>
 <body data-base="./" class="bg-paper text-ink antialiased home">
   <a class="skip" href="#main">Naar de inhoud</a>
@@ -122,8 +122,9 @@
             <button type="button" class="fold-control" data-open="Duo openen" data-close="Duo sluiten" hidden>
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="4" width="21" height="16" rx="3"/><path d="M12 4v16"/></svg><span>Duo sluiten</span>
             </button>
-            <button type="button" class="pip" data-wave="../assets/pip-wave.webp?v=6f374ef16e41" data-blink="../assets/pip-blink.webp?v=3185593ffbf3" data-nod="../assets/pip-nod.webp?v=27d8a34cdbb6" data-label="Zwaai naar Pip" data-outfits="../assets/previews/outfits/" disabled>
+            <button type="button" class="pip" data-wave="../assets/pip-wave.webp?v=6f374ef16e41" data-blink="../assets/pip-blink.webp?v=3185593ffbf3" data-nod="../assets/pip-nod.webp?v=27d8a34cdbb6" aria-haspopup="dialog" aria-controls="meet" aria-label="Speel Pips begroeting af in het Engels" title="Speel Pips begroeting af in het Engels" data-outfits="../assets/previews/outfits/" disabled>
               <img src="../assets/pip.webp" width="308" height="322" alt="Pip, een blauwe papegaaiduiker met een gele sjaal en een kompas.">
+              <span class="listen" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8v8l6-4Z" fill="currentColor" stroke-linejoin="round"/></svg></span>
             </button>
           </div>
           <div class="switch">
@@ -216,7 +217,7 @@
       </div>
       <div class="story">
         <p class="eyebrow" id="whats-new">Nieuw in GeoLogic 5</p>
-        <h2>Dit is Pip</h2>
+        <h2>Dit is Pip<button type="button" class="listen" aria-haspopup="dialog" aria-controls="meet" aria-label="Speel Pips begroeting af in het Engels" title="Speel Pips begroeting af in het Engels" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8v8l6-4Z" fill="currentColor" stroke-linejoin="round"/></svg></button></h2>
         <p>Tik op een stempel voor een ansichtkaart. Kies het uitzicht bij Pip thuis en zet drie favoriete souvenirs op de plank.</p>
         <div class="story-links">
           <button class="sheet-link" aria-haspopup="dialog" aria-controls="room" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg>Bij Pip thuis</button>
@@ -309,6 +310,10 @@
               </div>
               <progress max="5" value="0" aria-label="Leerpad"></progress>
               <div class="lesson-body" aria-live="polite" aria-atomic="true"></div>
+              <div class="lesson-tools" hidden>
+                <button type="button" class="show-me"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8v8l6-4Z" fill="currentColor" stroke-linejoin="round"/></svg>Laat zien</button>
+                <button type="button" class="try-map">Zelf proberen</button>
+              </div>
               <button type="button" class="lesson-next"></button>
             </div>
           </div>
@@ -322,7 +327,7 @@
         </a>
             <button type="button" class="retry"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>Leerpad opnieuw doen</button>
           </div>
-          <template class="path-copy">{"lessons":[{"layer":"location","focus":[],"title":"Zoek Italië","tip":"Zoek de laars in Zuid-Europa. Dat is Italië, midden in de Middellandse Zee.","questions":[{"prompt":"In welk werelddeel ligt Italië?","answers":["Europa","Azië","Afrika"]}]},{"layer":"regions","focus":["IT-62","IT-82"],"title":"Regio’s","tip":"Rome ligt in Lazio, aan de westkust. Volg de laars tot aan de teen. Het eiland er vlak bij is Sicilië.","questions":[{"prompt":"In welke regio ligt Rome?","answers":["Lazio","Veneto","Sicilië"]},{"prompt":"Welk eiland ligt vlak bij de teen van de Italiaanse laars?","answers":["Sicilië","Toscane","Lazio"]}]},{"layer":"cities","focus":["rome","bologna"],"title":"Steden","tip":"Begin in Rome, de hoofdstad van Italië. Ga op de kaart naar het noorden om Bologna te vinden.","questions":[{"prompt":"Wat is de hoofdstad van Italië?","answers":["Rome","Milaan","Napels"]},{"prompt":"Welke stad ligt ten noorden van Rome?","answers":["Bologna","Palermo","Napels"]}]},{"layer":"rivers","focus":["po","tiber"],"title":"Rivieren","tip":"Volg de Po door Noord-Italië. Verder naar het zuiden stroomt de Tiber door Rome.","questions":[{"prompt":"Welke rivier stroomt door Noord-Italië naar de Adriatische Zee?","answers":["Po","Tiber","Seine"]},{"prompt":"Welke rivier stroomt door Rome?","answers":["Tiber","Po","Seine"]}]},{"layer":"mountains","focus":["matterhorn","etna"],"title":"Bergen","tip":"Zoek de Matterhorn aan de Zwitserse grens. Kijk dan naar het zuiden voor de Etna, een vulkaan op Sicilië.","questions":[{"prompt":"Welke berg ligt aan de grens met Zwitserland?","answers":["Matterhorn","Etna","Vesuvius"]}]}],"labels":{"steps":"Stap {n} van {total}","questionCount":"Vraag {n} van {total}","checkStep":"Oefenen","nextStep":"Verder","nextCheck":"Volgende vraag","correct":"Goed zo!","missed":"Het antwoord is {answer}.","tryStep":"Herhalen en opnieuw proberen","challenge":"Meesterproef","goal":"Beantwoord 7 van de 8 vragen goed voor de gidszegel van Italië. Je kunt het opnieuw proberen.","beginFinal":"Start de uitdaging","tryFinal":"Opnieuw proberen","seeScore":"Bekijk resultaat","score":"{n} van {total} goed","seeSeal":"Bekijk mijn gidszegel"}}</template>
+          <template class="path-copy">{"lessons":[{"layer":"location","focus":[],"title":"Zoek Italië","tip":"Zoek de laars in Zuid-Europa. Dat is Italië, midden in de Middellandse Zee.","task":"Zoek Italië.","questions":[{"prompt":"In welk werelddeel ligt Italië?","answers":["Europa","Azië","Afrika"]}]},{"layer":"regions","focus":["IT-62","IT-82"],"title":"Regio’s","tip":"Rome ligt in Lazio, aan de westkust. Volg de laars tot aan de teen. Het eiland er vlak bij is Sicilië.","task":"Zoek Lazio.","questions":[{"prompt":"In welke regio ligt Rome?","answers":["Lazio","Veneto","Sicilië"]},{"prompt":"Welk eiland ligt vlak bij de teen van de Italiaanse laars?","answers":["Sicilië","Toscane","Lazio"]}]},{"layer":"cities","focus":["rome","bologna"],"title":"Steden","tip":"Begin in Rome, de hoofdstad van Italië. Ga op de kaart naar het noorden om Bologna te vinden.","task":"Zoek Bologna.","questions":[{"prompt":"Wat is de hoofdstad van Italië?","answers":["Rome","Milaan","Napels"]},{"prompt":"Welke stad ligt ten noorden van Rome?","answers":["Bologna","Palermo","Napels"]}]},{"layer":"rivers","focus":["po","tiber"],"title":"Rivieren","tip":"Volg de Po door Noord-Italië. Verder naar het zuiden stroomt de Tiber door Rome.","task":"Zoek de Po.","questions":[{"prompt":"Welke rivier stroomt door Noord-Italië naar de Adriatische Zee?","answers":["Po","Tiber","Seine"]},{"prompt":"Welke rivier stroomt door Rome?","answers":["Tiber","Po","Seine"]}]},{"layer":"mountains","focus":["matterhorn","etna"],"title":"Bergen","tip":"Zoek de Matterhorn aan de Zwitserse grens. Kijk dan naar het zuiden voor de Etna, een vulkaan op Sicilië.","task":"Zoek de Matterhorn.","questions":[{"prompt":"Welke berg ligt aan de grens met Zwitserland?","answers":["Matterhorn","Etna","Vesuvius"]}]}],"labels":{"steps":"Stap {n} van {total}","questionCount":"Vraag {n} van {total}","checkStep":"Korte quiz","nextStep":"Verder","nextCheck":"Volgende vraag","correct":"Goed zo!","missed":"Het antwoord is {answer}.","tryStep":"Herhalen en opnieuw proberen","challenge":"Meesterproef","goal":"Beantwoord 7 van de 8 vragen goed voor de gidszegel van Italië. Je kunt het opnieuw proberen.","beginFinal":"Start de uitdaging","tryFinal":"Opnieuw proberen","seeScore":"Bekijk resultaat","score":"{n} van {total} goed","seeSeal":"Bekijk mijn gidszegel"}}</template>
         </div>
       </div>
     </dialog>
@@ -621,6 +626,43 @@
         </div>
       </div>
     </dialog>
+    <dialog class="sheet" id="meet" aria-labelledby="meet-title">
+      <div>
+        <div class="sheet-bar">
+          <span>GeoLogic 5-preview</span>
+          <div class="preview-actions">
+            <button type="button" class="send-preview" aria-label="Voorvertoning delen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V2m-4 4 4-4 4 4M8 9H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-3"/></svg></button>
+            <form method="dialog"><button aria-label="Voorbeeld sluiten" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+          </div>
+          <span class="preview-feedback" role="status"></span>
+          <input class="preview-url" type="url" aria-label="Link naar GeoLogic" readonly hidden>
+        </div>
+        <div class="sheet-content">
+          <h2 id="meet-title">Dit is Pip</h2>
+          <video controls playsinline preload="none" width="960" height="540" aria-label="Pip op zijn ijsberg · Engels · 15 sec."
+            data-poster="../assets/voice/ice.webp?v=bdd15f86cf28" data-src="../assets/voice/meet.mp4?v=6f22a67b00d2">
+            <track default kind="captions" srclang="nl" label="Nederlands" data-src="../assets/voice/nl.vtt?v=234a0f3468f9">
+          </video>
+          <p class="ice-caption" data-intro="Pip op zijn ijsberg · Engels · 15 sec.">Pip op zijn ijsberg · Engels · 15 sec.</p>
+          <details><summary>Uitgeschreven tekst</summary><p>O! Hoi! Ik ben Pip! Ik heb een plekje op mijn ijsberg voor je vrijgehouden! Oeps! [giechelt] Het is een beetje glad! Dus… Hoe heet je?</p></details>
+          <button type="button" class="sheet-link" aria-haspopup="dialog" aria-controls="path" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>Leerpad · Italië</button>
+        </div>
+      </div>
+    </dialog>
+    <template class="voice-data" data-base="../assets/voice/" data-practice="Oefenen · Geen score" data-pick="Tik op de kaart of kies een plek" data-choose="Kies een plek" data-back="Terug naar de les">{"10":{"cuts":[0,2.62],"text":["Volg de bochten van de rivier.","Volg de rivier nu zelf!"],"frames":"0000032233333333213322223332133333212333333333222212322222222221000000000000000000012333333201123200123332213333211222211123322222100000000000000"},"11":{"cuts":[0,1.6,3.36],"text":["Zie je die top?","Kijk naar de bergruggen eromheen.","Dat is je aanwijzing!"],"frames":"000000000000000223221233200012233320000000000000000123301330133223331133312322333333332222220000000000000033332012112333300213333333332200000000"},"13":{"cuts":[0],"text":["Gevonden!"],"frames":"00000000000123322220000333333333222333332220000000000000"},"14":{"cuts":[0,1.7],"text":["Bijna!","Laten we nog eens kijken."],"frames":"00000000000233333333333223333332322211000000000000000002233332001110001123310232233311322222233210001000000000"},"15":{"cuts":[0,2.36],"text":["Nu ben jij mijn gids.","Laten we dat zegel verdienen!"],"frames":"00000000000012233333330112333332112202322222333331022233333222220000000002233230011001233332222233332001111122222222222221100000000"},"07":{"cuts":[0,1.6],"text":["Zoek de vlag.","Kun je dit land nu zelf vinden?"],"frames":"000000000122232001002213200023333332210000000000000012333332221001233332222000233333323312233321101233320012323333333333333332222222100000000"},"08":{"cuts":[0,2.09],"text":["Kijk naar de vorm.","Herken je het ook zonder de naam erbij?"],"frames":"000000000012223333200000002331002322222332221000000000000000000000013333333332222003332013312331333333332221123333320003333333332133333200000000"},"09":{"cuts":[0,2.3],"text":["Begin bij de hoofdstad.","Kijk welke kant ik op ga!"],"frames":"0000000000000111102333333311123210022011232101201132222100000000000000000123333100122100000331001212333333333331033333222222100000000"}}</template>
+    <template class="sound-controls">
+      <button type="button" class="speaker" title="Geluid bij het oefenen" aria-label="Geluid bij het oefenen" aria-expanded="false">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3Z"/>
+          <path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/>
+        </svg>
+      </button>
+      <fieldset class="sound-panel" hidden>
+        <legend class="sr-only">Geluid bij het oefenen</legend>
+        <label><span>Pips stem<small>Engels</small></span><input type="checkbox" role="switch" name="voice"></label>
+        <label>Geluidseffecten<input type="checkbox" role="switch" name="effects"></label>
+      </fieldset>
+    </template>
     <dialog class="sheet" id="wardrobe" aria-labelledby="wardrobe-title">
       <div>
         <div class="sheet-bar">
@@ -744,7 +786,7 @@
       </div>
     </dialog>
   </main>
-  <script src="../assets/preview.js?v=61d96831d652" defer></script>
+  <script src="../assets/preview.js?v=f8dfbae69aa1" defer></script>
   <footer class="wrap flex flex-col gap-5 border-t border-ink/10 py-9 text-sm text-muted md:flex-row md:items-center md:justify-between">
     <a class="inline-flex items-center gap-2 font-semibold" href="./">
       <img src="../assets/app-icon.png?v=7f6ac3e10b30" width="20" height="20" alt="">© 2026 Jarik Okkerman

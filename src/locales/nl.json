@@ -54,7 +54,6 @@
   "enlarge": "Schermvullend bekijken",
   "close": "Voorbeeld sluiten",
   "zoom": "Zoomen",
-  "waveLabel": "Zwaai naar Pip",
   "whatsNew": "Nieuw in GeoLogic 5",
   "meet": "Dit is Pip",
   "guide": "Tik op een stempel voor een ansichtkaart. Kies het uitzicht bij Pip thuis en zet drie favoriete souvenirs op de plank.",
@@ -242,7 +241,7 @@
   "qPeak": "Welke berg ligt aan de grens met Zwitserland?",
   "steps": "Stap {n} van {total}",
   "questionCount": "Vraag {n} van {total}",
-  "checkStep": "Oefenen",
+  "checkStep": "Korte quiz",
   "nextStep": "Verder",
   "nextCheck": "Volgende vraag",
   "missed": "Het antwoord is {answer}.",
@@ -332,6 +331,34 @@
     [
       "Hoe verdien ik een gidszegel?",
       "Rond het leerpad af en haal minstens 80% bij de meesterproef. Voor Italië zijn dat 7 van de 8 vragen. Je mag de uitdaging herhalen. Open de postzegel van Italië in Pips paspoort om je gidszegel te zien. De gidszegel van de website blijft in je browser en gaat niet mee naar de app."
+    ],
+    [
+      "Hoe pas ik Pips stem, geluidseffecten en trillingen aan?",
+      "Ga in de preview van GeoLogic 5 naar Profiel → Instellingen → Geluid en trillingen. Regel muziek en effecten apart, zet Pips Engelse stem aan of uit en pas trillingen aan op apparaten die dit ondersteunen. Tik op deze site tijdens het oefenen op de luidspreker voor stem of effecten. De ondertiteling volgt de taal van de site. De begroeting heeft eigen videoknoppen."
+    ],
+    [
+      "Kan ik met Pip oefenen zonder score?",
+      "Ja. Open het landenpad van Italië en kies ‘Laat zien’ voor een aanwijzing van Pip. Kies ‘Zelf proberen’ en tik op de kaart of kies een plek uit de lijst. Je kunt onbeperkt oefenen. Alleen de einduitdaging telt voor het gidszegel."
     ]
-  ]
+  ],
+  "hearPip": "Speel Pips begroeting af in het Engels",
+  "greeting": "Pip op zijn ijsberg · Engels · 15 sec.",
+  "transcript": "Uitgeschreven tekst",
+  "soundMenu": "Geluid bij het oefenen",
+  "pipVoice": "Pips stem",
+  "englishVoice": "Engels",
+  "effects": "Geluidseffecten",
+  "showMe": "Laat zien",
+  "tryMap": "Zelf proberen",
+  "noScore": "Oefenen · Geen score",
+  "pickMap": "Tik op de kaart of kies een plek",
+  "backLesson": "Terug naar de les",
+  "audioPrivacy": "Pips stem is vooraf opgenomen. GeoLogic 5 speelt de opnamen af op je apparaat zonder de microfoon te gebruiken.",
+  "webAudio": "De site speelt vooraf opgenomen geluid af, gebruikt je microfoon niet en vraagt je nergens je naam in te vullen. Als je de pagina herlaadt, staan de oefengeluiden weer uit.",
+  "choosePlace": "Kies een plek",
+  "locationTask": "Zoek Italië.",
+  "regionsTask": "Zoek Lazio.",
+  "citiesTask": "Zoek Bologna.",
+  "riversTask": "Zoek de Po.",
+  "mountainsTask": "Zoek de Matterhorn."
 }

@@ -142,6 +142,7 @@
     dialog.querySelector('.preview-feedback').textContent = '';
   }
   function openPreview(dialog) {
+    silence();
     if (dialog.id === 'book' && !dialog.querySelector('[data-stamp]')) {
       dialog.querySelector('.spread').replaceWith(document.querySelector('.wide-book .spread').cloneNode(true));
     }
@@ -162,6 +163,7 @@
     if (dialog === pathPreview) showPath();
     if (dialog === room) drawRoom();
     if (dialog === mapFlight) movie.poster = movie.dataset.poster;
+    if (dialog === meet) prepareGreeting();
     if (!restoring) history.pushState({geoPreview:level},'',previewURL(dialog,location.href));
     refreshRoute();
   }
@@ -182,6 +184,7 @@
       return;
     }
     if (level === current) return;
+    silence();
     while (trail.length && trail.at(-1).level > level) {
       const {dialog} = trail.pop();
       dialog.close();
@@ -267,6 +270,8 @@
         }
       }
       openPreview(dialog);
+      // Only a deliberate tap can start the greeting. Shared links stay paused.
+      if (dialog === meet && !reduced.matches) greeting.play().catch(()=>{});
     }
   });
 
@@ -576,14 +581,6 @@
   }
 
   function updateMotion() {
-    pip.disabled = reduced.matches;
-    if (reduced.matches) {
-      pip.removeAttribute('aria-label');
-      pip.removeAttribute('title');
-    } else {
-      pip.title = pip.dataset.label;
-      pip.setAttribute('aria-label', pip.title);
-    }
     if (reduced.matches || document.hidden || !visible || document.querySelector('dialog[open]')) {
       pause();
     } else if (!greeted) {
@@ -593,7 +590,6 @@
       scheduleBlink();
     }
   }
-  pip.addEventListener('click', () => play('wave'));
   reduced.addEventListener('change', () => { greeted = false; updateMotion(); });
   document.addEventListener('visibilitychange', updateMotion);
   viewer.addEventListener('close', updateMotion);
@@ -607,6 +603,7 @@
   const coach = practice.querySelector('.coach p');
   const retry = practice.querySelector('.retry');
   function resetQuestion() {
+    stopLine();
     for (const answer of answers) {
       answer.removeAttribute('aria-disabled');
       answer.removeAttribute('data-result');
@@ -616,9 +613,11 @@
   }
   for (const answer of answers) answer.addEventListener('click', () => {
     if (answer.hasAttribute('aria-disabled')) return;
+    stopLine();
     const correct = answer.hasAttribute('data-correct');
     answer.dataset.result = correct ? 'right' : 'wrong';
     coach.textContent = correct ? coach.dataset.yes : answer.lastChild.textContent + ' · ' + coach.dataset.no;
+    react(coach.parentElement,correct);
     answer.setAttribute('aria-disabled','true');
     if (correct) {
       for (const option of answers) option.setAttribute('aria-disabled','true');
@@ -864,6 +863,7 @@
   const illustration = map.cloneNode(true);
   artwork.append(illustration);
   const panel = layout.querySelector('.lesson-body');
+  const lessonTools = layout.querySelector('.lesson-tools');
   const next = layout.querySelector('.lesson-next');
   const progress = layout.querySelector('progress');
   const counter = layout.querySelector('.progress-label span');
@@ -883,6 +883,8 @@
     panel.querySelector('h3')?.focus({preventScroll:true});
   }
   function heading(title) {
+    stopLine();
+    lessonTools.hidden = true;
     const h = document.createElement('h3');
     h.tabIndex = -1;
     h.textContent = title;
@@ -892,6 +894,7 @@
     const coach = document.createElement('div');
     coach.className = 'coach';
     const guide = practice.querySelector('.coach img').cloneNode();
+    guide.src = still;
     const message = document.createElement('p');
     message.textContent = text;
     coach.append(guide,message);
@@ -912,6 +915,11 @@
   }
   function teach() {
     const lesson = lessons[lessonIndex];
+    stopLine();
+    artwork.classList.remove('trying');
+    illustration.querySelector('[data-result]')?.removeAttribute('data-result');
+    artwork.querySelector('.europe-test')?.remove();
+    artwork.onclick = null;
     pathPreview.classList.remove('checking');
     illustrate(lesson);
     progress.max = lessons.length;
@@ -919,6 +927,8 @@
     counter.textContent = lesson ? count(labels.steps,lessonIndex+1,lessons.length) : labels.challenge;
     heading(lesson?.title || labels.challenge);
     guidance(lesson?.tip || labels.goal);
+    lessonTools.hidden = !lesson;
+    if (!lesson) speak(panel.querySelector('.coach'),'15');
     action(lesson ? labels.checkStep : labels.beginFinal, startRound);
     moveToStep();
   }
@@ -965,6 +975,7 @@
             else if (option === button) option.dataset.result = 'wrong';
           }
           guidance(right ? labels.correct : labels.missed.replace('{answer}',answers[0]));
+          react(panel.querySelector('.coach'),right);
           if (!right && lesson) action(labels.tryStep,teach);
           else if (index+1 < questions.length) action(labels.nextCheck,()=>ask(index+1));
           else if (lesson) action(labels.nextStep,()=>{ lessonIndex++; teach(); });
@@ -983,7 +994,9 @@
       hasSeal = true;
       document.dispatchEvent(new CustomEvent('guideearned'));
       guidance(finish.querySelector('h3').textContent);
+      react(panel.querySelector('.coach'),true,'MapAward');
       action(labels.seeSeal,()=>{
+        stopLine();
         finished = true;
         showPath();
         pathPreview.scrollTop = 0;
@@ -1058,6 +1071,336 @@
   room.querySelector('.restore-room').addEventListener('click', () => { loadRoom(); saveRoom(); });
 
   // Match incoming links only against choices and artwork on this page.
+  // No media is loaded on arrival. The native player also provides captions
+  // in fullscreen, and a still poster and transcript for Reduce Motion.
+  const meet = document.getElementById('meet');
+  const greeting = meet.querySelector('video');
+  const iceCaption = meet.querySelector('.ice-caption');
+  const iceTrack = greeting.querySelector('track');
+  function showCaption() {
+    const track = iceTrack.track;
+    const cue = track.mode==='hidden' && track.activeCues?.[0];
+    iceCaption.textContent = cue && !greeting.ended ? cue.text : iceCaption.dataset.intro;
+  }
+  // Keep the text clear of Pip and the player's transport controls inline.
+  // Safari on iPhone can use its own fullscreen presentation.
+  function fullscreenCaptions(full) {
+    if (iceTrack.track.mode==='disabled') return;
+    iceTrack.track.mode = full ? 'showing' : 'hidden';
+    showCaption();
+  }
+  iceTrack.track.addEventListener('cuechange',showCaption);
+  greeting.addEventListener('ended',showCaption);
+  greeting.addEventListener('webkitbeginfullscreen',()=>fullscreenCaptions(true));
+  greeting.addEventListener('webkitendfullscreen',()=>fullscreenCaptions(false));
+  document.addEventListener('fullscreenchange',()=>{
+    if (meet.open) fullscreenCaptions(document.fullscreenElement===greeting);
+  });
+  function prepareGreeting() {
+    if (!greeting.hasAttribute('src')) {
+      greeting.poster = greeting.dataset.poster;
+      iceTrack.src = iceTrack.dataset.src;
+      greeting.src = greeting.dataset.src;
+      iceTrack.track.mode = 'hidden';
+    }
+    greeting.currentTime = 0;
+    iceCaption.textContent = iceCaption.dataset.intro;
+    meet.querySelector('details').open = reduced.matches;
+  }
+
+  const voiceData = document.querySelector('.voice-data');
+  const words = voiceData.dataset;
+  const lines = JSON.parse(voiceData.content.textContent);
+  const sound = {voice:false,effects:false};
+  const speech = new Audio(), effect = new Audio();
+  effect.volume = .4;
+  let stopLine = ()=>{};
+  function silence() {
+    stopLine();
+    greeting.pause();
+    for (const button of document.querySelectorAll('.speaker[aria-expanded=true]')) button.click();
+  }
+  window.addEventListener('pagehide',silence);
+  document.addEventListener('visibilitychange',()=>{ if (document.hidden) silence(); });
+  reduced.addEventListener('change',silence);
+
+  for (const sheet of [practice,pathPreview]) {
+    const actions = sheet.querySelector('.preview-actions');
+    actions.prepend(document.querySelector('.sound-controls').content.cloneNode(true));
+    const button = actions.querySelector('.speaker');
+    const settings = actions.querySelector('.sound-panel');
+    settings.id = sheet.id+'-audio';
+    button.setAttribute('aria-controls',settings.id);
+    button.addEventListener('click',()=>{
+      settings.hidden = !settings.hidden;
+      button.setAttribute('aria-expanded',String(!settings.hidden));
+    });
+    function dismiss(event) {
+      if (!settings.hidden && !settings.contains(event.target) && !button.contains(event.target)) button.click();
+    }
+    sheet.addEventListener('click',dismiss);
+    sheet.addEventListener('focusin',dismiss);
+    sheet.addEventListener('cancel',event=>{
+      if (settings.hidden) return;
+      event.stopImmediatePropagation();
+      event.preventDefault();
+      button.click();
+      button.focus();
+    },true);
+    settings.addEventListener('change',event=>{
+      const {name,checked} = event.target;
+      sound[name] = checked;
+      if (!sound.voice) speech.muted = true;
+      if (!sound.effects) effect.pause();
+      for (const input of document.querySelectorAll('.sound-panel input')) input.checked = sound[input.name];
+      for (const icon of document.querySelectorAll('.speaker')) icon.classList.toggle('audible',sound.voice || sound.effects);
+    });
+  }
+
+  function react(container,right,cue) {
+    speak(container,right?'13':'14',null,cue || (right?'MapGood':'MapRetry'));
+  }
+  function speak(container,key,demo=null,cue='MapPick') {
+    stopLine();
+    const {cuts,text,frames} = lines[key];
+    const pose = key==='13'?'yes':key==='14'?'retry':'show';
+    const portrait = container.querySelector('img');
+    const face = document.createElement('canvas');
+    face.width = 132;
+    face.height = 138;
+    face.setAttribute('aria-hidden','true');
+    const caption = document.createElement('span');
+    caption.className = 'pip-caption';
+    // Announce a full line once, independently of the visible cue changes.
+    caption.setAttribute('aria-hidden','true');
+    const spoken = document.createElement('span');
+    spoken.className = 'sr-only';
+    spoken.textContent = text.join(' ');
+    const message = container.querySelector('p');
+    const original = document.createElement('span');
+    original.className = demo || container.parentElement.querySelector('.practice-pick') ? 'pip-tip' : 'pip-feedback';
+    original.append(...message.childNodes);
+    message.append(original,spoken,caption);
+    portrait.after(face);
+    const ctx = face.getContext('2d');
+    let sprite, frame, last = -1, index = -1, ended = false;
+    let start = performance.now(), audible = sound.voice;
+    const finish = ()=>{
+      ended = true;
+      cancelAnimationFrame(frame);
+      speech.pause();
+      effect.pause();
+      face.remove();
+      caption.remove();
+      spoken.remove();
+      if (original.parentElement===message) message.replaceChildren(...original.childNodes);
+      demo?.clear();
+      stopLine = ()=>{};
+    };
+    stopLine = finish;
+    if (!reduced.matches && ctx) {
+      const outfit = looks.find(item=>item.value===root.dataset.outfit)?.value || 'pip';
+      loadArt(words.base+outfit+'-'+pose+'.webp').then(img=>{ if (!ended) sprite = img; });
+    }
+    if (sound.effects) {
+      effect.src = words.base+cue+'.wav';
+      effect.play().catch(()=>{});
+    }
+    function silentClock() {
+      if (ended) return;
+      start = performance.now()-speech.currentTime*1000;
+      audible = false;
+    }
+    if (audible) {
+      speech.muted = false;
+      speech.src = words.base+'PipLine'+key+'.wav';
+      speech.play().catch(silentClock);
+    }
+
+    // Follow the recording, including stalls. Silent practice uses the same
+    // timeline without a network request or access to any input device.
+    function tick(now) {
+      const time = audible ? speech.currentTime : Math.max(0,(now-start)/1000);
+      if (audible && speech.error) silentClock();
+      if (audible ? speech.ended : time>=frames.length/30) return finish();
+      const cut = cuts.findLastIndex(t=>t<=time);
+      if (cut!==index) {
+        caption.textContent = text[cut];
+        index = cut;
+      }
+      demo?.draw(time);
+      if (sprite) {
+        const mouth = Number(frames[Math.floor(time*30)] || 0);
+        const cell = Math.min(23,Math.floor(time*12))*4+mouth;
+        if (cell!==last) {
+          ctx.clearRect(0,0,132,138);
+          ctx.drawImage(sprite,(cell%8)*132,Math.floor(cell/8)*138,132,138,0,0,132,138);
+          face.classList.add('painted');
+          last = cell;
+        }
+      }
+      frame = requestAnimationFrame(tick);
+    }
+    tick(start);
+  }
+
+  // Reuse the study map for both the demonstration and unscored practice.
+  const demos = {
+    location:['07','IT'], regions:['08','IT-62'], cities:['09','bologna'],
+    rivers:['10','po'], mountains:['11','matterhorn']
+  };
+  function demonstrate(lesson) {
+    const {layer,focus} = lesson;
+    const [,id] = demos[layer];
+    const marker = document.createElementNS(illustration.namespaceURI,'circle');
+    const river = illustration.querySelector('[data-feature=po] path');
+    const picture = artwork.querySelector('picture');
+    const fixed = reduced.matches;
+    const clamp = value=>fixed ? 1 : Math.max(0,Math.min(1,value));
+    let route;
+    if (layer==='location') {
+      picture.classList.add('flag');
+    } else {
+      paintMap(illustration,layer,layer==='cities'?focus:[id]);
+      marker.classList.add('marker');
+      marker.setAttribute('r',layer==='regions'?20:12);
+      illustration.append(marker);
+      if (layer==='rivers') {
+        // The source is two polylines from the same junction. Join them
+        // west to east so the dot follows the Po downstream.
+        const [west,east] = river.getAttribute('d').slice(1).split('M');
+        route = river.cloneNode();
+        route.setAttribute('d','M'+west.split(' ').reverse().join(' ')+' '+east);
+        route.classList.add('trace');
+        river.after(route);
+      }
+    }
+    const length = route?.getTotalLength();
+    return {
+      draw(time) {
+        if (layer==='location') return;
+        let x=156,y=167;
+        if (layer==='cities') {
+          const fraction = clamp((time-2.15)/1.62);
+          x -= 25*fraction;
+          y -= 78*fraction;
+        } else if (route) {
+          const distance = length*clamp(time/2.6);
+          route.setAttribute('stroke-dasharray',distance+' '+length);
+          ({x,y} = route.getPointAtLength(distance));
+        } else if (layer==='mountains') {
+          x = 49;
+          y = 46;
+        }
+        marker.setAttribute('cx',x);
+        marker.setAttribute('cy',y);
+        if (!fixed) marker.setAttribute('r',(layer==='regions'?20:12)+3*Math.sin(time*5));
+      },
+      clear() {
+        marker.remove();
+        route?.remove();
+        picture.classList.remove('flag');
+        if (layer!=='location') paintMap(illustration,layer,focus);
+      }
+    };
+  }
+  lessonTools.querySelector('.show-me').addEventListener('click',()=>{
+    stopLine();
+    const lesson = lessons[lessonIndex];
+    speak(panel.querySelector('.coach'),demos[lesson.layer][0],demonstrate(lesson));
+  });
+
+  // Use only outlines from the same map, leaving the flag and labels off.
+  // The list remains usable even if the image cannot be retrieved.
+  async function blankEurope(svg) {
+    try {
+      const file = await fetch(artwork.querySelector('img').src);
+      if (!file.ok) return;
+      const doc = new DOMParser().parseFromString(await file.text(),'image/svg+xml');
+      const group = document.createElementNS(svg.namespaceURI,'g');
+      group.setAttribute('transform','scale(.75 1) translate(-19250 -4750)');
+      for (const shape of doc.querySelectorAll('path[data-country]')) {
+        const path = document.createElementNS(svg.namespaceURI,'path');
+        path.setAttribute('d',shape.getAttribute('d'));
+        path.dataset.country = shape.dataset.country;
+        group.append(path);
+      }
+      svg.append(group);
+    } catch { /* The place picker works offline. */ }
+  }
+
+  lessonTools.querySelector('.try-map').addEventListener('click',()=>{
+    const lesson = lessons[lessonIndex];
+    const mode = lesson.layer, europe = mode==='location';
+    const [,target] = demos[mode];
+    stopLine();
+    lessonTools.hidden = true;
+    studyLink.hidden = true;
+    counter.textContent = words.practice;
+    artwork.classList.add('trying');
+    const list = document.createElement('select');
+    list.setAttribute('aria-label',words.pick);
+    list.add(new Option(words.choose,''));
+    let svg = illustration;
+    if (europe) {
+      artwork.querySelector('picture').hidden = true;
+      svg = document.createElementNS(illustration.namespaceURI,'svg');
+      svg.classList.add('europe-test');
+      svg.setAttribute('viewBox','-2700 -1000 5400 2000');
+      svg.setAttribute('preserveAspectRatio','xMidYMid slice');
+      svg.setAttribute('aria-hidden','true');
+      artwork.append(svg);
+      blankEurope(svg);
+      const countries = new Intl.DisplayNames(root.lang,{type:'region'});
+      const nearby = ['IT','AT','FR','HR','CH','SI','GR','DE'];
+      nearby.map(id=>new Option(countries.of(id),id))
+        .sort((a,b)=>a.text.localeCompare(b.text,root.lang)).forEach(o=>list.add(o));
+    } else {
+      paintMap(svg,mode,[]);
+      for (const option of options) {
+        if ((option.dataset.layer || 'regions')===mode) list.add(new Option(option.text,option.value));
+      }
+    }
+    heading(lesson.task);
+    guidance(words.pick);
+    const prompt = panel.querySelector('.coach p');
+    const answer = document.createElement('label');
+    answer.className = 'region-list practice-pick';
+    const choice = document.createElement('span');
+    choice.textContent = words.choose;
+    choice.setAttribute('aria-hidden','true');
+    answer.append(choice,list);
+    panel.querySelector('.coach').before(answer);
+    function pick(id) {
+      if (!id) return;
+      stopLine();
+      const right = id===target;
+      const previous = svg.querySelector('[data-result]');
+      previous?.removeAttribute('data-result');
+      const shape = [...svg.querySelectorAll('[data-country],[data-feature],[data-area]')]
+        .find(s=>(s.dataset.country || s.dataset.feature || s.dataset.area)===id);
+      if (shape) shape.dataset.result = right?'right':'wrong';
+      list.value = id;
+      const name = list.selectedOptions[0]?.text || new Intl.DisplayNames(root.lang,{type:'region'}).of(id);
+      choice.textContent = name;
+      prompt.textContent = name+' · '+(right ? labels.correct : lines['14'].text[1]);
+      react(prompt.parentElement,right);
+      if (right) {
+        list.disabled = true;
+        artwork.onclick = null;
+        artwork.classList.remove('trying');
+        next.focus({preventScroll:true});
+      }
+    }
+    list.addEventListener('change',()=>pick(list.value));
+    artwork.onclick = event=>{
+      const hit = event.target.closest('[data-country],[data-feature],[data-area]');
+      if (hit) pick(hit.dataset.country || hit.dataset.feature || hit.dataset.area);
+    };
+    action(words.back,teach);
+    moveToStep();
+  });
+
   function openIncoming(params) {
     const incoming = params.get('postcard');
     const type = params.get('preview');

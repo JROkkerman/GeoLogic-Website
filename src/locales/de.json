@@ -54,7 +54,6 @@
   "enlarge": "Im Vollbild ansehen",
   "close": "Vorschau schließen",
   "zoom": "Zoomen",
-  "waveLabel": "Pip zuwinken",
   "whatsNew": "Neu in GeoLogic 5",
   "meet": "Das ist Pip",
   "guide": "Tippe auf eine Briefmarke für eine Postkarte. Wähle die Aussicht aus Pips Fenster und stelle drei Lieblingssouvenirs ins Regal.",
@@ -242,7 +241,7 @@
   "qPeak": "Welcher Gipfel liegt an der Grenze zur Schweiz?",
   "steps": "Schritt {n} von {total}",
   "questionCount": "Frage {n} von {total}",
-  "checkStep": "Übung starten",
+  "checkStep": "Kurzes Quiz",
   "nextStep": "Weiter",
   "nextCheck": "Nächste Frage",
   "missed": "Die Antwort ist {answer}.",
@@ -332,6 +331,34 @@
     [
       "Wie verdiene ich ein Reiseführer-Siegel?",
       "Schließe den Lernpfad mit mindestens 80 % in der Abschlussrunde ab. Für Italien brauchst du 7 von 8 richtigen Antworten. Du kannst die Runde wiederholen. Öffne Italiens Briefmarke in Pips Pass, um dein Siegel zu sehen. Das Beispielsiegel bleibt im Browser und wird nicht in die App übertragen."
+    ],
+    [
+      "Wie ändere ich Pips Stimme, Toneffekte und Haptik?",
+      "Öffne in der Vorschau von GeoLogic 5 Profil → Einstellungen → Ton und Haptik. Regle Musik und Effekte getrennt, schalte Pips englische Stimme ein oder aus und ändere die Haptik auf unterstützten Geräten. Tippe auf dieser Seite beim Üben auf den Lautsprecher für Stimme und Effekte. Die Untertitel folgen der Sprache der Seite. Das Begrüßungsvideo hat eigene Bedienelemente."
+    ],
+    [
+      "Kann ich mit Pip ohne Punkte üben?",
+      "Ja. Öffne den Lernpfad für Italien und wähle „Zeig es mir“ für einen Hinweis von Pip. Wähle „Ausprobieren“ und tippe auf die Karte oder wähle einen Ort aus der Liste. Übe so oft du möchtest. Nur die letzte Herausforderung zählt für das Siegel."
     ]
-  ]
+  ],
+  "hearPip": "Pips Begrüßung auf Englisch abspielen",
+  "greeting": "Pip auf dem Eisberg · Englisch · 15 Sek.",
+  "transcript": "Text zum Mitlesen",
+  "soundMenu": "Ton beim Üben",
+  "pipVoice": "Pips Stimme",
+  "englishVoice": "Englisch",
+  "effects": "Toneffekte",
+  "showMe": "Zeig es mir",
+  "tryMap": "Ausprobieren",
+  "noScore": "Üben · Ohne Punkte",
+  "pickMap": "Karte antippen oder Ort wählen",
+  "backLesson": "Zurück zur Lektion",
+  "audioPrivacy": "Pips Stimme ist vorab aufgenommen. GeoLogic 5 spielt die Aufnahmen auf deinem Gerät ab und nutzt das Mikrofon nicht.",
+  "webAudio": "Diese Seite spielt Tonaufnahmen ab. Sie nutzt weder dein Mikrofon noch ein Eingabefeld für deinen Namen. Beim Neuladen wird der Übungston wieder ausgeschaltet.",
+  "choosePlace": "Ort wählen",
+  "locationTask": "Finde Italien.",
+  "regionsTask": "Finde Latium.",
+  "citiesTask": "Finde Bologna.",
+  "riversTask": "Finde den Po.",
+  "mountainsTask": "Finde das Matterhorn."
 }

@@ -32,7 +32,7 @@
   <link rel="icon" href="../assets/favicon.svg?v=326262d857f0" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="../assets/app-icon.png?v=7f6ac3e10b30" sizes="180x180">
   <script src="../assets/preferences.js?v=b45f65a08475"></script>
-  <link rel="stylesheet" href="../assets/site.css?v=86cb87d7db62">
+  <link rel="stylesheet" href="../assets/site.css?v=aaf254ba87ac">
 </head>
 <body data-base="./" class="bg-paper text-ink antialiased home">
   <a class="skip" href="#main">Zum Inhalt</a>
@@ -122,8 +122,9 @@
             <button type="button" class="fold-control" data-open="Duo öffnen" data-close="Duo schließen" hidden>
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="4" width="21" height="16" rx="3"/><path d="M12 4v16"/></svg><span>Duo schließen</span>
             </button>
-            <button type="button" class="pip" data-wave="../assets/pip-wave.webp?v=6f374ef16e41" data-blink="../assets/pip-blink.webp?v=3185593ffbf3" data-nod="../assets/pip-nod.webp?v=27d8a34cdbb6" data-label="Pip zuwinken" data-outfits="../assets/previews/outfits/" disabled>
+            <button type="button" class="pip" data-wave="../assets/pip-wave.webp?v=6f374ef16e41" data-blink="../assets/pip-blink.webp?v=3185593ffbf3" data-nod="../assets/pip-nod.webp?v=27d8a34cdbb6" aria-haspopup="dialog" aria-controls="meet" aria-label="Pips Begrüßung auf Englisch abspielen" title="Pips Begrüßung auf Englisch abspielen" data-outfits="../assets/previews/outfits/" disabled>
               <img src="../assets/pip.webp" width="308" height="322" alt="Pip, ein blauer Papageitaucher mit gelbem Schal und Kompass.">
+              <span class="listen" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8v8l6-4Z" fill="currentColor" stroke-linejoin="round"/></svg></span>
             </button>
           </div>
           <div class="switch">
@@ -216,7 +217,7 @@
       </div>
       <div class="story">
         <p class="eyebrow" id="whats-new">Neu in GeoLogic 5</p>
-        <h2>Das ist Pip</h2>
+        <h2>Das ist Pip<button type="button" class="listen" aria-haspopup="dialog" aria-controls="meet" aria-label="Pips Begrüßung auf Englisch abspielen" title="Pips Begrüßung auf Englisch abspielen" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8v8l6-4Z" fill="currentColor" stroke-linejoin="round"/></svg></button></h2>
         <p>Tippe auf eine Briefmarke für eine Postkarte. Wähle die Aussicht aus Pips Fenster und stelle drei Lieblingssouvenirs ins Regal.</p>
         <div class="story-links">
           <button class="sheet-link" aria-haspopup="dialog" aria-controls="room" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg>Pips Zuhause</button>
@@ -309,6 +310,10 @@
               </div>
               <progress max="5" value="0" aria-label="Lernpfad"></progress>
               <div class="lesson-body" aria-live="polite" aria-atomic="true"></div>
+              <div class="lesson-tools" hidden>
+                <button type="button" class="show-me"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8v8l6-4Z" fill="currentColor" stroke-linejoin="round"/></svg>Zeig es mir</button>
+                <button type="button" class="try-map">Ausprobieren</button>
+              </div>
               <button type="button" class="lesson-next"></button>
             </div>
           </div>
@@ -322,7 +327,7 @@
         </a>
             <button type="button" class="retry"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>Lernpfad wiederholen</button>
           </div>
-          <template class="path-copy">{"lessons":[{"layer":"location","focus":[],"title":"Italien finden","tip":"Siehst du den Stiefel in Südeuropa? Das ist Italien. Es ragt ins Mittelmeer hinein.","questions":[{"prompt":"Auf welchem Kontinent liegt Italien?","answers":["Europa","Asien","Afrika"]}]},{"layer":"regions","focus":["IT-62","IT-82"],"title":"Regionen","tip":"Rom liegt in Latium an der Westküste. Folge dem Stiefel bis zur Spitze. Die Insel davor ist Sizilien.","questions":[{"prompt":"In welcher Region liegt Rom?","answers":["Latium","Venetien","Sizilien"]},{"prompt":"Welche Insel liegt vor Italiens Stiefelspitze?","answers":["Sizilien","Toskana","Latium"]}]},{"layer":"cities","focus":["rome","bologna"],"title":"Städte","tip":"Starte in Rom, Italiens Hauptstadt. Weiter nördlich findest du Bologna.","questions":[{"prompt":"Was ist die Hauptstadt Italiens?","answers":["Rom","Mailand","Neapel"]},{"prompt":"Welche Stadt liegt nördlich von Rom?","answers":["Bologna","Palermo","Neapel"]}]},{"layer":"rivers","focus":["po","tiber"],"title":"Flüsse","tip":"Folge dem Po durch Norditalien. Weiter südlich fließt der Tiber durch Rom.","questions":[{"prompt":"Welcher Fluss fließt durch Norditalien zur Adria?","answers":["Po","Tiber","Seine"]},{"prompt":"Welcher Fluss fließt durch Rom?","answers":["Tiber","Po","Seine"]}]},{"layer":"mountains","focus":["matterhorn","etna"],"title":"Berge","tip":"Suche das Matterhorn an der Schweizer Grenze. Im Süden siehst du den Ätna, einen Vulkan auf Sizilien.","questions":[{"prompt":"Welcher Gipfel liegt an der Grenze zur Schweiz?","answers":["Matterhorn","Ätna","Vesuv"]}]}],"labels":{"steps":"Schritt {n} von {total}","questionCount":"Frage {n} von {total}","checkStep":"Übung starten","nextStep":"Weiter","nextCheck":"Nächste Frage","correct":"Richtig!","missed":"Die Antwort ist {answer}.","tryStep":"Schritt wiederholen","challenge":"Abschlussrunde","goal":"Beantworte 7 von 8 Fragen richtig für Italiens Siegel. Du kannst es erneut versuchen.","beginFinal":"Runde starten","tryFinal":"Runde wiederholen","seeScore":"Ergebnis ansehen","score":"{n} von {total} richtig","seeSeal":"Mein Siegel ansehen"}}</template>
+          <template class="path-copy">{"lessons":[{"layer":"location","focus":[],"title":"Italien finden","tip":"Siehst du den Stiefel in Südeuropa? Das ist Italien. Es ragt ins Mittelmeer hinein.","task":"Finde Italien.","questions":[{"prompt":"Auf welchem Kontinent liegt Italien?","answers":["Europa","Asien","Afrika"]}]},{"layer":"regions","focus":["IT-62","IT-82"],"title":"Regionen","tip":"Rom liegt in Latium an der Westküste. Folge dem Stiefel bis zur Spitze. Die Insel davor ist Sizilien.","task":"Finde Latium.","questions":[{"prompt":"In welcher Region liegt Rom?","answers":["Latium","Venetien","Sizilien"]},{"prompt":"Welche Insel liegt vor Italiens Stiefelspitze?","answers":["Sizilien","Toskana","Latium"]}]},{"layer":"cities","focus":["rome","bologna"],"title":"Städte","tip":"Starte in Rom, Italiens Hauptstadt. Weiter nördlich findest du Bologna.","task":"Finde Bologna.","questions":[{"prompt":"Was ist die Hauptstadt Italiens?","answers":["Rom","Mailand","Neapel"]},{"prompt":"Welche Stadt liegt nördlich von Rom?","answers":["Bologna","Palermo","Neapel"]}]},{"layer":"rivers","focus":["po","tiber"],"title":"Flüsse","tip":"Folge dem Po durch Norditalien. Weiter südlich fließt der Tiber durch Rom.","task":"Finde den Po.","questions":[{"prompt":"Welcher Fluss fließt durch Norditalien zur Adria?","answers":["Po","Tiber","Seine"]},{"prompt":"Welcher Fluss fließt durch Rom?","answers":["Tiber","Po","Seine"]}]},{"layer":"mountains","focus":["matterhorn","etna"],"title":"Berge","tip":"Suche das Matterhorn an der Schweizer Grenze. Im Süden siehst du den Ätna, einen Vulkan auf Sizilien.","task":"Finde das Matterhorn.","questions":[{"prompt":"Welcher Gipfel liegt an der Grenze zur Schweiz?","answers":["Matterhorn","Ätna","Vesuv"]}]}],"labels":{"steps":"Schritt {n} von {total}","questionCount":"Frage {n} von {total}","checkStep":"Kurzes Quiz","nextStep":"Weiter","nextCheck":"Nächste Frage","correct":"Richtig!","missed":"Die Antwort ist {answer}.","tryStep":"Schritt wiederholen","challenge":"Abschlussrunde","goal":"Beantworte 7 von 8 Fragen richtig für Italiens Siegel. Du kannst es erneut versuchen.","beginFinal":"Runde starten","tryFinal":"Runde wiederholen","seeScore":"Ergebnis ansehen","score":"{n} von {total} richtig","seeSeal":"Mein Siegel ansehen"}}</template>
         </div>
       </div>
     </dialog>
@@ -621,6 +626,43 @@
         </div>
       </div>
     </dialog>
+    <dialog class="sheet" id="meet" aria-labelledby="meet-title">
+      <div>
+        <div class="sheet-bar">
+          <span>Vorschau auf GeoLogic 5</span>
+          <div class="preview-actions">
+            <button type="button" class="send-preview" aria-label="Vorschau teilen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V2m-4 4 4-4 4 4M8 9H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-3"/></svg></button>
+            <form method="dialog"><button aria-label="Vorschau schließen" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+          </div>
+          <span class="preview-feedback" role="status"></span>
+          <input class="preview-url" type="url" aria-label="Link zu GeoLogic" readonly hidden>
+        </div>
+        <div class="sheet-content">
+          <h2 id="meet-title">Das ist Pip</h2>
+          <video controls playsinline preload="none" width="960" height="540" aria-label="Pip auf dem Eisberg · Englisch · 15 Sek."
+            data-poster="../assets/voice/ice.webp?v=bdd15f86cf28" data-src="../assets/voice/meet.mp4?v=6f22a67b00d2">
+            <track default kind="captions" srclang="de" label="Deutsch" data-src="../assets/voice/de.vtt?v=d201a1e19b67">
+          </video>
+          <p class="ice-caption" data-intro="Pip auf dem Eisberg · Englisch · 15 Sek.">Pip auf dem Eisberg · Englisch · 15 Sek.</p>
+          <details><summary>Text zum Mitlesen</summary><p>Oh! Hallo! Ich bin Pip! Ich habe dir einen Platz auf meinem Eisberg freigehalten! Hoppla! [kichert] Es ist ein bisschen glatt! Also… Wie heißt du?</p></details>
+          <button type="button" class="sheet-link" aria-haspopup="dialog" aria-controls="path" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>Lernpfad · Italien</button>
+        </div>
+      </div>
+    </dialog>
+    <template class="voice-data" data-base="../assets/voice/" data-practice="Üben · Ohne Punkte" data-pick="Karte antippen oder Ort wählen" data-choose="Ort wählen" data-back="Zurück zur Lektion">{"10":{"cuts":[0,2.62],"text":["Folge den Flussbiegungen.","Fahre den Fluss jetzt selbst nach!"],"frames":"0000032233333333213322223332133333212333333333222212322222222221000000000000000000012333333201123200123332213333211222211123322222100000000000000"},"11":{"cuts":[0,1.6,3.36],"text":["Siehst du den Gipfel?","Schau auf die Bergkämme ringsum.","Das ist dein Hinweis!"],"frames":"000000000000000223221233200012233320000000000000000123301330133223331133312322333333332222220000000000000033332012112333300213333333332200000000"},"13":{"cuts":[0],"text":["Gefunden!"],"frames":"00000000000123322220000333333333222333332220000000000000"},"14":{"cuts":[0,1.7],"text":["Fast!","Schauen wir noch mal hin."],"frames":"00000000000233333333333223333332322211000000000000000002233332001110001123310232233311322222233210001000000000"},"15":{"cuts":[0,2.36],"text":["Jetzt bist du mein Guide.","Holen wir uns das Siegel!"],"frames":"00000000000012233333330112333332112202322222333331022233333222220000000002233230011001233332222233332001111122222222222221100000000"},"07":{"cuts":[0,1.6],"text":["Such die Flagge.","Findest du das Land jetzt allein?"],"frames":"000000000122232001002213200023333332210000000000000012333332221001233332222000233333323312233321101233320012323333333333333332222222100000000"},"08":{"cuts":[0,2.09],"text":["Schau dir die Form an.","Erkennst du sie auch ohne den Namen?"],"frames":"000000000012223333200000002331002322222332221000000000000000000000013333333332222003332013312331333333332221123333320003333333332133333200000000"},"09":{"cuts":[0,2.3],"text":["Starte in der Hauptstadt.","Schau, wohin ich gehe!"],"frames":"0000000000000111102333333311123210022011232101201132222100000000000000000123333100122100000331001212333333333331033333222222100000000"}}</template>
+    <template class="sound-controls">
+      <button type="button" class="speaker" title="Ton beim Üben" aria-label="Ton beim Üben" aria-expanded="false">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3Z"/>
+          <path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/>
+        </svg>
+      </button>
+      <fieldset class="sound-panel" hidden>
+        <legend class="sr-only">Ton beim Üben</legend>
+        <label><span>Pips Stimme<small>Englisch</small></span><input type="checkbox" role="switch" name="voice"></label>
+        <label>Toneffekte<input type="checkbox" role="switch" name="effects"></label>
+      </fieldset>
+    </template>
     <dialog class="sheet" id="wardrobe" aria-labelledby="wardrobe-title">
       <div>
         <div class="sheet-bar">
@@ -744,7 +786,7 @@
       </div>
     </dialog>
   </main>
-  <script src="../assets/preview.js?v=61d96831d652" defer></script>
+  <script src="../assets/preview.js?v=f8dfbae69aa1" defer></script>
   <footer class="wrap flex flex-col gap-5 border-t border-ink/10 py-9 text-sm text-muted md:flex-row md:items-center md:justify-between">
     <a class="inline-flex items-center gap-2 font-semibold" href="./">
       <img src="../assets/app-icon.png?v=7f6ac3e10b30" width="20" height="20" alt="">© 2026 Jarik Okkerman

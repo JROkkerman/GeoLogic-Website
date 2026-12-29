@@ -1,0 +1,272 @@
+{
+  "10": {
+    "cuts": [
+      0,
+      2.62
+    ],
+    "en": [
+      "Follow the river around the bends.",
+      "Now try tracing it yourself!"
+    ],
+    "nl": [
+      "Volg de bochten van de rivier.",
+      "Volg de rivier nu zelf!"
+    ],
+    "de": [
+      "Folge den Flussbiegungen.",
+      "Fahre den Fluss jetzt selbst nach!"
+    ],
+    "fr": [
+      "Suivez les courbes de la rivière.",
+      "À vous de suivre son cours !"
+    ],
+    "es": [
+      "Sigue las curvas del río.",
+      "¡Ahora sigue el recorrido tú!"
+    ]
+  },
+  "11": {
+    "cuts": [
+      0,
+      1.6,
+      3.36
+    ],
+    "en": [
+      "See that peak?",
+      "Look at the ridges around it.",
+      "That’s your clue!"
+    ],
+    "nl": [
+      "Zie je die top?",
+      "Kijk naar de bergruggen eromheen.",
+      "Dat is je aanwijzing!"
+    ],
+    "de": [
+      "Siehst du den Gipfel?",
+      "Schau auf die Bergkämme ringsum.",
+      "Das ist dein Hinweis!"
+    ],
+    "fr": [
+      "Vous voyez ce sommet ?",
+      "Regardez les crêtes autour.",
+      "C’est votre indice !"
+    ],
+    "es": [
+      "¿Ves ese pico?",
+      "Fíjate en las crestas de alrededor.",
+      "¡Esa es tu pista!"
+    ]
+  },
+  "13": {
+    "cuts": [
+      0
+    ],
+    "en": [
+      "You found it!"
+    ],
+    "nl": [
+      "Gevonden!"
+    ],
+    "de": [
+      "Gefunden!"
+    ],
+    "fr": [
+      "Vous avez trouvé !"
+    ],
+    "es": [
+      "¡Lo encontraste!"
+    ]
+  },
+  "14": {
+    "cuts": [
+      0,
+      1.7
+    ],
+    "en": [
+      "Almost!",
+      "Let’s take another look."
+    ],
+    "nl": [
+      "Bijna!",
+      "Laten we nog eens kijken."
+    ],
+    "de": [
+      "Fast!",
+      "Schauen wir noch mal hin."
+    ],
+    "fr": [
+      "Presque !",
+      "Regardons encore une fois."
+    ],
+    "es": [
+      "¡Casi!",
+      "Vamos a mirar otra vez."
+    ]
+  },
+  "15": {
+    "cuts": [
+      0,
+      2.36
+    ],
+    "en": [
+      "Your turn to be my guide.",
+      "Let’s earn that seal!"
+    ],
+    "nl": [
+      "Nu ben jij mijn gids.",
+      "Laten we dat zegel verdienen!"
+    ],
+    "de": [
+      "Jetzt bist du mein Guide.",
+      "Holen wir uns das Siegel!"
+    ],
+    "fr": [
+      "À vous de me guider.",
+      "Décrochons ce sceau !"
+    ],
+    "es": [
+      "Ahora te toca guiarme.",
+      "¡Vamos a conseguir ese sello!"
+    ]
+  },
+  "meet": {
+    "cuts": [
+      0,
+      1.92,
+      3.23,
+      6.2,
+      7.03,
+      7.95,
+      10.43,
+      11.55
+    ],
+    "en": [
+      "Oh! Hi there!",
+      "I’m Pip!",
+      "I saved you a spot on my iceberg!",
+      "Whoa!",
+      "[giggles]",
+      "It’s a little slippery!",
+      "So…",
+      "What’s your name?"
+    ],
+    "nl": [
+      "O! Hoi!",
+      "Ik ben Pip!",
+      "Ik heb een plekje op mijn ijsberg voor je vrijgehouden!",
+      "Oeps!",
+      "[giechelt]",
+      "Het is een beetje glad!",
+      "Dus…",
+      "Hoe heet je?"
+    ],
+    "de": [
+      "Oh! Hallo!",
+      "Ich bin Pip!",
+      "Ich habe dir einen Platz auf meinem Eisberg freigehalten!",
+      "Hoppla!",
+      "[kichert]",
+      "Es ist ein bisschen glatt!",
+      "Also…",
+      "Wie heißt du?"
+    ],
+    "fr": [
+      "Oh ! Bonjour !",
+      "Moi, c’est Pip !",
+      "Je vous ai gardé une place sur mon iceberg !",
+      "Ouh là !",
+      "[petit rire]",
+      "Ça glisse un peu !",
+      "Alors…",
+      "Comment vous appelez-vous ?"
+    ],
+    "es": [
+      "¡Oh! ¡Hola!",
+      "¡Soy Pip!",
+      "¡Te guardé un sitio en mi iceberg!",
+      "¡Uy!",
+      "[risitas]",
+      "¡Resbala un poco!",
+      "Y tú…",
+      "¿Cómo te llamas?"
+    ]
+  },
+  "07": {
+    "cuts": [
+      0,
+      1.6
+    ],
+    "en": [
+      "Look for the flag.",
+      "Now, can you find this country on your own?"
+    ],
+    "nl": [
+      "Zoek de vlag.",
+      "Kun je dit land nu zelf vinden?"
+    ],
+    "de": [
+      "Such die Flagge.",
+      "Findest du das Land jetzt allein?"
+    ],
+    "fr": [
+      "Cherchez le drapeau.",
+      "Pouvez-vous retrouver ce pays sans aide ?"
+    ],
+    "es": [
+      "Busca la bandera.",
+      "¿Puedes encontrar este país sin ayuda?"
+    ]
+  },
+  "08": {
+    "cuts": [
+      0,
+      2.09
+    ],
+    "en": [
+      "Look at the shape.",
+      "Can you spot it again without the label?"
+    ],
+    "nl": [
+      "Kijk naar de vorm.",
+      "Herken je het ook zonder de naam erbij?"
+    ],
+    "de": [
+      "Schau dir die Form an.",
+      "Erkennst du sie auch ohne den Namen?"
+    ],
+    "fr": [
+      "Regardez la forme.",
+      "La reconnaissez-vous sans le nom ?"
+    ],
+    "es": [
+      "Fíjate en la forma.",
+      "¿La reconoces sin el nombre?"
+    ]
+  },
+  "09": {
+    "cuts": [
+      0,
+      2.3
+    ],
+    "en": [
+      "Start at the capital.",
+      "Watch which way I go!"
+    ],
+    "nl": [
+      "Begin bij de hoofdstad.",
+      "Kijk welke kant ik op ga!"
+    ],
+    "de": [
+      "Starte in der Hauptstadt.",
+      "Schau, wohin ich gehe!"
+    ],
+    "fr": [
+      "Partez de la capitale.",
+      "Regardez où je vais !"
+    ],
+    "es": [
+      "Empieza en la capital.",
+      "¡Mira hacia dónde voy!"
+    ]
+  }
+}

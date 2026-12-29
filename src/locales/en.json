@@ -54,7 +54,6 @@
   "enlarge": "View full screen",
   "close": "Close preview",
   "zoom": "Zoom",
-  "waveLabel": "Wave to Pip",
   "whatsNew": "What’s new in GeoLogic 5",
   "meet": "Meet Pip",
   "guide": "Tap a stamp to open a postcard. Pick a view for Pip’s window and put three favourite souvenirs on the shelf.",
@@ -242,7 +241,7 @@
   "qPeak": "Which peak is on the border with Switzerland?",
   "steps": "Step {n} of {total}",
   "questionCount": "Question {n} of {total}",
-  "checkStep": "Start practice",
+  "checkStep": "Quick quiz",
   "nextStep": "Continue",
   "nextCheck": "Next question",
   "missed": "The answer is {answer}.",
@@ -332,6 +331,34 @@
     [
       "How do I earn a guide seal?",
       "Finish the country path and score at least 80% in the final challenge. For Italy, get 7 of 8 right. You can retry the challenge. Open Italy’s stamp in Pip’s passport to see your seal. The website’s sample seal stays in your browser and doesn’t transfer to the app."
+    ],
+    [
+      "How do I change Pip’s voice, sound effects or haptics?",
+      "In the GeoLogic 5 preview, open Profile → Settings → Sound & haptics. Adjust music and effects separately, switch Pip’s English voice on or off and change haptics on supported devices. On this site, tap the speaker in a practice window to turn on voice or effects. Captions follow the site language. The greeting has its own video controls."
+    ],
+    [
+      "Can I practice with Pip without a score?",
+      "Yes. Open Italy’s country path and choose Show me to watch Pip demonstrate a clue. Choose Try it, then tap the map or pick a place from the list. Retry as often as you like. Only the final challenge counts towards the guide seal."
     ]
-  ]
+  ],
+  "hearPip": "Play Pip’s greeting in English",
+  "greeting": "Pip on his iceberg · English · 15 sec",
+  "transcript": "Transcript",
+  "soundMenu": "Practice audio",
+  "pipVoice": "Pip’s voice",
+  "englishVoice": "English",
+  "effects": "Sound effects",
+  "showMe": "Show me",
+  "tryMap": "Try it",
+  "noScore": "Practice · No score",
+  "pickMap": "Tap the map or choose a place",
+  "backLesson": "Back to lesson",
+  "audioPrivacy": "Pip’s voice is prerecorded. GeoLogic 5 plays the recordings on your device without using the microphone.",
+  "webAudio": "This site plays prerecorded audio. It never uses your microphone or asks you to enter your name. Practice audio settings reset when you reload the page.",
+  "choosePlace": "Choose a place",
+  "locationTask": "Find Italy.",
+  "regionsTask": "Find Lazio.",
+  "citiesTask": "Find Bologna.",
+  "riversTask": "Find the Po.",
+  "mountainsTask": "Find the Matterhorn."
 }

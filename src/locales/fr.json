@@ -54,7 +54,6 @@
   "enlarge": "Afficher en plein écran",
   "close": "Fermer l’aperçu",
   "zoom": "Zoom",
-  "waveLabel": "Faire coucou à Pip",
   "whatsNew": "Les nouveautés de GeoLogic 5",
   "meet": "Voici Pip",
   "guide": "Touchez un timbre pour ouvrir une carte postale. Choisissez la vue depuis la fenêtre de Pip et posez trois souvenirs sur l’étagère.",
@@ -242,7 +241,7 @@
   "qPeak": "Quel sommet se trouve à la frontière suisse ?",
   "steps": "Étape {n} sur {total}",
   "questionCount": "Question {n} sur {total}",
-  "checkStep": "S’entraîner",
+  "checkStep": "Quiz rapide",
   "nextStep": "Continuer",
   "nextCheck": "Question suivante",
   "missed": "La bonne réponse est {answer}.",
@@ -332,6 +331,34 @@
     [
       "Comment gagner un sceau de guide ?",
       "Terminez le parcours avec au moins 80 % de bonnes réponses au défi final, soit 7 sur 8 pour l’Italie. Vous pouvez réessayer. Ouvrez le timbre de l’Italie dans le passeport de Pip pour voir votre sceau. Le sceau de démonstration reste dans ce navigateur et ne passe pas dans l’app."
+    ],
+    [
+      "Comment régler la voix de Pip, les effets sonores et les vibrations ?",
+      "Dans l’aperçu de GeoLogic 5, ouvrez Profil → Réglages → Sons et vibrations. Réglez séparément la musique et les effets, activez ou désactivez la voix anglaise de Pip et ajustez les vibrations sur les appareils compatibles. Sur ce site, touchez le haut-parleur des exercices pour activer la voix ou les effets. Les sous-titres suivent la langue du site. La vidéo d’accueil a ses propres commandes."
+    ],
+    [
+      "Puis-je m’entraîner avec Pip sans marquer de points ?",
+      "Oui. Ouvrez le parcours de l’Italie et choisissez « Démonstration » pour voir l’indice de Pip. Choisissez « Essayer », puis touchez la carte ou sélectionnez un lieu dans la liste. Recommencez autant de fois que vous le souhaitez. Seul le défi final compte pour le sceau de guide."
     ]
-  ]
+  ],
+  "hearPip": "Écouter le message de Pip en anglais",
+  "greeting": "Pip sur son iceberg · Anglais · 15 s",
+  "transcript": "Transcription",
+  "soundMenu": "Son des exercices",
+  "pipVoice": "Voix de Pip",
+  "englishVoice": "Anglais",
+  "effects": "Effets sonores",
+  "showMe": "Démonstration",
+  "tryMap": "Essayer",
+  "noScore": "Entraînement · Sans points",
+  "pickMap": "Touchez la carte ou choisissez un lieu.",
+  "backLesson": "Retour à la leçon",
+  "audioPrivacy": "La voix de Pip est préenregistrée. GeoLogic 5 lit ces enregistrements sur votre appareil sans utiliser le micro.",
+  "webAudio": "Ce site utilise des enregistrements. Il ne demande ni accès au micro ni saisie de votre nom. Le son des exercices se désactive au rechargement de la page.",
+  "choosePlace": "Choisir un lieu",
+  "locationTask": "Trouvez l’Italie.",
+  "regionsTask": "Trouvez le Latium.",
+  "citiesTask": "Trouvez Bologne.",
+  "riversTask": "Trouvez le Pô.",
+  "mountainsTask": "Trouvez le Cervin."
 }

@@ -16,8 +16,9 @@
             <button type="button" class="fold-control" data-open="{{openDuo}}" data-close="{{closeDuo}}" hidden>
               {{duo}}<span>{{closeDuo}}</span>
             </button>
-            <button type="button" class="pip" data-wave="{{root}}{{wave}}" data-blink="{{root}}{{blink}}" data-nod="{{root}}{{nod}}" data-label="{{waveLabel}}" data-outfits="{{root}}assets/previews/outfits/" disabled>
+            <button type="button" class="pip" data-wave="{{root}}{{wave}}" data-blink="{{root}}{{blink}}" data-nod="{{root}}{{nod}}" aria-haspopup="dialog" aria-controls="meet" aria-label="{{hearPip}}" title="{{hearPip}}" data-outfits="{{root}}assets/previews/outfits/" disabled>
               <img src="{{root}}assets/pip.webp" width="308" height="322" alt="{{pipAlt}}">
+              <span class="listen" aria-hidden="true">{{playIcon}}</span>
             </button>
           </div>
           <div class="switch">
@@ -92,7 +93,7 @@
       </div>
       <div class="story">
         <p class="eyebrow" id="whats-new">{{whatsNew}}</p>
-        <h2>{{meet}}</h2>
+        <h2>{{meet}}<button type="button" class="listen" aria-haspopup="dialog" aria-controls="meet" aria-label="{{hearPip}}" title="{{hearPip}}" hidden>{{playIcon}}</button></h2>
         <p>{{guide}}</p>
         <div class="story-links">
           <button class="sheet-link" aria-haspopup="dialog" aria-controls="room" hidden>{{house}}{{pipHome}}</button>
@@ -161,6 +162,10 @@
               </div>
               <progress max="5" value="0" aria-label="{{countryPath}}"></progress>
               <div class="lesson-body" aria-live="polite" aria-atomic="true"></div>
+              <div class="lesson-tools" hidden>
+                <button type="button" class="show-me">{{playIcon}}{{showMe}}</button>
+                <button type="button" class="try-map">{{tryMap}}</button>
+              </div>
               <button type="button" class="lesson-next"></button>
             </div>
           </div>
@@ -335,6 +340,35 @@
         </div>
       </div>
     </dialog>
+    <dialog class="sheet" id="meet" aria-labelledby="meet-title">
+      <div>
+        {{sheetBar}}
+        <div class="sheet-content">
+          <h2 id="meet-title">{{meet}}</h2>
+          <video controls playsinline preload="none" width="960" height="540" aria-label="{{greeting}}"
+            data-poster="{{root}}{{icePoster}}" data-src="{{root}}{{iceMovie}}">
+            <track default kind="captions" srclang="{{lang}}" label="{{native}}" data-src="{{root}}{{iceTrack}}">
+          </video>
+          <p class="ice-caption" data-intro="{{greeting}}">{{greeting}}</p>
+          <details><summary>{{transcript}}</summary><p>{{iceText}}</p></details>
+          <button type="button" class="sheet-link" aria-haspopup="dialog" aria-controls="path" hidden>{{globeIcon}}{{countryPath}} · {{italyName}}</button>
+        </div>
+      </div>
+    </dialog>
+    <template class="voice-data" data-base="{{root}}assets/voice/" data-practice="{{noScore}}" data-pick="{{pickMap}}" data-choose="{{choosePlace}}" data-back="{{backLesson}}">{{voiceData}}</template>
+    <template class="sound-controls">
+      <button type="button" class="speaker" title="{{soundMenu}}" aria-label="{{soundMenu}}" aria-expanded="false">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3Z"/>
+          <path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/>
+        </svg>
+      </button>
+      <fieldset class="sound-panel" hidden>
+        <legend class="sr-only">{{soundMenu}}</legend>
+        <label><span>{{pipVoice}}<small>{{englishVoice}}</small></span><input type="checkbox" role="switch" name="voice"></label>
+        <label>{{effects}}<input type="checkbox" role="switch" name="effects"></label>
+      </fieldset>
+    </template>
     <dialog class="sheet" id="wardrobe" aria-labelledby="wardrobe-title">
       <div>
         {{sheetBar}}

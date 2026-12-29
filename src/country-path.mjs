@@ -9,7 +9,7 @@ const features = JSON.parse(readFileSync(new URL('./italy-features.json',import.
 export function locationMap() {
   const world = JSON.parse(readFileSync('assets/world.json'));
   const neighbors = 'PT ES FR BE NL LU GB IE NO SE DK DE CH AT CZ PL SK HU SI HR BA ME RS MK AL GR BG RO MD UA TR MT TN DZ MA LY AD LI SM'.split(' ');
-  const paths=neighbors.map(id=>world[id][0]).join('');
+  const paths=neighbors.map(id=>`<path data-country="${id}" d="${world[id][0]}"/>`).join('');
   writeFileSync('assets/previews/europe.svg',`<svg xmlns="http://www.w3.org/2000/svg" width="2160" height="800" viewBox="-2700 -1000 5400 2000">
   <defs>
     <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#dbf6ff"/><stop offset="1" stop-color="#86cefa"/></linearGradient>
@@ -18,8 +18,8 @@ export function locationMap() {
   </defs>
   <rect x="-2700" y="-1000" width="5400" height="2000" fill="url(#sea)"/>
   <g transform="scale(.75 1) translate(-19250 -4750)" stroke="#fff" stroke-width="6" stroke-linejoin="round">
-    <path fill="#94d5bb" d="${paths}"/>
-    <path fill="url(#italy)" d="${world.IT[0]}"/>
+    <g fill="#94d5bb">${paths}</g>
+    <path data-country="IT" fill="url(#italy)" d="${world.IT[0]}"/>
   </g>
   <g transform="translate(-4 -230)">
     <path d="M-25 66L0 155 25 66Z" fill="white"/>
@@ -79,7 +79,7 @@ export function countryPath(italy,lang,copy,format) {
       assert.ok(copy[prompt] && answers.every(Boolean) && new Set(answers).size===3,lang+' '+prompt);
       return {prompt:copy[prompt],answers};
     });
-    return {layer,focus,title:copy[layer+'Label'],tip:copy[layer+'Tip'],questions};
+    return {layer,focus,title:copy[layer+'Label'],tip:copy[layer+'Tip'],task:copy[layer+'Task'],questions};
   });
   const labels=Object.fromEntries(['steps','questionCount','checkStep','nextStep','nextCheck','correct','missed',
     'tryStep','challenge','goal','beginFinal','tryFinal','seeScore','score','seeSeal'].map(key=>{

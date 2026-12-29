@@ -199,7 +199,7 @@ for(const lang of languages){
     assert.equal(new Set(ids).size,10);
     for (const id of ids)assert.ok(spread.includes('assets/previews/stamp-'+id+'.webp'));
     const dialogs=[...html.matchAll(/<dialog (.*?)>([\s\S]*?)<\/dialog>/g)];
-    assert.equal(dialogs.length,13);
+    assert.equal(dialogs.length,14);
     for(const [,attrs,body] of dialogs){
       const card=attrs.includes('class="postcard"');
       assert.ok(body.includes(card?'class="send-card"':'class="send-preview"'));
@@ -273,6 +273,7 @@ for(const lang of languages){
     for(const lesson of lessons){
       assert.equal(lesson.title,copy[lesson.layer+'Label']);
       assert.ok(lesson.tip);
+      assert.ok(lesson.task && lesson.task===copy[lesson.layer+'Task']);
       for (const id of lesson.focus) assert.ok(html.includes('value="'+id+'"'));
     }
     for(const q of checks)assert.equal(new Set(q.answers).size,3);
@@ -334,11 +335,11 @@ for(const lang of languages){
     assert.ok(support.includes('href="https://support.apple.com/'+region+'/108096">'+copy.restoreGuide+'</a>'));
     assert.doesNotMatch(support,/\{restore\}/);
     assert.match(support,/GeoLogic\+/);
-    assert.equal(copy.questions.length,19);
+    assert.equal(copy.questions.length,21);
     const groups=[...support.matchAll(/<section class="faq-group"><h3>(.*?)<\/h3>([\s\S]*?)<\/section>/g)];
     assert.deepEqual(groups.map(m=>m[1]),[copy.gettingStarted,copy.learning,copy.appleFeatures,copy.purchases]
       .map(s=>s.replaceAll('&','&amp;')));
-    assert.deepEqual(groups.map(m=>m[2].match(/<summary>/g).length),[3,10,5,1]);
+    assert.deepEqual(groups.map(m=>m[2].match(/<summary>/g).length),[3,12,5,1]);
     assert.ok(privacy.includes(copy.pathSync) && privacy.includes(copy.webSeal));
     assert.ok(support.includes(copy.questions[17][1]) && support.includes(copy.questions[18][1]));
     assert.ok(privacy.includes(copy.friendPrivacy) && privacy.includes(copy.roomSync));

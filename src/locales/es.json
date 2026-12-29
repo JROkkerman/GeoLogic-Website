@@ -54,7 +54,6 @@
   "enlarge": "Ver a pantalla completa",
   "close": "Cerrar vista previa",
   "zoom": "Zoom",
-  "waveLabel": "Saluda a Pip",
   "whatsNew": "Novedades de GeoLogic 5",
   "meet": "Conoce a Pip",
   "guide": "Toca un sello para abrir una postal. Elige la vista desde la ventana de Pip y coloca tus tres recuerdos favoritos en la estantería.",
@@ -242,7 +241,7 @@
   "qPeak": "¿Qué pico está en la frontera con Suiza?",
   "steps": "Paso {n} de {total}",
   "questionCount": "Pregunta {n} de {total}",
-  "checkStep": "Practicar",
+  "checkStep": "Cuestionario breve",
   "nextStep": "Continuar",
   "nextCheck": "Siguiente pregunta",
   "missed": "La respuesta es {answer}.",
@@ -332,6 +331,34 @@
     [
       "¿Cómo gano un sello de guía?",
       "Completa la ruta y acierta al menos el 80 % en el reto final. Para Italia necesitas 7 de 8. Puedes repetir el reto. Abre el sello de Italia en el pasaporte de Pip para ver tu sello de guía. El sello de prueba se queda en el navegador y no se transfiere a la app."
+    ],
+    [
+      "¿Cómo ajusto la voz de Pip, los efectos de sonido y la vibración?",
+      "En el avance de GeoLogic 5, abre Perfil → Ajustes → Sonido y vibración. Ajusta la música y los efectos por separado, activa o desactiva la voz de Pip en inglés y cambia la vibración en dispositivos compatibles. En la web, toca el altavoz de los ejercicios para activar la voz o los efectos. Los subtítulos siguen el idioma de la web. El vídeo de bienvenida tiene sus propios controles."
+    ],
+    [
+      "¿Puedo practicar con Pip sin puntuación?",
+      "Sí. Abre la ruta de Italia y elige «Muéstrame» para ver una pista de Pip. Elige «Probar» y toca el mapa o elige un lugar de la lista. Puedes repetir tantas veces como quieras. Solo el reto final cuenta para el sello de guía."
     ]
-  ]
+  ],
+  "hearPip": "Escuchar el saludo de Pip en inglés",
+  "greeting": "Pip en su iceberg · Inglés · 15 s",
+  "transcript": "Transcripción",
+  "soundMenu": "Audio de práctica",
+  "pipVoice": "Voz de Pip",
+  "englishVoice": "Inglés",
+  "effects": "Efectos de sonido",
+  "showMe": "Muéstrame",
+  "tryMap": "Probar",
+  "noScore": "Práctica · Sin puntos",
+  "pickMap": "Toca el mapa o elige un lugar",
+  "backLesson": "Volver a la lección",
+  "audioPrivacy": "La voz de Pip está pregrabada. GeoLogic 5 reproduce las grabaciones en tu dispositivo sin usar el micrófono.",
+  "webAudio": "Esta web usa grabaciones. No accede al micrófono ni te pide que escribas tu nombre. Al recargar la página, el audio de práctica se desactiva.",
+  "choosePlace": "Elige un lugar",
+  "locationTask": "Busca Italia.",
+  "regionsTask": "Busca el Lacio.",
+  "citiesTask": "Busca Bolonia.",
+  "riversTask": "Busca el Po.",
+  "mountainsTask": "Busca el Cervino."
 }

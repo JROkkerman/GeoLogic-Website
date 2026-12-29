@@ -805,3 +805,87 @@ html:has(dialog[open]) { overflow:hidden }
   html { scroll-behavior:auto }
   * { transition:none!important }
 }
+
+/* Pip's greeting and the optional lesson audio controls. */
+.listen { color:var(--color-accent); display:inline-grid; place-items:center; vertical-align:middle; width:44px; height:44px; border-radius:50% }
+.listen svg { width:26px; height:26px }
+.pip .listen { position:absolute; right:1%; bottom:6%; width:clamp(24px,24%,36px); height:auto; aspect-ratio:1; background:var(--color-paper); box-shadow:0 2px 9px #03173b38 }
+.pip .listen svg { width:84%; height:auto }
+.pip:disabled .listen { display:none }
+.story h2 .listen { margin:-6px 0 -6px 4px }
+#meet { width:min(94%,600px) }
+#meet video { width:100%; aspect-ratio:16/9; border-radius:18px; margin:16px 0 8px; background:#174370 }
+#meet .ice-caption { min-height:2.9em; text-align:center; font-weight:600; color:var(--color-ink); text-wrap:balance }
+#meet details { padding-bottom:6px; border-bottom:1px solid var(--color-line); margin-bottom:8px }
+#meet summary { cursor:pointer; padding:11px 0; font-weight:600 }
+#meet details p { margin:0 0 10px }
+.speaker .on,.speaker.audible .off { display:none }
+.speaker.audible .on { display:inline }
+.sheet-bar .speaker.audible { color:var(--color-accent) }
+.sheet-bar .speaker[aria-expanded=true] { color:var(--color-paper); background:var(--color-accent) }
+.sound-panel {
+  position:absolute; right:12px; top:calc(100% - 1px); z-index:2; width:min(18rem,100% - 24px);
+  padding:4px 16px; background:var(--color-paper); color:var(--color-ink); border:1px solid var(--color-line);
+  border-radius:19px; box-shadow:var(--shadow); max-height:56dvh; overflow:auto
+}
+.sound-panel label { display:flex; gap:16px; align-items:center; justify-content:space-between; padding:10px 0; min-height:52px; cursor:pointer }
+.sound-panel label+label { border-top:1px solid var(--color-line) }
+.sound-panel small { display:block; font-size:.875rem; color:var(--color-muted); font-weight:450 }
+.sound-panel input { appearance:none; cursor:pointer; margin:0; border-radius:16px; width:50px; height:30px; padding:3px; flex:none; background:#8895a4 }
+.sound-panel input::before { content:""; display:block; background:white; width:24px; height:24px; border-radius:50%; box-shadow:0 1px 3px #0003 }
+.sound-panel input:checked { background:#188657 }
+.sound-panel input:checked::before { transform:translateX(20px) }
+@media (forced-colors:active) {
+  .sound-panel input { appearance:auto }
+  .sound-panel input::before { display:none }
+}
+
+.coach { position:relative }
+.coach img { width:64px; height:67px }
+.coach canvas { position:absolute; left:0; width:64px; height:67px; pointer-events:none }
+.coach img:has(+.painted) { opacity:0 }
+.coach p:has(.pip-caption) { display:grid; align-items:center }
+.pip-tip,.pip-caption { grid-area:1 / 1 }
+.pip-tip { opacity:0 }
+.pip-feedback { grid-area:1 / 1; margin-bottom:4px }
+.pip-feedback~.pip-caption { grid-area:2 / 1 }
+.pip-caption { color:var(--color-accent); font-weight:620 }
+.lesson-tools { display:flex; align-items:stretch; gap:8px; margin-top:16px }
+.lesson-tools button {
+  flex:1; min-height:44px; padding:8px; font-size:.9375rem; font-weight:650; line-height:1.15; border-radius:22px;
+  background:var(--color-surface); color:var(--color-accent); display:flex; align-items:center; justify-content:center; gap:6px
+}
+.lesson-tools button:hover { background:var(--color-line) }
+.lesson-tools svg { width:21px; height:21px; flex:none }
+.lesson-body .practice-pick { margin-top:12px }
+.lesson-art { position:relative; min-width:0; overflow:hidden }
+@media (max-width:360px) {
+  .lesson-art { height:clamp(170px,28dvh,235px) }
+  .lesson-tools button { font-size:.875rem; padding:7px; gap:4px }
+}
+.lesson-art picture { position:relative }
+.lesson-art .flag::after {
+  content:""; position:absolute; top:38.5%; left:50%; transform:translate(-50%,-50%); height:16%;
+  aspect-ratio:1; border-radius:50%; border:3px solid #073470; box-shadow:0 0 0 3px white
+}
+.lesson-art .marker { fill:#ffcf453d; stroke:#062451; stroke-width:3; filter:drop-shadow(0 0 2px white); pointer-events:none }
+.study-map [data-layer=rivers].current path.trace { stroke:#ffce36; stroke-width:5 }
+.lesson-art.trying .study-map { pointer-events:auto }
+.lesson-art:not(.trying) .study-map .hit { pointer-events:none }
+.europe-test {
+  height:100%; width:100%; min-height:0; border-radius:inherit; background:linear-gradient(155deg,#dbf6ff,#86cefa);
+  fill:#80cdb5; stroke:white; stroke-width:6; stroke-linejoin:round
+}
+[data-theme=dark] .europe-test { background:linear-gradient(155deg,#143f5a,#075276); stroke:#082b49 }
+.trying .europe-test path { cursor:pointer }
+@media (hover:hover) { .trying .europe-test path:hover { fill:#247fbd } }
+.lesson-art [data-result=right] { --result:#0752e3 }
+.lesson-art [data-result=wrong] { --result:#b7341a }
+.lesson-art .study-map .italy [data-result],.lesson-art .europe-test [data-result],
+.lesson-art .study-map [data-result]:not([data-layer=rivers]) :is(path,circle) { fill:var(--result) }
+.lesson-art .study-map [data-layer=rivers][data-result] path { stroke:var(--result); stroke-width:6 }
+@media (prefers-reduced-motion:no-preference) {
+  .lesson-art .flag::after { animation:pinpoint 1.15s ease-in-out 4 }
+  @keyframes pinpoint { 50% { height:21% } }
+  .sound-panel input::before { transition:transform .15s ease-out }
+}
