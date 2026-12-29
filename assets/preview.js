@@ -82,7 +82,7 @@
   // focus and scroll position when following a stamp or opening the wardrobe.
   const trail = [];
   let restoring = false, goingBack = false;
-  const routeKeys = ['preview','postcard','fact','flight','look'];
+  const routeKeys = ['preview','postcard','fact','flight','look','decor','region'];
   function clearRoute(url) {
     for (const key of routeKeys) url.searchParams.delete(key);
     return url;
@@ -101,6 +101,8 @@
     }
     if (dialog === journal) url.searchParams.set('flight',journal.querySelector(':checked').value);
     if (dialog === widgets) url.searchParams.set('fact',facts[factIndex].dataset.factId);
+    if (dialog === room) url.searchParams.set('decor',decor.join('-'));
+    if (dialog === study && region.value) url.searchParams.set('region',region.value);
     return url;
   }
   function refreshRoute() {
@@ -133,6 +135,8 @@
     if (dialog === journal) showFlight();
     if (dialog === wardrobe) dressPip();
     if (dialog === practice) resetQuestion();
+    if (dialog === room) drawRoom();
+    if (dialog === mapFlight) movie.poster = movie.dataset.poster;
     if (!restoring) history.pushState({geoPreview:level},'',previewURL(dialog,location.href));
     refreshRoute();
   }
@@ -230,6 +234,13 @@
     if (trigger) {
       const dialog = document.getElementById(trigger.getAttribute('aria-controls'));
       if (dialog === wardrobe) selectLook(root.dataset.outfit);
+      if (dialog === room) {
+        loadRoom(root.dataset.room);
+        if (trigger.classList.contains('set-window')) {
+          decor[0] = activeCard.id;
+          saveRoom();
+        }
+      }
       openPreview(dialog);
     }
   });
@@ -585,6 +596,7 @@
     still = item ? base + '.webp' : defaults.still;
     bird.alt = item ? 'Pip · ' + item.getAttribute('aria-label') : defaults.alt;
     practice.querySelector('.coach img').src = still;
+    document.querySelector('#room .resident').src = still;
     clips.clear();
     greeted = false;
     pause();
@@ -700,6 +712,94 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden && journal.open) showFlight(); });
 
 
+  // The actual Explore recording plays only through the user's video controls.
+  const mapFlight = document.getElementById('flight');
+  const movie = mapFlight.querySelector('video');
+  mapFlight.addEventListener('close', () => movie.pause());
+
+  const study = document.getElementById('study');
+  const region = study.querySelector('select');
+  const areas = [...study.querySelectorAll('[data-area]')];
+  const result = study.querySelector('.study-result');
+  const startOver = study.querySelector('.study-reset');
+  const explored = new Set();
+  function reveal(id) {
+    region.value = id;
+    const option = region.selectedOptions[0];
+    if (!option?.dataset.seat) {
+      region.value = '';
+      explored.clear();
+    } else explored.add(id);
+    for (const shape of areas) {
+      shape.classList.toggle('seen',explored.has(shape.dataset.area));
+      shape.classList.toggle('current',shape.dataset.area === region.value);
+    }
+    result.querySelector('h3').textContent = region.value ? option.text : '';
+    result.querySelector('p').hidden = !region.value;
+    result.querySelector('strong').textContent = option?.dataset.seat || '';
+    result.querySelector('b').textContent = explored.size;
+    startOver.hidden = !region.value;
+    if (study.open) refreshRoute();
+  }
+  for (const area of areas) area.addEventListener('click', () => reveal(area.dataset.area));
+  region.addEventListener('change', () => reveal(region.value));
+  startOver.addEventListener('click', () => { reveal(''); region.focus(); });
+
+  // A shared room is a preview until the visitor makes a change. The window
+  // is independent of the three shelf positions. Empty positions use "_".
+  const room = document.getElementById('room');
+  const windowView = room.querySelector('.window select');
+  const shelf = room.querySelector('.shelf');
+  const slots = [...shelf.querySelectorAll('button')];
+  const removeGift = room.querySelector('.clear-spot');
+  const gifts = new Map([...room.querySelectorAll('[data-choice]')].map(button => [button.dataset.choice,button]));
+  const cards = new Map([...document.querySelectorAll('.wide-book [data-stamp]')].map(link => [link.dataset.stamp,link]));
+  const originalRoom = ['FR','JP','NL','BR'];
+  let decor, slot;
+  function loadRoom(value) {
+    const [view,...items] = (value || '').split('-');
+    const filled = items.filter(item => item !== '_');
+    decor = cards.has(view) && items.length === 3 && filled.every(id => gifts.has(id))
+      && new Set(filled).size === filled.length ? [view,...items] : originalRoom.slice();
+    slot = 1;
+  }
+  function drawRoom() {
+    const scene = cards.get(decor[0]);
+    windowView.value = decor[0];
+    const picture = room.querySelector('.window img');
+    picture.src = scene.href;
+    picture.alt = scene.dataset.scene;
+    room.querySelector('.window b').textContent = scene.dataset.country;
+    slots.forEach((button,index) => {
+      const item = gifts.get(decor[index+1]);
+      const label = item?.title || shelf.dataset.empty;
+      const image = button.querySelector('img');
+      image.hidden = !item;
+      if (item) image.src = item.querySelector('img').src;
+      button.querySelector('span').textContent = label;
+      const description = shelf.dataset.slot.replace('{n}',index+1) + ' · ' + label;
+      button.setAttribute('aria-label',description);
+      button.setAttribute('aria-pressed',String(index+1 === slot));
+      if (index+1 === slot) room.querySelector('.decor [role=status]').textContent = description;
+    });
+    for (const [id,button] of gifts) button.setAttribute('aria-pressed',String(id === decor[slot]));
+    removeGift.disabled = decor[slot] === '_';
+  }
+  function saveRoom() {
+    document.dispatchEvent(new CustomEvent('roomchange',{detail:decor.join('-')}));
+    if (room.open) { drawRoom(); refreshRoute(); }
+  }
+  slots.forEach((button,i) => button.addEventListener('click', () => { slot = i+1; drawRoom(); }));
+  for (const [id,button] of gifts) button.addEventListener('click', () => {
+    const other = decor.indexOf(id,1);
+    if (other > 0) decor[other] = decor[slot];
+    decor[slot] = id;
+    saveRoom();
+  });
+  windowView.addEventListener('change', () => { decor[0] = windowView.value; saveRoom(); });
+  removeGift.addEventListener('click', () => { decor[slot] = '_'; saveRoom(); slots[slot-1].focus(); });
+  room.querySelector('.restore-room').addEventListener('click', () => { loadRoom(); saveRoom(); });
+
   // Match incoming links only against choices and artwork on this page.
   function openIncoming(params) {
     const incoming = params.get('postcard');
@@ -730,6 +830,8 @@
       if (index >= 0) showFact(index);
     }
     if (panel === wardrobe && params.has('look')) selectLook(params.get('look'));
+    if (panel === study) reveal(params.get('region') || '');
+    if (panel === room) loadRoom(params.get('decor') || root.dataset.room);
     openPreview(panel);
   }
   if (viewer.showModal) {

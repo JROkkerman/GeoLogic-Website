@@ -70,6 +70,7 @@
           <div class="book-tools">
             <button type="button" class="open-book" aria-label="{{enlarge}} · {{passport}}" aria-haspopup="dialog" aria-controls="book" hidden>{{passport}}{{expand}}</button>
             <button type="button" aria-label="{{journal}}" title="{{journal}}" aria-haspopup="dialog" aria-controls="journal" hidden>{{suitcase}}</button>
+            <button type="button" aria-label="{{collections}}" title="{{collections}}" aria-haspopup="dialog" aria-controls="rewards" hidden>{{globeIcon}}</button>
           </div>
           <div class="spread">
               {{spread}}
@@ -80,7 +81,8 @@
           {{passportScreen}}
           <div class="stamps">
             <button type="button" class="in-book" aria-label="{{collections}}" aria-haspopup="dialog" aria-controls="rewards" hidden></button>
-            <button type="button" class="case-button" aria-label="{{journal}}" title="{{journal}}" aria-haspopup="dialog" aria-controls="journal" hidden>{{suitcase}}</button>
+            <button type="button" class="case-button" aria-label="{{journal}}" title="{{journal}}" aria-haspopup="dialog" aria-controls="journal" hidden></button>
+            <button type="button" class="globe-button" aria-label="{{collections}}" title="{{collections}}" aria-haspopup="dialog" aria-controls="rewards" hidden></button>
             {{stamps}}
           </div>
         </div>
@@ -90,8 +92,9 @@
         <h2>{{meet}}</h2>
         <p>{{guide}}</p>
         <div class="story-links">
+          <button class="sheet-link" aria-haspopup="dialog" aria-controls="room" hidden>{{house}}{{pipHome}}</button>
           <button class="sheet-link" aria-haspopup="dialog" aria-controls="journal" hidden>{{suitcase}}{{journal}}</button>
-          <button class="sheet-link" aria-haspopup="dialog" aria-controls="rewards" hidden>{{collections}}</button>
+          <button class="sheet-link" aria-haspopup="dialog" aria-controls="rewards" hidden>{{globeIcon}}{{collections}}</button>
         </div>
       </div>
     </section>
@@ -114,6 +117,7 @@
         {{sheetBar}}
         <div class="sheet-content">
           <h2 id="practice-title">{{practiceTitle}}</h2>
+          <button class="sheet-link" aria-haspopup="dialog" aria-controls="study" hidden>{{globeIcon}}{{studyMap}} · {{italyName}}</button>
           <img class="practice-art" src="{{root}}assets/cards/IT.webp" width="800" height="400" loading="lazy" alt="">
           <fieldset>
             <legend>{{questionItaly}}</legend>
@@ -129,6 +133,71 @@
             <p role="status" data-prompt="{{tryAnswer}}" data-yes="{{correct}} {{factIT}}" data-no="{{tryAgain}}">{{tryAnswer}}</p>
           </div>
           <button type="button" class="retry" hidden>{{replay}}{{retry}}</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="sheet" id="study" aria-labelledby="study-title">
+      <div>
+        {{sheetBar}}
+        <div class="sheet-content">
+          <h2 id="study-title">{{studyMap}} · {{italyName}}</h2>
+          <p>{{tapRegion}}</p>
+          <div class="study-layout">
+            <svg viewBox="0 0 316 368" class="study-map" aria-hidden="true">
+              <g>
+                {{mapPaths}}
+              </g>
+            </svg>
+            <div class="study-controls">
+              <label class="region-list">
+                <span aria-hidden="true">{{browseRegions}}</span>
+                <select aria-label="{{browseRegions}}">
+                  <option value="" disabled>{{browseRegions}}</option>{{areaOptions}}
+                </select>
+              </label>
+              <div class="study-result" role="status" aria-atomic="true">
+                <h3></h3>
+                <p hidden>{{regionalCapital}} · <strong></strong></p>
+                <span>{{explored}} · <b>0</b>/20</span>
+              </div>
+              <button type="button" class="study-reset" hidden>{{replay}}{{startOver}}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="sheet" id="room" aria-labelledby="room-title">
+      <div>
+        {{sheetBar}}
+        <div class="sheet-content">
+          <h2 id="room-title">{{pipHome}}</h2>
+          <p>{{homeHint}}</p>
+          <div class="room-layout">
+            <div class="cabin">
+              <label class="window">
+                <img alt="">
+                <span>{{picture}}<b></b></span>
+                <select aria-label="{{chooseView}}">{{windowOptions}}</select>
+              </label>
+              <img class="resident" alt="Pip">
+              <div class="shelf" data-slot="{{spot}}" data-empty="{{empty}}">
+                <button type="button"><img alt=""><span></span></button>
+                <button type="button"><img alt=""><span></span></button>
+                <button type="button"><img alt=""><span></span></button>
+              </div>
+            </div>
+            <div class="decor">
+              <span class="sr-only" role="status" aria-atomic="true"></span>
+              <div class="gift-options" role="group" aria-label="{{chooseGift}}">
+                {{giftChoices}}
+              </div>
+              <button type="button" class="clear-spot">{{takeOff}}</button>
+              <div class="room-actions">
+                <button class="sheet-link" aria-haspopup="dialog" aria-controls="wardrobe" hidden>{{shirt}}{{wardrobe}}</button>
+                <button type="button" class="restore-room">{{startOver}}</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </dialog>
@@ -184,6 +253,7 @@
         {{sheetBar}}
         <div class="sheet-content">
           <h2 id="journal-title">{{journal}}</h2>
+          <button class="sheet-link" aria-haspopup="dialog" aria-controls="flight" hidden>{{playIcon}}{{rome}} → {{tokyo}}</button>
           <div class="itinerary">
             <div>
               <div class="flight">
@@ -201,6 +271,17 @@
               <button class="sheet-link" aria-haspopup="dialog" aria-controls="wardrobe" hidden>{{shirt}}{{wardrobe}}</button>
             </div>
           </div>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="sheet" id="flight" aria-labelledby="flight-title">
+      <div>
+        {{sheetBar}}
+        <div class="sheet-content">
+          <h2 id="flight-title">{{rome}} → {{tokyo}}</h2>
+          <video controls playsinline muted preload="none" width="800" height="724" aria-label="{{flightCaption}}"
+            data-poster="{{root}}assets/previews/rome-tokyo.webp" src="{{root}}assets/previews/rome-tokyo.mp4"></video>
+          <p>{{flightCaption}}</p>
         </div>
       </div>
     </dialog>
@@ -240,7 +321,19 @@
           </div>
           <ol class="week">{{week}}</ol>
           <p>{{leagueRules}}</p>
-          <h3>Game Center</h3>
+          <h3>{{weeklyCups}}</h3>
+          <ol class="cups">{{cups}}</ol>
+          <p>{{cupNote}}</p>
+          <h3>{{friends}}</h3>
+          <table class="standings">
+            <caption>{{sampleFriends}}</caption>
+            <thead class="sr-only"><tr><th>{{rank}}</th><th>{{player}}</th><th>{{points}}</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><th scope="row">Tess</th><td>475 {{pts}}</td></tr>
+              <tr class="my-score"><td>1</td><th scope="row">{{you}}</th><td>475 {{pts}}</td></tr>
+              <tr><td>3</td><th scope="row">Vic</th><td>225 {{pts}}</td></tr>
+            </tbody>
+          </table>
           <p>{{ranked}}</p>
         </div>
       </div>
@@ -272,6 +365,7 @@
             <button type="button" class="send-card" aria-label="{{sendCard}}" title="{{sendCard}}">{{shareIcon}}</button>
           </div>
           <p id="postcard-fact"></p>
+          <button class="sheet-link set-window" aria-haspopup="dialog" aria-controls="room" hidden>{{house}}{{showAtHome}}</button>
           <span class="card-status" role="status"></span>
           <input class="card-url" type="url" aria-label="{{cardLink}}" readonly hidden>
           <div class="souvenir">

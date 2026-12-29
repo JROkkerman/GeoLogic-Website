@@ -45,7 +45,7 @@
   "badge": "Download GeoLogic 4.2.0 in de App Store",
   "release": "Je bekijkt de preview van GeoLogic 5. De huidige download bevat nog geen Pip.",
   "practiceTitle": "Offline oefenen",
-  "practiceText": "Probeer een vraag over hoofdsteden met Pip. In de app oefen je ook offline.",
+  "practiceText": "Verken de regio’s van Italië en beantwoord een vraag over hoofdsteden met Pip.",
   "local": "In GeoLogic 5 werken kaarten en quizzen offline. De app bewaart bladwijzers en oefenresultaten op je apparaat. Voor de kaart is je locatie niet nodig.",
   "controls": "iCloud-synchronisatie staat standaard uit. Als je deze aanzet, worden je voortgang en paspoort in je persoonlijke iCloud-account bewaard. Als je synchronisatie uitzet, blijven bestaande kopieën behouden.",
   "preferences": "Deze website onthoudt je taal en weergave in je browser. Je voortgang uit eerdere webspelletjes blijft in je browser en synchroniseert niet met de app. Je kunt deze verwijderen door de websitegegevens te wissen.",
@@ -57,7 +57,7 @@
   "waveLabel": "Zwaai naar Pip",
   "whatsNew": "Nieuw in GeoLogic 5",
   "meet": "Dit is Pip",
-  "guide": "Geef het juiste antwoord en Pip vertelt je een weetje. Tik op een stempel in het paspoort voor een ansichtkaart.",
+  "guide": "Tik op een stempel voor een ansichtkaart. Kies het uitzicht bij Pip thuis en zet drie favoriete souvenirs op de plank.",
   "previewNote": "Voorproefje van GeoLogic 5 · Tik op de afbeelding om in te zoomen.",
   "available": "In de App Store · GeoLogic 4.2.0",
   "passport": "Het paspoort van Pip",
@@ -81,7 +81,7 @@
   "quizTitle": "Hoofdstedenquiz",
   "quizAlt": "Rome is het juiste antwoord op de vraag “Wat is de hoofdstad van Italië?” Pip vertelt dat Rome Vaticaanstad omsluit.",
   "tourTitle": "Dagelijkse wereldreis",
-  "tourText": "Vijf vragen per dag. Verdien sterren en klim door zes klassen.",
+  "tourText": "Vijf vragen per dag. Win weekbekers en klim door zes klassen.",
   "syncStatus": "We testen iCloud-synchronisatie nog in GeoLogic 5.",
   "widgetTitle": "Widgets",
   "widgetText": "Ontdek een land op je beginscherm en volg een quiz met live activiteiten.",
@@ -145,7 +145,7 @@
   "leagueRules": "Je beste reis van de dag levert één ster per goed antwoord op. Speel opnieuw om maandag te promoveren, ook offline.",
   "ranked": "Game Center is optioneel en wordt nog getest. Maak verbinding vóór je eerste reis. Alleen die eerste poging telt voor de ranglijsten van Apple.",
   "journalPrivacy": "Je reisdagboek gebruikt bezoeken in de app, zonder je werkelijke locatie te volgen. Je beste dagresultaten bepalen je weekcompetitie. Beide werken offline.",
-  "siteSamples": "Het reisdagboek, de outfits en de competitie op deze website zijn voorbeelden. Ze hebben geen toegang tot je app of Game Center-account.",
+  "siteSamples": "Het reisdagboek, de kamer en het klassement zijn voorbeelden met fictieve spelers. Deze website heeft geen toegang tot de app, Game Center of iCloud.",
   "gettingStarted": "Aan de slag",
   "learning": "Leren met Pip",
   "appleFeatures": "Apple functies",
@@ -163,8 +163,38 @@
   "outfitHelp": "Kies hoe Pip eruitziet op deze website.",
   "restorePip": "Terug naar de originele Pip",
   "originalPip": "Originele Pip",
-  "sitePreference": "De site onthoudt ook Pips outfit in deze browser. Je apparaatkeuze staat in de paginalink. Antwoorden op de voorbeeldvraag worden niet bewaard.",
+  "sitePreference": "De browser onthoudt Pips outfit, souvenirs en ansichtkaart. Met Opnieuw beginnen bij Pip thuis herstel je de kamer. Previewlinks bevatten het gekozen apparaat en soms de kamerindeling of een regio. Oefenantwoorden worden niet bewaard.",
   "sharePreview": "Voorvertoning delen",
+  "pipHome": "Bij Pip thuis",
+  "homeHint": "Tik op het raam om het uitzicht te veranderen. Kies een plek op de plank en daarna een souvenir.",
+  "chooseView": "Kies een ansichtkaart voor het raam",
+  "spot": "Plek {n}",
+  "empty": "Leeg",
+  "chooseGift": "Kies een souvenir",
+  "takeOff": "Van de plank halen",
+  "showAtHome": "Bij Pip thuis zetten",
+  "startOver": "Opnieuw beginnen",
+  "studyMap": "Leerkaart",
+  "tapRegion": "Tik op een regio of kies er een uit de lijst om de hoofdstad te zien.",
+  "browseRegions": "Kies een regio",
+  "regionalCapital": "Regiohoofdstad",
+  "explored": "Regio’s verkend",
+  "tokyo": "Tokio",
+  "flightCaption": "Pip vliegt op de kaart in Verkennen van Rome via Europa en Azië naar Tokio.",
+  "weeklyCups": "Weekbekers",
+  "bronze": "Brons",
+  "silver": "Zilver",
+  "gold": "Goud",
+  "cupNote": "Met 12 sterren heb je brons. Nog drie voor zilver. Op maandag komt je hoogste beker bij Pip thuis te staan.",
+  "friends": "Game Center-vrienden",
+  "sampleFriends": "Voorbeeldklassement · Fictieve spelers",
+  "you": "Jij",
+  "rank": "Plaats",
+  "player": "Speler",
+  "points": "Punten",
+  "pts": "pnt",
+  "roomSync": "Je gesynchroniseerde paspoort bevat ook de souvenirs op Pips plank en de ansichtkaart voor het raam.",
+  "friendPrivacy": "Apple levert de weekstand van vrienden die een score hebben geplaatst. Je beheert vrienden in Game Center. GeoLogic importeert je contacten niet.",
   "questions": [
     [
       "Waar vind ik Pip?",
@@ -196,7 +226,7 @@
     ],
     [
       "Heb ik Game Center nodig voor weekcompetities?",
-      "Nee. Open in de preview van GeoLogic 5 Uitdaging → Weekcompetities. Je beste dagscore telt, tot 35 sterren per week, ook offline. Alleen de eerste geldige poging telt voor Game Center. De verbinding wordt nog getest."
+      "Nee. Open in de preview van GeoLogic 5 Uitdaging → Weekcompetities. Je beste dagscore telt, tot 35 sterren per week, ook offline. Alleen de eerste geldige poging telt voor Game Center. De verbinding wordt nog getest. Kies Weekgroep en vrienden → Vrienden om scores te vergelijken. Je beheert vrienden in Game Center."
     ],
     [
       "Hoe voeg ik een widget van GeoLogic 5 toe?",
@@ -221,6 +251,18 @@
     [
       "Hoe herstel ik een aankoop?",
       "Gebruik het Apple Account waarmee je de aankoop hebt gedaan. Ga in GeoLogic 5 naar Profiel → GeoLogic+ → Herstel aankopen. Volg voor de huidige App Store-versie {restore}. Lukt het niet? Mail ons dan de naam van de aankoop."
+    ],
+    [
+      "Hoe leer ik de kaart voor een quiz?",
+      "Kies in GeoLogic 5 Italië bij Verkennen → Oefenen → Leerkaart. Verberg de namen met het oogje. Tik op een regio of kies er een uit de lijst. Start een quiz over alleen de plekken die je hebt verkend."
+    ],
+    [
+      "Hoe richt ik het bij Pip thuis in?",
+      "Open in GeoLogic 5 Profiel → Bij Pip thuis. Tik op een van de drie plekken en kies een souvenir van een land met een stempel. Kies er een van de plank om te ruilen. Tik op het raam voor een ansichtkaart. Wat je van de plank haalt, blijft in je paspoort."
+    ],
+    [
+      "Hoe werken weekbekers?",
+      "Open in GeoLogic 5 Uitdaging → Weekcompetities. Je beste resultaat per dag telt, ook als je offline opnieuw speelt. Je krijgt brons bij 5 sterren, zilver bij 15 en goud bij 25. Op maandag krijgt alleen je hoogste beker een plek bij Pip thuis."
     ]
   ]
 }

@@ -45,7 +45,7 @@
   "badge": "Descarga GeoLogic 4.2.0 en el App Store",
   "release": "Esta página muestra un avance de GeoLogic 5. La versión que descargas aún no incluye a Pip.",
   "practiceTitle": "Práctica sin conexión",
-  "practiceText": "Responde con Pip a una pregunta sobre capitales. Practica sin conexión en la app.",
+  "practiceText": "Explora las regiones de Italia y responde con Pip a una pregunta sobre capitales.",
   "local": "En GeoLogic 5, los mapas y las preguntas funcionan sin conexión. La app guarda los favoritos y el historial de práctica en tu dispositivo. El mapa no necesita tu ubicación.",
   "controls": "La sincronización con iCloud está desactivada de forma predeterminada. Si la activas, tu progreso y tu pasaporte se guardan en tu cuenta privada de iCloud. Al desactivarla se conservan las copias existentes.",
   "preferences": "La web recuerda el idioma y la apariencia en el navegador. El progreso de los juegos anteriores de la web permanece en el navegador y no se sincroniza con la app. Puedes eliminarlo borrando los datos del sitio.",
@@ -57,7 +57,7 @@
   "waveLabel": "Saluda a Pip",
   "whatsNew": "Novedades de GeoLogic 5",
   "meet": "Conoce a Pip",
-  "guide": "Cuando aciertas, Pip te cuenta una curiosidad. Toca un sello del pasaporte para abrir una postal.",
+  "guide": "Toca un sello para abrir una postal. Elige la vista desde la ventana de Pip y coloca tus tres recuerdos favoritos en la estantería.",
   "previewNote": "Vista previa traducida · El prototipo está disponible en inglés y neerlandés.",
   "available": "En el App Store · GeoLogic 4.2.0",
   "passport": "El pasaporte de Pip",
@@ -81,7 +81,7 @@
   "quizTitle": "Quiz de capitales",
   "quizAlt": "Roma es la respuesta correcta a «¿Cuál es la capital de Italia?». Pip explica que Roma rodea la Ciudad del Vaticano.",
   "tourTitle": "Vuelta al mundo diaria",
-  "tourText": "Cinco preguntas al día. Gana estrellas para ascender por seis ligas.",
+  "tourText": "Cinco preguntas al día para ganar copas semanales y ascender por seis ligas.",
   "syncStatus": "La sincronización con iCloud sigue en pruebas en GeoLogic 5.",
   "widgetTitle": "Widgets",
   "widgetText": "Descubre un país en la pantalla de inicio y sigue el quiz con las actividades en directo.",
@@ -145,7 +145,7 @@
   "leagueRules": "Tu mejor vuelta del día te da una estrella por acierto. Repite la ruta para subir de liga el lunes, incluso sin conexión.",
   "ranked": "Game Center es opcional y sigue en pruebas. Conéctate antes de la primera vuelta. Solo ese primer intento cuenta para las clasificaciones de Apple.",
   "journalPrivacy": "El diario de viaje usa tus visitas dentro de la app sin rastrear tu ubicación real. Tus mejores resultados diarios determinan el progreso en la liga semanal. Ambos funcionan sin conexión.",
-  "siteSamples": "El diario, los accesorios y la liga de esta web son ejemplos. No acceden a tu app ni a tu cuenta de Game Center.",
+  "siteSamples": "El diario, la casa y la clasificación son ejemplos con jugadores ficticios. La web no tiene acceso a la app, Game Center ni iCloud.",
   "gettingStarted": "Primeros pasos",
   "learning": "Aprender con Pip",
   "appleFeatures": "Funciones de Apple",
@@ -163,8 +163,38 @@
   "outfitHelp": "Elige el aspecto de Pip en esta web.",
   "restorePip": "Restaurar el aspecto original",
   "originalPip": "Pip original",
-  "sitePreference": "La web también recuerda el aspecto de Pip en este navegador. El enlace de la página incluye el dispositivo elegido. No se guardan las respuestas de ejemplo.",
+  "sitePreference": "Este navegador recuerda el atuendo de Pip, los recuerdos y la postal. «Volver a empezar» restaura la decoración original. Los enlaces incluyen el dispositivo elegido y pueden incluir la decoración o una región. Las respuestas de práctica no se guardan.",
   "sharePreview": "Compartir vista previa",
+  "pipHome": "La casa de Pip",
+  "homeHint": "Toca la ventana para cambiar la vista. Elige un espacio en la estantería y luego un recuerdo.",
+  "chooseView": "Elige una postal para la ventana",
+  "spot": "Espacio {n}",
+  "empty": "Vacío",
+  "chooseGift": "Elige un recuerdo",
+  "takeOff": "Quitar de la estantería",
+  "showAtHome": "Mostrar en casa de Pip",
+  "startOver": "Volver a empezar",
+  "studyMap": "Mapa de estudio",
+  "tapRegion": "Toca una región o elígela en la lista para ver su capital.",
+  "browseRegions": "Elige una región",
+  "regionalCapital": "Capital regional",
+  "explored": "Regiones exploradas",
+  "tokyo": "Tokio",
+  "flightCaption": "En el mapa de Explorar, Pip sobrevuela Europa y Asia desde Roma hasta Tokio.",
+  "weeklyCups": "Copas semanales",
+  "bronze": "Bronce",
+  "silver": "Plata",
+  "gold": "Oro",
+  "cupNote": "Con 12 estrellas tienes el bronce. Tres más para la plata. El lunes, tu mejor copa pasa a la colección de Pip.",
+  "friends": "Amigos de Game Center",
+  "sampleFriends": "Clasificación de ejemplo · Jugadores ficticios",
+  "you": "Tú",
+  "rank": "Puesto",
+  "player": "Jugador",
+  "points": "Puntos",
+  "pts": "pts",
+  "roomSync": "El pasaporte sincronizado incluye los recuerdos de la estantería de Pip y la postal de la ventana.",
+  "friendPrivacy": "Apple proporciona la clasificación de los amigos que han enviado una puntuación esta semana. Gestiona tus amigos en Game Center. GeoLogic no importa tus contactos.",
   "questions": [
     [
       "¿Dónde está Pip?",
@@ -196,7 +226,7 @@
     ],
     [
       "¿Necesito Game Center para las ligas semanales?",
-      "No. En el avance de GeoLogic 5, abre Reto → Ligas semanales. Cuenta tu mejor resultado diario, hasta 35 estrellas por semana, incluso sin conexión. Solo el primer intento válido cuenta para Game Center. La conexión sigue en pruebas."
+      "No. En el avance de GeoLogic 5, abre Reto → Ligas semanales. Cuenta tu mejor resultado diario, hasta 35 estrellas por semana, incluso sin conexión. Solo el primer intento válido cuenta para Game Center. La conexión sigue en pruebas. Para comparar puntuaciones, abre Grupo semanal y amigos → Amigos. Gestiona a tus amigos en Game Center."
     ],
     [
       "¿Cómo añado un widget de GeoLogic 5?",
@@ -221,6 +251,18 @@
     [
       "¿Cómo restauro una compra?",
       "Usa la cuenta de Apple con la que hiciste la compra. En GeoLogic 5, abre Perfil → GeoLogic+ → Restaurar compras. Para la versión actual del App Store, consulta {restore}. Si necesitas ayuda, escríbenos con el nombre de la compra."
+    ],
+    [
+      "¿Cómo estudio un mapa antes de un cuestionario?",
+      "En GeoLogic 5, elige Italia en Explorar → Practicar → Mapa de estudio. Oculta los nombres con el botón del ojo. Toca una región o elígela en la lista. Al iniciar el cuestionario, elige solo los lugares explorados."
+    ],
+    [
+      "¿Cómo decoro la casa de Pip?",
+      "En GeoLogic 5, abre Perfil → La casa de Pip. Elige uno de los tres espacios y un recuerdo de un país con sello. Elige uno ya expuesto para intercambiarlos. Toca la ventana para elegir una postal. Los recuerdos que quites se quedan en el pasaporte."
+    ],
+    [
+      "¿Cómo se ganan las copas semanales?",
+      "En GeoLogic 5, abre Reto → Ligas semanales. Cuenta el mejor resultado de cada día, aunque repitas sin conexión. Consigue bronce con 5 estrellas, plata con 15 y oro con 25. El lunes solo la mejor copa pasa a la casa de Pip."
     ]
   ]
 }

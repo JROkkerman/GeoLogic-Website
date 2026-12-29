@@ -23,7 +23,9 @@ const samples = {EG:'002', JP:'142', NL:'150', US:'003', BR:'005', AU:'009', AQ:
 const souvenirs = {EG:'tile', NL:'tile', ES:'tile', IT:'tile', FR:'tag', JP:'globe', US:'tag',
   BR:'trail', AU:'compass', AQ:'globe'};
 const looks = {postCap:0, paperPlane:0, aviator:1, starlight:3, travelCase:5, summitCrown:10};
-const groups = {gettingStarted:[0,1,2], learning:[3,4,5,6,11], appleFeatures:[7,8,9,10,12], purchases:[13]};
+const groups = {gettingStarted:[0,1,2], learning:[3,14,4,5,6,15,16,11], appleFeatures:[7,8,9,10,12], purchases:[13]};
+const italy=JSON.parse(read('italy.json'));
+assert.equal(new Set(italy.map(area=>area.id)).size,20);
 // Same 420 × 238 projection as FlightPath in the app. Each map has its own
 // origin, quadratic control point and destination, in that order.
 const flights = [
@@ -86,6 +88,20 @@ for(const [lang,native] of Object.entries(names)){
   const stampOrder=['fr','es'].includes(lang)?['ES','FR','IT','JP']:['FR','IT','JP','NL'];
   const country=new Intl.DisplayNames(lang,{type:'region'});
   const assets=(home?'../':'./')+'assets/';
+  const destinations=Object.keys(souvenirs).sort((a,b)=>country.of(a).localeCompare(country.of(b),lang));
+  const windowOptions=destinations.map(id=>`<option value="${id}">${format(country.of(id))}</option>`).join('');
+  const giftChoices=destinations.map(id=>{
+    const name=format(country.of(id));
+    return `<button type="button" data-choice="${id}" title="${name}" aria-label="${name}">
+                  <img src="${assets}previews/gift-${id}.webp" width="64" height="67" loading="lazy" alt=""></button>`;
+  }).join('\n                ');
+  const mapPaths=italy.map(({id,shape})=>`<path data-area="${id}" d="${shape}"/>`).join('\n                ');
+  const areaOptions=italy.slice().sort((a,b)=>a[lang][0].localeCompare(b[lang][0],lang)).map(area=>{
+    const [name,seat]=area[lang];
+    return `<option value="${area.id}" data-seat="${format(seat)}">${format(name)}</option>`;
+  }).join('');
+  const cups=[['bronze',5],['silver',15],['gold',25]].map(([metal,stars])=>
+    `<li class="${metal}">${icons.trophy}<strong>${strings[metal]}</strong><span>★ ${stars}</span></li>`).join('');
   const postcard=(id,content='',description='')=>{
     const scene=format(lang==='en'?profiles[id].scene:captions[id][lang]);
     const name=format(country.of(id));
@@ -142,8 +158,9 @@ for(const [lang,native] of Object.entries(names)){
       assert.ok(existsSync('assets/screens/'+src),src);
       assert.ok(existsSync('assets/screens/small/'+src),src);
     }
-    return `<a class="${cls}" href="${prefix}${light}" data-screen="${label}" data-view="${id}" data-alt="${alt}" aria-label="${strings.enlarge} · ${label}">
-          <noscript><picture><source media="(prefers-color-scheme: dark)" srcset="${prefix}small/${dark}"><img src="${prefix}small/${light}" alt="${alt}" loading="lazy"></picture></noscript>
+    const revision=id==='passport'?'?v=58':'';
+    return `<a class="${cls}" href="${prefix}${light}${revision}" data-screen="${label}" data-view="${id}" data-alt="${alt}" aria-label="${strings.enlarge} · ${label}">
+          <noscript><picture><source media="(prefers-color-scheme: dark)" srcset="${prefix}small/${dark}${revision}"><img src="${prefix}small/${light}${revision}" alt="${alt}" loading="lazy"></picture></noscript>
           <span class="expand">${icons.expand}</span>
         </a>`;
   };
@@ -158,6 +175,7 @@ for(const [lang,native] of Object.entries(names)){
       '<a href="'+root+languageDir(code)+path+'" hreflang="'+code+'" lang="'+code+'"'+(code===lang?' aria-current="true"':'')+'>'+name+'</a>').join('\n          ');
     const values={...strings,...icons,...favicons,lang,native,stamps,spread,factOptions,regions,stops,routeLabels,outfits,week,code:lang.toUpperCase(),page,root,base,questions,canonical,
       alternates,languages,mail,store,stylesheet,preferencesScript,previewScript,wave,blink,nod,appIcon,badgeWidth:lang==='fr'?127:120,
+      windowOptions,giftChoices,mapPaths,areaOptions,cups,italyName:country.of('IT'),
       phoneScreen:screen('device phone','iphone','iPhone',strings.exploreAlt),
       tabletScreen:screen('device tablet','ipad','iPad',strings.tabletAlt),
       duoScreen:screen('device duo','duo','iPhone Duo',strings.duoAlt),

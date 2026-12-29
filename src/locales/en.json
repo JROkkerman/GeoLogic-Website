@@ -45,7 +45,7 @@
   "badge": "Download GeoLogic 4.2.0 on the App Store",
   "release": "This page previews GeoLogic 5. The current download doesn’t include Pip.",
   "practiceTitle": "Offline practice",
-  "practiceText": "Try a capitals question with Pip. Practise in the app without a connection.",
+  "practiceText": "Explore Italy’s regions and try a capitals question with Pip.",
   "local": "In GeoLogic 5, maps and quizzes work offline. The app saves bookmarks and practice history on your device. It doesn’t need your location to show the map.",
   "controls": "It’s off by default. If you enable it, your learning progress and passport are stored in your private iCloud account. Turning sync off leaves existing copies in place.",
   "preferences": "This site remembers your language and appearance in your browser. Progress from earlier website games stays in your browser and doesn’t sync with the app. You can remove it by clearing site data.",
@@ -57,7 +57,7 @@
   "waveLabel": "Wave to Pip",
   "whatsNew": "What’s new in GeoLogic 5",
   "meet": "Meet Pip",
-  "guide": "Pip shares a fact when you get an answer right. Tap a passport stamp to open a postcard.",
+  "guide": "Tap a stamp to open a postcard. Pick a view for Pip’s window and put three favourite souvenirs on the shelf.",
   "previewNote": "GeoLogic 5 preview · Select the image to zoom.",
   "available": "On the App Store · GeoLogic 4.2.0",
   "passport": "Pip’s passport",
@@ -81,7 +81,7 @@
   "quizTitle": "Capitals quiz",
   "quizAlt": "Rome is the correct answer to “What is the capital of Italy?” Pip explains that Rome surrounds Vatican City.",
   "tourTitle": "Daily World Tour",
-  "tourText": "Five questions a day. Earn stars to climb six weekly leagues.",
+  "tourText": "Five questions a day. Earn weekly cups and climb six leagues.",
   "syncStatus": "We’re still testing iCloud sync for GeoLogic 5.",
   "widgetTitle": "Widgets",
   "widgetText": "See a new country on your Home Screen and follow a quiz with Live Activities.",
@@ -145,7 +145,7 @@
   "leagueRules": "Your best tour each day earns one star per correct answer. Replays can help you move up on Monday, even offline.",
   "ranked": "Game Center is optional and still in testing. Connect before your first tour. Only that first attempt counts for Apple’s leaderboards.",
   "journalPrivacy": "The travel journal records places you visit in the app without tracking your physical location. Weekly leagues use your best daily results. Both work offline.",
-  "siteSamples": "The journal, outfits and league on this website use examples. They never access your app or Game Center account.",
+  "siteSamples": "The journal, room and standings here are examples with fictional players. This website has no access to the app, Game Center or iCloud.",
   "gettingStarted": "Getting started",
   "learning": "Pip & learning",
   "appleFeatures": "Apple features",
@@ -163,8 +163,38 @@
   "outfitHelp": "Choose an outfit to see Pip wear it on the homepage.",
   "restorePip": "Restore original Pip",
   "originalPip": "Original Pip",
-  "sitePreference": "This browser also remembers Pip’s outfit. Page links include the device preview you selected. The site doesn’t save your practice answer.",
+  "sitePreference": "This browser remembers Pip’s outfit, souvenirs and window postcard. Start over in Pip’s home restores the original room. Preview links include the selected device and can include a room layout or a map region. Practice answers aren’t saved.",
   "sharePreview": "Share preview",
+  "pipHome": "Pip’s home",
+  "homeHint": "Tap the window to change the view. Pick a spot on the shelf, then choose a souvenir.",
+  "chooseView": "Choose a postcard for the window",
+  "spot": "Spot {n}",
+  "empty": "Empty",
+  "chooseGift": "Choose a souvenir",
+  "takeOff": "Remove from shelf",
+  "showAtHome": "Show at Pip’s home",
+  "startOver": "Start over",
+  "studyMap": "Study map",
+  "tapRegion": "Tap a region or choose one from the list to reveal its capital.",
+  "browseRegions": "Choose a region",
+  "regionalCapital": "Regional capital",
+  "explored": "Regions explored",
+  "tokyo": "Tokyo",
+  "flightCaption": "Pip flies from Rome across Europe and Asia to Tokyo on the Explore map.",
+  "weeklyCups": "Weekly cups",
+  "bronze": "Bronze",
+  "silver": "Silver",
+  "gold": "Gold",
+  "cupNote": "12 stars earn bronze. Three more unlock silver. On Monday, your best cup joins the collection at Pip’s home.",
+  "friends": "Game Center friends",
+  "sampleFriends": "Sample standings · Fictional players",
+  "you": "You",
+  "rank": "Rank",
+  "player": "Player",
+  "points": "Points",
+  "pts": "pts",
+  "roomSync": "Your synced passport includes the souvenirs on Pip’s shelf and the postcard in the window.",
+  "friendPrivacy": "Apple provides the weekly comparison with friends who posted a score. Manage friends in Game Center. GeoLogic doesn’t import your contacts.",
   "questions": [
     [
       "Where can I find Pip?",
@@ -196,7 +226,7 @@
     ],
     [
       "Do I need Game Center for weekly leagues?",
-      "No. In the GeoLogic 5 preview, open Challenge → Weekly leagues. Your daily best counts, up to 35 stars a week, even offline. Only the first eligible attempt counts for Game Center rankings. The connection is still in testing."
+      "No. In the GeoLogic 5 preview, open Challenge → Weekly leagues. Your daily best counts, up to 35 stars a week, even offline. Only the first eligible attempt counts for Game Center rankings. The connection is still in testing. To compare scores, open Weekly group & friends → Friends. Manage friends in Game Center."
     ],
     [
       "How do I add a GeoLogic 5 widget?",
@@ -221,6 +251,18 @@
     [
       "How do I restore a purchase?",
       "Use the Apple Account you bought it with. In GeoLogic 5, open Profile → GeoLogic+ → Restore Purchases. For the current App Store release, follow {restore}. If you still need help, email support with the purchase name."
+    ],
+    [
+      "How do I study a map before a quiz?",
+      "In GeoLogic 5, select Italy in Explore → Practice → Study map. Hide names with the eye button. Tap a region or choose it from the list. Choose Start quiz → Quiz explored places to practise only the places you opened."
+    ],
+    [
+      "How do I decorate Pip’s home?",
+      "In GeoLogic 5, open Profile → Pip’s home. Tap one of three spots and pick a souvenir from a stamped country. Choose one already on display to swap them. Tap the window to choose a postcard. Removing a souvenir keeps it in your passport."
+    ],
+    [
+      "How do weekly cups work?",
+      "In GeoLogic 5, open Challenge → Weekly leagues. Each day’s best result counts, including replays offline. Earn bronze at 5 stars, silver at 15 and gold at 25. On Monday only the highest cup goes to Pip’s home."
     ]
   ]
 }

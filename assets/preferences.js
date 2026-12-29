@@ -4,6 +4,7 @@
   const themeKey = 'geologic.theme';
   const languageKey = 'geologic.language';
   const outfitKey = 'geologic.outfit';
+  const roomKey = 'geologic.room';
   const outfits = ['aviator','paperPlane','starlight','travelCase','postCap','summitCrown'];
   const links = [...document.querySelectorAll('link[hreflang]')];
   const alternates = new Map(links.map(link => [link.hreflang, link.href]));
@@ -67,6 +68,11 @@
     applyOutfit(event.detail);
     save(outfitKey,root.dataset.outfit);
   });
+  root.dataset.room = read(roomKey) || '';
+  document.addEventListener('roomchange', event => {
+    root.dataset.room = event.detail;
+    save(roomKey,event.detail);
+  });
   applyTheme(read(themeKey));
   system.addEventListener('change', () => applyTheme(mode));
   document.addEventListener('DOMContentLoaded', () => {
@@ -110,6 +116,7 @@
     window.addEventListener('storage', event => {
       if (event.key === themeKey || event.key === null) applyTheme(event.newValue);
       if (event.key === outfitKey || event.key === null) applyOutfit(event.newValue);
+      if (event.key === roomKey || event.key === null) root.dataset.room = event.newValue || '';
     });
   });
 })();
