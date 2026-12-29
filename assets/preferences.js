@@ -3,6 +3,8 @@
   const root = document.documentElement;
   const themeKey = 'geologic.theme';
   const languageKey = 'geologic.language';
+  const outfitKey = 'geologic.outfit';
+  const outfits = ['aviator','paperPlane','starlight','travelCase','postCap','summitCrown'];
   const links = [...document.querySelectorAll('link[hreflang]')];
   const alternates = new Map(links.map(link => [link.hreflang, link.href]));
 
@@ -39,9 +41,37 @@
     }
   }
 
+  // Keep the selected device on internal navigation without storing device data.
+  function linkDevice(device) {
+    if (!['iphone','ipad','duo'].includes(device)) return;
+    for (const link of document.querySelectorAll('header a, footer a')) {
+      const url = new URL(link.href);
+      url.searchParams.set('device',device);
+      link.href = url.href;
+    }
+  }
+  function applyOutfit(item) {
+    const outfit = outfits.includes(item) ? item : '';
+    root.dataset.outfit = outfit;
+    const picture = document.querySelector('picture[data-outfits]');
+    if (!picture) return;
+    const source = picture.querySelector('source'), image = picture.querySelector('img');
+    source.dataset.normal ||= source.srcset;
+    image.dataset.normal ||= image.src;
+    const base = picture.dataset.outfits + outfit;
+    source.srcset = outfit ? base + '-wave.webp' : source.dataset.normal;
+    image.src = outfit ? base + '.webp' : image.dataset.normal;
+  }
+  applyOutfit(read(outfitKey));
+  document.addEventListener('outfitchange', event => {
+    applyOutfit(event.detail);
+    save(outfitKey,root.dataset.outfit);
+  });
   applyTheme(read(themeKey));
   system.addEventListener('change', () => applyTheme(mode));
   document.addEventListener('DOMContentLoaded', () => {
+    linkDevice(new URL(location.href).searchParams.get('device'));
+    applyOutfit(root.dataset.outfit);
     applyTheme(mode);
     for (const menu of document.querySelectorAll('.appearance')) menu.hidden = false;
     const menus = document.querySelectorAll('.picker');
@@ -74,10 +104,12 @@
       if (event.persisted) {
         closeMenus();
         applyTheme(read(themeKey) || mode);
+        applyOutfit(read(outfitKey));
       }
     });
     window.addEventListener('storage', event => {
       if (event.key === themeKey || event.key === null) applyTheme(event.newValue);
+      if (event.key === outfitKey || event.key === null) applyOutfit(event.newValue);
     });
   });
 })();

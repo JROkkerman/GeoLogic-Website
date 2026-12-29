@@ -50,7 +50,7 @@ test('only homepages load preview controls, leaving old browser progress alone',
   }
   assert.match(read('assets/preferences.js'),/prefers-color-scheme: dark/);
   assert.doesNotMatch(read('assets/preview.js'),/localStorage|https?:/);
-  assert.doesNotMatch(read('assets/preferences.js'),/serviceWorker|removeItem\(|localStorage\.clear|geologic\.(?!theme|language)/);
+  assert.doesNotMatch(read('assets/preferences.js'),/serviceWorker|removeItem\(|localStorage\.clear|geologic\.(?!theme|language|outfit)/);
 });
 
 for(const lang of languages){
@@ -169,9 +169,44 @@ for(const lang of languages){
     }
     assert.ok(html.includes('assets/previews/pip-world.webp')&&html.includes(copy.globeNote));
     const images=html.match(/<img [^>]*assets\/previews\/[^>]+>/g);
-    assert.equal(images.length,30);
+    assert.equal(images.length,40);
     for(const image of images)assert.ok(image.includes('loading="lazy"'));
     assert.ok(html.includes('class="send-card" aria-label="'+copy.sendCard+'"'));
+  });
+  test(lang+' practice uses the app’s Italy question and the Facts widget cycles through five cards',()=>{
+    const html=index(dir);
+    const practice=html.split('id="practice"')[1].split('</dialog>')[0];
+    assert.ok(html.includes('aria-controls="practice" disabled>'+copy.practiceTitle));
+    assert.ok(practice.includes('<legend>'+copy.questionItaly+'</legend>'));
+    assert.deepEqual([...practice.matchAll(/<span>[ABCD]<\/span>([^<]+)<\/button>/g)].map(m=>m[1]),
+      [copy.london,copy.vilnius,copy.rome,copy.bern]);
+    assert.equal(practice.match(/data-correct/g).length,1);
+    assert.ok(practice.includes('data-correct><span>C</span>'+copy.rome));
+    assert.ok(practice.includes(copy.factIT)&&practice.includes(copy.tryAgain));
+    const facts=[...html.matchAll(/data-fact-id="([A-Z]+)" data-src="[^"]*assets\/previews\/([^"]+)" hidden>([^<]+)<\/span>/g)];
+    assert.deepEqual(facts.map(m=>m[1]),['JP','IT','NL','EG','FR']);
+    for (const [,id,file,caption] of facts) {
+      assert.equal(file,id==='JP'?lang+'-facts.webp':'facts-'+lang+'-'+id+'.webp');
+      assert.ok(existsSync('assets/previews/'+file));
+      assert.ok(caption.includes(copy['fact'+id]));
+    }
+  });
+  test(lang+' passport has ten sample destinations and every dialog has a localized Share action',()=>{
+    const html=index(dir);
+    const spread=html.split('<div class="spread">')[1].split('</div>')[0];
+    const ids=[...spread.matchAll(/data-stamp="(\w+)"/g)].map(m=>m[1]);
+    assert.equal(new Set(ids).size,10);
+    for (const id of ids)assert.ok(spread.includes('assets/previews/stamp-'+id+'.webp'));
+    const dialogs=[...html.matchAll(/<dialog (.*?)>([\s\S]*?)<\/dialog>/g)];
+    assert.equal(dialogs.length,9);
+    for(const [,attrs,body] of dialogs){
+      const card=attrs.includes('class="postcard"');
+      assert.ok(body.includes(card?'class="send-card"':'class="send-preview"'));
+      assert.ok(body.includes('aria-label="'+(card?copy.sendCard:copy.sharePreview)+'"'));
+      assert.equal(body.split('method="dialog"').length,2);
+    }
+    assert.ok(html.includes(copy.restorePip)&&html.includes(copy.outfitHelp));
+    assert.ok(index(dir+'privacy/').includes(copy.sitePreference));
   });
   test(lang+' travel journal, wardrobe and league examples match Build 57',()=>{
     const html=index(dir);
@@ -225,7 +260,11 @@ for(const lang of languages){
     assert.ok(support.includes('href="https://support.apple.com/'+region+'/108096">'+copy.restoreGuide+'</a>'));
     assert.doesNotMatch(support,/\{restore\}/);
     assert.match(support,/GeoLogic\+/);
-    assert.ok(copy.questions.length>=12);
+    assert.equal(copy.questions.length,14);
+    const groups=[...support.matchAll(/<section class="faq-group"><h3>(.*?)<\/h3>([\s\S]*?)<\/section>/g)];
+    assert.deepEqual(groups.map(m=>m[1]),[copy.gettingStarted,copy.learning,copy.appleFeatures,copy.purchases]
+      .map(s=>s.replaceAll('&','&amp;')));
+    assert.deepEqual(groups.map(m=>m[2].match(/<summary>/g).length),[3,5,5,1]);
     assert.ok(privacy.includes(copy.widgetPrivacy) && privacy.includes(copy.activityPrivacy));
     assert.ok(privacy.includes(copy.journalPrivacy) && privacy.includes(copy.siteSamples));
     assert.ok(support.includes(copy.factsWidget) && support.includes('Game Center'));
@@ -251,8 +290,10 @@ for(const lang of languages){
   });
 }
 
-for(const clip of ['wave','nod','blink'])test('Pip animation plays once with a still fallback · '+clip,()=>{
-  const data=readFileSync('assets/pip-'+clip+'.webp');
+const pipArt=['pip',...['postCap','paperPlane','starlight','travelCase','summitCrown'].map(name=>'previews/outfits/'+name)];
+for(const name of pipArt)for(const clip of ['wave','nod','blink'])test('Pip animation plays once with a still fallback · '+name+' '+clip,()=>{
+  assert.ok(existsSync('assets/'+name+'.webp'));
+  const data=readFileSync('assets/'+name+'-'+clip+'.webp');
   assert.ok(data.length<400*1024);
   assert.equal(data.toString('ascii',8,12),'WEBP');
   let loops, frames=0, duration=0;
@@ -269,6 +310,11 @@ for(const clip of ['wave','nod','blink'])test('Pip animation plays once with a s
   }
   assert.equal(loops,1);
   assert.ok(frames>1 && duration>0 && duration<3000);
+  if(name!=='pip') {
+    const [count,delay]={wave:[36,63],nod:[14,65],blink:[7,45]}[clip];
+    assert.equal(frames,count);
+    assert.equal(duration,count*delay);
+  }
   assert.match(read('assets/preview.js'),/prefers-reduced-motion: reduce/);
   for(const lang of languages){
     const support=index(folder(lang)+'support/');

@@ -13,7 +13,7 @@
             {{phoneScreen}}
             {{tabletScreen}}
             {{duoScreen}}
-            <button type="button" class="pip" data-wave="{{root}}{{wave}}" data-blink="{{root}}{{blink}}" data-nod="{{root}}{{nod}}" data-label="{{waveLabel}}" disabled>
+            <button type="button" class="pip" data-wave="{{root}}{{wave}}" data-blink="{{root}}{{blink}}" data-nod="{{root}}{{nod}}" data-label="{{waveLabel}}" data-outfits="{{root}}assets/previews/outfits/" disabled>
               <img src="{{root}}assets/pip.webp" width="308" height="322" alt="{{pipAlt}}">
             </button>
           </div>
@@ -58,10 +58,23 @@
         <h2><button class="sheet-link" aria-haspopup="dialog" aria-controls="leagues" disabled>{{tourTitle}}</button></h2>
         <p>{{tourText}}</p>
       </article>
-      <article>{{book}}<h2>{{practiceTitle}}</h2><p>{{practiceText}}</p></article>
+      <article>
+        {{book}}
+        <h2><button class="sheet-link" aria-haspopup="dialog" aria-controls="practice" disabled>{{practiceTitle}}</button></h2>
+        <p>{{practiceText}}</p>
+      </article>
     </section>
     <section class="next" aria-labelledby="whats-new">
       <div class="pip-screens">
+        <div class="wide-book">
+          <div class="book-tools">
+            <button type="button" class="open-book" aria-label="{{enlarge}} · {{passport}}" aria-haspopup="dialog" aria-controls="book" hidden>{{passport}}{{expand}}</button>
+            <button type="button" aria-label="{{journal}}" title="{{journal}}" aria-haspopup="dialog" aria-controls="journal" hidden>{{suitcase}}</button>
+          </div>
+          <div class="spread">
+              {{spread}}
+          </div>
+        </div>
         {{quizScreen}}
         <div class="stamp-book">
           {{passportScreen}}
@@ -82,19 +95,58 @@
         </div>
       </div>
     </section>
+    <dialog class="sheet" id="book" aria-labelledby="book-title">
+      <div>
+        {{sheetBar}}
+        <div class="sheet-content">
+          <h2 id="book-title">{{passport}}</h2>
+          <div class="book-tools">
+            <button class="sheet-link" aria-haspopup="dialog" aria-controls="journal" hidden>{{suitcase}}{{journal}}</button>
+            <button class="sheet-link" aria-haspopup="dialog" aria-controls="rewards" hidden>{{collections}}</button>
+          </div>
+          <div class="spread"></div>
+          <p>{{stampHint}}</p>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="sheet" id="practice" aria-labelledby="practice-title">
+      <div>
+        {{sheetBar}}
+        <div class="sheet-content">
+          <h2 id="practice-title">{{practiceTitle}}</h2>
+          <img class="practice-art" src="{{root}}assets/cards/IT.webp" width="800" height="400" loading="lazy" alt="">
+          <fieldset>
+            <legend>{{questionItaly}}</legend>
+            <div class="answers">
+              <button type="button"><span>A</span>{{london}}</button>
+              <button type="button"><span>B</span>{{vilnius}}</button>
+              <button type="button" data-correct><span>C</span>{{rome}}</button>
+              <button type="button"><span>D</span>{{bern}}</button>
+            </div>
+          </fieldset>
+          <div class="coach">
+            <img src="{{root}}assets/pip.webp" width="64" height="67" loading="lazy" alt="Pip">
+            <p role="status" data-prompt="{{tryAnswer}}" data-yes="{{correct}} {{factIT}}" data-no="{{tryAgain}}">{{tryAnswer}}</p>
+          </div>
+          <button type="button" class="retry" hidden>{{replay}}{{retry}}</button>
+        </div>
+      </div>
+    </dialog>
     <dialog class="sheet widgets" id="widgets" aria-labelledby="widgets-title">
       <div>
-        <div class="sheet-bar">
-          <span>{{preview}}</span>
-          <form method="dialog"><button aria-label="{{close}}" autofocus>{{closeIcon}}</button></form>
-        </div>
+        {{sheetBar}}
         <div class="sheet-content">
           <h2 id="widgets-title">{{widgetTitle}}</h2>
           <p>{{homeWidgets}}</p>
           <div class="widget-pair">
             <img src="{{root}}assets/previews/{{lang}}-daily.webp" width="510" height="510" loading="lazy" alt="{{dailyAlt}}">
             <img src="{{root}}assets/previews/{{lang}}-book.webp" width="510" height="510" loading="lazy" alt="{{bookAlt}}">
-            <img class="facts-widget" src="{{root}}assets/previews/{{lang}}-facts.webp" width="900" height="410" loading="lazy" alt="{{factsWidget}} · {{factJP}}">
+            <button type="button" class="facts-widget">
+              <img src="{{root}}assets/previews/{{lang}}-facts.webp" width="900" height="410" loading="lazy" alt="{{factsWidget}} · {{factJP}}">
+              <span>{{replay}}{{nextFact}}</span>
+            </button>
+            <span class="sr-only" aria-live="polite" id="read-fact"></span>
+            {{factOptions}}
           </div>
           <h3>{{activities}}</h3>
           <p>{{activityNote}}</p>
@@ -111,10 +163,7 @@
     </dialog>
     <dialog class="sheet rewards" id="rewards" aria-labelledby="rewards-title">
       <div>
-        <div class="sheet-bar">
-          <span>{{preview}}</span>
-          <form method="dialog"><button aria-label="{{close}}" autofocus>{{closeIcon}}</button></form>
-        </div>
+        {{sheetBar}}
         <div class="sheet-content">
           <h2 id="rewards-title">{{collections}}</h2>
           <button class="sheet-link" aria-haspopup="dialog" aria-controls="wardrobe" hidden>{{shirt}}{{wardrobe}}</button>
@@ -132,35 +181,35 @@
     </dialog>
     <dialog class="sheet" id="journal" aria-labelledby="journal-title">
       <div>
-        <div class="sheet-bar">
-          <span>{{preview}}</span>
-          <form method="dialog"><button aria-label="{{close}}" autofocus>{{closeIcon}}</button></form>
-        </div>
+        {{sheetBar}}
         <div class="sheet-content">
           <h2 id="journal-title">{{journal}}</h2>
-          <div class="flight">
-            <canvas width="840" height="476" aria-hidden="true" data-still="{{root}}assets/previews/arrival.webp" data-frames="{{root}}assets/previews/flight.webp"></canvas>
-            <button type="button" class="replay" aria-label="{{replayFlight}}" title="{{replayFlight}}">{{replay}}</button>
+          <div class="itinerary">
+            <div>
+              <div class="flight">
+                <canvas width="840" height="476" aria-hidden="true" data-still="{{root}}assets/previews/arrival.webp" data-frames="{{root}}assets/previews/flight.webp"></canvas>
+                <button type="button" class="replay" aria-label="{{replayFlight}}" title="{{replayFlight}}">{{replay}}</button>
+              </div>
+              <div class="route-label" aria-live="polite" aria-atomic="true">{{routeLabels}}</div>
+            </div>
+            <div class="stops">
+              <p>{{flightHint}}</p>
+              <fieldset class="destinations">
+                <legend class="sr-only">{{journal}}</legend>
+                {{stops}}
+              </fieldset>
+              <button class="sheet-link" aria-haspopup="dialog" aria-controls="wardrobe" hidden>{{shirt}}{{wardrobe}}</button>
+            </div>
           </div>
-          <div class="route-label" aria-live="polite" aria-atomic="true">{{routeLabels}}</div>
-          <p>{{flightHint}}</p>
-          <fieldset class="destinations">
-            <legend class="sr-only">{{journal}}</legend>
-            {{stops}}
-          </fieldset>
-          <button class="sheet-link" aria-haspopup="dialog" aria-controls="wardrobe" hidden>{{shirt}}{{wardrobe}}</button>
         </div>
       </div>
     </dialog>
     <dialog class="sheet" id="wardrobe" aria-labelledby="wardrobe-title">
       <div>
-        <div class="sheet-bar">
-          <span>{{preview}}</span>
-          <form method="dialog"><button aria-label="{{close}}" autofocus>{{closeIcon}}</button></form>
-        </div>
+        {{sheetBar}}
         <div class="sheet-content">
           <h2 id="wardrobe-title">{{wardrobe}}</h2>
-          <div class="dressing-room" aria-live="polite" aria-atomic="true">
+          <div class="dressing-room" aria-live="polite" aria-atomic="true" data-original="{{originalPip}}" data-note="{{unlocked}}">
             <img width="166" height="173" alt="">
             <h3></h3>
             <p></p>
@@ -169,15 +218,14 @@
             <legend class="sr-only">{{wardrobe}}</legend>
             {{outfits}}
           </fieldset>
+          <p class="outfit-help">{{outfitHelp}}</p>
+          <button type="button" class="reset-outfit">{{restorePip}}</button>
         </div>
       </div>
     </dialog>
     <dialog class="sheet" id="leagues" aria-labelledby="leagues-title">
       <div>
-        <div class="sheet-bar">
-          <span>{{preview}}</span>
-          <form method="dialog"><button aria-label="{{close}}" autofocus>{{closeIcon}}</button></form>
-        </div>
+        {{sheetBar}}
         <div class="sheet-content">
           <h2 id="leagues-title">{{leagues}}</h2>
           <div class="league-card">
@@ -200,7 +248,12 @@
     <dialog class="viewer" aria-labelledby="screen-title" aria-describedby="screen-note">
       <div class="viewer-bar">
         <h2 id="screen-title"></h2>
-        <form method="dialog"><button aria-label="{{close}}" autofocus>{{closeIcon}}</button></form>
+        <div class="preview-actions">
+          <button type="button" class="send-preview" aria-label="{{sharePreview}}">{{shareIcon}}</button>
+          <form method="dialog"><button aria-label="{{close}}" autofocus>{{closeIcon}}</button></form>
+        </div>
+        <span class="preview-feedback" role="status"></span>
+        <input class="preview-url" type="url" aria-label="{{siteLink}}" readonly hidden>
       </div>
       <div class="viewport">
         <div class="full-screen">

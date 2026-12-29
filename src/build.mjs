@@ -13,7 +13,8 @@ const read = file => readFileSync('src/' + file, 'utf8').trim();
 const languageDir = lang => lang==='en' ? '' : lang+'/';
 const layout = read('layout.html').replace(/^( *){{(links|modes)}}$/gm, (_,indent,part)=>
   read(part+'.html').split('\n').map(line=>indent+line.trim()).join('\n'));
-const templates = Object.fromEntries(Object.keys(pages).map(page => [page,layout.replace('{{content}}',read(page+'.html'))]));
+const templates = Object.fromEntries(Object.keys(pages).map(page => [page,layout.replace('{{content}}',read(page+'.html'))
+  .replaceAll('{{sheetBar}}',read('sheet-bar.html'))]));
 const places = JSON.parse(read('places.json'));
 const redirects = places.map(place=>place.id.toLowerCase());
 // Each sample stamp belongs to one of the app’s seven continent collections.
@@ -22,6 +23,7 @@ const samples = {EG:'002', JP:'142', NL:'150', US:'003', BR:'005', AU:'009', AQ:
 const souvenirs = {EG:'tile', NL:'tile', ES:'tile', IT:'tile', FR:'tag', JP:'globe', US:'tag',
   BR:'trail', AU:'compass', AQ:'globe'};
 const looks = {postCap:0, paperPlane:0, aviator:1, starlight:3, travelCase:5, summitCrown:10};
+const groups = {gettingStarted:[0,1,2], learning:[3,4,5,6,11], appleFeatures:[7,8,9,10,12], purchases:[13]};
 // Same 420 × 238 projection as FlightPath in the app. Each map has its own
 // origin, quadratic control point and destination, in that order.
 const flights = [
@@ -69,10 +71,14 @@ for(const [lang,native] of Object.entries(names)){
     strings[key]=format(value);
   }
   const restoreGuide=`<a href="${restoreURL}">${strings.restoreGuide}</a>`;
-  const questions=copy.questions.map(([q,a],i)=>{
+  const answers=copy.questions.map(([q,a],i)=>{
     const answer=format(a).replace('{restore}',restoreGuide);
     return `<details${i===0?' open':''}><summary>${format(q)}</summary><p>${answer}</p></details>`;
-  }).join('\n        ');
+  });
+  assert.deepEqual(Object.values(groups).flat().sort((a,b)=>a-b),Object.keys(answers).map(Number));
+  const questions=Object.entries(groups).map(([key,indices])=>
+    `<section class="faq-group"><h3>${strings[key]}</h3>\n          ${indices.map(i=>answers[i]).join('\n          ')}\n        </section>`
+  ).join('\n        ');
   const home=languageDir(lang);
   // The simulator sorts visits by localized name. Each capture shows four stamps.
   const stampOrder=['fr','es'].includes(lang)?['ES','FR','IT','JP']:['FR','IT','JP','NL'];
@@ -97,13 +103,24 @@ for(const [lang,native] of Object.entries(names)){
               ${postcard(id,strings.openPostcard)}</div>`).join('\n            ');
   const outfits=Object.entries(looks).map(([item,count])=>{
     const note=count===0?strings.unlocked:count===1?strings.masterOne:strings.masterMany.replace('{n}',count);
-    return `<label title="${strings[item]}"><input class="sr-only" type="radio" name="look" value="${item}" aria-label="${strings[item]}" data-note="${note}"${item==='aviator'?' checked':''}>
+    for(const clip of ['','-wave','-blink','-nod'])assert.ok(existsSync('assets/previews/outfits/'+item+clip+'.webp'));
+    return `<label title="${strings[item]}"><input class="sr-only" type="radio" name="look" value="${item}" aria-label="${strings[item]}" data-note="${note}">
               <img src="${assets}previews/look-${item}.webp" width="54" height="56" loading="lazy" alt=""></label>`;
   }).join('\n            ');
   const weekday=new Intl.DateTimeFormat(lang,{weekday:'short',timeZone:'UTC'});
   const week=[4,3,5,'–','–','–','–'].map((stars,i)=>
     `<li>${weekday.format(Date.UTC(2026,0,5+i))}<strong>${stars}</strong></li>`).join('');
   const stamps=stampOrder.map(id=>postcard(id)).join('\n            ');
+  // The expanded passport has four columns on iPad and five on the open Duo.
+  const spread=['FR','IT','JP','NL','EG','BR','US','AU','ES','AQ'].map(id=>{
+    const art=`<img src="${assets}previews/stamp-${id}.webp" width="102" height="102" loading="lazy" alt="">`;
+    return postcard(id,art+'<span>'+country.of(id)+'</span>');
+  }).join('\n              ');
+  const factOptions=['JP','IT','NL','EG','FR'].map(id=>{
+    const file=id==='JP'?lang+'-facts':'facts-'+lang+'-'+id;
+    assert.ok(existsSync('assets/previews/'+file+'.webp'));
+    return `<span data-fact-id="${id}" data-src="${assets}previews/${file}.webp" hidden>${country.of(id)} · ${strings['fact'+id]}</span>`;
+  }).join('');
   const regions=collections.map(({id,region,count})=>{
     const name=country.of(region);
     const total=count===1?strings.oneStamp:strings.stampCount.replace('{n}',count);
@@ -137,7 +154,7 @@ for(const [lang,native] of Object.entries(names)){
     const current=name=>name===page?' aria-current="page"':'';
     const languages=Object.entries(names).map(([code,name])=>
       '<a href="'+root+languageDir(code)+path+'" hreflang="'+code+'" lang="'+code+'"'+(code===lang?' aria-current="true"':'')+'>'+name+'</a>').join('\n          ');
-    const values={...strings,...icons,lang,native,stamps,regions,stops,routeLabels,outfits,week,code:lang.toUpperCase(),page,root,base,questions,canonical,
+    const values={...strings,...icons,lang,native,stamps,spread,factOptions,regions,stops,routeLabels,outfits,week,code:lang.toUpperCase(),page,root,base,questions,canonical,
       alternates,languages,mail,store,stylesheet,preferencesScript,previewScript,wave,blink,nod,appIcon,badgeWidth:lang==='fr'?127:120,
       phoneScreen:screen('device phone','iphone','iPhone',strings.exploreAlt),
       tabletScreen:screen('device tablet','ipad','iPad',strings.tabletAlt),

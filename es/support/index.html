@@ -28,8 +28,8 @@
   <link rel="alternate" hreflang="x-default" href="https://jrokkerman.github.io/GeoLogic-Website/support/">
   <link rel="icon" href="../../assets/pip-icon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="../../assets/app-icon.png?v=7f6ac3e10b30" sizes="180x180">
-  <script src="../../assets/preferences.js?v=b465a014bc0b"></script>
-  <link rel="stylesheet" href="../../assets/site.css?v=67d1a410e8fe">
+  <script src="../../assets/preferences.js?v=573214ddb136"></script>
+  <link rel="stylesheet" href="../../assets/site.css?v=31ad5af9b95c">
 </head>
 <body data-base="../" class="bg-paper text-ink antialiased support">
   <a class="skip" href="#main">Ir al contenido</a>
@@ -94,7 +94,7 @@
   </header>
   <main id="main">
     <div class="page-intro"><div class="wrap with-pip">
-      <picture>
+      <picture data-outfits="../../assets/previews/outfits/">
         <source media="(prefers-reduced-motion: no-preference)" srcset="../../assets/pip-wave.webp?v=6f374ef16e41" type="image/webp">
         <img src="../../assets/pip-hello.webp" alt="" width="308" height="322">
       </picture>
@@ -110,20 +110,28 @@
       </section>
       <section class="faq" aria-labelledby="faq-title">
         <h2 id="faq-title">Preguntas frecuentes</h2>
-        <details open><summary>¿Dónde está Pip?</summary><p>Pip aparece en el avance de GeoLogic 5. La versión 4.2.0 disponible en el App Store aún no incluye a Pip.</p></details>
-        <details><summary>¿Qué dispositivos son compatibles?</summary><p>GeoLogic 4.2.0 funciona en iPhone con iOS 16 o posterior y en iPad con iPadOS 16 o posterior.</p></details>
-        <details><summary>¿En qué idiomas está disponible GeoLogic?</summary><p>GeoLogic 4.2.0 está en inglés. La versión preliminar de GeoLogic 5 admite inglés y neerlandés. Las traducciones al español, al alemán y al francés solo están disponibles en este sitio y sus capturas de pantalla.</p></details>
-        <details><summary>¿Puedo usar el atlas sin conexión?</summary><p>El avance de GeoLogic 5 incluye los mapas, las postales y las preguntas de práctica. Puedes usarlos sin conexión y sin cuenta.</p></details>
-        <details><summary>¿Cómo consigo sellos en GeoLogic 5?</summary><p>Elige un país en el mapa o completa un cuestionario. Abre Perfil → Pasaporte de Pip para ver tus sellos. Toca uno para volver a ver su postal.</p></details>
-        <details><summary>¿Cómo desbloqueo los premios de Pip?</summary><p>En GeoLogic 5, abre Perfil → Pasaporte de Pip → Continentes y premios. Tres sellos por continente desbloquean una bufanda. En la Antártida basta uno. Cada continente completo otorga un sello de oro. Los 242 sellos desbloquean el colgante Globo de oro. Las siete bufandas y el colgante son gratis. El diario añade seis accesorios gratuitos. Domina un lugar para conseguir las gafas de aviador.</p></details>
-        <details><summary>¿Cómo repito un vuelo o encuentro un recuerdo?</summary><p>En el avance de GeoLogic 5, toca la maleta en Perfil o en el pasaporte de Pip. Elige un recuerdo para repetir el vuelo. Lo consigues en tu primera visita. Domina los conocimientos básicos del lugar para obtener la edición de oro.</p></details>
-        <details><summary>¿Necesito Game Center para las ligas semanales?</summary><p>No. En el avance de GeoLogic 5, abre Reto → Ligas semanales. Cuenta tu mejor resultado diario, hasta 35 estrellas por semana, incluso sin conexión. Solo el primer intento válido cuenta para Game Center. La conexión sigue en pruebas.</p></details>
-        <details><summary>¿Cómo añado un widget de GeoLogic 5?</summary><p>Abre primero la versión preliminar de GeoLogic 5. Mantén pulsada la pantalla de inicio, selecciona Editar → Añadir widget y busca GeoLogic. Elige País del día, Pasaporte de Pip o Curiosidades de Pip, selecciona el tamaño y toca Añadir widget. Las curiosidades funcionan sin notificaciones.</p></details>
-        <details><summary>¿Cómo activo o desactivo las actividades en directo?</summary><p>En la versión preliminar de GeoLogic 5, abre Perfil → Ajustes → Widgets y actividades en directo. Activa o desactiva Mostrar progreso del quiz. Está desactivado por defecto. La actividad finaliza al terminar o cerrar el quiz.</p></details>
-        <details><summary>¿Cómo gestiono las notificaciones de Pip?</summary><p>En GeoLogic 5, abre Perfil → Ajustes → Notificaciones. Puedes activar por separado las curiosidades geográficas y los recordatorios de racha. Ambos están desactivados al principio.</p></details>
-        <details><summary>¿Puedo ocultar a Pip?</summary><p>Sí. En GeoLogic 5, abre Perfil → Ajustes y desactiva «Mostrar a Pip». Podrás seguir leyendo curiosidades y coleccionando sellos.</p></details>
-        <details><summary>¿Cómo sincronizo mi progreso en la versión preliminar?</summary><p>La sincronización con iCloud sigue en pruebas en GeoLogic 5. Usa la misma cuenta de Apple en ambos dispositivos. En cada uno, abre GeoLogic 5 y ve a Perfil → Ajustes → Sincronización con iCloud para activarla.</p></details>
-        <details><summary>¿Cómo restauro una compra?</summary><p>Usa la cuenta de Apple con la que hiciste la compra. En GeoLogic 5, abre Perfil → GeoLogic+ → Restaurar compras. Para la versión actual del App Store, consulta <a href="https://support.apple.com/es-es/108096">la guía de Apple</a>. Si necesitas ayuda, escríbenos con el nombre de la compra.</p></details>
+        <section class="faq-group"><h3>Primeros pasos</h3>
+          <details open><summary>¿Dónde está Pip?</summary><p>Pip aparece en el avance de GeoLogic 5. La versión 4.2.0 disponible en el App Store aún no incluye a Pip.</p></details>
+          <details><summary>¿Qué dispositivos son compatibles?</summary><p>GeoLogic 4.2.0 funciona en iPhone con iOS 16 o posterior y en iPad con iPadOS 16 o posterior.</p></details>
+          <details><summary>¿En qué idiomas está disponible GeoLogic?</summary><p>GeoLogic 4.2.0 está en inglés. La versión preliminar de GeoLogic 5 admite inglés y neerlandés. Las traducciones al español, al alemán y al francés solo están disponibles en este sitio y sus capturas de pantalla.</p></details>
+        </section>
+        <section class="faq-group"><h3>Aprender con Pip</h3>
+          <details><summary>¿Puedo usar el atlas sin conexión?</summary><p>El avance de GeoLogic 5 incluye los mapas, las postales y las preguntas de práctica. Puedes usarlos sin conexión y sin cuenta.</p></details>
+          <details><summary>¿Cómo consigo sellos en GeoLogic 5?</summary><p>Elige un país en el mapa o completa un cuestionario. Abre Perfil → Pasaporte de Pip para ver tus sellos. Toca uno para volver a ver su postal.</p></details>
+          <details><summary>¿Cómo desbloqueo los premios de Pip?</summary><p>En GeoLogic 5, abre Perfil → Pasaporte de Pip → Continentes y premios. Tres sellos por continente desbloquean una bufanda. En la Antártida basta uno. Cada continente completo otorga un sello de oro. Los 242 sellos desbloquean el colgante Globo de oro. Las siete bufandas y el colgante son gratis. El diario añade seis accesorios gratuitos. Domina un lugar para conseguir las gafas de aviador.</p></details>
+          <details><summary>¿Cómo repito un vuelo o encuentro un recuerdo?</summary><p>En el avance de GeoLogic 5, toca la maleta en Perfil o en el pasaporte de Pip. Elige un recuerdo para repetir el vuelo. Lo consigues en tu primera visita. Domina los conocimientos básicos del lugar para obtener la edición de oro.</p></details>
+          <details><summary>¿Puedo ocultar a Pip?</summary><p>Sí. En GeoLogic 5, abre Perfil → Ajustes y desactiva «Mostrar a Pip». Podrás seguir leyendo curiosidades y coleccionando sellos.</p></details>
+        </section>
+        <section class="faq-group"><h3>Funciones de Apple</h3>
+          <details><summary>¿Necesito Game Center para las ligas semanales?</summary><p>No. En el avance de GeoLogic 5, abre Reto → Ligas semanales. Cuenta tu mejor resultado diario, hasta 35 estrellas por semana, incluso sin conexión. Solo el primer intento válido cuenta para Game Center. La conexión sigue en pruebas.</p></details>
+          <details><summary>¿Cómo añado un widget de GeoLogic 5?</summary><p>Abre primero la versión preliminar de GeoLogic 5. Mantén pulsada la pantalla de inicio, selecciona Editar → Añadir widget y busca GeoLogic. Elige País del día, Pasaporte de Pip o Curiosidades de Pip, selecciona el tamaño y toca Añadir widget. Las curiosidades funcionan sin notificaciones.</p></details>
+          <details><summary>¿Cómo activo o desactivo las actividades en directo?</summary><p>En la versión preliminar de GeoLogic 5, abre Perfil → Ajustes → Widgets y actividades en directo. Activa o desactiva Mostrar progreso del quiz. Está desactivado por defecto. La actividad finaliza al terminar o cerrar el quiz.</p></details>
+          <details><summary>¿Cómo gestiono las notificaciones de Pip?</summary><p>En GeoLogic 5, abre Perfil → Ajustes → Notificaciones. Puedes activar por separado las curiosidades geográficas y los recordatorios de racha. Ambos están desactivados al principio.</p></details>
+          <details><summary>¿Cómo sincronizo mi progreso en la versión preliminar?</summary><p>La sincronización con iCloud sigue en pruebas en GeoLogic 5. Usa la misma cuenta de Apple en ambos dispositivos. En cada uno, abre GeoLogic 5 y ve a Perfil → Ajustes → Sincronización con iCloud para activarla.</p></details>
+        </section>
+        <section class="faq-group"><h3>Compras</h3>
+          <details><summary>¿Cómo restauro una compra?</summary><p>Usa la cuenta de Apple con la que hiciste la compra. En GeoLogic 5, abre Perfil → GeoLogic+ → Restaurar compras. Para la versión actual del App Store, consulta <a href="https://support.apple.com/es-es/108096">la guía de Apple</a>. Si necesitas ayuda, escríbenos con el nombre de la compra.</p></details>
+        </section>
         <a class="text-link mt-7" href="https://apps.apple.com/app/id1538766182">GeoLogic 4.2.0 · App Store <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </section>
     </div>

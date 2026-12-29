@@ -28,8 +28,8 @@
   <link rel="alternate" hreflang="x-default" href="https://jrokkerman.github.io/GeoLogic-Website/">
   <link rel="icon" href="../assets/pip-icon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="../assets/app-icon.png?v=7f6ac3e10b30" sizes="180x180">
-  <script src="../assets/preferences.js?v=b465a014bc0b"></script>
-  <link rel="stylesheet" href="../assets/site.css?v=67d1a410e8fe">
+  <script src="../assets/preferences.js?v=573214ddb136"></script>
+  <link rel="stylesheet" href="../assets/site.css?v=31ad5af9b95c">
 </head>
 <body data-base="./" class="bg-paper text-ink antialiased home">
   <a class="skip" href="#main">Naar de inhoud</a>
@@ -116,7 +116,7 @@
           <noscript><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/screens/small/nl-duo-dark.webp"><img src="../assets/screens/small/nl-duo.webp" alt="GeoLogic op iPhone Duo met Japan op de kaart en de gegevens van het land ernaast." loading="lazy"></picture></noscript>
           <span class="expand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></svg></span>
         </a>
-            <button type="button" class="pip" data-wave="../assets/pip-wave.webp?v=6f374ef16e41" data-blink="../assets/pip-blink.webp?v=3185593ffbf3" data-nod="../assets/pip-nod.webp?v=27d8a34cdbb6" data-label="Zwaai naar Pip" disabled>
+            <button type="button" class="pip" data-wave="../assets/pip-wave.webp?v=6f374ef16e41" data-blink="../assets/pip-blink.webp?v=3185593ffbf3" data-nod="../assets/pip-nod.webp?v=27d8a34cdbb6" data-label="Zwaai naar Pip" data-outfits="../assets/previews/outfits/" disabled>
               <img src="../assets/pip.webp" width="308" height="322" alt="Pip, een blauwe papegaaiduiker met een gele sjaal en een kompas.">
             </button>
           </div>
@@ -161,10 +161,32 @@
         <h2><button class="sheet-link" aria-haspopup="dialog" aria-controls="leagues" disabled>Dagelijkse wereldreis</button></h2>
         <p>Vijf vragen per dag. Verdien sterren en klim door zes klassen.</p>
       </article>
-      <article><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 4.8V20Q7 18 12 21Q17 18 22 20V4.8Q16 3 12 6ZM12 6v15"/></svg><h2>Offline oefenen</h2><p>Los een raadsel van Pip op of zoek het land bij de vlag, zelfs in vliegtuigmodus.</p></article>
+      <article>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 4.8V20Q7 18 12 21Q17 18 22 20V4.8Q16 3 12 6ZM12 6v15"/></svg>
+        <h2><button class="sheet-link" aria-haspopup="dialog" aria-controls="practice" disabled>Offline oefenen</button></h2>
+        <p>Probeer een vraag over hoofdsteden met Pip. In de app oefen je ook offline.</p>
+      </article>
     </section>
     <section class="next" aria-labelledby="whats-new">
       <div class="pip-screens">
+        <div class="wide-book">
+          <div class="book-tools">
+            <button type="button" class="open-book" aria-label="Schermvullend bekijken · Het paspoort van Pip" aria-haspopup="dialog" aria-controls="book" hidden>Het paspoort van Pip<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></svg></button>
+            <button type="button" aria-label="Reisdagboek" title="Reisdagboek" aria-haspopup="dialog" aria-controls="journal" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M9 6V4q0-1 1-1h4q1 0 1 1v2M8 6v14m8-14v14"/></svg></button>
+          </div>
+          <div class="spread">
+              <a href="../assets/cards/FR.webp" data-stamp="FR" data-country="Frankrijk" data-scene="Parijs vanaf de Seine" data-fact="De Seine stroomt door Parijs naar het Kanaal." data-gift="Bagagelabel" aria-label="Ansichtkaart openen · Frankrijk" title="Ansichtkaart openen · Frankrijk"><img src="../assets/previews/stamp-FR.webp" width="102" height="102" loading="lazy" alt=""><span>Frankrijk</span></a>
+              <a href="../assets/cards/IT.webp" data-stamp="IT" data-country="Italië" data-scene="Positano aan de Amalfikust" data-fact="Vaticaanstad ligt in Rome, de hoofdstad van Italië." data-gift="Keramische tegel" aria-label="Ansichtkaart openen · Italië" title="Ansichtkaart openen · Italië"><img src="../assets/previews/stamp-IT.webp" width="102" height="102" loading="lazy" alt=""><span>Italië</span></a>
+              <a href="../assets/cards/JP.webp" data-stamp="JP" data-country="Japan" data-scene="De Fuji in de lente" data-fact="De Fuji ligt op Honshu, het grootste eiland van Japan." data-gift="Sneeuwbol" aria-label="Ansichtkaart openen · Japan" title="Ansichtkaart openen · Japan"><img src="../assets/previews/stamp-JP.webp" width="102" height="102" loading="lazy" alt=""><span>Japan</span></a>
+              <a href="../assets/cards/NL.webp" data-stamp="NL" data-country="Nederland" data-scene="Tulpen aan de gracht" data-fact="Amsterdam is de hoofdstad van Nederland. Het parlement vergadert in Den Haag." data-gift="Keramische tegel" aria-label="Ansichtkaart openen · Nederland" title="Ansichtkaart openen · Nederland"><img src="../assets/previews/stamp-NL.webp" width="102" height="102" loading="lazy" alt=""><span>Nederland</span></a>
+              <a href="../assets/cards/EG.webp" data-stamp="EG" data-country="Egypte" data-scene="De piramides van Gizeh" data-fact="Caïro ligt aan de Nijl bij het begin van de delta." data-gift="Keramische tegel" aria-label="Ansichtkaart openen · Egypte" title="Ansichtkaart openen · Egypte"><img src="../assets/previews/stamp-EG.webp" width="102" height="102" loading="lazy" alt=""><span>Egypte</span></a>
+              <a href="../assets/cards/BR.webp" data-stamp="BR" data-country="Brazilië" data-scene="De Suikerbroodberg" data-fact="De Suikerbroodberg kijkt uit over de Baai van Guanabara in Rio de Janeiro." data-gift="Wandelembleem" aria-label="Ansichtkaart openen · Brazilië" title="Ansichtkaart openen · Brazilië"><img src="../assets/previews/stamp-BR.webp" width="102" height="102" loading="lazy" alt=""><span>Brazilië</span></a>
+              <a href="../assets/cards/US.webp" data-stamp="US" data-country="Verenigde Staten" data-scene="De haven van New York" data-fact="Het Vrijheidsbeeld staat op Liberty Island in de haven van New York." data-gift="Bagagelabel" aria-label="Ansichtkaart openen · Verenigde Staten" title="Ansichtkaart openen · Verenigde Staten"><img src="../assets/previews/stamp-US.webp" width="102" height="102" loading="lazy" alt=""><span>Verenigde Staten</span></a>
+              <a href="../assets/cards/AU.webp" data-stamp="AU" data-country="Australië" data-scene="De haven van Sydney" data-fact="Canberra, de hoofdstad van Australië, ligt landinwaarts tussen Sydney en Melbourne." data-gift="Scheepskompas" aria-label="Ansichtkaart openen · Australië" title="Ansichtkaart openen · Australië"><img src="../assets/previews/stamp-AU.webp" width="102" height="102" loading="lazy" alt=""><span>Australië</span></a>
+              <a href="../assets/cards/ES.webp" data-stamp="ES" data-country="Spanje" data-scene="De skyline van Barcelona" data-fact="Barcelona ligt aan de Spaanse Middellandse Zeekust." data-gift="Keramische tegel" aria-label="Ansichtkaart openen · Spanje" title="Ansichtkaart openen · Spanje"><img src="../assets/previews/stamp-ES.webp" width="102" height="102" loading="lazy" alt=""><span>Spanje</span></a>
+              <a href="../assets/cards/AQ.webp" data-stamp="AQ" data-country="Antarctica" data-scene="IJsbergen en bergtoppen" data-fact="De Zuidpool ligt op de ijskap van Antarctica." data-gift="Sneeuwbol" aria-label="Ansichtkaart openen · Antarctica" title="Ansichtkaart openen · Antarctica"><img src="../assets/previews/stamp-AQ.webp" width="102" height="102" loading="lazy" alt=""><span>Antarctica</span></a>
+          </div>
+        </div>
         <a class="quiz" href="../assets/screens/nl-quiz.webp" data-screen="Hoofdstedenquiz" data-view="quiz" data-alt="Rome is het juiste antwoord op de vraag “Wat is de hoofdstad van Italië?” Pip vertelt dat Rome Vaticaanstad omsluit." aria-label="Schermvullend bekijken · Hoofdstedenquiz">
           <noscript><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/screens/small/nl-quiz-dark.webp"><img src="../assets/screens/small/nl-quiz.webp" alt="Rome is het juiste antwoord op de vraag “Wat is de hoofdstad van Italië?” Pip vertelt dat Rome Vaticaanstad omsluit." loading="lazy"></picture></noscript>
           <span class="expand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></svg></span>
@@ -194,11 +216,69 @@
         </div>
       </div>
     </section>
+    <dialog class="sheet" id="book" aria-labelledby="book-title">
+      <div>
+        <div class="sheet-bar">
+          <span>GeoLogic 5-preview</span>
+          <div class="preview-actions">
+            <button type="button" class="send-preview" aria-label="Voorvertoning delen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V2m-4 4 4-4 4 4M8 9H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-3"/></svg></button>
+            <form method="dialog"><button aria-label="Voorbeeld sluiten" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+          </div>
+          <span class="preview-feedback" role="status"></span>
+          <input class="preview-url" type="url" aria-label="Link naar GeoLogic" readonly hidden>
+        </div>
+        <div class="sheet-content">
+          <h2 id="book-title">Het paspoort van Pip</h2>
+          <div class="book-tools">
+            <button class="sheet-link" aria-haspopup="dialog" aria-controls="journal" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M9 6V4q0-1 1-1h4q1 0 1 1v2M8 6v14m8-14v14"/></svg>Reisdagboek</button>
+            <button class="sheet-link" aria-haspopup="dialog" aria-controls="rewards" hidden>Continenten en beloningen</button>
+          </div>
+          <div class="spread"></div>
+          <p>Tik op een stempel om een ansichtkaart te openen.</p>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="sheet" id="practice" aria-labelledby="practice-title">
+      <div>
+        <div class="sheet-bar">
+          <span>GeoLogic 5-preview</span>
+          <div class="preview-actions">
+            <button type="button" class="send-preview" aria-label="Voorvertoning delen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V2m-4 4 4-4 4 4M8 9H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-3"/></svg></button>
+            <form method="dialog"><button aria-label="Voorbeeld sluiten" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+          </div>
+          <span class="preview-feedback" role="status"></span>
+          <input class="preview-url" type="url" aria-label="Link naar GeoLogic" readonly hidden>
+        </div>
+        <div class="sheet-content">
+          <h2 id="practice-title">Offline oefenen</h2>
+          <img class="practice-art" src="../assets/cards/IT.webp" width="800" height="400" loading="lazy" alt="">
+          <fieldset>
+            <legend>Wat is de hoofdstad van Italië?</legend>
+            <div class="answers">
+              <button type="button"><span>A</span>Londen</button>
+              <button type="button"><span>B</span>Vilnius</button>
+              <button type="button" data-correct><span>C</span>Rome</button>
+              <button type="button"><span>D</span>Bern</button>
+            </div>
+          </fieldset>
+          <div class="coach">
+            <img src="../assets/pip.webp" width="64" height="67" loading="lazy" alt="Pip">
+            <p role="status" data-prompt="Kies een antwoord. In GeoLogic 5 kun je offline oefenen." data-yes="Goed zo! Vaticaanstad ligt in Rome, de hoofdstad van Italië." data-no="Probeer het nog eens. Welke stad ligt rond Vaticaanstad?">Kies een antwoord. In GeoLogic 5 kun je offline oefenen.</p>
+          </div>
+          <button type="button" class="retry" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>Opnieuw oefenen</button>
+        </div>
+      </div>
+    </dialog>
     <dialog class="sheet widgets" id="widgets" aria-labelledby="widgets-title">
       <div>
         <div class="sheet-bar">
           <span>GeoLogic 5-preview</span>
-          <form method="dialog"><button aria-label="Voorbeeld sluiten" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+          <div class="preview-actions">
+            <button type="button" class="send-preview" aria-label="Voorvertoning delen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V2m-4 4 4-4 4 4M8 9H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-3"/></svg></button>
+            <form method="dialog"><button aria-label="Voorbeeld sluiten" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+          </div>
+          <span class="preview-feedback" role="status"></span>
+          <input class="preview-url" type="url" aria-label="Link naar GeoLogic" readonly hidden>
         </div>
         <div class="sheet-content">
           <h2 id="widgets-title">Widgets</h2>
@@ -206,7 +286,12 @@
           <div class="widget-pair">
             <img src="../assets/previews/nl-daily.webp" width="510" height="510" loading="lazy" alt="Widget Land van de dag met de Fuji in Japan.">
             <img src="../assets/previews/nl-book.webp" width="510" height="510" loading="lazy" alt="Pips paspoort met 72 van de 242 stempels, een reeks van vijf dagen en één gouden zegel.">
-            <img class="facts-widget" src="../assets/previews/nl-facts.webp" width="900" height="410" loading="lazy" alt="Weetjes van Pip · De Fuji ligt op Honshu, het grootste eiland van Japan.">
+            <button type="button" class="facts-widget">
+              <img src="../assets/previews/nl-facts.webp" width="900" height="410" loading="lazy" alt="Weetjes van Pip · De Fuji ligt op Honshu, het grootste eiland van Japan.">
+              <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>Tik voor een ander weetje</span>
+            </button>
+            <span class="sr-only" aria-live="polite" id="read-fact"></span>
+            <span data-fact-id="JP" data-src="../assets/previews/nl-facts.webp" hidden>Japan · De Fuji ligt op Honshu, het grootste eiland van Japan.</span><span data-fact-id="IT" data-src="../assets/previews/facts-nl-IT.webp" hidden>Italië · Vaticaanstad ligt in Rome, de hoofdstad van Italië.</span><span data-fact-id="NL" data-src="../assets/previews/facts-nl-NL.webp" hidden>Nederland · Amsterdam is de hoofdstad van Nederland. Het parlement vergadert in Den Haag.</span><span data-fact-id="EG" data-src="../assets/previews/facts-nl-EG.webp" hidden>Egypte · Caïro ligt aan de Nijl bij het begin van de delta.</span><span data-fact-id="FR" data-src="../assets/previews/facts-nl-FR.webp" hidden>Frankrijk · De Seine stroomt door Parijs naar het Kanaal.</span>
           </div>
           <h3>Live activiteiten</h3>
           <p>Zet quizvoortgang aan voor je score op het toegangsscherm en in het Dynamic Island op ondersteunde iPhones.</p>
@@ -225,7 +310,12 @@
       <div>
         <div class="sheet-bar">
           <span>GeoLogic 5-preview</span>
-          <form method="dialog"><button aria-label="Voorbeeld sluiten" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+          <div class="preview-actions">
+            <button type="button" class="send-preview" aria-label="Voorvertoning delen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V2m-4 4 4-4 4 4M8 9H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-3"/></svg></button>
+            <form method="dialog"><button aria-label="Voorbeeld sluiten" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+          </div>
+          <span class="preview-feedback" role="status"></span>
+          <input class="preview-url" type="url" aria-label="Link naar GeoLogic" readonly hidden>
         </div>
         <div class="sheet-content">
           <h2 id="rewards-title">Continenten en beloningen</h2>
@@ -266,15 +356,22 @@
       <div>
         <div class="sheet-bar">
           <span>GeoLogic 5-preview</span>
-          <form method="dialog"><button aria-label="Voorbeeld sluiten" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+          <div class="preview-actions">
+            <button type="button" class="send-preview" aria-label="Voorvertoning delen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V2m-4 4 4-4 4 4M8 9H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-3"/></svg></button>
+            <form method="dialog"><button aria-label="Voorbeeld sluiten" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+          </div>
+          <span class="preview-feedback" role="status"></span>
+          <input class="preview-url" type="url" aria-label="Link naar GeoLogic" readonly hidden>
         </div>
         <div class="sheet-content">
           <h2 id="journal-title">Reisdagboek</h2>
-          <div class="flight">
-            <canvas width="840" height="476" aria-hidden="true" data-still="../assets/previews/arrival.webp" data-frames="../assets/previews/flight.webp"></canvas>
-            <button type="button" class="replay" aria-label="Vlucht opnieuw afspelen" title="Vlucht opnieuw afspelen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
-          </div>
-          <div class="route-label" aria-live="polite" aria-atomic="true"><div data-route="EG" hidden><strong>Nederland → Egypte</strong>
+          <div class="itinerary">
+            <div>
+              <div class="flight">
+                <canvas width="840" height="476" aria-hidden="true" data-still="../assets/previews/arrival.webp" data-frames="../assets/previews/flight.webp"></canvas>
+                <button type="button" class="replay" aria-label="Vlucht opnieuw afspelen" title="Vlucht opnieuw afspelen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+              </div>
+              <div class="route-label" aria-live="polite" aria-atomic="true"><div data-route="EG" hidden><strong>Nederland → Egypte</strong>
               <span>3.280 km</span>
               <a href="../assets/cards/EG.webp" data-stamp="EG" data-country="Egypte" data-scene="De piramides van Gizeh" data-fact="Caïro ligt aan de Nijl bij het begin van de delta." data-gift="Keramische tegel" aria-label="Ansichtkaart openen · Egypte" title="Ansichtkaart openen · Egypte">Ansichtkaart openen</a></div>
             <div data-route="JP" hidden><strong>Egypte → Japan</strong>
@@ -283,10 +380,12 @@
             <div data-route="AU" hidden><strong>Japan → Australië</strong>
               <span>7.951 km</span>
               <a href="../assets/cards/AU.webp" data-stamp="AU" data-country="Australië" data-scene="De haven van Sydney" data-fact="Canberra, de hoofdstad van Australië, ligt landinwaarts tussen Sydney en Melbourne." data-gift="Scheepskompas" aria-label="Ansichtkaart openen · Australië" title="Ansichtkaart openen · Australië">Ansichtkaart openen</a></div></div>
-          <p>Kies een souvenir en volg Pips vlucht.</p>
-          <fieldset class="destinations">
-            <legend class="sr-only">Reisdagboek</legend>
-            <label><input class="sr-only" type="radio" name="flight" value="EG" data-path="145 92 210 22 275 202" data-map="../assets/previews/trip-EG.webp">
+            </div>
+            <div class="stops">
+              <p>Kies een souvenir en volg Pips vlucht.</p>
+              <fieldset class="destinations">
+                <legend class="sr-only">Reisdagboek</legend>
+                <label><input class="sr-only" type="radio" name="flight" value="EG" data-path="145 92 210 22 275 202" data-map="../assets/previews/trip-EG.webp">
               <img src="../assets/previews/gift-EG.webp" width="72" height="75" loading="lazy" alt="">
               <span>Egypte</span></label>
             <label><input class="sr-only" type="radio" name="flight" value="JP" data-path="46 155.5 210 68.5 374 138.5" data-map="../assets/previews/trip-JP.webp" checked>
@@ -295,8 +394,10 @@
             <label><input class="sr-only" type="radio" name="flight" value="AU" data-path="202.7 92 282 22 217.3 202" data-map="../assets/previews/trip-AU.webp">
               <img src="../assets/previews/gift-AU.webp" width="72" height="75" loading="lazy" alt="">
               <span>Australië</span></label>
-          </fieldset>
-          <button class="sheet-link" aria-haspopup="dialog" aria-controls="wardrobe" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3-6 3.5L4 12l3-1v10h10V11l3 1 2-5.5L16 3a4 4 0 0 1-8 0Z"/></svg>Pips kledingkast</button>
+              </fieldset>
+              <button class="sheet-link" aria-haspopup="dialog" aria-controls="wardrobe" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3-6 3.5L4 12l3-1v10h10V11l3 1 2-5.5L16 3a4 4 0 0 1-8 0Z"/></svg>Pips kledingkast</button>
+            </div>
+          </div>
         </div>
       </div>
     </dialog>
@@ -304,11 +405,16 @@
       <div>
         <div class="sheet-bar">
           <span>GeoLogic 5-preview</span>
-          <form method="dialog"><button aria-label="Voorbeeld sluiten" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+          <div class="preview-actions">
+            <button type="button" class="send-preview" aria-label="Voorvertoning delen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V2m-4 4 4-4 4 4M8 9H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-3"/></svg></button>
+            <form method="dialog"><button aria-label="Voorbeeld sluiten" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+          </div>
+          <span class="preview-feedback" role="status"></span>
+          <input class="preview-url" type="url" aria-label="Link naar GeoLogic" readonly hidden>
         </div>
         <div class="sheet-content">
           <h2 id="wardrobe-title">Pips kledingkast</h2>
-          <div class="dressing-room" aria-live="polite" aria-atomic="true">
+          <div class="dressing-room" aria-live="polite" aria-atomic="true" data-original="Originele Pip" data-note="Meteen beschikbaar.">
             <img width="166" height="173" alt="">
             <h3></h3>
             <p></p>
@@ -319,7 +425,7 @@
               <img src="../assets/previews/look-postCap.webp" width="54" height="56" loading="lazy" alt=""></label>
             <label title="Papieren vliegtuigje"><input class="sr-only" type="radio" name="look" value="paperPlane" aria-label="Papieren vliegtuigje" data-note="Meteen beschikbaar.">
               <img src="../assets/previews/look-paperPlane.webp" width="54" height="56" loading="lazy" alt=""></label>
-            <label title="Vliegeniersbril"><input class="sr-only" type="radio" name="look" value="aviator" aria-label="Vliegeniersbril" data-note="Beheers één plek om dit vrij te spelen." checked>
+            <label title="Vliegeniersbril"><input class="sr-only" type="radio" name="look" value="aviator" aria-label="Vliegeniersbril" data-note="Beheers één plek om dit vrij te spelen.">
               <img src="../assets/previews/look-aviator.webp" width="54" height="56" loading="lazy" alt=""></label>
             <label title="Sjaal Sterrenlicht"><input class="sr-only" type="radio" name="look" value="starlight" aria-label="Sjaal Sterrenlicht" data-note="Beheers 3 plekken om dit vrij te spelen.">
               <img src="../assets/previews/look-starlight.webp" width="54" height="56" loading="lazy" alt=""></label>
@@ -328,6 +434,8 @@
             <label title="Bergkroon"><input class="sr-only" type="radio" name="look" value="summitCrown" aria-label="Bergkroon" data-note="Beheers 10 plekken om dit vrij te spelen.">
               <img src="../assets/previews/look-summitCrown.webp" width="54" height="56" loading="lazy" alt=""></label>
           </fieldset>
+          <p class="outfit-help">Kies hoe Pip eruitziet op deze website.</p>
+          <button type="button" class="reset-outfit">Terug naar de originele Pip</button>
         </div>
       </div>
     </dialog>
@@ -335,7 +443,12 @@
       <div>
         <div class="sheet-bar">
           <span>GeoLogic 5-preview</span>
-          <form method="dialog"><button aria-label="Voorbeeld sluiten" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+          <div class="preview-actions">
+            <button type="button" class="send-preview" aria-label="Voorvertoning delen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V2m-4 4 4-4 4 4M8 9H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-3"/></svg></button>
+            <form method="dialog"><button aria-label="Voorbeeld sluiten" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+          </div>
+          <span class="preview-feedback" role="status"></span>
+          <input class="preview-url" type="url" aria-label="Link naar GeoLogic" readonly hidden>
         </div>
         <div class="sheet-content">
           <h2 id="leagues-title">Weekcompetities</h2>
@@ -359,7 +472,12 @@
     <dialog class="viewer" aria-labelledby="screen-title" aria-describedby="screen-note">
       <div class="viewer-bar">
         <h2 id="screen-title"></h2>
-        <form method="dialog"><button aria-label="Voorbeeld sluiten" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+        <div class="preview-actions">
+          <button type="button" class="send-preview" aria-label="Voorvertoning delen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V2m-4 4 4-4 4 4M8 9H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-3"/></svg></button>
+          <form method="dialog"><button aria-label="Voorbeeld sluiten" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+        </div>
+        <span class="preview-feedback" role="status"></span>
+        <input class="preview-url" type="url" aria-label="Link naar GeoLogic" readonly hidden>
       </div>
       <div class="viewport">
         <div class="full-screen">
@@ -388,7 +506,7 @@
       </div>
     </dialog>
   </main>
-  <script src="../assets/preview.js?v=75eaf7d9f730" defer></script>
+  <script src="../assets/preview.js?v=36227eb4f6d5" defer></script>
   <footer class="wrap flex flex-col gap-5 border-t border-ink/10 py-9 text-sm text-muted md:flex-row md:items-center md:justify-between">
     <a class="inline-flex items-center gap-2 font-semibold" href="./">
       <img src="../assets/app-icon.png?v=7f6ac3e10b30" width="20" height="20" alt="">© 2026 Jarik Okkerman

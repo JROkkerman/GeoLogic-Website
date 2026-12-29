@@ -41,7 +41,8 @@
       (!navigator.canShare || navigator.canShare(payload));
     share.title = (nativeShare ? shareLabel : share.dataset.copy) + ' · ' + label;
     share.setAttribute('aria-label', share.title);
-    for (const link of document.querySelectorAll('.languages a')) link.search = url.search;
+    root.dataset.device = device;
+    for (const link of document.querySelectorAll('header a, footer a')) link.search = url.search;
   }
   updateShare();
   share.hidden = false;
@@ -77,34 +78,161 @@
   const cardLink = postcard.querySelector('.card-url');
   let activeCard;
 
+  // One visible dialog per history entry. Retain the parent’s actual DOM,
+  // focus and scroll position when following a stamp or opening the wardrobe.
+  const trail = [];
+  let restoring = false, goingBack = false;
+  const routeKeys = ['preview','postcard','fact','flight','look'];
+  function clearRoute(url) {
+    for (const key of routeKeys) url.searchParams.delete(key);
+    return url;
+  }
+  function previewURL(dialog, base) {
+    const url = clearRoute(new URL(base));
+    if (dialog === postcard) {
+      url.searchParams.set('postcard', activeCard.id);
+      return url;
+    }
+    const type = dialog === viewer ? opened.dataset.view : dialog.id;
+    url.searchParams.set('device', selected());
+    url.searchParams.set('preview', type === 'book' ? 'passport' : type);
+    if (dialog === wardrobe) {
+      url.searchParams.set('look',wardrobe.querySelector(':checked')?.value || 'original');
+    }
+    if (dialog === journal) url.searchParams.set('flight',journal.querySelector(':checked').value);
+    if (dialog === widgets) url.searchParams.set('fact',facts[factIndex].dataset.factId);
+    return url;
+  }
+  function refreshRoute() {
+    const dialog = trail.at(-1)?.dialog;
+    if (!dialog || dialog === postcard) return;
+    const url = previewURL(dialog,location.href);
+    if (url.href !== location.href) history.replaceState(history.state,'',url);
+    const button = dialog.querySelector('.send-preview');
+    button.title = (typeof navigator.share === 'function' ? button.dataset.label : share.dataset.copy)
+      + ' · ' + dialog.querySelector('h2').textContent;
+    button.setAttribute('aria-label',button.title);
+    dialog.querySelector('.preview-url').hidden = true;
+    dialog.querySelector('.preview-feedback').textContent = '';
+  }
   function openPreview(dialog) {
+    if (dialog.id === 'book' && !dialog.querySelector('[data-stamp]')) {
+      dialog.querySelector('.spread').replaceWith(document.querySelector('.wide-book .spread').cloneNode(true));
+    }
+    const parent = trail.at(-1);
+    if (parent) {
+      parent.scroll = parent.dialog.scrollTop;
+      parent.focus = document.activeElement;
+      parent.dialog.close();
+    }
+    const level = restoring ? history.state.geoPreview : (parent?.level || 0) + 1;
+    trail.push({dialog,level});
     dialog.showModal();
     dialog.scrollTop = 0;
     pause();
     if (dialog === journal) showFlight();
     if (dialog === wardrobe) dressPip();
+    if (dialog === practice) resetQuestion();
+    if (!restoring) history.pushState({geoPreview:level},'',previewURL(dialog,location.href));
+    refreshRoute();
   }
+  function requestBack(event) {
+    event.preventDefault();
+    if (goingBack || !trail.length) return;
+    goingBack = true;
+    history.back();
+  }
+  window.addEventListener('popstate', event => {
+    goingBack = false;
+    const level = event.state?.geoPreview || 0;
+    const current = trail.at(-1)?.level || 0;
+    if (level > current) {
+      restoring = true;
+      openIncoming(new URL(location.href).searchParams);
+      restoring = false;
+      return;
+    }
+    if (level === current) return;
+    while (trail.length && trail.at(-1).level > level) {
+      const {dialog} = trail.pop();
+      dialog.close();
+      if (dialog === viewer) {
+        fullScreen.querySelector('.stamps')?.remove();
+        photo.removeAttribute('src');
+        opened = null;
+      }
+      if (dialog === postcard) {
+        activeCard = null;
+        cardImage.removeAttribute('src');
+      }
+    }
+    const parent = trail.at(-1);
+    if (parent) {
+      parent.dialog.showModal();
+      parent.dialog.scrollTop = parent.scroll;
+      parent.focus?.focus({preventScroll:true});
+      if (parent.dialog === journal) showFlight(false);
+      refreshRoute();
+    } else if (level) {
+      // A reload can leave a valid history entry without an in-memory parent.
+      restoring = true;
+      openIncoming(new URL(location.href).searchParams);
+      restoring = false;
+    } else {
+      updateMotion();
+      rememberDevice();
+    }
+  });
 
-  for (const sheet of document.querySelectorAll('.sheet')) {
-    if (!sheet.showModal) continue;
-    for (const trigger of document.querySelectorAll('button[aria-controls="' + sheet.id + '"]')) {
+  for (const dialog of document.querySelectorAll('dialog')) {
+    if (!dialog.showModal) continue;
+    for (const trigger of document.querySelectorAll('button[aria-controls="' + dialog.id + '"]')) {
       trigger.disabled = false;
       trigger.hidden = false;
     }
+    dialog.addEventListener('cancel',requestBack);
+    dialog.addEventListener('submit',requestBack);
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog || event.target === viewport) requestBack(event);
+    });
+    const button = dialog.querySelector('.send-preview');
+    if (!button) continue;
+    button.dataset.label = button.getAttribute('aria-label');
+    const message = dialog.querySelector('.preview-feedback');
+    const fallback = dialog.querySelector('.preview-url');
+    let timer;
+    button.addEventListener('click',async () => {
+      const link = {title:'GeoLogic · ' + dialog.querySelector('h2').textContent,
+        url:previewURL(dialog,canonical).href};
+      message.textContent = '';
+      fallback.hidden = true;
+      try {
+        if (typeof navigator.share === 'function' && (!navigator.canShare || navigator.canShare(link))) {
+          await navigator.share(link);
+          return;
+        }
+        await navigator.clipboard.writeText(link.url);
+        clearTimeout(timer);
+        message.textContent = share.dataset.copied;
+        timer = setTimeout(() => { message.textContent = ''; },2500);
+      } catch (error) {
+        if (error.name === 'AbortError' || !dialog.open) return;
+        fallback.value = link.url;
+        fallback.hidden = false;
+        fallback.focus();
+        fallback.select();
+      }
+    });
   }
 
-  // The passport toolbar is available in both the thumbnail and its zoomed copy.
   document.addEventListener('click', event => {
     const trigger = event.target.closest('button[aria-haspopup="dialog"][aria-controls]');
-    if (trigger) openPreview(document.getElementById(trigger.getAttribute('aria-controls')));
+    if (trigger) {
+      const dialog = document.getElementById(trigger.getAttribute('aria-controls'));
+      if (dialog === wardrobe) selectLook(root.dataset.outfit);
+      openPreview(dialog);
+    }
   });
-
-  for (const dialog of document.querySelectorAll('.sheet,.postcard')) {
-    dialog.addEventListener('click', event => {
-      if (event.target === dialog) dialog.close();
-    });
-    dialog.addEventListener('close', updateMotion);
-  }
 
   // Prepare a JPEG while the postcard is visible. Sharing must start directly
   // from a tap to keep Safari's user activation. No image is uploaded here.
@@ -130,7 +258,7 @@
     url.searchParams.set('postcard', id);
     const link = {title:'GeoLogic · ' + country, url:url.href};
     const canShare = typeof navigator.share === 'function' && (!navigator.canShare || navigator.canShare(link));
-    activeCard = {link,canShare};
+    activeCard = {link,canShare,id};
     cardLink.value = link.url;
     cardLink.hidden = true;
     cardStatus.textContent = '';
@@ -176,16 +304,17 @@
       event.preventDefault();
       showCard(stamp);
     });
-    postcard.addEventListener('close', () => {
-      if (postcard.open) return;
-      activeCard = null;
-      cardImage.removeAttribute('src');
-      const url = new URL(location.href);
-      if (url.searchParams.has('postcard')) {
-        url.searchParams.delete('postcard');
-        history.replaceState(history.state, '', url);
-      }
-    });
+  }
+
+  // Open the same selection when Overview is reached from Support or Privacy.
+  function rememberDevice() {
+    const url = new URL(location.href);
+    if (url.searchParams.get('device') !== selected()) {
+      url.searchParams.set('device',selected());
+      history.replaceState(history.state,'',url);
+    }
+    updateShare();
+    updateScreens();
   }
 
   function selected() {
@@ -209,7 +338,7 @@
     for (const link of screens) {
       const file = link.dataset.light.replace('.webp', dark ? '-dark.webp' : '.webp');
       link.setAttribute('href', file);
-      const active = link.classList.contains('device') ? link.dataset.view === selected() : storyVisible;
+      const active = link.classList.contains('device') ? link.dataset.view === selected() : storyVisible && selected() === 'iphone';
       if (!active) continue;
       const image = link.querySelector('img');
       const thumbnail = file.replace('/screens/', '/screens/small/');
@@ -239,10 +368,8 @@
     photo.src = link.href;
     photo.alt = link.dataset.alt;
     zoom.setAttribute('aria-pressed', 'false');
-    if (!viewer.open) {
-      viewer.showModal();
-      pause();
-    }
+    if (!viewer.open) openPreview(viewer);
+    else refreshRoute();
   }
 
   if (viewer.showModal) {
@@ -254,18 +381,6 @@
         show(link);
       });
     }
-    viewer.addEventListener('close', () => {
-      if (viewer.open) return;
-      if (document.activeElement === document.body && opened?.classList.contains('device')) {
-        document.querySelector('.device[data-view="' + selected() + '"]').focus({preventScroll:true});
-      }
-      fullScreen.querySelector('.stamps')?.remove();
-      opened = null;
-      photo.removeAttribute('src');
-    });
-    viewer.addEventListener('click', event => {
-      if (event.target === viewport || event.target === viewer) viewer.close();
-    });
     zoom.addEventListener('click', event => {
       const bounds = photo.getBoundingClientRect();
       const x = event.detail ? (event.clientX - bounds.left) / bounds.width : 0.5;
@@ -289,10 +404,14 @@
   }
 
   for (const input of choices) input.addEventListener('change', () => {
-    updateShare();
-    updateScreens();
-    if (viewer.open) show(screens.find(link => link.dataset.view === selected()));
-    if (!viewer.open) play('nod');
+    if (viewer.open) {
+      updateShare();
+      updateScreens();
+      show(screens.find(link => link.dataset.view === selected()));
+    } else {
+      rememberDevice();
+      play('nod');
+    }
   });
 
   function canBrowse() {
@@ -334,7 +453,7 @@
 
   const pip = document.querySelector('.pip');
   const bird = pip.querySelector('img');
-  const still = bird.src;
+  let still = bird.src;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const clips = new Map();
   let visible = false, greeted = false, timer, url, sequence = 0;
@@ -406,15 +525,98 @@
     updateMotion();
   }).observe(pip);
 
-  const wardrobe = document.getElementById('wardrobe');
-  function dressPip() {
-    const choice = wardrobe.querySelector('input:checked');
-    const room = wardrobe.querySelector('.dressing-room');
-    room.querySelector('img').src = choice.nextElementSibling.src;
-    room.querySelector('h3').textContent = choice.getAttribute('aria-label');
-    room.querySelector('p').textContent = choice.dataset.note;
+  const practice = document.getElementById('practice');
+  const answers = [...practice.querySelectorAll('.answers button')];
+  const coach = practice.querySelector('.coach p');
+  const retry = practice.querySelector('.retry');
+  function resetQuestion() {
+    for (const answer of answers) {
+      answer.removeAttribute('aria-disabled');
+      answer.removeAttribute('data-result');
+    }
+    coach.textContent = coach.dataset.prompt;
+    retry.hidden = true;
   }
-  wardrobe.addEventListener('change', dressPip);
+  for (const answer of answers) answer.addEventListener('click', () => {
+    if (answer.hasAttribute('aria-disabled')) return;
+    const correct = answer.hasAttribute('data-correct');
+    answer.dataset.result = correct ? 'right' : 'wrong';
+    coach.textContent = correct ? coach.dataset.yes : answer.lastChild.textContent + ' · ' + coach.dataset.no;
+    answer.setAttribute('aria-disabled','true');
+    if (correct) {
+      for (const option of answers) option.setAttribute('aria-disabled','true');
+      retry.hidden = false;
+    }
+  });
+  retry.addEventListener('click', () => {
+    resetQuestion();
+    answers[0].focus();
+  });
+
+  // One picture per fact. Fetch the next localized widget only on request.
+  const widgets = document.getElementById('widgets');
+  const factButton = widgets.querySelector('.facts-widget');
+  const facts = [...widgets.querySelectorAll('[data-fact-id]')];
+  const factImage = factButton.querySelector('img');
+  const factLabel = factImage.alt.split(' · ')[0];
+  let factIndex = 0;
+  function showFact(index) {
+    factIndex = index;
+    const fact = facts[index];
+    factImage.src = fact.dataset.src;
+    factImage.alt = factLabel + ' · ' + fact.textContent;
+    document.getElementById('read-fact').textContent = fact.textContent;
+  }
+  factButton.addEventListener('click', () => {
+    showFact((factIndex+1)%facts.length);
+    refreshRoute();
+  });
+
+  const wardrobe = document.getElementById('wardrobe');
+  const looks = [...wardrobe.querySelectorAll('input[name=look]')];
+  const resetOutfit = wardrobe.querySelector('.reset-outfit');
+  const defaults = {still:bird.src,alt:bird.alt,wave:pip.dataset.wave,nod:pip.dataset.nod,blink:pip.dataset.blink};
+  function showOutfit() {
+    const item = looks.find(input => input.value === root.dataset.outfit);
+    const base = item && pip.dataset.outfits + item.value;
+    for (const action of ['wave','nod','blink']) {
+      pip.dataset[action] = item ? base + '-' + action + '.webp' : defaults[action];
+    }
+    still = item ? base + '.webp' : defaults.still;
+    bird.alt = item ? 'Pip · ' + item.getAttribute('aria-label') : defaults.alt;
+    practice.querySelector('.coach img').src = still;
+    clips.clear();
+    greeted = false;
+    pause();
+    updateMotion();
+  }
+  function dressPip() {
+    const choice = looks.find(input => input.checked);
+    const room = wardrobe.querySelector('.dressing-room');
+    room.querySelector('img').src = choice ? choice.nextElementSibling.src : defaults.still;
+    room.querySelector('h3').textContent = choice ? choice.getAttribute('aria-label') : room.dataset.original;
+    room.querySelector('p').textContent = choice ? choice.dataset.note : room.dataset.note;
+    resetOutfit.hidden = !choice && !root.dataset.outfit;
+  }
+  function selectLook(look) {
+    for (const input of looks) input.checked = input.value === look;
+  }
+  function wearLook(item) {
+    document.dispatchEvent(new CustomEvent('outfitchange',{detail:item}));
+    dressPip();
+    refreshRoute();
+  }
+  wardrobe.addEventListener('click', event => {
+    if (event.target.matches('input[name=look]')) wearLook(event.target.value);
+  });
+  resetOutfit.addEventListener('click', () => {
+    selectLook('');
+    wearLook('');
+    looks[0].focus();
+  });
+  new MutationObserver(showOutfit).observe(root,{attributeFilter:['data-outfit']});
+  selectLook(root.dataset.outfit);
+  showOutfit();
 
   // Replay the app's curved route with a 9 × 5 sheet of SwiftUI flight frames.
   // Maps and frames are requested only after the visitor opens the journal.
@@ -438,7 +640,7 @@
     ++flightRequest;
     cancelAnimationFrame(animation);
   }
-  async function showFlight() {
+  async function showFlight(animate = true) {
     stopFlight();
     const request = flightRequest;
     const choice = journal.querySelector('input:checked');
@@ -448,7 +650,7 @@
     ctx.setTransform(2,0,0,2,0,0);
     ctx.clearRect(0,0,420,238);
     const [map,still,frames] = await Promise.all([loadArt(choice.dataset.map),loadArt(canvas.dataset.still),
-      reduced.matches || document.hidden ? null : loadArt(canvas.dataset.frames)]);
+      !animate || reduced.matches || document.hidden ? null : loadArt(canvas.dataset.frames)]);
     if (request !== flightRequest || !journal.open) return;
     const [ax,ay,cx,cy,bx,by] = choice.dataset.path.split(' ').map(Number);
     const start = performance.now();
@@ -491,25 +693,52 @@
     }
     draw(start);
   }
-  journal.addEventListener('change',showFlight);
-  journal.addEventListener('close',stopFlight);
-  replay.addEventListener('click',showFlight);
+  journal.addEventListener('change', () => { showFlight(); refreshRoute(); });
+  journal.addEventListener('close', () => { if (!journal.open) stopFlight(); });
+  replay.addEventListener('click', () => showFlight());
   reduced.addEventListener('change', () => { if (journal.open) showFlight(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden && journal.open) showFlight(); });
 
-  // Only an ID from the translated page can open a shared postcard.
-  const params = new URL(location.href).searchParams;
-  const incoming = params.get('postcard');
-  const preview = [...document.querySelectorAll('.sheet')].find(dialog => dialog.id === params.get('preview'));
-  if (incoming && postcard.showModal) {
-    const stamp = [...document.querySelectorAll('[data-stamp]')].find(link => link.dataset.stamp === incoming);
-    if (stamp) showCard(stamp);
-  } else if (preview?.showModal) {
-    openPreview(preview);
-    preview.addEventListener('close', () => {
-      const url = new URL(location.href);
-      url.searchParams.delete('preview');
-      history.replaceState(history.state, '', url);
-    }, {once:true});
+
+  // Match incoming links only against choices and artwork on this page.
+  function openIncoming(params) {
+    const incoming = params.get('postcard');
+    const type = params.get('preview');
+    if (incoming) {
+      const stamp = [...document.querySelectorAll('[data-stamp]')].find(link => link.dataset.stamp === incoming);
+      if (stamp) showCard(stamp);
+      return;
+    }
+    const screen = screens.find(link => link.dataset.view === type);
+    if (screen && !(type === 'passport' && selected() !== 'iphone')) {
+      if (screen.classList.contains('device')) {
+        choices.find(option => option.value === type).checked = true;
+        updateScreens();
+        updateShare();
+      }
+      show(screen);
+      return;
+    }
+    const panel = [...document.querySelectorAll('.sheet')].find(dialog => dialog.id === (type==='passport'?'book':type));
+    if (!panel) return;
+    if (panel === journal) {
+      const flight = [...journal.querySelectorAll('[name=flight]')].find(input => input.value === params.get('flight'));
+      if (flight) flight.checked = true;
+    }
+    if (panel === widgets) {
+      const index = facts.findIndex(fact => fact.dataset.factId === params.get('fact'));
+      if (index >= 0) showFact(index);
+    }
+    if (panel === wardrobe && params.has('look')) selectLook(params.get('look'));
+    openPreview(panel);
+  }
+  if (viewer.showModal) {
+    const params = new URL(location.href).searchParams;
+    if (params.has('preview') || params.has('postcard')) {
+      restoring = Boolean(history.state?.geoPreview);
+      if (!restoring) history.replaceState(history.state,'',clearRoute(new URL(location.href)));
+      openIncoming(params);
+      restoring = false;
+    }
   }
 })();
