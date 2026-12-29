@@ -19,20 +19,18 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://jrokkerman.github.io/GeoLogic-Website/assets/social/preview.jpg">
-  <link rel="manifest" href="../manifest.webmanifest">
-  <link rel="alternate" hreflang="en" href="../../support/">
-  <link rel="alternate" hreflang="nl" href="../../nl/support/">
-  <link rel="alternate" hreflang="de" href="../../de/support/">
-  <link rel="alternate" hreflang="fr" href="../../fr/support/">
-  <link rel="alternate" hreflang="es" href="../../es/support/">
+  <meta name="apple-itunes-app" content="app-id=1538766182">
+  <link rel="alternate" hreflang="en" href="https://jrokkerman.github.io/GeoLogic-Website/support/">
+  <link rel="alternate" hreflang="nl" href="https://jrokkerman.github.io/GeoLogic-Website/nl/support/">
+  <link rel="alternate" hreflang="de" href="https://jrokkerman.github.io/GeoLogic-Website/de/support/">
+  <link rel="alternate" hreflang="fr" href="https://jrokkerman.github.io/GeoLogic-Website/fr/support/">
+  <link rel="alternate" hreflang="es" href="https://jrokkerman.github.io/GeoLogic-Website/es/support/">
+  <link rel="alternate" hreflang="x-default" href="https://jrokkerman.github.io/GeoLogic-Website/support/">
   <link rel="icon" href="../../assets/terrain.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../assets/app-icon.png">
   <link rel="preload" href="../../assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <script src="../../assets/preferences.js?v=c1e20778bc33"></script>
-  <link rel="stylesheet" href="../../assets/site.css?v=923b12f732c0">
-  <noscript><style>.gallery-link { display:none }</style></noscript>
-
-  <script defer src="../../assets/offline.js?v=8791147a5475"></script>
+  <link rel="stylesheet" href="../../assets/site.css?v=869847c97f9b">
 </head>
 <body data-base="../" class="bg-paper text-ink antialiased support">
   <a class="skip" href="#main">Zum Inhalt</a>
@@ -41,10 +39,7 @@
       <img src="../../assets/terrain.svg" width="39" height="39" alt="">GeoLogic
     </a>
     <nav class="navigation" aria-label="Hauptnavigation">
-      <a href="../#play">Spielen</a>
-      <a href="../#map">Entdecken</a>
-      <a href="../#journey">Fortschritt</a>
-      <a href="../#iphone">iPhone</a>
+      <a href="../">Überblick</a>
       <a href="../support/" aria-current="page">Hilfe</a>
       <a href="../privacy/">Datenschutz</a>
     </nav>
@@ -68,10 +63,7 @@
       <details class="picker compact">
         <summary aria-label="Menü"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></summary>
         <nav class="choices" aria-label="Hauptnavigation">
-          <a href="../#play">Spielen</a>
-      <a href="../#map">Entdecken</a>
-      <a href="../#journey">Fortschritt</a>
-      <a href="../#iphone">iPhone</a>
+          <a href="../">Überblick</a>
       <a href="../support/" aria-current="page">Hilfe</a>
       <a href="../privacy/">Datenschutz</a>
         </nav>
@@ -79,7 +71,8 @@
     </div>
   </header>
   <main id="main">
-    <div class="page-intro"><div class="wrap">
+    <div class="page-intro"><div class="wrap with-pip">
+      <img src="../../assets/pip-hello.png" alt="" width="660" height="690">
       <h1>Hilfe zu GeoLogic</h1>
       <p>Hilfe zu GeoLogic 4.2.0 und zur Vorschau auf GeoLogic 5.</p>
     </div></div>
@@ -92,16 +85,12 @@
       </section>
       <section class="faq" aria-labelledby="faq-title">
         <h2 id="faq-title">Häufige Fragen</h2>
-        <details open><summary>Warum sieht meine App anders aus?</summary><p>Die Bilder zeigen <strong>GeoLogic 5</strong>, das noch in Entwicklung ist. Im App Store gibt es derzeit <strong>4.2.0</strong> für iPhone und iPad. Auf dieser Website kannst du ein Quiz ausprobieren.</p></details>
-        <details><summary>Welche Geräte werden unterstützt?</summary><p>Für die App aus dem App Store brauchst du mindestens iOS 16 oder iPadOS 16. Die Vorschau zeigt ein iPhone mit iOS 26.</p></details>
-        <details><summary>Wie erhalte ich Hilfe zu einem Kauf?</summary><p>Schreib uns per E-Mail, was du gekauft hast und was du in der App siehst. Wie Käufe und Fortschritte in GeoLogic 5 übernommen werden, steht noch nicht fest.</p></details>
+        <details open><summary>Wo finde ich Pip?</summary><p>Pip ist in der Vorschau auf GeoLogic 5 zu sehen. Die aktuelle App Store-Version 4.2.0 enthält Pip noch nicht.</p></details>
+        <details><summary>Welche Geräte werden unterstützt?</summary><p>Für GeoLogic 4.2.0 brauchst du ein iPhone mit mindestens iOS 16 oder ein iPad mit mindestens iPadOS 16.</p></details>
         <details><summary>Kann ich den Atlas offline nutzen?</summary><p>Die Vorschau auf GeoLogic 5 enthält Karten, Postkarten und Übungsfragen. Alles funktioniert offline ohne Konto.</p></details>
-        <details><summary>Wie finde ich eine Postkarte?</summary><p>Öffne in der Vorschau <strong>Learn</strong> und tippe auf das Fotosymbol oder auf <strong>See all</strong>. Suche nach Land oder Hauptstadt oder wähle eine Region aus. Öffne die Karte und tippe auf das Lesezeichen, um sie zu speichern.</p></details>
-        <details><summary>Wann wechselt die Tagestour?</summary><p>GeoLogic 5 nutzt das Datum deines Geräts. An jedem neuen Tag gibt es eine neue Route. Wiederhole die heutige Route, um deinen Rekord zu verbessern.</p></details>
-        <details><summary>Wo sind meine Ergebnisse?</summary><p>Unter <strong>Profile</strong> siehst du die auf diesem Gerät abgeschlossenen Runden in GeoLogic 5. Vorzeitig beendete Runden verfallen. Das Quiz auf der Website zählt in der App nicht mit.</p></details>
-        <details><summary>Wie setze ich meine Serie auf der Website fort?</summary><p>Beantworte an aufeinanderfolgenden Tagen alle fünf Fragen im selben Browser. Es gilt das lokale Datum. Wiederhole die Tour für eine bessere Punktzahl. Ein ausgelassener Tag unterbricht die Serie. Übungen und Fehlerkorrekturen zählen nicht. Nach der letzten Frage kannst du das Ergebnis teilen.</p></details>
-        <details><summary>Wie übertrage ich meinen Fortschritt auf der Website?</summary><p>Öffne im Pass <strong>Fortschritt übertragen</strong> und lade eine Sicherung herunter. Öffne denselben Bereich auf dem anderen Gerät und stelle die Datei wieder her. Die Sicherung ersetzt den Fortschritt im Browser. Speichere ihn vorher, wenn du ihn behalten möchtest.</p></details>
-        <a class="text-link mt-7" href="../#how-to-play">Anleitung <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        <details><summary>Wie synchronisiere ich meinen Fortschritt in der Vorschau?</summary><p>Melde dich auf beiden Geräten mit demselben Apple Account an. Tippe in GeoLogic 5 im Profil auf die Wolke und aktiviere auf beiden Geräten die iCloud-Synchronisierung.</p></details>
+        <details><summary>Wie erhalte ich Hilfe zu einem Kauf?</summary><p>Schreib uns per E-Mail, was du gekauft hast und was du in der App siehst.</p></details>
+        <a class="text-link mt-7" href="https://apps.apple.com/app/id1538766182">GeoLogic 4.2.0 · App Store <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </section>
     </div>
   </main>
@@ -110,7 +99,6 @@
       <img src="../../assets/terrain.svg" width="20" height="20" alt="">© 2026 Jarik Okkerman
     </a>
     <nav aria-label="Fußzeile" class="flex flex-wrap gap-x-6 gap-y-3">
-      <a href="../#how-to-play">Anleitung</a>
       <a href="../privacy/">Datenschutzerklärung</a>
       <a href="../support/">Hilfe</a>
       <a class="inline-flex items-center gap-1" href="https://apps.apple.com/app/id1538766182">GeoLogic 4.2.0 · App Store <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
