@@ -28,8 +28,8 @@
   <link rel="alternate" hreflang="x-default" href="https://jrokkerman.github.io/GeoLogic-Website/support/">
   <link rel="icon" href="../../assets/pip-icon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="../../assets/app-icon.png?v=7f6ac3e10b30" sizes="180x180">
-  <script src="../../assets/preferences.js?v=e4f11e477a66"></script>
-  <link rel="stylesheet" href="../../assets/site.css?v=9b760334c344">
+  <script src="../../assets/preferences.js?v=b465a014bc0b"></script>
+  <link rel="stylesheet" href="../../assets/site.css?v=4367c219f55f">
 </head>
 <body data-base="../" class="bg-paper text-ink antialiased support">
   <a class="skip" href="#main">Zum Inhalt</a>
@@ -68,11 +68,27 @@
       </details>
       <details class="picker compact">
         <summary aria-label="Menü"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></summary>
-        <nav class="choices" aria-label="Hauptnavigation">
-          <a href="../">Überblick</a>
-      <a href="../support/" aria-current="page">Hilfe</a>
-      <a href="../privacy/">Datenschutz</a>
-        </nav>
+        <div class="choices">
+          <nav aria-label="Hauptnavigation">
+            <a href="../">Überblick</a>
+            <a href="../support/" aria-current="page">Hilfe</a>
+            <a href="../privacy/">Datenschutz</a>
+          </nav>
+          <details class="languages" name="settings">
+            <summary>Sprache<span>Deutsch</span></summary>
+            <a href="../../support/" hreflang="en" lang="en">English</a>
+          <a href="../../nl/support/" hreflang="nl" lang="nl">Nederlands</a>
+          <a href="../../de/support/" hreflang="de" lang="de" aria-current="true">Deutsch</a>
+          <a href="../../fr/support/" hreflang="fr" lang="fr">Français</a>
+          <a href="../../es/support/" hreflang="es" lang="es">Español</a>
+          </details>
+          <details class="appearance" name="settings" hidden>
+            <summary>Erscheinungsbild</summary>
+            <button type="button" data-mode="system">System</button>
+            <button type="button" data-mode="light">Hell</button>
+            <button type="button" data-mode="dark">Dunkel</button>
+          </details>
+        </div>
       </details>
     </div>
   </header>
@@ -96,11 +112,12 @@
         <h2 id="faq-title">Häufige Fragen</h2>
         <details open><summary>Wo finde ich Pip?</summary><p>Pip ist in der Vorschau auf GeoLogic 5 zu sehen. Die aktuelle App Store-Version 4.2.0 enthält Pip noch nicht.</p></details>
         <details><summary>Welche Geräte werden unterstützt?</summary><p>Für GeoLogic 4.2.0 brauchst du ein iPhone mit mindestens iOS 16 oder ein iPad mit mindestens iPadOS 16.</p></details>
+        <details><summary>Welche Sprachen unterstützt GeoLogic?</summary><p>GeoLogic 4.2.0 ist auf Englisch verfügbar. Die Vorschau auf GeoLogic 5 unterstützt Englisch und Niederländisch. Deutsch, Französisch und Spanisch gibt es nur auf der Website und in den Bildschirmfotos.</p></details>
         <details><summary>Kann ich den Atlas offline nutzen?</summary><p>Die Vorschau auf GeoLogic 5 enthält Karten, Postkarten und Übungsfragen. Alles funktioniert offline ohne Konto.</p></details>
         <details><summary>Wie sammle ich Stempel in GeoLogic 5?</summary><p>Wähle auf der Karte ein Land aus oder schließe ein Quiz ab. Unter „Profil“ → „Pips Reisepass“ findest du deine Stempel. Tippe auf einen Stempel, um die Postkarte zu öffnen.</p></details>
         <details><summary>Wie verwalte ich Pips Mitteilungen?</summary><p>Öffne in GeoLogic 5 „Profil“ → „Einstellungen“ → „Mitteilungen“. Geografiefakten und Erinnerungen an deine Serie kannst du einzeln aktivieren. Beide sind anfangs aus.</p></details>
         <details><summary>Kann ich Pip ausblenden?</summary><p>Ja. Schalte in GeoLogic 5 unter „Profil“ → „Einstellungen“ die Option „Pip anzeigen“ aus. Du kannst weiterhin Fakten lesen und Stempel sammeln.</p></details>
-        <details><summary>Wie synchronisiere ich meinen Fortschritt in der Vorschau?</summary><p>Verwende auf beiden Geräten denselben Apple Account. Öffne in GeoLogic 5 auf jedem Gerät „Profil“ → „Einstellungen“ → „iCloud-Synchronisierung“ und aktiviere die Synchronisierung mit iCloud.</p></details>
+        <details><summary>Wie synchronisiere ich meinen Fortschritt in der Vorschau?</summary><p>Die iCloud-Synchronisierung in GeoLogic 5 wird noch getestet. Verwende auf beiden Geräten denselben Apple Account. Öffne in GeoLogic 5 auf jedem Gerät „Profil“ → „Einstellungen“ → „iCloud-Synchronisierung“ und aktiviere die Synchronisierung mit iCloud.</p></details>
         <details><summary>Wie stelle ich einen Kauf wieder her?</summary><p>Verwende denselben Apple Account wie beim Kauf. Öffne in GeoLogic 5 „Profil“ → „GeoLogic+“ → „Käufe wiederherstellen“. Für die aktuelle App-Store-Version findest du Hilfe in <a href="https://support.apple.com/de-de/108096">Apples Anleitung</a>. Bei Problemen schick uns den Namen des Kaufs per E-Mail.</p></details>
         <a class="text-link mt-7" href="https://apps.apple.com/app/id1538766182">GeoLogic 4.2.0 · App Store <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </section>

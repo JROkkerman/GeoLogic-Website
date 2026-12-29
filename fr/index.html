@@ -28,8 +28,8 @@
   <link rel="alternate" hreflang="x-default" href="https://jrokkerman.github.io/GeoLogic-Website/">
   <link rel="icon" href="../assets/pip-icon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="../assets/app-icon.png?v=7f6ac3e10b30" sizes="180x180">
-  <script src="../assets/preferences.js?v=e4f11e477a66"></script>
-  <link rel="stylesheet" href="../assets/site.css?v=9b760334c344">
+  <script src="../assets/preferences.js?v=b465a014bc0b"></script>
+  <link rel="stylesheet" href="../assets/site.css?v=4367c219f55f">
 </head>
 <body data-base="./" class="bg-paper text-ink antialiased home">
   <a class="skip" href="#main">Aller au contenu</a>
@@ -68,11 +68,27 @@
       </details>
       <details class="picker compact">
         <summary aria-label="Menu"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></summary>
-        <nav class="choices" aria-label="Navigation principale">
-          <a href="./" aria-current="page">Accueil</a>
-      <a href="./support/">Assistance</a>
-      <a href="./privacy/">Confidentialité</a>
-        </nav>
+        <div class="choices">
+          <nav aria-label="Navigation principale">
+            <a href="./" aria-current="page">Accueil</a>
+            <a href="./support/">Assistance</a>
+            <a href="./privacy/">Confidentialité</a>
+          </nav>
+          <details class="languages" name="settings">
+            <summary>Langue<span>Français</span></summary>
+            <a href="../" hreflang="en" lang="en">English</a>
+          <a href="../nl/" hreflang="nl" lang="nl">Nederlands</a>
+          <a href="../de/" hreflang="de" lang="de">Deutsch</a>
+          <a href="../fr/" hreflang="fr" lang="fr" aria-current="true">Français</a>
+          <a href="../es/" hreflang="es" lang="es">Español</a>
+          </details>
+          <details class="appearance" name="settings" hidden>
+            <summary>Apparence</summary>
+            <button type="button" data-mode="system">Système</button>
+            <button type="button" data-mode="light">Clair</button>
+            <button type="button" data-mode="dark">Sombre</button>
+          </details>
+        </div>
       </details>
     </div>
   </header>
@@ -124,18 +140,23 @@
           <span class="share-status" role="status"></span>
         </div>
         <input class="share-link" type="url" aria-label="Lien vers GeoLogic" value="https://jrokkerman.github.io/GeoLogic-Website/fr/" readonly hidden>
-        <p id="release"><strong>Disponible maintenant · GeoLogic 4.2.0</strong>Pip et les écrans présentés ici donnent un aperçu de GeoLogic 5.</p>
+        <p id="release">
+          <strong>Disponible maintenant · GeoLogic 4.2.0</strong>
+          <span>Gratuit avec achats intégrés facultatifs</span>
+          <span>iOS 16+ · iPadOS 16+ · En anglais uniquement</span>
+          <span class="release-note">Pip et les écrans présentés ici donnent un aperçu de GeoLogic 5.</span>
+        </p>
       </div>
     </section>
     <section class="highlights" aria-label="Découvrir GeoLogic">
-      <article><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19a4.7 4.7 0 0 1-.5-9.4 7 7 0 0 1 13.6 1.1A4.2 4.2 0 0 1 18 19Z"/></svg><h2>Synchro iCloud</h2><p>Dans GeoLogic 5, vous pouvez synchroniser vos progrès entre iPhone et iPad via iCloud.</p></article>
-      <article><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2v1q0 5 5 5m11-6h4v1q0 5-5 5m-5 3v4m-5 3h10m-9 0 2-3h4l2 3"/></svg><h2>Game Center <span class="planned">À venir</span></h2><p>Vous pourrez comparer vos scores du tour du monde quotidien avec ceux de vos amis.</p></article>
+      <article><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19a4.7 4.7 0 0 1-.5-9.4 7 7 0 0 1 13.6 1.1A4.2 4.2 0 0 1 18 19Z"/></svg><h2>Synchro iCloud</h2><p>Dans GeoLogic 5, nous testons la synchronisation du passeport entre iPhone et iPad.</p></article>
+      <article><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2v1q0 5 5 5m11-6h4v1q0 5-5 5m-5 3v4m-5 3h10m-9 0 2-3h4l2 3"/></svg><h2>Tour du monde du jour</h2><p>Cinq questions pour découvrir cinq lieux. Le parcours change chaque jour.</p></article>
       <article><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 4.8V20Q7 18 12 21Q17 18 22 20V4.8Q16 3 12 6ZM12 6v15"/></svg><h2>Des quiz hors ligne</h2><p>Résolvez une énigme de Pip ou associez les drapeaux aux pays, même en mode Avion.</p></article>
     </section>
     <section class="next" aria-labelledby="whats-new">
       <div class="pip-screens">
-        <a class="welcome" href="../assets/screens/fr-welcome.webp" data-screen="Voici Pip" data-view="welcome" data-alt="Pip vous accueille dans GeoLogic sur une carte postale du mont Fuji, au Japon." aria-label="Afficher en plein écran · Voici Pip">
-          <noscript><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/screens/small/fr-welcome-dark.webp"><img src="../assets/screens/small/fr-welcome.webp" alt="Pip vous accueille dans GeoLogic sur une carte postale du mont Fuji, au Japon." loading="lazy"></picture></noscript>
+        <a class="quiz" href="../assets/screens/fr-quiz.webp" data-screen="Quiz sur les capitales" data-view="quiz" data-alt="Rome est la bonne réponse à la question « Quelle est la capitale de l’Italie ? » Pip explique que Rome entoure la Cité du Vatican." aria-label="Afficher en plein écran · Quiz sur les capitales">
+          <noscript><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/screens/small/fr-quiz-dark.webp"><img src="../assets/screens/small/fr-quiz.webp" alt="Rome est la bonne réponse à la question « Quelle est la capitale de l’Italie ? » Pip explique que Rome entoure la Cité du Vatican." loading="lazy"></picture></noscript>
           <span class="expand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></svg></span>
         </a>
         <div class="stamp-book">
@@ -154,8 +175,8 @@
       <div class="story">
         <p class="eyebrow" id="whats-new">Les nouveautés de GeoLogic 5</p>
         <h2>Voici Pip</h2>
-        <p>Choisissez votre première étape avec Pip. Ouvrez la fiche d’un pays ou terminez un quiz pour obtenir votre premier tampon.</p>
-        <p>Touchez un tampon de ce passeport pour ouvrir sa carte postale et découvrir une anecdote de Pip.</p>
+        <p>Après une bonne réponse, Pip partage une anecdote. Ouvrez la fiche d’un pays ou terminez un quiz pour obtenir un tampon.</p>
+        <p>Touchez un tampon dans le passeport de Pip pour ouvrir une carte postale.</p>
       </div>
     </section>
     <dialog class="viewer" aria-labelledby="screen-title" aria-describedby="screen-note">
@@ -181,7 +202,7 @@
       </div>
     </dialog>
   </main>
-  <script src="../assets/preview.js?v=37e4af87dc69" defer></script>
+  <script src="../assets/preview.js?v=adfb9108ee2e" defer></script>
   <footer class="wrap flex flex-col gap-5 border-t border-ink/10 py-9 text-sm text-muted md:flex-row md:items-center md:justify-between">
     <a class="inline-flex items-center gap-2 font-semibold" href="./">
       <img src="../assets/app-icon.png?v=7f6ac3e10b30" width="20" height="20" alt="">© 2026 Jarik Okkerman

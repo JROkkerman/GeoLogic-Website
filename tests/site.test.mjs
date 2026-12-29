@@ -64,6 +64,11 @@ for(const lang of languages){
       assert.equal(html.split('href="'+store+'"').length,2);
       assert.ok(!html.split('<footer')[1].includes(store));
       assert.equal((html.match(/<h1\b/g)||[]).length,1);
+      const compact=html.split('<details class="picker compact">')[1].split('</header>')[0];
+      assert.match(compact,/class="languages" name="settings"/);
+      assert.match(compact,/class="appearance" name="settings"/);
+      assert.equal((compact.match(/data-mode=/g)||[]).length,3);
+      assert.equal((compact.match(/hreflang=/g)||[]).length,languages.length);
       if(page!=='privacy/')assert.ok(html.includes('Pip'));
       for(const alt of languages){
         assert.ok(html.includes('hreflang="'+alt+'" href="'+base+folder(alt)+page+'"'));
@@ -76,9 +81,13 @@ for(const lang of languages){
     const html=index(dir);
     assert.ok(html.includes('assets/pip.webp'));
     assert.match(html,/<p class="eyebrow">[^<]*GeoLogic 5/);
-    const release=html.match(/<p id="release">(.*?)<\/p>/)[1];
+    const release=html.match(/<p id="release">([\s\S]*?)<\/p>/)[1];
     assert.match(html,/<p class="summary">[^<]*242[^<]*<\/p>/);
-    assert.match(html,/Game Center <span class="planned">[^<]+<\/span>/);
+    assert.doesNotMatch(html,/Game Center|data-view="welcome"/);
+    assert.ok(html.includes('<h2>'+copy.tourTitle+'</h2><p>'+copy.tourText+'</p>'));
+    assert.ok(html.includes(copy.syncText));
+    assert.ok(release.includes(copy.price)&&release.includes(copy.compatibility));
+    assert.match(release,/iOS 16\+.*iPadOS 16\+/);
     assert.match(release,/<strong>[^<]*4\.2\.0[^<]*<\/strong>/);
     assert.match(release,/GeoLogic 5/);
     assert.match(release,/4\.2\.0/);assert.match(release,/Pip/);
@@ -104,7 +113,7 @@ for(const lang of languages){
       if(device==='duo')assert.match(block,/iPhone Duo/);
       if(device==='ipad')assert.match(block,/iPad.*Oslo/);
     }
-    for(const id of ['welcome','passport']){
+    for(const id of ['quiz','passport']){
       assert.ok(html.includes('data-view="'+id+'"'));
       assert.ok(html.includes('assets/screens/'+lang+'-'+id+'.webp'));
     }
@@ -112,7 +121,7 @@ for(const lang of languages){
     assert.match(html,/class="viewer" aria-labelledby="screen-title"/);
     assert.match(html,/id="whats-new">[^<]*GeoLogic 5/);
     assert.match(html,/class="next"[\s\S]*<h2>[^<]*Pip/);
-    assert.ok(html.includes('Game Center') && html.includes('iCloud'));
+    assert.ok(html.includes(copy.quizAlt) && html.includes('iCloud'));
     assert.match(html,/data-wave="[^"]*assets\/pip-wave\.webp\?v=/);
   });
   test(lang+' Pip facts match the device previews and visible passport stamps',()=>{
@@ -131,7 +140,7 @@ for(const lang of languages){
     }
     assert.match(html,/<dialog class="postcard" aria-labelledby="postcard-title" aria-describedby="postcard-fact">/);
   });
-  test(lang+' share and copy actions use the canonical homepage and localized labels',()=>{
+  test(lang+' share and copy actions start with the localized canonical URL',()=>{
     const html=index(dir);
     assert.ok(html.includes('class="share" aria-label="'+copy.share+'"'));
     assert.ok(html.includes('data-copy="'+copy.copyLink+'" data-copied="'+copy.copied+'"'));
@@ -152,7 +161,9 @@ for(const lang of languages){
     assert.ok(support.includes('href="https://support.apple.com/'+region+'/108096">'+copy.restoreGuide+'</a>'));
     assert.doesNotMatch(support,/\{restore\}/);
     assert.match(support,/GeoLogic\+/);
-    assert.ok(copy.questions.length>=8);
+    assert.ok(copy.questions.length>=9);
+    assert.ok(privacy.includes(copy.syncStatus) && support.includes(copy.syncStatus));
+    assert.match(support,/4\.2\.0[^<]+GeoLogic 5/);
     for(const [question] of copy.questions)assert.ok(support.includes('<summary>'+question+'</summary>'));
     assert.ok(privacy.includes(copy.notifications));
     assert.ok(privacy.includes(copy.gamePrivacy));
@@ -199,7 +210,7 @@ for(const clip of ['wave','nod','blink'])test('Pip animation plays once with a s
 });
 
 test('each light and dark preview has five localizations and a smaller thumbnail',()=>{
-  for(const view of ['iphone','ipad','duo','welcome','passport']){
+  for(const view of ['iphone','ipad','duo','quiz','passport']){
     const images=languages.flatMap(lang=>['','-dark'].map(suffix=>{
       const file=lang+'-'+view+suffix+'.webp';
       const original=readFileSync('assets/screens/'+file);

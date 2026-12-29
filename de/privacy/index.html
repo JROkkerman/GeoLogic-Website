@@ -28,8 +28,8 @@
   <link rel="alternate" hreflang="x-default" href="https://jrokkerman.github.io/GeoLogic-Website/privacy/">
   <link rel="icon" href="../../assets/pip-icon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="../../assets/app-icon.png?v=7f6ac3e10b30" sizes="180x180">
-  <script src="../../assets/preferences.js?v=e4f11e477a66"></script>
-  <link rel="stylesheet" href="../../assets/site.css?v=9b760334c344">
+  <script src="../../assets/preferences.js?v=b465a014bc0b"></script>
+  <link rel="stylesheet" href="../../assets/site.css?v=4367c219f55f">
 </head>
 <body data-base="../" class="bg-paper text-ink antialiased privacy">
   <a class="skip" href="#main">Zum Inhalt</a>
@@ -68,11 +68,27 @@
       </details>
       <details class="picker compact">
         <summary aria-label="Menü"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></summary>
-        <nav class="choices" aria-label="Hauptnavigation">
-          <a href="../">Überblick</a>
-      <a href="../support/">Hilfe</a>
-      <a href="../privacy/" aria-current="page">Datenschutz</a>
-        </nav>
+        <div class="choices">
+          <nav aria-label="Hauptnavigation">
+            <a href="../">Überblick</a>
+            <a href="../support/">Hilfe</a>
+            <a href="../privacy/" aria-current="page">Datenschutz</a>
+          </nav>
+          <details class="languages" name="settings">
+            <summary>Sprache<span>Deutsch</span></summary>
+            <a href="../../privacy/" hreflang="en" lang="en">English</a>
+          <a href="../../nl/privacy/" hreflang="nl" lang="nl">Nederlands</a>
+          <a href="../../de/privacy/" hreflang="de" lang="de" aria-current="true">Deutsch</a>
+          <a href="../../fr/privacy/" hreflang="fr" lang="fr">Français</a>
+          <a href="../../es/privacy/" hreflang="es" lang="es">Español</a>
+          </details>
+          <details class="appearance" name="settings" hidden>
+            <summary>Erscheinungsbild</summary>
+            <button type="button" data-mode="system">System</button>
+            <button type="button" data-mode="light">Hell</button>
+            <button type="button" data-mode="dark">Dunkel</button>
+          </details>
+        </div>
       </details>
     </div>
   </header>
@@ -96,7 +112,7 @@
         <a class="text-link" href="https://apps.apple.com/app/id1538766182">Datenschutzangaben im App Store ansehen <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         <h2 id="preview">Vorschau auf GeoLogic 5</h2>
         <p>Die Karten und Quizfragen in GeoLogic 5 funktionieren offline. Die App speichert Lesezeichen und Übungsergebnisse auf deinem Gerät. Die Karte benötigt deinen Standort nicht.</p>
-        <p>Die iCloud-Synchronisierung ist standardmäßig aus. Wenn du sie aktivierst, werden dein Lernfortschritt und dein Reisepass in deiner privaten iCloud gespeichert. Beim Ausschalten bleiben vorhandene Kopien erhalten.</p>
+        <p>Die iCloud-Synchronisierung in GeoLogic 5 wird noch getestet. Die iCloud-Synchronisierung ist standardmäßig aus. Wenn du sie aktivierst, werden dein Lernfortschritt und dein Reisepass in deiner privaten iCloud gespeichert. Beim Ausschalten bleiben vorhandene Kopien erhalten.</p>
         <p>Geografiefakten und Erinnerungen an deine Serie sind standardmäßig aus. Wenn du Mitteilungen erlaubst, plant GeoLogic sie auf diesem Gerät ohne Benachrichtigungsserver. Unter „Profil“ → „Einstellungen“ → „Mitteilungen“ kannst du sie deaktivieren.</p>
         <p>Game Center ist für GeoLogic 5 geplant. Sobald es verfügbar ist und du es verbindest, kann GeoLogic Punkte und Erfolge an Apple senden. Apple verarbeitet In-App-Käufe.</p>
         <h2 id="website">Diese Website</h2>

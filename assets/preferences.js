@@ -43,15 +43,7 @@
   system.addEventListener('change', () => applyTheme(mode));
   document.addEventListener('DOMContentLoaded', () => {
     applyTheme(mode);
-    const appearance = document.querySelector('.appearance');
-    appearance.hidden = false;
-    appearance.addEventListener('click', event => {
-      const option = event.target.closest('[data-mode]');
-      if (!option) return;
-      applyTheme(option.dataset.mode);
-      save(themeKey, mode);
-      appearance.querySelector('summary').focus();
-    });
+    for (const menu of document.querySelectorAll('.appearance')) menu.hidden = false;
     const menus = document.querySelectorAll('.picker');
     function closeMenus(except) {
       for (const menu of menus) {
@@ -59,6 +51,12 @@
       }
     }
     document.addEventListener('click', event => {
+      const option = event.target.closest('[data-mode]');
+      if (option) {
+        applyTheme(option.dataset.mode);
+        save(themeKey, mode);
+        option.closest('.picker').querySelector('summary').focus();
+      }
       const choice = event.target.closest('.languages a');
       if (choice) {
         save(languageKey, choice.hreflang);

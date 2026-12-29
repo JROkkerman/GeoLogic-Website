@@ -11,7 +11,8 @@ const names = { en:'English', nl:'Nederlands', de:'Deutsch', fr:'Français', es:
 const pages = { home:'', privacy:'privacy/', support:'support/' };
 const read = file => readFileSync('src/' + file, 'utf8').trim();
 const languageDir = lang => lang==='en' ? '' : lang+'/';
-const layout = read('layout.html').replaceAll('{{links}}', read('links.html'));
+const layout = read('layout.html').replace(/^( *){{(links|modes)}}$/gm, (_,indent,part)=>
+  read(part+'.html').split('\n').map(line=>indent+line.trim()).join('\n'));
 const templates = Object.fromEntries(Object.keys(pages).map(page => [page,layout.replace('{{content}}',read(page+'.html'))]));
 const redirects = JSON.parse(read('places.json')).map(place=>place.id.toLowerCase());
 const reference = JSON.parse(read('locales/en.json'));
@@ -91,7 +92,7 @@ for(const [lang,native] of Object.entries(names)){
       phoneScreen:screen('device phone','iphone','iPhone',strings.exploreAlt),
       tabletScreen:screen('device tablet','ipad','iPad',strings.tabletAlt),
       duoScreen:screen('device duo','duo','iPhone Duo',strings.duoAlt),
-      welcomeScreen:screen('welcome','welcome',strings.meet,strings.welcomeAlt),
+      quizScreen:screen('quiz','quiz',strings.quizTitle,strings.quizAlt),
       passportScreen:screen('passport','passport',strings.passport,strings.passportAlt),
       title:strings[page+'Meta'],description:strings[page+'Description'],supportSubject:encodeURIComponent(copy.supportMail),
       homeCurrent:current('home'),privacyCurrent:current('privacy'),supportCurrent:current('support'),social:origin+'assets/social/geologic-pip.jpg'};

@@ -13,34 +13,52 @@
   // Choose only on arrival. Later resizes must preserve the visitor's selection.
   const ipad = /iPad/.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1 && !/iPhone/.test(navigator.userAgent));
-  if (ipad) choices.find(input => input.value === 'ipad').checked = true;
+  const requested = new URL(location.href).searchParams.get('device');
+  const initial = choices.find(input => input.value === requested) ||
+    choices.find(input => input.value === (ipad ? 'ipad' : 'iphone'));
+  initial.checked = true;
 
   const share = document.querySelector('.share');
   const shareLink = document.querySelector('.share-link');
   const status = document.querySelector('.share-status');
-  const payload = {title:document.title, url:shareLink.value};
-  const nativeShare = typeof navigator.share === 'function' &&
-    (!navigator.canShare || navigator.canShare(payload));
-  if (!nativeShare) {
-    share.title = share.dataset.copy;
-    share.setAttribute('aria-label', share.title);
-  }
-  share.hidden = false;
-  let feedback;
-  share.addEventListener('click', async () => {
+  const canonical = shareLink.value;
+  const shareLabel = share.title;
+  let feedback, payload, nativeShare;
+  function clearFeedback() {
     clearTimeout(feedback);
     status.textContent = '';
     shareLink.hidden = true;
+  }
+  function updateShare() {
+    clearFeedback();
+    const device = selected();
+    const label = screens.find(link => link.dataset.view === device).dataset.screen;
+    const url = new URL(canonical);
+    url.searchParams.set('device', device);
+    payload = {title:document.title + ' · ' + label, url:url.href};
+    shareLink.value = payload.url;
+    nativeShare = typeof navigator.share === 'function' &&
+      (!navigator.canShare || navigator.canShare(payload));
+    share.title = (nativeShare ? shareLabel : share.dataset.copy) + ' · ' + label;
+    share.setAttribute('aria-label', share.title);
+    for (const link of document.querySelectorAll('.languages a')) link.search = url.search;
+  }
+  updateShare();
+  share.hidden = false;
+  share.addEventListener('click', async () => {
+    clearFeedback();
+    const current = payload;
     try {
       if (nativeShare) {
-        await navigator.share(payload);
+        await navigator.share(current);
         return;
       }
-      await navigator.clipboard.writeText(payload.url);
+      await navigator.clipboard.writeText(current.url);
+      if (current !== payload) return;
       status.textContent = share.dataset.copied;
       feedback = setTimeout(() => { status.textContent = ''; }, 2500);
     } catch (error) {
-      if (error.name === 'AbortError') return;
+      if (error.name === 'AbortError' || current !== payload) return;
       shareLink.hidden = false;
       shareLink.focus();
       shareLink.select();
@@ -112,7 +130,10 @@
   story.observe(document.querySelector('.pip-screens'));
   new MutationObserver(updateScreens).observe(root, {attributeFilter:['data-theme']});
   updateScreens();
-  window.addEventListener('pageshow', updateScreens);
+  window.addEventListener('pageshow', () => {
+    updateScreens();
+    updateShare();
+  });
 
   function show(link) {
     opened = link;
@@ -172,6 +193,7 @@
   }
 
   for (const input of choices) input.addEventListener('change', () => {
+    updateShare();
     updateScreens();
     if (viewer.open) show(screens.find(link => link.dataset.view === selected()));
     if (!viewer.open) play('nod');

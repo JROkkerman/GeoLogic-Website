@@ -37,17 +37,22 @@
           <span class="share-status" role="status"></span>
         </div>
         <input class="share-link" type="url" aria-label="{{siteLink}}" value="{{canonical}}" readonly hidden>
-        <p id="release"><strong>{{available}}</strong>{{release}}</p>
+        <p id="release">
+          <strong>{{available}}</strong>
+          <span>{{price}}</span>
+          <span>{{compatibility}}</span>
+          <span class="release-note">{{release}}</span>
+        </p>
       </div>
     </section>
     <section class="highlights" aria-label="{{features}}">
       <article>{{cloud}}<h2>{{syncTitle}}</h2><p>{{syncText}}</p></article>
-      <article>{{trophy}}<h2>Game Center <span class="planned">{{planned}}</span></h2><p>{{gameText}}</p></article>
+      <article>{{trophy}}<h2>{{tourTitle}}</h2><p>{{tourText}}</p></article>
       <article>{{book}}<h2>{{practiceTitle}}</h2><p>{{practiceText}}</p></article>
     </section>
     <section class="next" aria-labelledby="whats-new">
       <div class="pip-screens">
-        {{welcomeScreen}}
+        {{quizScreen}}
         <div class="stamp-book">
           {{passportScreen}}
           <div class="stamps">

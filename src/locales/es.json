@@ -47,7 +47,7 @@
   "practiceTitle": "Práctica sin conexión",
   "practiceText": "Resuelve un acertijo de Pip o asocia las banderas con sus países, incluso en modo avión.",
   "syncTitle": "Sincronización con iCloud",
-  "syncText": "Con GeoLogic 5 puedes sincronizar tu progreso entre el iPhone y el iPad a través de iCloud.",
+  "syncText": "En GeoLogic 5 estamos probando la sincronización del pasaporte entre el iPhone y el iPad.",
   "local": "En GeoLogic 5, los mapas y las preguntas funcionan sin conexión. La app guarda los favoritos y el historial de práctica en tu dispositivo. El mapa no necesita tu ubicación.",
   "controls": "La sincronización con iCloud está desactivada de forma predeterminada. Si la activas, tu progreso y tu pasaporte se guardan en tu cuenta privada de iCloud. Al desactivarla se conservan las copias existentes.",
   "preferences": "La web recuerda el idioma y la apariencia en el navegador. El progreso de los juegos anteriores de la web permanece en el navegador y no se sincroniza con la app. Puedes eliminarlo borrando los datos del sitio.",
@@ -57,15 +57,12 @@
   "close": "Cerrar vista previa",
   "zoom": "Zoom",
   "waveLabel": "Saluda a Pip",
-  "welcomeAlt": "Pip te da la bienvenida a GeoLogic en una postal del monte Fuji, en Japón.",
   "whatsNew": "Novedades de GeoLogic 5",
   "meet": "Conoce a Pip",
-  "guide": "Elige tu primera parada con Pip. Abre la ficha de un país o completa un cuestionario para conseguir tu primer sello.",
-  "journeys": "Toca un sello de este pasaporte para abrir su postal y descubrir una curiosidad de Pip.",
-  "gameText": "Podrás comparar tu puntuación de la vuelta al mundo diaria con la de tus amigos.",
+  "guide": "Cuando aciertas, Pip te cuenta una curiosidad. Abre la ficha de un país o termina un quiz para conseguir un sello.",
+  "journeys": "Toca un sello del pasaporte de Pip para abrir una postal.",
   "previewNote": "Vista previa traducida · El prototipo está disponible en inglés y neerlandés.",
   "available": "Disponible ahora · GeoLogic 4.2.0",
-  "planned": "Próximamente",
   "passport": "El pasaporte de Pip",
   "passportAlt": "El pasaporte de Pip abierto por una página de sellos de países en GeoLogic 5.",
   "factIT": "La Ciudad del Vaticano está dentro de Roma, la capital de Italia.",
@@ -82,6 +79,13 @@
   "notifications": "Las curiosidades geográficas y los recordatorios de racha están desactivados de forma predeterminada. Si das permiso, GeoLogic programa los avisos en este dispositivo sin usar un servidor de notificaciones. Puedes desactivarlos en Perfil → Ajustes → Notificaciones.",
   "gamePrivacy": "Game Center está previsto para GeoLogic 5. Cuando esté disponible, si lo conectas, GeoLogic podrá enviar tus puntuaciones y logros a Apple. Apple procesa las compras dentro de la app.",
   "restoreGuide": "la guía de Apple",
+  "price": "Gratis con compras opcionales en la app",
+  "compatibility": "iOS 16+ · iPadOS 16+ · Solo en inglés",
+  "quizTitle": "Quiz de capitales",
+  "quizAlt": "Roma es la respuesta correcta a «¿Cuál es la capital de Italia?». Pip explica que Roma rodea la Ciudad del Vaticano.",
+  "tourTitle": "Vuelta al mundo diaria",
+  "tourText": "Descubre cinco lugares en cinco preguntas. La ruta cambia cada día.",
+  "syncStatus": "La sincronización con iCloud sigue en pruebas en GeoLogic 5.",
   "questions": [
     [
       "¿Dónde está Pip?",
@@ -90,6 +94,10 @@
     [
       "¿Qué dispositivos son compatibles?",
       "GeoLogic 4.2.0 funciona en iPhone con iOS 16 o posterior y en iPad con iPadOS 16 o posterior."
+    ],
+    [
+      "¿En qué idiomas está disponible GeoLogic?",
+      "GeoLogic 4.2.0 está en inglés. La versión preliminar de GeoLogic 5 admite inglés y neerlandés. Las traducciones al español, al alemán y al francés solo están disponibles en este sitio y sus capturas de pantalla."
     ],
     [
       "¿Puedo usar el atlas sin conexión?",
@@ -109,7 +117,7 @@
     ],
     [
       "¿Cómo sincronizo mi progreso en la versión preliminar?",
-      "Usa la misma cuenta de Apple en ambos dispositivos. En cada uno, abre GeoLogic 5 y ve a Perfil → Ajustes → Sincronización con iCloud para activarla."
+      "La sincronización con iCloud sigue en pruebas en GeoLogic 5. Usa la misma cuenta de Apple en ambos dispositivos. En cada uno, abre GeoLogic 5 y ve a Perfil → Ajustes → Sincronización con iCloud para activarla."
     ],
     [
       "¿Cómo restauro una compra?",

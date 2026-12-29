@@ -28,8 +28,8 @@
   <link rel="alternate" hreflang="x-default" href="https://jrokkerman.github.io/GeoLogic-Website/support/">
   <link rel="icon" href="../../assets/pip-icon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="../../assets/app-icon.png?v=7f6ac3e10b30" sizes="180x180">
-  <script src="../../assets/preferences.js?v=e4f11e477a66"></script>
-  <link rel="stylesheet" href="../../assets/site.css?v=9b760334c344">
+  <script src="../../assets/preferences.js?v=b465a014bc0b"></script>
+  <link rel="stylesheet" href="../../assets/site.css?v=4367c219f55f">
 </head>
 <body data-base="../" class="bg-paper text-ink antialiased support">
   <a class="skip" href="#main">Aller au contenu</a>
@@ -68,11 +68,27 @@
       </details>
       <details class="picker compact">
         <summary aria-label="Menu"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></summary>
-        <nav class="choices" aria-label="Navigation principale">
-          <a href="../">Accueil</a>
-      <a href="../support/" aria-current="page">Assistance</a>
-      <a href="../privacy/">Confidentialité</a>
-        </nav>
+        <div class="choices">
+          <nav aria-label="Navigation principale">
+            <a href="../">Accueil</a>
+            <a href="../support/" aria-current="page">Assistance</a>
+            <a href="../privacy/">Confidentialité</a>
+          </nav>
+          <details class="languages" name="settings">
+            <summary>Langue<span>Français</span></summary>
+            <a href="../../support/" hreflang="en" lang="en">English</a>
+          <a href="../../nl/support/" hreflang="nl" lang="nl">Nederlands</a>
+          <a href="../../de/support/" hreflang="de" lang="de">Deutsch</a>
+          <a href="../../fr/support/" hreflang="fr" lang="fr" aria-current="true">Français</a>
+          <a href="../../es/support/" hreflang="es" lang="es">Español</a>
+          </details>
+          <details class="appearance" name="settings" hidden>
+            <summary>Apparence</summary>
+            <button type="button" data-mode="system">Système</button>
+            <button type="button" data-mode="light">Clair</button>
+            <button type="button" data-mode="dark">Sombre</button>
+          </details>
+        </div>
       </details>
     </div>
   </header>
@@ -96,11 +112,12 @@
         <h2 id="faq-title">Questions fréquentes</h2>
         <details open><summary>Où trouver Pip ?</summary><p>Pip apparaît dans l’aperçu de GeoLogic 5. La version 4.2.0 disponible sur l’App Store ne propose pas encore Pip.</p></details>
         <details><summary>Quels appareils sont compatibles ?</summary><p>GeoLogic 4.2.0 fonctionne sur iPhone avec iOS 16 ou version ultérieure et sur iPad avec iPadOS 16 ou version ultérieure.</p></details>
+        <details><summary>Quelles langues sont disponibles dans GeoLogic ?</summary><p>GeoLogic 4.2.0 est en anglais. La version préliminaire de GeoLogic 5 propose l’anglais et le néerlandais. Les traductions en français, en allemand et en espagnol sont réservées au site et à ses captures d’écran.</p></details>
         <details><summary>Puis-je utiliser l’atlas hors ligne ?</summary><p>L’aperçu de GeoLogic 5 intègre les cartes, les cartes postales et les exercices. Ils fonctionnent hors ligne sans compte.</p></details>
         <details><summary>Comment obtenir des tampons dans GeoLogic 5 ?</summary><p>Sélectionnez un pays sur la carte ou terminez un quiz. Ouvrez Profil → Passeport de Pip pour retrouver vos tampons. Touchez-en un pour voir sa carte postale.</p></details>
         <details><summary>Comment gérer les notifications de Pip ?</summary><p>Dans GeoLogic 5, ouvrez Profil → Réglages → Notifications. Vous pouvez activer séparément les anecdotes géographiques et les rappels de série. Les deux options sont désactivées par défaut.</p></details>
         <details><summary>Puis-je masquer Pip ?</summary><p>Oui. Dans GeoLogic 5, ouvrez Profil → Réglages et désactivez « Afficher Pip ». Vous pourrez toujours lire les anecdotes et collectionner les tampons.</p></details>
-        <details><summary>Comment synchroniser mes progrès dans l’aperçu ?</summary><p>Utilisez le même compte Apple sur les deux appareils. Sur chacun, ouvrez GeoLogic 5 et accédez à Profil → Réglages → Synchronisation iCloud pour activer la synchronisation.</p></details>
+        <details><summary>Comment synchroniser mes progrès dans l’aperçu ?</summary><p>La synchronisation iCloud est encore en phase de test dans GeoLogic 5. Utilisez le même compte Apple sur les deux appareils. Sur chacun, ouvrez GeoLogic 5 et accédez à Profil → Réglages → Synchronisation iCloud pour activer la synchronisation.</p></details>
         <details><summary>Comment restaurer un achat ?</summary><p>Utilisez le compte Apple qui a servi à l’achat. Dans GeoLogic 5, ouvrez Profil → GeoLogic+ → Restaurer les achats. Pour la version actuelle de l’App Store, consultez <a href="https://support.apple.com/fr-fr/108096">le guide d’Apple</a>. Si le problème persiste, envoyez-nous le nom de l’achat par e-mail.</p></details>
         <a class="text-link mt-7" href="https://apps.apple.com/app/id1538766182">GeoLogic 4.2.0 · App Store <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </section>

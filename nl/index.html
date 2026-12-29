@@ -28,8 +28,8 @@
   <link rel="alternate" hreflang="x-default" href="https://jrokkerman.github.io/GeoLogic-Website/">
   <link rel="icon" href="../assets/pip-icon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="../assets/app-icon.png?v=7f6ac3e10b30" sizes="180x180">
-  <script src="../assets/preferences.js?v=e4f11e477a66"></script>
-  <link rel="stylesheet" href="../assets/site.css?v=9b760334c344">
+  <script src="../assets/preferences.js?v=b465a014bc0b"></script>
+  <link rel="stylesheet" href="../assets/site.css?v=4367c219f55f">
 </head>
 <body data-base="./" class="bg-paper text-ink antialiased home">
   <a class="skip" href="#main">Naar de inhoud</a>
@@ -68,11 +68,27 @@
       </details>
       <details class="picker compact">
         <summary aria-label="Menu"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></summary>
-        <nav class="choices" aria-label="Hoofdnavigatie">
-          <a href="./" aria-current="page">Overzicht</a>
-      <a href="./support/">Hulp</a>
-      <a href="./privacy/">Privacy</a>
-        </nav>
+        <div class="choices">
+          <nav aria-label="Hoofdnavigatie">
+            <a href="./" aria-current="page">Overzicht</a>
+            <a href="./support/">Hulp</a>
+            <a href="./privacy/">Privacy</a>
+          </nav>
+          <details class="languages" name="settings">
+            <summary>Taal<span>Nederlands</span></summary>
+            <a href="../" hreflang="en" lang="en">English</a>
+          <a href="../nl/" hreflang="nl" lang="nl" aria-current="true">Nederlands</a>
+          <a href="../de/" hreflang="de" lang="de">Deutsch</a>
+          <a href="../fr/" hreflang="fr" lang="fr">Français</a>
+          <a href="../es/" hreflang="es" lang="es">Español</a>
+          </details>
+          <details class="appearance" name="settings" hidden>
+            <summary>Weergave</summary>
+            <button type="button" data-mode="system">Systeem</button>
+            <button type="button" data-mode="light">Licht</button>
+            <button type="button" data-mode="dark">Donker</button>
+          </details>
+        </div>
       </details>
     </div>
   </header>
@@ -124,18 +140,23 @@
           <span class="share-status" role="status"></span>
         </div>
         <input class="share-link" type="url" aria-label="Link naar GeoLogic" value="https://jrokkerman.github.io/GeoLogic-Website/nl/" readonly hidden>
-        <p id="release"><strong>Nu beschikbaar · GeoLogic 4.2.0</strong>Pip en de getoonde schermen zijn een voorproefje van GeoLogic 5.</p>
+        <p id="release">
+          <strong>Nu beschikbaar · GeoLogic 4.2.0</strong>
+          <span>Gratis met optionele in-app aankopen</span>
+          <span>iOS 16+ · iPadOS 16+ · Alleen Engels</span>
+          <span class="release-note">Pip en de getoonde schermen zijn een voorproefje van GeoLogic 5.</span>
+        </p>
       </div>
     </section>
     <section class="highlights" aria-label="Ontdek GeoLogic">
-      <article><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19a4.7 4.7 0 0 1-.5-9.4 7 7 0 0 1 13.6 1.1A4.2 4.2 0 0 1 18 19Z"/></svg><h2>iCloud-synchronisatie</h2><p>Met GeoLogic 5 kun je je voortgang via iCloud synchroniseren tussen iPhone en iPad.</p></article>
-      <article><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2v1q0 5 5 5m11-6h4v1q0 5-5 5m-5 3v4m-5 3h10m-9 0 2-3h4l2 3"/></svg><h2>Game Center <span class="planned">Gepland</span></h2><p>Met de ranglijsten kun je straks je score voor de dagelijkse wereldreis vergelijken met die van vrienden.</p></article>
+      <article><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19a4.7 4.7 0 0 1-.5-9.4 7 7 0 0 1 13.6 1.1A4.2 4.2 0 0 1 18 19Z"/></svg><h2>iCloud-synchronisatie</h2><p>We testen in GeoLogic 5 hoe je je paspoort synchroniseert tussen iPhone en iPad.</p></article>
+      <article><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2v1q0 5 5 5m11-6h4v1q0 5-5 5m-5 3v4m-5 3h10m-9 0 2-3h4l2 3"/></svg><h2>Dagelijkse wereldreis</h2><p>Ontdek vijf plekken in vijf vragen. Elke dag wacht er een nieuwe route.</p></article>
       <article><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 4.8V20Q7 18 12 21Q17 18 22 20V4.8Q16 3 12 6ZM12 6v15"/></svg><h2>Offline oefenen</h2><p>Los een raadsel van Pip op of zoek het land bij de vlag, zelfs in vliegtuigmodus.</p></article>
     </section>
     <section class="next" aria-labelledby="whats-new">
       <div class="pip-screens">
-        <a class="welcome" href="../assets/screens/nl-welcome.webp" data-screen="Dit is Pip" data-view="welcome" data-alt="Pip heet je welkom in GeoLogic op een ansichtkaart van de Fuji in Japan." aria-label="Schermvullend bekijken · Dit is Pip">
-          <noscript><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/screens/small/nl-welcome-dark.webp"><img src="../assets/screens/small/nl-welcome.webp" alt="Pip heet je welkom in GeoLogic op een ansichtkaart van de Fuji in Japan." loading="lazy"></picture></noscript>
+        <a class="quiz" href="../assets/screens/nl-quiz.webp" data-screen="Hoofdstedenquiz" data-view="quiz" data-alt="Rome is het juiste antwoord op de vraag “Wat is de hoofdstad van Italië?” Pip vertelt dat Rome Vaticaanstad omsluit." aria-label="Schermvullend bekijken · Hoofdstedenquiz">
+          <noscript><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/screens/small/nl-quiz-dark.webp"><img src="../assets/screens/small/nl-quiz.webp" alt="Rome is het juiste antwoord op de vraag “Wat is de hoofdstad van Italië?” Pip vertelt dat Rome Vaticaanstad omsluit." loading="lazy"></picture></noscript>
           <span class="expand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></svg></span>
         </a>
         <div class="stamp-book">
@@ -154,8 +175,8 @@
       <div class="story">
         <p class="eyebrow" id="whats-new">Nieuw in GeoLogic 5</p>
         <h2>Dit is Pip</h2>
-        <p>Kies met Pip je eerste bestemming. Open een land of rond een quiz af voor je eerste paspoortstempel.</p>
-        <p>Tik op een stempel in dit paspoort voor een ansichtkaart en een weetje van Pip.</p>
+        <p>Geef het juiste antwoord en Pip vertelt je een weetje. Open een land of rond een quiz af voor een stempel.</p>
+        <p>Tik op een stempel in Pips paspoort om een ansichtkaart te openen.</p>
       </div>
     </section>
     <dialog class="viewer" aria-labelledby="screen-title" aria-describedby="screen-note">
@@ -181,7 +202,7 @@
       </div>
     </dialog>
   </main>
-  <script src="../assets/preview.js?v=37e4af87dc69" defer></script>
+  <script src="../assets/preview.js?v=adfb9108ee2e" defer></script>
   <footer class="wrap flex flex-col gap-5 border-t border-ink/10 py-9 text-sm text-muted md:flex-row md:items-center md:justify-between">
     <a class="inline-flex items-center gap-2 font-semibold" href="./">
       <img src="../assets/app-icon.png?v=7f6ac3e10b30" width="20" height="20" alt="">© 2026 Jarik Okkerman

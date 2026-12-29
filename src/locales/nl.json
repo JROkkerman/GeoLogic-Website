@@ -47,7 +47,7 @@
   "practiceTitle": "Offline oefenen",
   "practiceText": "Los een raadsel van Pip op of zoek het land bij de vlag, zelfs in vliegtuigmodus.",
   "syncTitle": "iCloud-synchronisatie",
-  "syncText": "Met GeoLogic 5 kun je je voortgang via iCloud synchroniseren tussen iPhone en iPad.",
+  "syncText": "We testen in GeoLogic 5 hoe je je paspoort synchroniseert tussen iPhone en iPad.",
   "local": "In GeoLogic 5 werken kaarten en quizzen offline. De app bewaart bladwijzers en oefenresultaten op je apparaat. Voor de kaart is je locatie niet nodig.",
   "controls": "iCloud-synchronisatie staat standaard uit. Als je deze aanzet, worden je voortgang en paspoort in je persoonlijke iCloud-account bewaard. Als je synchronisatie uitzet, blijven bestaande kopieën behouden.",
   "preferences": "Deze website onthoudt je taal en weergave in je browser. Je voortgang uit eerdere webspelletjes blijft in je browser en synchroniseert niet met de app. Je kunt deze verwijderen door de websitegegevens te wissen.",
@@ -57,15 +57,12 @@
   "close": "Voorbeeld sluiten",
   "zoom": "Zoomen",
   "waveLabel": "Zwaai naar Pip",
-  "welcomeAlt": "Pip heet je welkom in GeoLogic op een ansichtkaart van de Fuji in Japan.",
   "whatsNew": "Nieuw in GeoLogic 5",
   "meet": "Dit is Pip",
-  "guide": "Kies met Pip je eerste bestemming. Open een land of rond een quiz af voor je eerste paspoortstempel.",
-  "journeys": "Tik op een stempel in dit paspoort voor een ansichtkaart en een weetje van Pip.",
-  "gameText": "Met de ranglijsten kun je straks je score voor de dagelijkse wereldreis vergelijken met die van vrienden.",
+  "guide": "Geef het juiste antwoord en Pip vertelt je een weetje. Open een land of rond een quiz af voor een stempel.",
+  "journeys": "Tik op een stempel in Pips paspoort om een ansichtkaart te openen.",
   "previewNote": "Voorproefje van GeoLogic 5 · Tik op de afbeelding om in te zoomen.",
   "available": "Nu beschikbaar · GeoLogic 4.2.0",
-  "planned": "Gepland",
   "passport": "Het paspoort van Pip",
   "passportAlt": "Pips paspoort met een pagina vol landenstempels in GeoLogic 5.",
   "factIT": "Vaticaanstad ligt in Rome, de hoofdstad van Italië.",
@@ -82,6 +79,13 @@
   "notifications": "Aardrijkskundige weetjes en herinneringen voor je reeks staan standaard uit. Als je toestemming geeft, plant GeoLogic de meldingen op dit apparaat, zonder meldingsserver. Zet ze uit via Profiel → Instellingen → Meldingen.",
   "gamePrivacy": "Game Center staat gepland voor GeoLogic 5. Zodra deze functie beschikbaar is, kan GeoLogic scores en prestaties naar Apple sturen als je Game Center koppelt. Apple verwerkt aankopen in de app.",
   "restoreGuide": "de uitleg van Apple",
+  "price": "Gratis met optionele in-app aankopen",
+  "compatibility": "iOS 16+ · iPadOS 16+ · Alleen Engels",
+  "quizTitle": "Hoofdstedenquiz",
+  "quizAlt": "Rome is het juiste antwoord op de vraag “Wat is de hoofdstad van Italië?” Pip vertelt dat Rome Vaticaanstad omsluit.",
+  "tourTitle": "Dagelijkse wereldreis",
+  "tourText": "Ontdek vijf plekken in vijf vragen. Elke dag wacht er een nieuwe route.",
+  "syncStatus": "We testen iCloud-synchronisatie nog in GeoLogic 5.",
   "questions": [
     [
       "Waar vind ik Pip?",
@@ -90,6 +94,10 @@
     [
       "Welke apparaten worden ondersteund?",
       "GeoLogic 4.2.0 werkt op een iPhone met iOS 16 of hoger en een iPad met iPadOS 16 of hoger."
+    ],
+    [
+      "Welke talen ondersteunt GeoLogic?",
+      "GeoLogic 4.2.0 is Engelstalig. De preview van GeoLogic 5 ondersteunt Engels en Nederlands. Duits, Frans en Spaans zijn alleen beschikbaar op deze website en in de schermafbeeldingen."
     ],
     [
       "Kan ik de atlas offline gebruiken?",
@@ -109,7 +117,7 @@
     ],
     [
       "Hoe synchroniseer ik mijn voortgang in de preview?",
-      "Gebruik op beide apparaten dezelfde Apple Account. Ga op elk apparaat in GeoLogic 5 naar Profiel → Instellingen → iCloud-synchronisatie en zet synchronisatie met iCloud aan."
+      "We testen iCloud-synchronisatie nog in GeoLogic 5. Gebruik op beide apparaten dezelfde Apple Account. Ga op elk apparaat in GeoLogic 5 naar Profiel → Instellingen → iCloud-synchronisatie en zet synchronisatie met iCloud aan."
     ],
     [
       "Hoe herstel ik een aankoop?",
