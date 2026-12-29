@@ -28,9 +28,8 @@
   <link rel="alternate" hreflang="x-default" href="https://jrokkerman.github.io/GeoLogic-Website/">
   <link rel="icon" href="../assets/pip-icon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="../assets/app-icon.png?v=7f6ac3e10b30" sizes="180x180">
-  <link rel="preload" href="../assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <script src="../assets/preferences.js?v=e4f11e477a66"></script>
-  <link rel="stylesheet" href="../assets/site.css?v=acf8f6cea9fb">
+  <link rel="stylesheet" href="../assets/site.css?v=9b760334c344">
 </head>
 <body data-base="./" class="bg-paper text-ink antialiased home">
   <a class="skip" href="#main">Aller au contenu</a>
@@ -82,7 +81,7 @@
       <div class="intro">
         <p class="eyebrow">Aperçu de GeoLogic 5</p>
         <h1 id="headline">En voyage <br><span>avec Pip.</span></h1>
-        <p class="summary">Découvrez 242 pays et territoires avec Pip.</p>
+        <p class="summary">Apprenez les drapeaux et les capitales de 242 pays et territoires.</p>
       </div>
       <figure class="preview">
         <fieldset>
@@ -111,9 +110,20 @@
             <label title="iPhone Duo"><input class="sr-only" type="radio" name="device" value="duo" aria-label="iPhone Duo"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="4" width="21" height="16" rx="3"/><path d="M12 4v16"/></svg>Duo</span></label>
           </div>
         </fieldset>
+        <figcaption class="pip-fact" aria-live="polite" aria-atomic="true">
+          <strong>Pip</strong>
+          <span class="fact-iphone">Le Vatican se trouve au cœur de Rome, la capitale italienne.</span>
+          <span class="fact-ipad">Oslo est plus proche du pôle Nord que de l’équateur.</span>
+          <span class="fact-duo">Le mont Fuji se dresse sur Honshū, la plus grande île du Japon.</span>
+        </figcaption>
       </figure>
       <div class="download">
-        <a href="https://apps.apple.com/app/id1538766182" aria-describedby="release"><img src="../assets/store/fr.svg" alt="Télécharger GeoLogic 4.2.0 dans l’App Store" width="127" height="40"></a>
+        <div class="download-actions">
+          <a href="https://apps.apple.com/app/id1538766182" aria-describedby="release"><img src="../assets/store/fr.svg" alt="Télécharger GeoLogic 4.2.0 dans l’App Store" width="127" height="40"></a>
+          <button type="button" class="share" aria-label="Partager GeoLogic" title="Partager GeoLogic" data-copy="Copier le lien" data-copied="Lien copié" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V2m-4 4 4-4 4 4M8 9H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-3"/></svg></button>
+          <span class="share-status" role="status"></span>
+        </div>
+        <input class="share-link" type="url" aria-label="Lien vers GeoLogic" value="https://jrokkerman.github.io/GeoLogic-Website/fr/" readonly hidden>
         <p id="release"><strong>Disponible maintenant · GeoLogic 4.2.0</strong>Pip et les écrans présentés ici donnent un aperçu de GeoLogic 5.</p>
       </div>
     </section>
@@ -128,16 +138,24 @@
           <noscript><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/screens/small/fr-welcome-dark.webp"><img src="../assets/screens/small/fr-welcome.webp" alt="Pip vous accueille dans GeoLogic sur une carte postale du mont Fuji, au Japon." loading="lazy"></picture></noscript>
           <span class="expand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></svg></span>
         </a>
-        <a class="passport" href="../assets/screens/fr-passport.webp" data-screen="Le passeport de Pip" data-view="passport" data-alt="Le passeport de Pip ouvert sur une page de tampons dans GeoLogic 5." aria-label="Afficher en plein écran · Le passeport de Pip">
+        <div class="stamp-book">
+          <a class="passport" href="../assets/screens/fr-passport.webp" data-screen="Le passeport de Pip" data-view="passport" data-alt="Le passeport de Pip ouvert sur une page de tampons dans GeoLogic 5." aria-label="Afficher en plein écran · Le passeport de Pip">
           <noscript><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/screens/small/fr-passport-dark.webp"><img src="../assets/screens/small/fr-passport.webp" alt="Le passeport de Pip ouvert sur une page de tampons dans GeoLogic 5." loading="lazy"></picture></noscript>
           <span class="expand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></svg></span>
         </a>
+          <div class="stamps">
+            <a href="../assets/cards/ES.webp" data-stamp="ES" data-country="Espagne" data-scene="Les toits de Barcelone" data-fact="Barcelone se trouve sur la côte méditerranéenne espagnole." aria-label="Ouvrir la carte postale · Espagne" title="Ouvrir la carte postale · Espagne"></a>
+            <a href="../assets/cards/FR.webp" data-stamp="FR" data-country="France" data-scene="Paris depuis la Seine" data-fact="La Seine traverse Paris avant de se jeter dans la Manche." aria-label="Ouvrir la carte postale · France" title="Ouvrir la carte postale · France"></a>
+            <a href="../assets/cards/IT.webp" data-stamp="IT" data-country="Italie" data-scene="Positano sur la côte amalfitaine" data-fact="Le Vatican se trouve au cœur de Rome, la capitale italienne." aria-label="Ouvrir la carte postale · Italie" title="Ouvrir la carte postale · Italie"></a>
+            <a href="../assets/cards/JP.webp" data-stamp="JP" data-country="Japon" data-scene="Le mont Fuji au printemps" data-fact="Le mont Fuji se dresse sur Honshū, la plus grande île du Japon." aria-label="Ouvrir la carte postale · Japon" title="Ouvrir la carte postale · Japon"></a>
+          </div>
+        </div>
       </div>
       <div class="story">
         <p class="eyebrow" id="whats-new">Les nouveautés de GeoLogic 5</p>
         <h2>Voici Pip</h2>
         <p>Choisissez votre première étape avec Pip. Ouvrez la fiche d’un pays ou terminez un quiz pour obtenir votre premier tampon.</p>
-        <p>Touchez un tampon pour voir la carte postale illustrée et découvrir une anecdote sur le pays.</p>
+        <p>Touchez un tampon de ce passeport pour ouvrir sa carte postale et découvrir une anecdote de Pip.</p>
       </div>
     </section>
     <dialog class="viewer" aria-labelledby="screen-title" aria-describedby="screen-note">
@@ -146,12 +164,24 @@
         <form method="dialog"><button aria-label="Fermer l’aperçu" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
       </div>
       <div class="viewport">
-        <button type="button" aria-label="Zoom" aria-pressed="false" aria-describedby="full-photo"><img id="full-photo" alt=""></button>
+        <div class="full-screen">
+          <button type="button" aria-label="Zoom" aria-pressed="false" aria-describedby="full-photo"><img id="full-photo" alt=""></button>
+        </div>
       </div>
       <p id="screen-note">Aperçu traduit · Le prototype est disponible en anglais et en néerlandais.</p>
     </dialog>
+    <dialog class="postcard" aria-labelledby="postcard-title" aria-describedby="postcard-fact">
+      <div class="postcard-body">
+        <form method="dialog"><button aria-label="Fermer l’aperçu" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+        <img alt="">
+        <div>
+          <h2 id="postcard-title"></h2>
+          <p id="postcard-fact"></p>
+        </div>
+      </div>
+    </dialog>
   </main>
-  <script src="../assets/preview.js?v=45e002d78307" defer></script>
+  <script src="../assets/preview.js?v=37e4af87dc69" defer></script>
   <footer class="wrap flex flex-col gap-5 border-t border-ink/10 py-9 text-sm text-muted md:flex-row md:items-center md:justify-between">
     <a class="inline-flex items-center gap-2 font-semibold" href="./">
       <img src="../assets/app-icon.png?v=7f6ac3e10b30" width="20" height="20" alt="">© 2026 Jarik Okkerman

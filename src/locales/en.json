@@ -37,7 +37,7 @@
   "homeDescription": "Meet Pip, your puffin guide in GeoLogic 5. Preview the atlas on iPhone, iPad and iPhone Duo.",
   "line1": "Explore",
   "line2": "with Pip.",
-  "intro": "Discover 242 countries and territories with Pip.",
+  "intro": "Learn flags and capitals across 242 countries and territories.",
   "deviceLabel": "Preview on your device",
   "tabletAlt": "GeoLogic on iPad in portrait, with Norway highlighted and a pin on Oslo.",
   "duoAlt": "GeoLogic on iPhone Duo with Japan on the map and its country details alongside.",
@@ -49,7 +49,7 @@
   "syncTitle": "iCloud sync",
   "syncText": "GeoLogic 5 includes optional iCloud sync for your progress on iPhone and iPad.",
   "local": "In GeoLogic 5, maps and quizzes work offline. The app saves bookmarks and practice history on your device. It doesn’t need your location to show the map.",
-  "controls": "iCloud sync is off by default. If you enable it, your learning progress and passport are stored in your private iCloud account. Turning sync off leaves existing copies in place. Connecting Game Center lets the app send scores and achievements to Apple. Apple processes in-app purchases.",
+  "controls": "iCloud sync is off by default. If you enable it, your learning progress and passport are stored in your private iCloud account. Turning sync off leaves existing copies in place.",
   "preferences": "This site remembers your language and appearance in your browser. Progress from earlier website games stays in your browser and doesn’t sync with the app. You can remove it by clearing site data.",
   "appearance": "Appearance",
   "system": "System",
@@ -61,13 +61,27 @@
   "whatsNew": "What’s new in GeoLogic 5",
   "meet": "Meet Pip",
   "guide": "Choose your first stop with Pip. Open a country or finish a quiz to collect your first passport stamp.",
-  "journeys": "Tap a stamp to see the country’s illustrated postcard and learn a new fact.",
+  "journeys": "Tap a stamp in this passport to open its postcard and learn a fact from Pip.",
   "gameText": "You’ll be able to compare Daily World Tour scores with friends.",
   "previewNote": "GeoLogic 5 preview · Select the image to zoom.",
   "available": "Available now · GeoLogic 4.2.0",
   "planned": "Planned",
   "passport": "Pip’s passport",
   "passportAlt": "Pip’s passport open to a page of country stamps in GeoLogic 5.",
+  "factIT": "Vatican City lies inside Rome, Italy’s capital.",
+  "factNO": "Oslo is closer to the North Pole than to the equator.",
+  "factJP": "Mount Fuji rises on Honshu, Japan’s main island.",
+  "factFR": "The Seine flows through Paris on its way to the English Channel.",
+  "factNL": "Amsterdam is the Dutch capital. Parliament meets in The Hague.",
+  "factES": "Barcelona lies on Spain’s Mediterranean coast.",
+  "openPostcard": "Open postcard",
+  "share": "Share GeoLogic",
+  "copyLink": "Copy link",
+  "copied": "Link copied",
+  "siteLink": "Link to GeoLogic",
+  "notifications": "Geography facts and streak reminders are off by default. If you allow notifications, GeoLogic schedules them on this device. These alerts don’t use a notification server. You can turn them off in Profile → Settings → Notifications.",
+  "gamePrivacy": "Game Center is planned for GeoLogic 5. Once available, connecting it will let GeoLogic send scores and achievements to Apple. Apple processes in-app purchases.",
+  "restoreGuide": "Apple’s restore guide",
   "questions": [
     [
       "Where can I find Pip?",
@@ -82,12 +96,24 @@
       "In the GeoLogic 5 preview, the maps, postcards and practice questions come with the app. They work offline without an account."
     ],
     [
+      "How do I collect stamps in GeoLogic 5?",
+      "Select a country on the map or finish a quiz. Open Profile → Pip’s passport to see your stamps. Tap one to revisit its postcard."
+    ],
+    [
+      "How do I manage Pip’s notifications?",
+      "In GeoLogic 5, open Profile → Settings → Notifications. Turn geography facts and streak reminders on or off separately. Both start off."
+    ],
+    [
+      "Can I hide Pip?",
+      "Yes. In GeoLogic 5, open Profile → Settings and turn off Show Pip. You can still read the facts and collect stamps."
+    ],
+    [
       "How do I sync my progress in the preview?",
       "Use the same Apple Account on both devices. In GeoLogic 5, open Profile → Settings → iCloud sync on each device and turn on Sync with iCloud."
     ],
     [
-      "What if I need help with a purchase?",
-      "Email support with the name of the purchase and what you see in the app."
+      "How do I restore a purchase?",
+      "Use the Apple Account you bought it with. In GeoLogic 5, open Profile → GeoLogic+ → Restore Purchases. For the current App Store release, follow {restore}. If you still need help, email support with the purchase name."
     ]
   ]
 }

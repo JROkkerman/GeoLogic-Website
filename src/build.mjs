@@ -16,6 +16,8 @@ const templates = Object.fromEntries(Object.keys(pages).map(page => [page,layout
 const redirects = JSON.parse(read('places.json')).map(place=>place.id.toLowerCase());
 const reference = JSON.parse(read('locales/en.json'));
 const urls = [];
+const captions=JSON.parse(read('captions.json'));
+const profiles=JSON.parse(read('profiles.json'));
 const blink=asset('pip-blink.webp'), nod=asset('pip-nod.webp');
 
 function asset(name) {
@@ -33,6 +35,8 @@ for(const [lang,native] of Object.entries(names)){
   const copy=JSON.parse(read('locales/'+lang+'.json'));
   assert.deepEqual(Object.keys(copy).sort(),Object.keys(reference).sort(),lang);
   const subject=encodeURIComponent(copy.privacyMail);
+  const region=lang==='en'?'en-us':lang+'-'+lang;
+  const restoreURL='https://support.apple.com/'+region+'/108096';
   const format=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
     .replace(/\[(.+?)\]/g,'<a href="'+github+'">$1</a>')
     .replace('{email}','<a href="mailto:'+mail+'?subject='+subject+'">'+mail+'</a>');
@@ -43,9 +47,21 @@ for(const [lang,native] of Object.entries(names)){
     assert.ok(value.trim(),lang+' '+key);
     strings[key]=format(value);
   }
-  const questions=copy.questions.map(([q,a],i)=>
-    '<details'+(i===0?' open':'')+'><summary>'+format(q)+'</summary><p>'+format(a)+'</p></details>').join('\n        ');
+  const restoreGuide=`<a href="${restoreURL}">${strings.restoreGuide}</a>`;
+  const questions=copy.questions.map(([q,a],i)=>{
+    const answer=format(a).replace('{restore}',restoreGuide);
+    return `<details${i===0?' open':''}><summary>${format(q)}</summary><p>${answer}</p></details>`;
+  }).join('\n        ');
   const home=languageDir(lang);
+  // The simulator sorts visits by localized name. Each capture shows four stamps.
+  const stampOrder=['fr','es'].includes(lang)?['ES','FR','IT','JP']:['FR','IT','JP','NL'];
+  const country=new Intl.DisplayNames(lang,{type:'region'});
+  const stamps=stampOrder.map(id=>{
+    const scene=format(lang==='en'?profiles[id].scene:captions[id][lang]);
+    const name=format(country.of(id));
+    const label=strings.openPostcard+' · '+name;
+    return `<a href="${home?'../':'./'}assets/cards/${id}.webp" data-stamp="${id}" data-country="${name}" data-scene="${scene}" data-fact="${strings['fact'+id]}" aria-label="${label}" title="${label}"></a>`;
+  }).join('\n            ');
   // Only the active thumbnail is loaded by the viewer. Keep usable links and
   // a system-aware picture for visitors browsing without JavaScript.
   const screen=(cls,id,label,alt)=>{
@@ -70,7 +86,7 @@ for(const [lang,native] of Object.entries(names)){
     const current=name=>name===page?' aria-current="page"':'';
     const languages=Object.entries(names).map(([code,name])=>
       '<a href="'+root+languageDir(code)+path+'" hreflang="'+code+'" lang="'+code+'"'+(code===lang?' aria-current="true"':'')+'>'+name+'</a>').join('\n          ');
-    const values={...strings,...icons,lang,native,code:lang.toUpperCase(),page,root,base,questions,canonical,
+    const values={...strings,...icons,lang,native,stamps,code:lang.toUpperCase(),page,root,base,questions,canonical,
       alternates,languages,mail,store,stylesheet,preferencesScript,previewScript,wave,blink,nod,appIcon,badgeWidth:lang==='fr'?127:120,
       phoneScreen:screen('device phone','iphone','iPhone',strings.exploreAlt),
       tabletScreen:screen('device tablet','ipad','iPad',strings.tabletAlt),
@@ -84,7 +100,7 @@ for(const [lang,native] of Object.entries(names)){
       return values[key];
     });
     for(const [,file] of html.matchAll(/(?:src|href)="(?:\.\.?\/)+(assets\/[^"?]+)/g))assert.ok(existsSync(file),file);
-    assert.ok(!html.includes('{{')&&!html.includes('{email}'));
+    assert.ok(!html.includes('{{')&&!html.includes('{email}')&&!html.includes('{restore}'));
     write(dir,html);
     urls.push(canonical);
   }

@@ -23,9 +23,20 @@
             <label title="iPhone Duo"><input class="sr-only" type="radio" name="device" value="duo" aria-label="iPhone Duo"><span>{{duo}}Duo</span></label>
           </div>
         </fieldset>
+        <figcaption class="pip-fact" aria-live="polite" aria-atomic="true">
+          <strong>Pip</strong>
+          <span class="fact-iphone">{{factIT}}</span>
+          <span class="fact-ipad">{{factNO}}</span>
+          <span class="fact-duo">{{factJP}}</span>
+        </figcaption>
       </figure>
       <div class="download">
-        <a href="{{store}}" aria-describedby="release"><img src="{{root}}assets/store/{{lang}}.svg" alt="{{badge}}" width="{{badgeWidth}}" height="40"></a>
+        <div class="download-actions">
+          <a href="{{store}}" aria-describedby="release"><img src="{{root}}assets/store/{{lang}}.svg" alt="{{badge}}" width="{{badgeWidth}}" height="40"></a>
+          <button type="button" class="share" aria-label="{{share}}" title="{{share}}" data-copy="{{copyLink}}" data-copied="{{copied}}" hidden>{{shareIcon}}</button>
+          <span class="share-status" role="status"></span>
+        </div>
+        <input class="share-link" type="url" aria-label="{{siteLink}}" value="{{canonical}}" readonly hidden>
         <p id="release"><strong>{{available}}</strong>{{release}}</p>
       </div>
     </section>
@@ -37,7 +48,12 @@
     <section class="next" aria-labelledby="whats-new">
       <div class="pip-screens">
         {{welcomeScreen}}
-        {{passportScreen}}
+        <div class="stamp-book">
+          {{passportScreen}}
+          <div class="stamps">
+            {{stamps}}
+          </div>
+        </div>
       </div>
       <div class="story">
         <p class="eyebrow" id="whats-new">{{whatsNew}}</p>
@@ -52,9 +68,21 @@
         <form method="dialog"><button aria-label="{{close}}" autofocus>{{closeIcon}}</button></form>
       </div>
       <div class="viewport">
-        <button type="button" aria-label="{{zoom}}" aria-pressed="false" aria-describedby="full-photo"><img id="full-photo" alt=""></button>
+        <div class="full-screen">
+          <button type="button" aria-label="{{zoom}}" aria-pressed="false" aria-describedby="full-photo"><img id="full-photo" alt=""></button>
+        </div>
       </div>
       <p id="screen-note">{{previewNote}}</p>
+    </dialog>
+    <dialog class="postcard" aria-labelledby="postcard-title" aria-describedby="postcard-fact">
+      <div class="postcard-body">
+        <form method="dialog"><button aria-label="{{close}}" autofocus>{{closeIcon}}</button></form>
+        <img alt="">
+        <div>
+          <h2 id="postcard-title"></h2>
+          <p id="postcard-fact"></p>
+        </div>
+      </div>
     </dialog>
   </main>
   <script src="{{root}}{{previewScript}}" defer></script>

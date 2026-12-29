@@ -37,7 +37,7 @@
   "homeDescription": "Conoce a Pip, el frailecillo de GeoLogic 5. Descubre el atlas en el iPhone, el iPad y el iPhone Duo.",
   "line1": "De viaje",
   "line2": "con Pip.",
-  "intro": "Descubre 242 países y territorios con Pip.",
+  "intro": "Aprende las banderas y capitales de 242 países y territorios.",
   "deviceLabel": "Vista previa por dispositivo",
   "tabletAlt": "GeoLogic en el iPad en vertical, con Noruega resaltada y un marcador en Oslo.",
   "duoAlt": "GeoLogic en el iPhone Duo con el mapa de Japón junto a su ficha.",
@@ -49,7 +49,7 @@
   "syncTitle": "Sincronización con iCloud",
   "syncText": "Con GeoLogic 5 puedes sincronizar tu progreso entre el iPhone y el iPad a través de iCloud.",
   "local": "En GeoLogic 5, los mapas y las preguntas funcionan sin conexión. La app guarda los favoritos y el historial de práctica en tu dispositivo. El mapa no necesita tu ubicación.",
-  "controls": "La sincronización con iCloud está desactivada de forma predeterminada. Si la activas, tu progreso y tu pasaporte se guardan en tu cuenta privada de iCloud. Al desactivarla se conservan las copias existentes. Si conectas Game Center, la app puede enviar puntuaciones y logros a Apple. Apple procesa las compras dentro de la app.",
+  "controls": "La sincronización con iCloud está desactivada de forma predeterminada. Si la activas, tu progreso y tu pasaporte se guardan en tu cuenta privada de iCloud. Al desactivarla se conservan las copias existentes.",
   "preferences": "La web recuerda el idioma y la apariencia en el navegador. El progreso de los juegos anteriores de la web permanece en el navegador y no se sincroniza con la app. Puedes eliminarlo borrando los datos del sitio.",
   "appearance": "Aspecto",
   "system": "Sistema",
@@ -61,13 +61,27 @@
   "whatsNew": "Novedades de GeoLogic 5",
   "meet": "Conoce a Pip",
   "guide": "Elige tu primera parada con Pip. Abre la ficha de un país o completa un cuestionario para conseguir tu primer sello.",
-  "journeys": "Toca un sello para ver la postal ilustrada y descubrir un dato curioso sobre el país.",
+  "journeys": "Toca un sello de este pasaporte para abrir su postal y descubrir una curiosidad de Pip.",
   "gameText": "Podrás comparar tu puntuación de la vuelta al mundo diaria con la de tus amigos.",
   "previewNote": "Vista previa traducida · El prototipo está disponible en inglés y neerlandés.",
   "available": "Disponible ahora · GeoLogic 4.2.0",
   "planned": "Próximamente",
   "passport": "El pasaporte de Pip",
   "passportAlt": "El pasaporte de Pip abierto por una página de sellos de países en GeoLogic 5.",
+  "factIT": "La Ciudad del Vaticano está dentro de Roma, la capital de Italia.",
+  "factNO": "Oslo está más cerca del polo norte que del ecuador.",
+  "factJP": "El monte Fuji está en Honshu, la isla más grande de Japón.",
+  "factFR": "El Sena atraviesa París antes de desembocar en el canal de la Mancha.",
+  "factNL": "Ámsterdam es la capital de los Países Bajos. El Parlamento se reúne en La Haya.",
+  "factES": "Barcelona está en la costa mediterránea de España.",
+  "openPostcard": "Abrir postal",
+  "share": "Compartir GeoLogic",
+  "copyLink": "Copiar enlace",
+  "copied": "Enlace copiado",
+  "siteLink": "Enlace a GeoLogic",
+  "notifications": "Las curiosidades geográficas y los recordatorios de racha están desactivados de forma predeterminada. Si das permiso, GeoLogic programa los avisos en este dispositivo sin usar un servidor de notificaciones. Puedes desactivarlos en Perfil → Ajustes → Notificaciones.",
+  "gamePrivacy": "Game Center está previsto para GeoLogic 5. Cuando esté disponible, si lo conectas, GeoLogic podrá enviar tus puntuaciones y logros a Apple. Apple procesa las compras dentro de la app.",
+  "restoreGuide": "la guía de Apple",
   "questions": [
     [
       "¿Dónde está Pip?",
@@ -82,12 +96,24 @@
       "El avance de GeoLogic 5 incluye los mapas, las postales y las preguntas de práctica. Puedes usarlos sin conexión y sin cuenta."
     ],
     [
+      "¿Cómo consigo sellos en GeoLogic 5?",
+      "Elige un país en el mapa o completa un cuestionario. Abre Perfil → Pasaporte de Pip para ver tus sellos. Toca uno para volver a ver su postal."
+    ],
+    [
+      "¿Cómo gestiono las notificaciones de Pip?",
+      "En GeoLogic 5, abre Perfil → Ajustes → Notificaciones. Puedes activar por separado las curiosidades geográficas y los recordatorios de racha. Ambos están desactivados al principio."
+    ],
+    [
+      "¿Puedo ocultar a Pip?",
+      "Sí. En GeoLogic 5, abre Perfil → Ajustes y desactiva «Mostrar a Pip». Podrás seguir leyendo curiosidades y coleccionando sellos."
+    ],
+    [
       "¿Cómo sincronizo mi progreso en la versión preliminar?",
       "Usa la misma cuenta de Apple en ambos dispositivos. En cada uno, abre GeoLogic 5 y ve a Perfil → Ajustes → Sincronización con iCloud para activarla."
     ],
     [
-      "¿Cómo puedo pedir ayuda con una compra?",
-      "Escríbenos por correo con el nombre de la compra y lo que ves en la app."
+      "¿Cómo restauro una compra?",
+      "Usa la cuenta de Apple con la que hiciste la compra. En GeoLogic 5, abre Perfil → GeoLogic+ → Restaurar compras. Para la versión actual del App Store, consulta {restore}. Si necesitas ayuda, escríbenos con el nombre de la compra."
     ]
   ]
 }

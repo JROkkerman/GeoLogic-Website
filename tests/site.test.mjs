@@ -55,6 +55,7 @@ test('only homepages load preview controls, leaving old browser progress alone',
 
 for(const lang of languages){
   const dir=folder(lang);
+  const copy=JSON.parse(read('src/locales/'+lang+'.json'));
   test(lang+' page navigation, translations and Apple links',()=>{
     for(const page of pages){
       const html=index(dir+page);
@@ -114,6 +115,30 @@ for(const lang of languages){
     assert.ok(html.includes('Game Center') && html.includes('iCloud'));
     assert.match(html,/data-wave="[^"]*assets\/pip-wave\.webp\?v=/);
   });
+  test(lang+' Pip facts match the device previews and visible passport stamps',()=>{
+    const html=index(dir);
+    for(const [device,id] of Object.entries({iphone:'IT',ipad:'NO',duo:'JP'})){
+      assert.ok(html.includes('class="fact-'+device+'">'+copy['fact'+id]+'</span>'));
+    }
+    const stamps=html.match(/<a [^>]+data-stamp="[^"]+"[^>]*>/g);
+    const order=['es','fr'].includes(lang)?['ES','FR','IT','JP']:['FR','IT','JP','NL'];
+    assert.equal(stamps.length,order.length);
+    for(const [i,id] of order.entries()){
+      assert.ok(stamps[i].includes('assets/cards/'+id+'.webp" data-stamp="'+id+'"'));
+      assert.ok(stamps[i].includes('data-fact="'+copy['fact'+id]+'"'));
+      assert.match(stamps[i],/data-scene="[^"]+"/);
+      assert.match(stamps[i],/aria-label="[^"]+"/);
+    }
+    assert.match(html,/<dialog class="postcard" aria-labelledby="postcard-title" aria-describedby="postcard-fact">/);
+  });
+  test(lang+' share and copy actions use the canonical homepage and localized labels',()=>{
+    const html=index(dir);
+    assert.ok(html.includes('class="share" aria-label="'+copy.share+'"'));
+    assert.ok(html.includes('data-copy="'+copy.copyLink+'" data-copied="'+copy.copied+'"'));
+    assert.ok(html.includes('class="share-status" role="status"'));
+    const link=html.match(/<input class="share-link"[^>]+value="([^"]+)"/)[1];
+    assert.equal(link,base+dir);
+  });
   test(lang+' support and privacy cover the current app, preview and contact options',()=>{
     const support=index(dir+'support/'),privacy=index(dir+'privacy/');
     for(const html of [support,privacy]){
@@ -123,6 +148,14 @@ for(const lang of languages){
       assert.match(html,/iCloud/);
     }
     assert.match(support,/iPadOS 16/);
+    const region=lang==='en'?'en-us':lang+'-'+lang;
+    assert.ok(support.includes('href="https://support.apple.com/'+region+'/108096">'+copy.restoreGuide+'</a>'));
+    assert.doesNotMatch(support,/\{restore\}/);
+    assert.match(support,/GeoLogic\+/);
+    assert.ok(copy.questions.length>=8);
+    for(const [question] of copy.questions)assert.ok(support.includes('<summary>'+question+'</summary>'));
+    assert.ok(privacy.includes(copy.notifications));
+    assert.ok(privacy.includes(copy.gamePrivacy));
     assert.ok(privacy.includes('Game Center')&&privacy.includes('docs.github.com/'));
   });
   test(lang+' old atlas bookmarks redirect directly to the localized app homepage',()=>{
@@ -196,4 +229,9 @@ test('all pages use the Pip app icon and the new sharing preview',()=>{
     assert.equal(png.readUInt32BE(16),size);
     assert.equal(png.readUInt32BE(20),size);
   }
+});
+
+test('all pages use the system font without downloading a web font',()=>{
+  assert.match(read('assets/site.css'),/--font-sans:\s*-apple-system,\s*BlinkMacSystemFont,\s*system-ui/);
+  for(const path of paths)assert.doesNotMatch(index(path),/as="font"|\.woff2/);
 });

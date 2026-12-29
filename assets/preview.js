@@ -9,6 +9,71 @@
   const photo = zoom.querySelector('img');
   let opened;
 
+  // iPadOS can request desktop pages and identify itself as a touch-capable Mac.
+  // Choose only on arrival. Later resizes must preserve the visitor's selection.
+  const ipad = /iPad/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1 && !/iPhone/.test(navigator.userAgent));
+  if (ipad) choices.find(input => input.value === 'ipad').checked = true;
+
+  const share = document.querySelector('.share');
+  const shareLink = document.querySelector('.share-link');
+  const status = document.querySelector('.share-status');
+  const payload = {title:document.title, url:shareLink.value};
+  const nativeShare = typeof navigator.share === 'function' &&
+    (!navigator.canShare || navigator.canShare(payload));
+  if (!nativeShare) {
+    share.title = share.dataset.copy;
+    share.setAttribute('aria-label', share.title);
+  }
+  share.hidden = false;
+  let feedback;
+  share.addEventListener('click', async () => {
+    clearTimeout(feedback);
+    status.textContent = '';
+    shareLink.hidden = true;
+    try {
+      if (nativeShare) {
+        await navigator.share(payload);
+        return;
+      }
+      await navigator.clipboard.writeText(payload.url);
+      status.textContent = share.dataset.copied;
+      feedback = setTimeout(() => { status.textContent = ''; }, 2500);
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+      shareLink.hidden = false;
+      shareLink.focus();
+      shareLink.select();
+    }
+  });
+
+  // Keep each stamp as a real link, even when the dialog cannot open.
+  const postcard = document.querySelector('.postcard');
+  const stamps = document.querySelector('.stamps');
+  const fullScreen = viewer.querySelector('.full-screen');
+  if (postcard.showModal) {
+    for (const stamp of stamps.children) stamp.setAttribute('aria-haspopup', 'dialog');
+    document.addEventListener('click', event => {
+      const stamp = event.target.closest('[data-stamp]');
+      if (!stamp || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const image = postcard.querySelector('img');
+      image.src = stamp.href;
+      image.alt = stamp.dataset.scene;
+      document.getElementById('postcard-title').textContent = stamp.dataset.country;
+      document.getElementById('postcard-fact').textContent = stamp.dataset.fact;
+      postcard.showModal();
+      pause();
+    });
+    postcard.addEventListener('click', event => {
+      if (event.target === postcard) postcard.close();
+    });
+    postcard.addEventListener('close', () => {
+      postcard.querySelector('img').removeAttribute('src');
+      updateMotion();
+    });
+  }
+
   function selected() {
     return choices.find(input => input.checked).value;
   }
@@ -52,6 +117,8 @@
   function show(link) {
     opened = link;
     document.getElementById('screen-title').textContent = link.dataset.screen;
+    fullScreen.querySelector('.stamps')?.remove();
+    if (link.dataset.view === 'passport') fullScreen.append(stamps.cloneNode(true));
     photo.src = link.href;
     photo.alt = link.dataset.alt;
     zoom.setAttribute('aria-pressed', 'false');
@@ -75,6 +142,7 @@
       if (document.activeElement === document.body && opened?.classList.contains('device')) {
         document.querySelector('.device[data-view="' + selected() + '"]').focus({preventScroll:true});
       }
+      fullScreen.querySelector('.stamps')?.remove();
       opened = null;
       photo.removeAttribute('src');
     });
@@ -170,7 +238,7 @@
 
   // Each short animation plays once. Replays reuse the blob already in memory.
   async function play(name) {
-    if (reduced.matches || document.hidden || !visible || viewer.open) return;
+    if (reduced.matches || document.hidden || !visible || viewer.open || postcard.open) return;
     clearTimeout(timer);
     const request = ++sequence;
     if (!clips.has(name)) {
@@ -202,7 +270,7 @@
       pip.title = pip.dataset.label;
       pip.setAttribute('aria-label', pip.title);
     }
-    if (reduced.matches || document.hidden || !visible || viewer.open) {
+    if (reduced.matches || document.hidden || !visible || viewer.open || postcard.open) {
       pause();
     } else if (!greeted) {
       greeted = true;

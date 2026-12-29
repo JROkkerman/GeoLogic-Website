@@ -28,9 +28,8 @@
   <link rel="alternate" hreflang="x-default" href="https://jrokkerman.github.io/GeoLogic-Website/">
   <link rel="icon" href="../assets/pip-icon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="../assets/app-icon.png?v=7f6ac3e10b30" sizes="180x180">
-  <link rel="preload" href="../assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <script src="../assets/preferences.js?v=e4f11e477a66"></script>
-  <link rel="stylesheet" href="../assets/site.css?v=acf8f6cea9fb">
+  <link rel="stylesheet" href="../assets/site.css?v=9b760334c344">
 </head>
 <body data-base="./" class="bg-paper text-ink antialiased home">
   <a class="skip" href="#main">Zum Inhalt</a>
@@ -82,7 +81,7 @@
       <div class="intro">
         <p class="eyebrow">Vorschau auf GeoLogic 5</p>
         <h1 id="headline">Auf Tour <br><span>mit Pip.</span></h1>
-        <p class="summary">Entdecke mit Pip 242 Länder und Gebiete.</p>
+        <p class="summary">Lerne die Flaggen und Hauptstädte von 242 Ländern und Gebieten kennen.</p>
       </div>
       <figure class="preview">
         <fieldset>
@@ -111,9 +110,20 @@
             <label title="iPhone Duo"><input class="sr-only" type="radio" name="device" value="duo" aria-label="iPhone Duo"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="4" width="21" height="16" rx="3"/><path d="M12 4v16"/></svg>Duo</span></label>
           </div>
         </fieldset>
+        <figcaption class="pip-fact" aria-live="polite" aria-atomic="true">
+          <strong>Pip</strong>
+          <span class="fact-iphone">Die Vatikanstadt liegt in Rom, der Hauptstadt Italiens.</span>
+          <span class="fact-ipad">Oslo liegt näher am Nordpol als am Äquator.</span>
+          <span class="fact-duo">Der Fuji liegt auf Honshū, Japans größter Insel.</span>
+        </figcaption>
       </figure>
       <div class="download">
-        <a href="https://apps.apple.com/app/id1538766182" aria-describedby="release"><img src="../assets/store/de.svg" alt="GeoLogic 4.2.0 im App Store laden" width="120" height="40"></a>
+        <div class="download-actions">
+          <a href="https://apps.apple.com/app/id1538766182" aria-describedby="release"><img src="../assets/store/de.svg" alt="GeoLogic 4.2.0 im App Store laden" width="120" height="40"></a>
+          <button type="button" class="share" aria-label="GeoLogic teilen" title="GeoLogic teilen" data-copy="Link kopieren" data-copied="Link kopiert" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V2m-4 4 4-4 4 4M8 9H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-3"/></svg></button>
+          <span class="share-status" role="status"></span>
+        </div>
+        <input class="share-link" type="url" aria-label="Link zu GeoLogic" value="https://jrokkerman.github.io/GeoLogic-Website/de/" readonly hidden>
         <p id="release"><strong>Jetzt verfügbar · GeoLogic 4.2.0</strong>Pip und die gezeigten Ansichten gehören zur Vorschau auf GeoLogic 5.</p>
       </div>
     </section>
@@ -128,16 +138,24 @@
           <noscript><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/screens/small/de-welcome-dark.webp"><img src="../assets/screens/small/de-welcome.webp" alt="Pip begrüßt dich in GeoLogic auf einer Postkarte mit dem Fuji in Japan." loading="lazy"></picture></noscript>
           <span class="expand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></svg></span>
         </a>
-        <a class="passport" href="../assets/screens/de-passport.webp" data-screen="Pips Reisepass" data-view="passport" data-alt="Pips aufgeschlagener Reisepass mit Länderstempeln in GeoLogic 5." aria-label="Im Vollbild ansehen · Pips Reisepass">
+        <div class="stamp-book">
+          <a class="passport" href="../assets/screens/de-passport.webp" data-screen="Pips Reisepass" data-view="passport" data-alt="Pips aufgeschlagener Reisepass mit Länderstempeln in GeoLogic 5." aria-label="Im Vollbild ansehen · Pips Reisepass">
           <noscript><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/screens/small/de-passport-dark.webp"><img src="../assets/screens/small/de-passport.webp" alt="Pips aufgeschlagener Reisepass mit Länderstempeln in GeoLogic 5." loading="lazy"></picture></noscript>
           <span class="expand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></svg></span>
         </a>
+          <div class="stamps">
+            <a href="../assets/cards/FR.webp" data-stamp="FR" data-country="Frankreich" data-scene="Paris von der Seine aus" data-fact="Die Seine fließt durch Paris und mündet in den Ärmelkanal." aria-label="Postkarte öffnen · Frankreich" title="Postkarte öffnen · Frankreich"></a>
+            <a href="../assets/cards/IT.webp" data-stamp="IT" data-country="Italien" data-scene="Positano an der Amalfiküste" data-fact="Die Vatikanstadt liegt in Rom, der Hauptstadt Italiens." aria-label="Postkarte öffnen · Italien" title="Postkarte öffnen · Italien"></a>
+            <a href="../assets/cards/JP.webp" data-stamp="JP" data-country="Japan" data-scene="Der Fuji im Frühling" data-fact="Der Fuji liegt auf Honshū, Japans größter Insel." aria-label="Postkarte öffnen · Japan" title="Postkarte öffnen · Japan"></a>
+            <a href="../assets/cards/NL.webp" data-stamp="NL" data-country="Niederlande" data-scene="Tulpen an der Gracht" data-fact="Amsterdam ist die Hauptstadt der Niederlande. Das Parlament tagt in Den Haag." aria-label="Postkarte öffnen · Niederlande" title="Postkarte öffnen · Niederlande"></a>
+          </div>
+        </div>
       </div>
       <div class="story">
         <p class="eyebrow" id="whats-new">Neu in GeoLogic 5</p>
         <h2>Das ist Pip</h2>
         <p>Wähle mit Pip dein erstes Ziel. Öffne ein Land oder beende ein Quiz, um den ersten Stempel zu sammeln.</p>
-        <p>Tippe auf einen Stempel, um die illustrierte Postkarte zu sehen und mehr über das Land zu erfahren.</p>
+        <p>Tippe auf einen Stempel in diesem Reisepass. Pip zeigt dir die Postkarte und erzählt dir etwas über das Land.</p>
       </div>
     </section>
     <dialog class="viewer" aria-labelledby="screen-title" aria-describedby="screen-note">
@@ -146,12 +164,24 @@
         <form method="dialog"><button aria-label="Vorschau schließen" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
       </div>
       <div class="viewport">
-        <button type="button" aria-label="Zoomen" aria-pressed="false" aria-describedby="full-photo"><img id="full-photo" alt=""></button>
+        <div class="full-screen">
+          <button type="button" aria-label="Zoomen" aria-pressed="false" aria-describedby="full-photo"><img id="full-photo" alt=""></button>
+        </div>
       </div>
       <p id="screen-note">Übersetzte Vorschau · Der Prototyp ist auf Englisch und Niederländisch verfügbar.</p>
     </dialog>
+    <dialog class="postcard" aria-labelledby="postcard-title" aria-describedby="postcard-fact">
+      <div class="postcard-body">
+        <form method="dialog"><button aria-label="Vorschau schließen" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+        <img alt="">
+        <div>
+          <h2 id="postcard-title"></h2>
+          <p id="postcard-fact"></p>
+        </div>
+      </div>
+    </dialog>
   </main>
-  <script src="../assets/preview.js?v=45e002d78307" defer></script>
+  <script src="../assets/preview.js?v=37e4af87dc69" defer></script>
   <footer class="wrap flex flex-col gap-5 border-t border-ink/10 py-9 text-sm text-muted md:flex-row md:items-center md:justify-between">
     <a class="inline-flex items-center gap-2 font-semibold" href="./">
       <img src="../assets/app-icon.png?v=7f6ac3e10b30" width="20" height="20" alt="">© 2026 Jarik Okkerman

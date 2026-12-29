@@ -37,7 +37,7 @@
   "homeDescription": "Maak kennis met Pip, de papegaaiduiker van GeoLogic 5. Bekijk de atlas op iPhone, iPad en iPhone Duo.",
   "line1": "Op reis",
   "line2": "met Pip.",
-  "intro": "Ontdek 242 landen en gebieden met Pip.",
+  "intro": "Leer de vlaggen en hoofdsteden van 242 landen en gebieden.",
   "deviceLabel": "Bekijk de app per apparaat",
   "tabletAlt": "GeoLogic op een staande iPad met Noorwegen op de kaart en een speld bij Oslo.",
   "duoAlt": "GeoLogic op iPhone Duo met Japan op de kaart en de gegevens van het land ernaast.",
@@ -49,7 +49,7 @@
   "syncTitle": "iCloud-synchronisatie",
   "syncText": "Met GeoLogic 5 kun je je voortgang via iCloud synchroniseren tussen iPhone en iPad.",
   "local": "In GeoLogic 5 werken kaarten en quizzen offline. De app bewaart bladwijzers en oefenresultaten op je apparaat. Voor de kaart is je locatie niet nodig.",
-  "controls": "iCloud-synchronisatie staat standaard uit. Als je deze aanzet, worden je voortgang en paspoort in je persoonlijke iCloud-account bewaard. Als je synchronisatie uitzet, blijven bestaande kopieën behouden. Als je Game Center koppelt, stuurt de app scores en prestaties naar Apple. Apple verwerkt aankopen in de app.",
+  "controls": "iCloud-synchronisatie staat standaard uit. Als je deze aanzet, worden je voortgang en paspoort in je persoonlijke iCloud-account bewaard. Als je synchronisatie uitzet, blijven bestaande kopieën behouden.",
   "preferences": "Deze website onthoudt je taal en weergave in je browser. Je voortgang uit eerdere webspelletjes blijft in je browser en synchroniseert niet met de app. Je kunt deze verwijderen door de websitegegevens te wissen.",
   "appearance": "Weergave",
   "system": "Systeem",
@@ -61,13 +61,27 @@
   "whatsNew": "Nieuw in GeoLogic 5",
   "meet": "Dit is Pip",
   "guide": "Kies met Pip je eerste bestemming. Open een land of rond een quiz af voor je eerste paspoortstempel.",
-  "journeys": "Tik op een stempel om de ansichtkaart van het land te bekijken en een nieuw weetje te ontdekken.",
+  "journeys": "Tik op een stempel in dit paspoort voor een ansichtkaart en een weetje van Pip.",
   "gameText": "Met de ranglijsten kun je straks je score voor de dagelijkse wereldreis vergelijken met die van vrienden.",
   "previewNote": "Voorproefje van GeoLogic 5 · Tik op de afbeelding om in te zoomen.",
   "available": "Nu beschikbaar · GeoLogic 4.2.0",
   "planned": "Gepland",
   "passport": "Het paspoort van Pip",
   "passportAlt": "Pips paspoort met een pagina vol landenstempels in GeoLogic 5.",
+  "factIT": "Vaticaanstad ligt in Rome, de hoofdstad van Italië.",
+  "factNO": "Oslo ligt dichter bij de Noordpool dan bij de evenaar.",
+  "factJP": "De Fuji ligt op Honshu, het grootste eiland van Japan.",
+  "factFR": "De Seine stroomt door Parijs naar het Kanaal.",
+  "factNL": "Amsterdam is de hoofdstad van Nederland. Het parlement vergadert in Den Haag.",
+  "factES": "Barcelona ligt aan de Spaanse Middellandse Zeekust.",
+  "openPostcard": "Ansichtkaart openen",
+  "share": "Deel GeoLogic",
+  "copyLink": "Kopieer link",
+  "copied": "Link gekopieerd",
+  "siteLink": "Link naar GeoLogic",
+  "notifications": "Aardrijkskundige weetjes en herinneringen voor je reeks staan standaard uit. Als je toestemming geeft, plant GeoLogic de meldingen op dit apparaat, zonder meldingsserver. Zet ze uit via Profiel → Instellingen → Meldingen.",
+  "gamePrivacy": "Game Center staat gepland voor GeoLogic 5. Zodra deze functie beschikbaar is, kan GeoLogic scores en prestaties naar Apple sturen als je Game Center koppelt. Apple verwerkt aankopen in de app.",
+  "restoreGuide": "de uitleg van Apple",
   "questions": [
     [
       "Waar vind ik Pip?",
@@ -82,12 +96,24 @@
       "De preview van GeoLogic 5 bevat de kaarten, ansichtkaarten en oefenvragen. Je hebt hiervoor geen internet of account nodig."
     ],
     [
+      "Hoe verzamel ik stempels in GeoLogic 5?",
+      "Kies een land op de kaart of rond een quiz af. Bekijk je stempels via Profiel → Pips paspoort. Tik op een stempel om de ansichtkaart terug te zien."
+    ],
+    [
+      "Hoe beheer ik meldingen van Pip?",
+      "Ga in GeoLogic 5 naar Profiel → Instellingen → Meldingen. Je kunt aardrijkskundige weetjes en herinneringen voor je reeks apart aanzetten. Beide staan standaard uit."
+    ],
+    [
+      "Kan ik Pip verbergen?",
+      "Ja. Ga in GeoLogic 5 naar Profiel → Instellingen en zet ‘Toon Pip’ uit. Je kunt nog steeds weetjes lezen en stempels verzamelen."
+    ],
+    [
       "Hoe synchroniseer ik mijn voortgang in de preview?",
       "Gebruik op beide apparaten dezelfde Apple Account. Ga op elk apparaat in GeoLogic 5 naar Profiel → Instellingen → iCloud-synchronisatie en zet synchronisatie met iCloud aan."
     ],
     [
-      "Hoe krijg ik hulp bij een aankoop?",
-      "Mail ons de naam van je aankoop en vertel wat je in de app ziet."
+      "Hoe herstel ik een aankoop?",
+      "Gebruik het Apple Account waarmee je de aankoop hebt gedaan. Ga in GeoLogic 5 naar Profiel → GeoLogic+ → Herstel aankopen. Volg voor de huidige App Store-versie {restore}. Lukt het niet? Mail ons dan de naam van de aankoop."
     ]
   ]
 }
