@@ -29,7 +29,7 @@
   <link rel="icon" href="../assets/pip-icon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="../assets/app-icon.png?v=7f6ac3e10b30" sizes="180x180">
   <script src="../assets/preferences.js?v=b465a014bc0b"></script>
-  <link rel="stylesheet" href="../assets/site.css?v=4367c219f55f">
+  <link rel="stylesheet" href="../assets/site.css?v=4273d8b357a2">
 </head>
 <body data-base="./" class="bg-paper text-ink antialiased home">
   <a class="skip" href="#main">Aller au contenu</a>
@@ -97,7 +97,7 @@
       <div class="intro">
         <p class="eyebrow">Aperçu de GeoLogic 5</p>
         <h1 id="headline">En voyage <br><span>avec Pip.</span></h1>
-        <p class="summary">Apprenez les drapeaux et les capitales de 242 pays et territoires.</p>
+        <p class="summary">Explorez 242 lieux. Découvrez les drapeaux, les capitales et bien plus.</p>
       </div>
       <figure class="preview">
         <fieldset>
@@ -149,7 +149,11 @@
       </div>
     </section>
     <section class="highlights" aria-label="Découvrir GeoLogic">
-      <article><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19a4.7 4.7 0 0 1-.5-9.4 7 7 0 0 1 13.6 1.1A4.2 4.2 0 0 1 18 19Z"/></svg><h2>Synchro iCloud</h2><p>Dans GeoLogic 5, nous testons la synchronisation du passeport entre iPhone et iPad.</p></article>
+      <article>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="9" rx="2.5"/><rect x="2" y="15" width="8" height="7" rx="2"/><rect x="14" y="15" width="8" height="7" rx="2"/></svg>
+        <h2><button class="sheet-link" aria-haspopup="dialog" aria-controls="widgets" disabled>Widgets</button></h2>
+        <p>Découvrez un pays sur l’écran d’accueil et suivez votre quiz avec les activités en direct.</p>
+      </article>
       <article><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2v1q0 5 5 5m11-6h4v1q0 5-5 5m-5 3v4m-5 3h10m-9 0 2-3h4l2 3"/></svg><h2>Tour du monde du jour</h2><p>Cinq questions pour découvrir cinq lieux. Le parcours change chaque jour.</p></article>
       <article><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 4.8V20Q7 18 12 21Q17 18 22 20V4.8Q16 3 12 6ZM12 6v15"/></svg><h2>Des quiz hors ligne</h2><p>Résolvez une énigme de Pip ou associez les drapeaux aux pays, même en mode Avion.</p></article>
     </section>
@@ -160,11 +164,12 @@
           <span class="expand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></svg></span>
         </a>
         <div class="stamp-book">
-          <a class="passport" href="../assets/screens/fr-passport.webp" data-screen="Le passeport de Pip" data-view="passport" data-alt="Le passeport de Pip ouvert sur une page de tampons dans GeoLogic 5." aria-label="Afficher en plein écran · Le passeport de Pip">
-          <noscript><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/screens/small/fr-passport-dark.webp"><img src="../assets/screens/small/fr-passport.webp" alt="Le passeport de Pip ouvert sur une page de tampons dans GeoLogic 5." loading="lazy"></picture></noscript>
+          <a class="passport" href="../assets/screens/fr-passport.webp" data-screen="Le passeport de Pip" data-view="passport" data-alt="Le passeport de Pip ouvert sur une page de timbres dans GeoLogic 5." aria-label="Afficher en plein écran · Le passeport de Pip">
+          <noscript><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/screens/small/fr-passport-dark.webp"><img src="../assets/screens/small/fr-passport.webp" alt="Le passeport de Pip ouvert sur une page de timbres dans GeoLogic 5." loading="lazy"></picture></noscript>
           <span class="expand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></svg></span>
         </a>
           <div class="stamps">
+            <button type="button" class="in-book" aria-label="Continents et récompenses" aria-haspopup="dialog" aria-controls="rewards" hidden></button>
             <a href="../assets/cards/ES.webp" data-stamp="ES" data-country="Espagne" data-scene="Les toits de Barcelone" data-fact="Barcelone se trouve sur la côte méditerranéenne espagnole." aria-label="Ouvrir la carte postale · Espagne" title="Ouvrir la carte postale · Espagne"></a>
             <a href="../assets/cards/FR.webp" data-stamp="FR" data-country="France" data-scene="Paris depuis la Seine" data-fact="La Seine traverse Paris avant de se jeter dans la Manche." aria-label="Ouvrir la carte postale · France" title="Ouvrir la carte postale · France"></a>
             <a href="../assets/cards/IT.webp" data-stamp="IT" data-country="Italie" data-scene="Positano sur la côte amalfitaine" data-fact="Le Vatican se trouve au cœur de Rome, la capitale italienne." aria-label="Ouvrir la carte postale · Italie" title="Ouvrir la carte postale · Italie"></a>
@@ -175,10 +180,77 @@
       <div class="story">
         <p class="eyebrow" id="whats-new">Les nouveautés de GeoLogic 5</p>
         <h2>Voici Pip</h2>
-        <p>Après une bonne réponse, Pip partage une anecdote. Ouvrez la fiche d’un pays ou terminez un quiz pour obtenir un tampon.</p>
-        <p>Touchez un tampon dans le passeport de Pip pour ouvrir une carte postale.</p>
+        <p>Après une bonne réponse, Pip partage une anecdote. Ouvrez la fiche d’un pays ou terminez un quiz pour obtenir un timbre.</p>
+        <p>Touchez un timbre dans le passeport de Pip pour ouvrir une carte postale.</p>
+        <button class="sheet-link" aria-haspopup="dialog" aria-controls="rewards" hidden>Continents et récompenses</button>
       </div>
     </section>
+    <dialog class="sheet widgets" id="widgets" aria-labelledby="widgets-title">
+      <div>
+        <div class="sheet-bar">
+          <span>Aperçu de GeoLogic 5</span>
+          <form method="dialog"><button aria-label="Fermer l’aperçu" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+        </div>
+        <div class="sheet-content">
+          <h2 id="widgets-title">Widgets</h2>
+          <p>Ajoutez Pays du jour ou Passeport de Pip sur l’écran d’accueil de votre iPhone ou iPad.</p>
+          <div class="widget-pair">
+            <img src="../assets/previews/fr-daily.webp" width="510" height="510" loading="lazy" alt="Widget Pays du jour avec le mont Fuji au Japon.">
+            <img src="../assets/previews/fr-book.webp" width="510" height="510" loading="lazy" alt="Passeport de Pip avec 72 timbres sur 242, une série de cinq jours et un sceau d’or.">
+          </div>
+          <h3>Activités en direct</h3>
+          <p>Activez le suivi du quiz pour voir votre score sur l’écran verrouillé et dans la Dynamic Island des iPhone compatibles.</p>
+          <figure>
+            <img src="../assets/previews/fr-lock.webp" width="900" height="223" loading="lazy" alt="Quiz GeoLogic avec quatre réponses sur six, dont trois bonnes.">
+            <figcaption>Écran verrouillé</figcaption>
+          </figure>
+          <figure class="island">
+            <img src="../assets/previews/island.webp" width="522" height="111" loading="lazy" alt="Pip avec quatre réponses sur six.">
+            <figcaption>Dynamic Island</figcaption>
+          </figure>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="sheet rewards" id="rewards" aria-labelledby="rewards-title">
+      <div>
+        <div class="sheet-bar">
+          <span>Aperçu de GeoLogic 5</span>
+          <form method="dialog"><button aria-label="Fermer l’aperçu" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+        </div>
+        <div class="sheet-content">
+          <h2 id="rewards-title">Continents et récompenses</h2>
+          <p>Obtenez trois timbres sur un continent pour offrir une écharpe à Pip. Un seul suffit en Antarctique. Chaque continent complété rapporte un sceau d’or.</p>
+          <p>Touchez un timbre pour ouvrir une carte postale.</p>
+          <ul class="regions">
+            <li><a href="../assets/cards/EG.webp" data-stamp="EG" data-country="Égypte" data-scene="Les pyramides de Gizeh" data-fact="Le Caire se trouve au bord du Nil, près du début de son delta." aria-label="Afrique · 59 timbres · Coucher de soleil sur la savane · Ouvrir la carte postale · Égypte" title="Ouvrir la carte postale · Égypte"><img src="../assets/previews/stamp-EG.webp" width="72" height="72" loading="lazy" alt="">
+                <span><strong>Afrique</strong><span>59 timbres · Coucher de soleil sur la savane</span></span>
+                <img src="../assets/previews/pip-EG.webp" width="66" height="69" loading="lazy" alt=""></a></li>
+            <li><a href="../assets/cards/JP.webp" data-stamp="JP" data-country="Japon" data-scene="Le mont Fuji au printemps" data-fact="Le mont Fuji se dresse sur Honshū, la plus grande île du Japon." aria-label="Asie · 53 timbres · Route de la soie · Ouvrir la carte postale · Japon" title="Ouvrir la carte postale · Japon"><img src="../assets/previews/stamp-JP.webp" width="72" height="72" loading="lazy" alt="">
+                <span><strong>Asie</strong><span>53 timbres · Route de la soie</span></span>
+                <img src="../assets/previews/pip-JP.webp" width="66" height="69" loading="lazy" alt=""></a></li>
+            <li><a href="../assets/cards/NL.webp" data-stamp="NL" data-country="Pays-Bas" data-scene="Tulipes au bord du canal" data-fact="Amsterdam est la capitale des Pays-Bas. Le Parlement siège à La Haye." aria-label="Europe · 50 timbres · Ciel des Alpes · Ouvrir la carte postale · Pays-Bas" title="Ouvrir la carte postale · Pays-Bas"><img src="../assets/previews/stamp-NL.webp" width="72" height="72" loading="lazy" alt="">
+                <span><strong>Europe</strong><span>50 timbres · Ciel des Alpes</span></span>
+                <img src="../assets/previews/pip-NL.webp" width="66" height="69" loading="lazy" alt=""></a></li>
+            <li><a href="../assets/cards/US.webp" data-stamp="US" data-country="États-Unis" data-scene="Le port de New York" data-fact="La statue de la Liberté se dresse sur Liberty Island, dans le port de New York." aria-label="Amérique du Nord · 38 timbres · Séquoia · Ouvrir la carte postale · États-Unis" title="Ouvrir la carte postale · États-Unis"><img src="../assets/previews/stamp-US.webp" width="72" height="72" loading="lazy" alt="">
+                <span><strong>Amérique du Nord</strong><span>38 timbres · Séquoia</span></span>
+                <img src="../assets/previews/pip-US.webp" width="66" height="69" loading="lazy" alt=""></a></li>
+            <li><a href="../assets/cards/BR.webp" data-stamp="BR" data-country="Brésil" data-scene="Le Pain de Sucre" data-fact="Le Pain de Sucre domine la baie de Guanabara à Rio de Janeiro." aria-label="Amérique du Sud · 14 timbres · Canopée d’Amazonie · Ouvrir la carte postale · Brésil" title="Ouvrir la carte postale · Brésil"><img src="../assets/previews/stamp-BR.webp" width="72" height="72" loading="lazy" alt="">
+                <span><strong>Amérique du Sud</strong><span>14 timbres · Canopée d’Amazonie</span></span>
+                <img src="../assets/previews/pip-BR.webp" width="66" height="69" loading="lazy" alt=""></a></li>
+            <li><a href="../assets/cards/AU.webp" data-stamp="AU" data-country="Australie" data-scene="Le port de Sydney" data-fact="Canberra, capitale de l’Australie, se situe à l’intérieur des terres entre Sydney et Melbourne." aria-label="Océanie · 27 timbres · Récif corallien · Ouvrir la carte postale · Australie" title="Ouvrir la carte postale · Australie"><img src="../assets/previews/stamp-AU.webp" width="72" height="72" loading="lazy" alt="">
+                <span><strong>Océanie</strong><span>27 timbres · Récif corallien</span></span>
+                <img src="../assets/previews/pip-AU.webp" width="66" height="69" loading="lazy" alt=""></a></li>
+            <li><a href="../assets/cards/AQ.webp" data-stamp="AQ" data-country="Antarctique" data-scene="Icebergs et sommets" data-fact="Le pôle Sud se trouve sur la calotte glaciaire de l’Antarctique." aria-label="Antarctique · 1 timbre · Glace polaire · Ouvrir la carte postale · Antarctique" title="Ouvrir la carte postale · Antarctique"><img src="../assets/previews/stamp-AQ.webp" width="72" height="72" loading="lazy" alt="">
+                <span><strong>Antarctique</strong><span>1 timbre · Glace polaire</span></span>
+                <img src="../assets/previews/pip-AQ.webp" width="66" height="69" loading="lazy" alt=""></a></li>
+          </ul>
+          <div class="pendant">
+            <img src="../assets/previews/pip-world.webp" width="88" height="92" loading="lazy" alt="">
+            <div><h3>Globe d’or</h3><p>Réunissez les 242 timbres pour débloquer le pendentif de Pip.</p></div>
+          </div>
+        </div>
+      </div>
+    </dialog>
     <dialog class="viewer" aria-labelledby="screen-title" aria-describedby="screen-note">
       <div class="viewer-bar">
         <h2 id="screen-title"></h2>
@@ -196,13 +268,18 @@
         <form method="dialog"><button aria-label="Fermer l’aperçu" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
         <img alt="">
         <div>
-          <h2 id="postcard-title"></h2>
+          <div class="postcard-bar">
+            <h2 id="postcard-title"></h2>
+            <button type="button" class="send-card" aria-label="Partager la carte postale" title="Partager la carte postale"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V2m-4 4 4-4 4 4M8 9H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-3"/></svg></button>
+          </div>
           <p id="postcard-fact"></p>
+          <span class="card-status" role="status"></span>
+          <input class="card-url" type="url" aria-label="Lien vers la carte postale" readonly hidden>
         </div>
       </div>
     </dialog>
   </main>
-  <script src="../assets/preview.js?v=adfb9108ee2e" defer></script>
+  <script src="../assets/preview.js?v=f1a202568230" defer></script>
   <footer class="wrap flex flex-col gap-5 border-t border-ink/10 py-9 text-sm text-muted md:flex-row md:items-center md:justify-between">
     <a class="inline-flex items-center gap-2 font-semibold" href="./">
       <img src="../assets/app-icon.png?v=7f6ac3e10b30" width="20" height="20" alt="">© 2026 Jarik Okkerman

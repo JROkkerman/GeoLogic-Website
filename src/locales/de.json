@@ -37,7 +37,7 @@
   "homeDescription": "Lerne Pip kennen, den Papageitaucher in GeoLogic 5. Entdecke die Atlasvorschau auf iPhone, iPad und iPhone Duo.",
   "line1": "Auf Tour",
   "line2": "mit Pip.",
-  "intro": "Lerne die Flaggen und Hauptstädte von 242 Ländern und Gebieten kennen.",
+  "intro": "Entdecke 242 Orte. Lerne Flaggen, Hauptstädte und mehr kennen.",
   "deviceLabel": "Gerätevorschau",
   "tabletAlt": "GeoLogic auf dem iPad im Hochformat mit hervorgehobenem Norwegen und einer Markierung bei Oslo.",
   "duoAlt": "GeoLogic auf dem iPhone Duo mit Japan auf der Karte und Landesinfos daneben.",
@@ -46,8 +46,6 @@
   "release": "Pip und die gezeigten Ansichten gehören zur Vorschau auf GeoLogic 5.",
   "practiceTitle": "Offline üben",
   "practiceText": "Löse ein Rätsel von Pip oder ordne Flaggen den Ländern zu, auch im Flugmodus.",
-  "syncTitle": "iCloud-Sync",
-  "syncText": "Wir testen in GeoLogic 5 die Synchronisierung deines Reisepasses zwischen iPhone und iPad.",
   "local": "Die Karten und Quizfragen in GeoLogic 5 funktionieren offline. Die App speichert Lesezeichen und Übungsergebnisse auf deinem Gerät. Die Karte benötigt deinen Standort nicht.",
   "controls": "Die iCloud-Synchronisierung ist standardmäßig aus. Wenn du sie aktivierst, werden dein Lernfortschritt und dein Reisepass in deiner privaten iCloud gespeichert. Beim Ausschalten bleiben vorhandene Kopien erhalten.",
   "preferences": "Die Website merkt sich Sprache und Erscheinungsbild im Browser. Frühere Spielfortschritte im Browser werden nicht mit der App synchronisiert. Du kannst sie durch Löschen der Websitedaten entfernen.",
@@ -86,6 +84,39 @@
   "tourTitle": "Tägliche Weltreise",
   "tourText": "Entdecke fünf Orte in fünf Fragen. Jeden Tag gibt es eine neue Route.",
   "syncStatus": "Die iCloud-Synchronisierung in GeoLogic 5 wird noch getestet.",
+  "widgetTitle": "Widgets",
+  "widgetText": "Entdecke ein Land auf dem Home-Bildschirm und verfolge ein Quiz per Live-Aktivität.",
+  "homeWidgets": "Füge „Land des Tages“ oder „Pips Reisepass“ zum Home-Bildschirm deines iPhone oder iPad hinzu.",
+  "dailyAlt": "„Land des Tages“ mit dem Fuji in Japan.",
+  "bookAlt": "Pips Reisepass mit 72 von 242 Stempeln, einer Serie von fünf Tagen und einem Goldsiegel.",
+  "activities": "Live-Aktivitäten",
+  "activityNote": "Aktiviere den Quizfortschritt, um deinen Punktestand auf dem Sperrbildschirm und auf unterstützten iPhones in der Dynamic Island zu sehen.",
+  "lockScreen": "Sperrbildschirm",
+  "lockAlt": "GeoLogic-Quiz mit vier von sechs beantworteten Fragen und drei richtigen Antworten.",
+  "islandAlt": "Pip mit vier von sechs beantworteten Fragen.",
+  "collections": "Kontinente & Belohnungen",
+  "scarves": "Sammle drei Stempel auf einem Kontinent für einen Schal für Pip. In der Antarktis reicht einer. Für jeden vollständigen Kontinent gibt es ein Goldsiegel.",
+  "stampHint": "Tippe auf einen Stempel, um eine Postkarte zu öffnen.",
+  "oneStamp": "1 Stempel",
+  "stampCount": "{n} Stempel",
+  "scarfEG": "Abendsonne der Savanne",
+  "scarfJP": "Seidenstraße",
+  "scarfNL": "Alpenhimmel",
+  "scarfUS": "Mammutbaum",
+  "scarfBR": "Amazonaswald",
+  "scarfAU": "Korallenriff",
+  "scarfAQ": "Gletschereis",
+  "globeTitle": "Goldener Globus",
+  "globeNote": "Sammle alle 242 Stempel für Pips Anhänger.",
+  "sendCard": "Postkarte teilen",
+  "cardLink": "Link zur Postkarte",
+  "factEG": "Kairo liegt am Nil, nahe dem Beginn seines Deltas.",
+  "factBR": "Der Zuckerhut überragt die Guanabara-Bucht in Rio de Janeiro.",
+  "factUS": "Die Freiheitsstatue steht auf Liberty Island im Hafen von New York.",
+  "factAU": "Australiens Hauptstadt Canberra liegt im Landesinneren zwischen Sydney und Melbourne.",
+  "factAQ": "Der Südpol liegt auf dem antarktischen Eisschild.",
+  "widgetPrivacy": "Für Widgets speichert GeoLogic die Zahl der Stempel und Siegel, deine Serie und Pips Sichtbarkeit sowie Länderbilder und Fakten für acht Tage lokal. Widgets können diese Informationen auch auf dem Sperrbildschirm zeigen.",
+  "activityPrivacy": "Live-Aktivitäten für Quiz sind standardmäßig aus. Wenn du sie aktivierst, zeigen sie Fortschritt, Anzahl richtiger Antworten und ggf. den Timer, bis du das Quiz beendest oder schließt. Dein Name, deine Antworten und eigene Quiztitel werden dabei nicht angezeigt.",
   "questions": [
     [
       "Wo finde ich Pip?",
@@ -106,6 +137,18 @@
     [
       "Wie sammle ich Stempel in GeoLogic 5?",
       "Wähle auf der Karte ein Land aus oder schließe ein Quiz ab. Unter „Profil“ → „Pips Reisepass“ findest du deine Stempel. Tippe auf einen Stempel, um die Postkarte zu öffnen."
+    ],
+    [
+      "Wie schalte ich Pips Belohnungen frei?",
+      "Öffne in GeoLogic 5 „Profil“ → „Pips Reisepass“ → „Kontinente & Belohnungen“. Drei Stempel pro Kontinent schalten einen Schal frei, in der Antarktis genügt einer. Pro vollständigem Kontinent gibt es ein Goldsiegel. Alle 242 Stempel bringen dir den Anhänger „Goldener Globus“. Alle acht Accessoires sind kostenlos."
+    ],
+    [
+      "Wie füge ich ein Widget von GeoLogic 5 hinzu?",
+      "Öffne zuerst die Vorschau von GeoLogic 5. Halte den Home-Bildschirm gedrückt, wähle „Bearbeiten“ → „Widget hinzufügen“ und suche nach GeoLogic. Wähle „Pips Reisepass“ oder „Land des Tages“, lege die Größe fest und tippe auf „Widget hinzufügen“."
+    ],
+    [
+      "Wie schalte ich Live-Aktivitäten für Quiz ein oder aus?",
+      "Öffne in der Vorschau von GeoLogic 5 „Profil“ → „Einstellungen“ → „Widgets & Live-Aktivitäten“. Schalte „Quizfortschritt anzeigen“ ein oder aus. Die Option ist zunächst aus. Die Aktivität endet, wenn du das Quiz beendest oder schließt."
     ],
     [
       "Wie verwalte ich Pips Mitteilungen?",

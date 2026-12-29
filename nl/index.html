@@ -29,7 +29,7 @@
   <link rel="icon" href="../assets/pip-icon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="../assets/app-icon.png?v=7f6ac3e10b30" sizes="180x180">
   <script src="../assets/preferences.js?v=b465a014bc0b"></script>
-  <link rel="stylesheet" href="../assets/site.css?v=4367c219f55f">
+  <link rel="stylesheet" href="../assets/site.css?v=4273d8b357a2">
 </head>
 <body data-base="./" class="bg-paper text-ink antialiased home">
   <a class="skip" href="#main">Naar de inhoud</a>
@@ -97,7 +97,7 @@
       <div class="intro">
         <p class="eyebrow">GeoLogic 5-preview</p>
         <h1 id="headline">Op reis <br><span>met Pip.</span></h1>
-        <p class="summary">Leer de vlaggen en hoofdsteden van 242 landen en gebieden.</p>
+        <p class="summary">Ontdek 242 plekken. Leer vlaggen, hoofdsteden en meer.</p>
       </div>
       <figure class="preview">
         <fieldset>
@@ -149,7 +149,11 @@
       </div>
     </section>
     <section class="highlights" aria-label="Ontdek GeoLogic">
-      <article><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19a4.7 4.7 0 0 1-.5-9.4 7 7 0 0 1 13.6 1.1A4.2 4.2 0 0 1 18 19Z"/></svg><h2>iCloud-synchronisatie</h2><p>We testen in GeoLogic 5 hoe je je paspoort synchroniseert tussen iPhone en iPad.</p></article>
+      <article>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="9" rx="2.5"/><rect x="2" y="15" width="8" height="7" rx="2"/><rect x="14" y="15" width="8" height="7" rx="2"/></svg>
+        <h2><button class="sheet-link" aria-haspopup="dialog" aria-controls="widgets" disabled>Widgets</button></h2>
+        <p>Ontdek een land op je beginscherm en volg een quiz met live activiteiten.</p>
+      </article>
       <article><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2v1q0 5 5 5m11-6h4v1q0 5-5 5m-5 3v4m-5 3h10m-9 0 2-3h4l2 3"/></svg><h2>Dagelijkse wereldreis</h2><p>Ontdek vijf plekken in vijf vragen. Elke dag wacht er een nieuwe route.</p></article>
       <article><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 4.8V20Q7 18 12 21Q17 18 22 20V4.8Q16 3 12 6ZM12 6v15"/></svg><h2>Offline oefenen</h2><p>Los een raadsel van Pip op of zoek het land bij de vlag, zelfs in vliegtuigmodus.</p></article>
     </section>
@@ -165,6 +169,7 @@
           <span class="expand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></svg></span>
         </a>
           <div class="stamps">
+            <button type="button" class="in-book" aria-label="Continenten en beloningen" aria-haspopup="dialog" aria-controls="rewards" hidden></button>
             <a href="../assets/cards/FR.webp" data-stamp="FR" data-country="Frankrijk" data-scene="Parijs vanaf de Seine" data-fact="De Seine stroomt door Parijs naar het Kanaal." aria-label="Ansichtkaart openen · Frankrijk" title="Ansichtkaart openen · Frankrijk"></a>
             <a href="../assets/cards/IT.webp" data-stamp="IT" data-country="Italië" data-scene="Positano aan de Amalfikust" data-fact="Vaticaanstad ligt in Rome, de hoofdstad van Italië." aria-label="Ansichtkaart openen · Italië" title="Ansichtkaart openen · Italië"></a>
             <a href="../assets/cards/JP.webp" data-stamp="JP" data-country="Japan" data-scene="De Fuji in de lente" data-fact="De Fuji ligt op Honshu, het grootste eiland van Japan." aria-label="Ansichtkaart openen · Japan" title="Ansichtkaart openen · Japan"></a>
@@ -177,8 +182,75 @@
         <h2>Dit is Pip</h2>
         <p>Geef het juiste antwoord en Pip vertelt je een weetje. Open een land of rond een quiz af voor een stempel.</p>
         <p>Tik op een stempel in Pips paspoort om een ansichtkaart te openen.</p>
+        <button class="sheet-link" aria-haspopup="dialog" aria-controls="rewards" hidden>Continenten en beloningen</button>
       </div>
     </section>
+    <dialog class="sheet widgets" id="widgets" aria-labelledby="widgets-title">
+      <div>
+        <div class="sheet-bar">
+          <span>GeoLogic 5-preview</span>
+          <form method="dialog"><button aria-label="Voorbeeld sluiten" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+        </div>
+        <div class="sheet-content">
+          <h2 id="widgets-title">Widgets</h2>
+          <p>Zet Land van de dag of Pips paspoort op het beginscherm van je iPhone of iPad.</p>
+          <div class="widget-pair">
+            <img src="../assets/previews/nl-daily.webp" width="510" height="510" loading="lazy" alt="Widget Land van de dag met de Fuji in Japan.">
+            <img src="../assets/previews/nl-book.webp" width="510" height="510" loading="lazy" alt="Pips paspoort met 72 van de 242 stempels, een reeks van vijf dagen en één gouden zegel.">
+          </div>
+          <h3>Live activiteiten</h3>
+          <p>Zet quizvoortgang aan voor je score op het toegangsscherm en in het Dynamic Island op ondersteunde iPhones.</p>
+          <figure>
+            <img src="../assets/previews/nl-lock.webp" width="900" height="223" loading="lazy" alt="GeoLogic-quiz met vier van de zes vragen beantwoord, waarvan drie goed.">
+            <figcaption>Toegangsscherm</figcaption>
+          </figure>
+          <figure class="island">
+            <img src="../assets/previews/island.webp" width="522" height="111" loading="lazy" alt="Pip bij vier van de zes beantwoorde vragen.">
+            <figcaption>Dynamic Island</figcaption>
+          </figure>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="sheet rewards" id="rewards" aria-labelledby="rewards-title">
+      <div>
+        <div class="sheet-bar">
+          <span>GeoLogic 5-preview</span>
+          <form method="dialog"><button aria-label="Voorbeeld sluiten" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+        </div>
+        <div class="sheet-content">
+          <h2 id="rewards-title">Continenten en beloningen</h2>
+          <p>Verzamel drie stempels op een continent voor een sjaal voor Pip. Op Antarctica is één genoeg. Maak een continent compleet voor een gouden zegel.</p>
+          <p>Tik op een stempel om een ansichtkaart te openen.</p>
+          <ul class="regions">
+            <li><a href="../assets/cards/EG.webp" data-stamp="EG" data-country="Egypte" data-scene="De piramides van Gizeh" data-fact="Caïro ligt aan de Nijl bij het begin van de delta." aria-label="Afrika · 59 stempels · Savannezon · Ansichtkaart openen · Egypte" title="Ansichtkaart openen · Egypte"><img src="../assets/previews/stamp-EG.webp" width="72" height="72" loading="lazy" alt="">
+                <span><strong>Afrika</strong><span>59 stempels · Savannezon</span></span>
+                <img src="../assets/previews/pip-EG.webp" width="66" height="69" loading="lazy" alt=""></a></li>
+            <li><a href="../assets/cards/JP.webp" data-stamp="JP" data-country="Japan" data-scene="De Fuji in de lente" data-fact="De Fuji ligt op Honshu, het grootste eiland van Japan." aria-label="Azië · 53 stempels · Zijderoute · Ansichtkaart openen · Japan" title="Ansichtkaart openen · Japan"><img src="../assets/previews/stamp-JP.webp" width="72" height="72" loading="lazy" alt="">
+                <span><strong>Azië</strong><span>53 stempels · Zijderoute</span></span>
+                <img src="../assets/previews/pip-JP.webp" width="66" height="69" loading="lazy" alt=""></a></li>
+            <li><a href="../assets/cards/NL.webp" data-stamp="NL" data-country="Nederland" data-scene="Tulpen aan de gracht" data-fact="Amsterdam is de hoofdstad van Nederland. Het parlement vergadert in Den Haag." aria-label="Europa · 50 stempels · Alpenlucht · Ansichtkaart openen · Nederland" title="Ansichtkaart openen · Nederland"><img src="../assets/previews/stamp-NL.webp" width="72" height="72" loading="lazy" alt="">
+                <span><strong>Europa</strong><span>50 stempels · Alpenlucht</span></span>
+                <img src="../assets/previews/pip-NL.webp" width="66" height="69" loading="lazy" alt=""></a></li>
+            <li><a href="../assets/cards/US.webp" data-stamp="US" data-country="Verenigde Staten" data-scene="De haven van New York" data-fact="Het Vrijheidsbeeld staat op Liberty Island in de haven van New York." aria-label="Noord-Amerika · 38 stempels · Sequoia · Ansichtkaart openen · Verenigde Staten" title="Ansichtkaart openen · Verenigde Staten"><img src="../assets/previews/stamp-US.webp" width="72" height="72" loading="lazy" alt="">
+                <span><strong>Noord-Amerika</strong><span>38 stempels · Sequoia</span></span>
+                <img src="../assets/previews/pip-US.webp" width="66" height="69" loading="lazy" alt=""></a></li>
+            <li><a href="../assets/cards/BR.webp" data-stamp="BR" data-country="Brazilië" data-scene="De Suikerbroodberg" data-fact="De Suikerbroodberg kijkt uit over de Baai van Guanabara in Rio de Janeiro." aria-label="Zuid-Amerika · 14 stempels · Amazonewoud · Ansichtkaart openen · Brazilië" title="Ansichtkaart openen · Brazilië"><img src="../assets/previews/stamp-BR.webp" width="72" height="72" loading="lazy" alt="">
+                <span><strong>Zuid-Amerika</strong><span>14 stempels · Amazonewoud</span></span>
+                <img src="../assets/previews/pip-BR.webp" width="66" height="69" loading="lazy" alt=""></a></li>
+            <li><a href="../assets/cards/AU.webp" data-stamp="AU" data-country="Australië" data-scene="De haven van Sydney" data-fact="Canberra, de hoofdstad van Australië, ligt landinwaarts tussen Sydney en Melbourne." aria-label="Oceanië · 27 stempels · Koraalrif · Ansichtkaart openen · Australië" title="Ansichtkaart openen · Australië"><img src="../assets/previews/stamp-AU.webp" width="72" height="72" loading="lazy" alt="">
+                <span><strong>Oceanië</strong><span>27 stempels · Koraalrif</span></span>
+                <img src="../assets/previews/pip-AU.webp" width="66" height="69" loading="lazy" alt=""></a></li>
+            <li><a href="../assets/cards/AQ.webp" data-stamp="AQ" data-country="Antarctica" data-scene="IJsbergen en bergtoppen" data-fact="De Zuidpool ligt op de ijskap van Antarctica." aria-label="Antarctica · 1 stempel · Gletsjerijs · Ansichtkaart openen · Antarctica" title="Ansichtkaart openen · Antarctica"><img src="../assets/previews/stamp-AQ.webp" width="72" height="72" loading="lazy" alt="">
+                <span><strong>Antarctica</strong><span>1 stempel · Gletsjerijs</span></span>
+                <img src="../assets/previews/pip-AQ.webp" width="66" height="69" loading="lazy" alt=""></a></li>
+          </ul>
+          <div class="pendant">
+            <img src="../assets/previews/pip-world.webp" width="88" height="92" loading="lazy" alt="">
+            <div><h3>Gouden wereldbol</h3><p>Verzamel alle 242 stempels om Pips hanger te ontgrendelen.</p></div>
+          </div>
+        </div>
+      </div>
+    </dialog>
     <dialog class="viewer" aria-labelledby="screen-title" aria-describedby="screen-note">
       <div class="viewer-bar">
         <h2 id="screen-title"></h2>
@@ -196,13 +268,18 @@
         <form method="dialog"><button aria-label="Voorbeeld sluiten" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
         <img alt="">
         <div>
-          <h2 id="postcard-title"></h2>
+          <div class="postcard-bar">
+            <h2 id="postcard-title"></h2>
+            <button type="button" class="send-card" aria-label="Ansichtkaart delen" title="Ansichtkaart delen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V2m-4 4 4-4 4 4M8 9H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-3"/></svg></button>
+          </div>
           <p id="postcard-fact"></p>
+          <span class="card-status" role="status"></span>
+          <input class="card-url" type="url" aria-label="Link naar ansichtkaart" readonly hidden>
         </div>
       </div>
     </dialog>
   </main>
-  <script src="../assets/preview.js?v=adfb9108ee2e" defer></script>
+  <script src="../assets/preview.js?v=f1a202568230" defer></script>
   <footer class="wrap flex flex-col gap-5 border-t border-ink/10 py-9 text-sm text-muted md:flex-row md:items-center md:justify-between">
     <a class="inline-flex items-center gap-2 font-semibold" href="./">
       <img src="../assets/app-icon.png?v=7f6ac3e10b30" width="20" height="20" alt="">© 2026 Jarik Okkerman

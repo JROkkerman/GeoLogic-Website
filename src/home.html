@@ -46,7 +46,11 @@
       </div>
     </section>
     <section class="highlights" aria-label="{{features}}">
-      <article>{{cloud}}<h2>{{syncTitle}}</h2><p>{{syncText}}</p></article>
+      <article>
+        {{widgetIcon}}
+        <h2><button class="sheet-link" aria-haspopup="dialog" aria-controls="widgets" disabled>{{widgetTitle}}</button></h2>
+        <p>{{widgetText}}</p>
+      </article>
       <article>{{trophy}}<h2>{{tourTitle}}</h2><p>{{tourText}}</p></article>
       <article>{{book}}<h2>{{practiceTitle}}</h2><p>{{practiceText}}</p></article>
     </section>
@@ -56,6 +60,7 @@
         <div class="stamp-book">
           {{passportScreen}}
           <div class="stamps">
+            <button type="button" class="in-book" aria-label="{{collections}}" aria-haspopup="dialog" aria-controls="rewards" hidden></button>
             {{stamps}}
           </div>
         </div>
@@ -65,8 +70,55 @@
         <h2>{{meet}}</h2>
         <p>{{guide}}</p>
         <p>{{journeys}}</p>
+        <button class="sheet-link" aria-haspopup="dialog" aria-controls="rewards" hidden>{{collections}}</button>
       </div>
     </section>
+    <dialog class="sheet widgets" id="widgets" aria-labelledby="widgets-title">
+      <div>
+        <div class="sheet-bar">
+          <span>{{preview}}</span>
+          <form method="dialog"><button aria-label="{{close}}" autofocus>{{closeIcon}}</button></form>
+        </div>
+        <div class="sheet-content">
+          <h2 id="widgets-title">{{widgetTitle}}</h2>
+          <p>{{homeWidgets}}</p>
+          <div class="widget-pair">
+            <img src="{{root}}assets/previews/{{lang}}-daily.webp" width="510" height="510" loading="lazy" alt="{{dailyAlt}}">
+            <img src="{{root}}assets/previews/{{lang}}-book.webp" width="510" height="510" loading="lazy" alt="{{bookAlt}}">
+          </div>
+          <h3>{{activities}}</h3>
+          <p>{{activityNote}}</p>
+          <figure>
+            <img src="{{root}}assets/previews/{{lang}}-lock.webp" width="900" height="223" loading="lazy" alt="{{lockAlt}}">
+            <figcaption>{{lockScreen}}</figcaption>
+          </figure>
+          <figure class="island">
+            <img src="{{root}}assets/previews/island.webp" width="522" height="111" loading="lazy" alt="{{islandAlt}}">
+            <figcaption>Dynamic Island</figcaption>
+          </figure>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="sheet rewards" id="rewards" aria-labelledby="rewards-title">
+      <div>
+        <div class="sheet-bar">
+          <span>{{preview}}</span>
+          <form method="dialog"><button aria-label="{{close}}" autofocus>{{closeIcon}}</button></form>
+        </div>
+        <div class="sheet-content">
+          <h2 id="rewards-title">{{collections}}</h2>
+          <p>{{scarves}}</p>
+          <p>{{stampHint}}</p>
+          <ul class="regions">
+            {{regions}}
+          </ul>
+          <div class="pendant">
+            <img src="{{root}}assets/previews/pip-world.webp" width="88" height="92" loading="lazy" alt="">
+            <div><h3>{{globeTitle}}</h3><p>{{globeNote}}</p></div>
+          </div>
+        </div>
+      </div>
+    </dialog>
     <dialog class="viewer" aria-labelledby="screen-title" aria-describedby="screen-note">
       <div class="viewer-bar">
         <h2 id="screen-title"></h2>
@@ -84,8 +136,13 @@
         <form method="dialog"><button aria-label="{{close}}" autofocus>{{closeIcon}}</button></form>
         <img alt="">
         <div>
-          <h2 id="postcard-title"></h2>
+          <div class="postcard-bar">
+            <h2 id="postcard-title"></h2>
+            <button type="button" class="send-card" aria-label="{{sendCard}}" title="{{sendCard}}">{{shareIcon}}</button>
+          </div>
           <p id="postcard-fact"></p>
+          <span class="card-status" role="status"></span>
+          <input class="card-url" type="url" aria-label="{{cardLink}}" readonly hidden>
         </div>
       </div>
     </dialog>

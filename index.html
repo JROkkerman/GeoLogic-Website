@@ -29,7 +29,7 @@
   <link rel="icon" href="./assets/pip-icon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="./assets/app-icon.png?v=7f6ac3e10b30" sizes="180x180">
   <script src="./assets/preferences.js?v=b465a014bc0b"></script>
-  <link rel="stylesheet" href="./assets/site.css?v=4367c219f55f">
+  <link rel="stylesheet" href="./assets/site.css?v=4273d8b357a2">
 </head>
 <body data-base="./" class="bg-paper text-ink antialiased home">
   <a class="skip" href="#main">Skip to content</a>
@@ -97,7 +97,7 @@
       <div class="intro">
         <p class="eyebrow">GeoLogic 5 preview</p>
         <h1 id="headline">Explore <br><span>with Pip.</span></h1>
-        <p class="summary">Learn flags and capitals across 242 countries and territories.</p>
+        <p class="summary">Explore 242 places. Learn flags, capitals and more.</p>
       </div>
       <figure class="preview">
         <fieldset>
@@ -149,7 +149,11 @@
       </div>
     </section>
     <section class="highlights" aria-label="Inside GeoLogic">
-      <article><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19a4.7 4.7 0 0 1-.5-9.4 7 7 0 0 1 13.6 1.1A4.2 4.2 0 0 1 18 19Z"/></svg><h2>iCloud sync</h2><p>We’re testing passport sync between iPhone and iPad in GeoLogic 5.</p></article>
+      <article>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="9" rx="2.5"/><rect x="2" y="15" width="8" height="7" rx="2"/><rect x="14" y="15" width="8" height="7" rx="2"/></svg>
+        <h2><button class="sheet-link" aria-haspopup="dialog" aria-controls="widgets" disabled>Widgets</button></h2>
+        <p>See a new country on your Home Screen and follow a quiz with Live Activities.</p>
+      </article>
       <article><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2v1q0 5 5 5m11-6h4v1q0 5-5 5m-5 3v4m-5 3h10m-9 0 2-3h4l2 3"/></svg><h2>Daily World Tour</h2><p>Explore five places in five questions. A new route awaits each day.</p></article>
       <article><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 4.8V20Q7 18 12 21Q17 18 22 20V4.8Q16 3 12 6ZM12 6v15"/></svg><h2>Offline practice</h2><p>Solve a riddle from Pip or match flags to countries, even in airplane mode.</p></article>
     </section>
@@ -165,6 +169,7 @@
           <span class="expand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></svg></span>
         </a>
           <div class="stamps">
+            <button type="button" class="in-book" aria-label="Continents &amp; rewards" aria-haspopup="dialog" aria-controls="rewards" hidden></button>
             <a href="./assets/cards/FR.webp" data-stamp="FR" data-country="France" data-scene="Paris from the Seine" data-fact="The Seine flows through Paris on its way to the English Channel." aria-label="Open postcard · France" title="Open postcard · France"></a>
             <a href="./assets/cards/IT.webp" data-stamp="IT" data-country="Italy" data-scene="Positano on the Amalfi Coast" data-fact="Vatican City lies inside Rome, Italy’s capital." aria-label="Open postcard · Italy" title="Open postcard · Italy"></a>
             <a href="./assets/cards/JP.webp" data-stamp="JP" data-country="Japan" data-scene="Mount Fuji in spring" data-fact="Mount Fuji rises on Honshu, Japan’s main island." aria-label="Open postcard · Japan" title="Open postcard · Japan"></a>
@@ -177,8 +182,75 @@
         <h2>Meet Pip</h2>
         <p>Get a question right and Pip shares a fact. Open a country or finish a quiz to collect a stamp.</p>
         <p>Tap a stamp in Pip’s passport to open a postcard.</p>
+        <button class="sheet-link" aria-haspopup="dialog" aria-controls="rewards" hidden>Continents &amp; rewards</button>
       </div>
     </section>
+    <dialog class="sheet widgets" id="widgets" aria-labelledby="widgets-title">
+      <div>
+        <div class="sheet-bar">
+          <span>GeoLogic 5 preview</span>
+          <form method="dialog"><button aria-label="Close preview" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+        </div>
+        <div class="sheet-content">
+          <h2 id="widgets-title">Widgets</h2>
+          <p>Add Country of the Day or Pip’s passport to your iPhone or iPad Home Screen.</p>
+          <div class="widget-pair">
+            <img src="./assets/previews/en-daily.webp" width="510" height="510" loading="lazy" alt="Country of the Day widget showing Mount Fuji in Japan.">
+            <img src="./assets/previews/en-book.webp" width="510" height="510" loading="lazy" alt="Pip’s passport widget with 72 of 242 stamps, a five-day streak and one gold seal.">
+          </div>
+          <h3>Live Activities</h3>
+          <p>Turn on quiz progress to see your score on the Lock Screen and in the Dynamic Island on supported iPhones.</p>
+          <figure>
+            <img src="./assets/previews/en-lock.webp" width="900" height="223" loading="lazy" alt="GeoLogic quiz with four of six questions answered and three correct.">
+            <figcaption>Lock Screen</figcaption>
+          </figure>
+          <figure class="island">
+            <img src="./assets/previews/island.webp" width="522" height="111" loading="lazy" alt="Pip with four of six questions answered.">
+            <figcaption>Dynamic Island</figcaption>
+          </figure>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="sheet rewards" id="rewards" aria-labelledby="rewards-title">
+      <div>
+        <div class="sheet-bar">
+          <span>GeoLogic 5 preview</span>
+          <form method="dialog"><button aria-label="Close preview" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+        </div>
+        <div class="sheet-content">
+          <h2 id="rewards-title">Continents &amp; rewards</h2>
+          <p>Collect three stamps on a continent to earn Pip a scarf. Antarctica takes just one. Complete a continent for a gold seal.</p>
+          <p>Tap a stamp to open a postcard.</p>
+          <ul class="regions">
+            <li><a href="./assets/cards/EG.webp" data-stamp="EG" data-country="Egypt" data-scene="The pyramids of Giza" data-fact="Cairo sits beside the Nile near the start of its delta." aria-label="Africa · 59 stamps · Savanna sunset · Open postcard · Egypt" title="Open postcard · Egypt"><img src="./assets/previews/stamp-EG.webp" width="72" height="72" loading="lazy" alt="">
+                <span><strong>Africa</strong><span>59 stamps · Savanna sunset</span></span>
+                <img src="./assets/previews/pip-EG.webp" width="66" height="69" loading="lazy" alt=""></a></li>
+            <li><a href="./assets/cards/JP.webp" data-stamp="JP" data-country="Japan" data-scene="Mount Fuji in spring" data-fact="Mount Fuji rises on Honshu, Japan’s main island." aria-label="Asia · 53 stamps · Silk road · Open postcard · Japan" title="Open postcard · Japan"><img src="./assets/previews/stamp-JP.webp" width="72" height="72" loading="lazy" alt="">
+                <span><strong>Asia</strong><span>53 stamps · Silk road</span></span>
+                <img src="./assets/previews/pip-JP.webp" width="66" height="69" loading="lazy" alt=""></a></li>
+            <li><a href="./assets/cards/NL.webp" data-stamp="NL" data-country="Netherlands" data-scene="Tulips by the canal" data-fact="Amsterdam is the Dutch capital. Parliament meets in The Hague." aria-label="Europe · 50 stamps · Alpine sky · Open postcard · Netherlands" title="Open postcard · Netherlands"><img src="./assets/previews/stamp-NL.webp" width="72" height="72" loading="lazy" alt="">
+                <span><strong>Europe</strong><span>50 stamps · Alpine sky</span></span>
+                <img src="./assets/previews/pip-NL.webp" width="66" height="69" loading="lazy" alt=""></a></li>
+            <li><a href="./assets/cards/US.webp" data-stamp="US" data-country="United States" data-scene="New York Harbor" data-fact="The Statue of Liberty stands on Liberty Island in New York Harbor." aria-label="North America · 38 stamps · Redwood · Open postcard · United States" title="Open postcard · United States"><img src="./assets/previews/stamp-US.webp" width="72" height="72" loading="lazy" alt="">
+                <span><strong>North America</strong><span>38 stamps · Redwood</span></span>
+                <img src="./assets/previews/pip-US.webp" width="66" height="69" loading="lazy" alt=""></a></li>
+            <li><a href="./assets/cards/BR.webp" data-stamp="BR" data-country="Brazil" data-scene="Sugarloaf Mountain" data-fact="Sugarloaf Mountain overlooks Guanabara Bay in Rio de Janeiro." aria-label="South America · 14 stamps · Amazon canopy · Open postcard · Brazil" title="Open postcard · Brazil"><img src="./assets/previews/stamp-BR.webp" width="72" height="72" loading="lazy" alt="">
+                <span><strong>South America</strong><span>14 stamps · Amazon canopy</span></span>
+                <img src="./assets/previews/pip-BR.webp" width="66" height="69" loading="lazy" alt=""></a></li>
+            <li><a href="./assets/cards/AU.webp" data-stamp="AU" data-country="Australia" data-scene="Sydney Harbour" data-fact="Canberra, Australia’s capital, lies inland between Sydney and Melbourne." aria-label="Oceania · 27 stamps · Coral reef · Open postcard · Australia" title="Open postcard · Australia"><img src="./assets/previews/stamp-AU.webp" width="72" height="72" loading="lazy" alt="">
+                <span><strong>Oceania</strong><span>27 stamps · Coral reef</span></span>
+                <img src="./assets/previews/pip-AU.webp" width="66" height="69" loading="lazy" alt=""></a></li>
+            <li><a href="./assets/cards/AQ.webp" data-stamp="AQ" data-country="Antarctica" data-scene="Icebergs and mountain peaks" data-fact="The South Pole lies on Antarctica’s ice sheet." aria-label="Antarctica · 1 stamp · Glacier ice · Open postcard · Antarctica" title="Open postcard · Antarctica"><img src="./assets/previews/stamp-AQ.webp" width="72" height="72" loading="lazy" alt="">
+                <span><strong>Antarctica</strong><span>1 stamp · Glacier ice</span></span>
+                <img src="./assets/previews/pip-AQ.webp" width="66" height="69" loading="lazy" alt=""></a></li>
+          </ul>
+          <div class="pendant">
+            <img src="./assets/previews/pip-world.webp" width="88" height="92" loading="lazy" alt="">
+            <div><h3>Golden globe</h3><p>Collect all 242 stamps to unlock Pip’s pendant.</p></div>
+          </div>
+        </div>
+      </div>
+    </dialog>
     <dialog class="viewer" aria-labelledby="screen-title" aria-describedby="screen-note">
       <div class="viewer-bar">
         <h2 id="screen-title"></h2>
@@ -196,13 +268,18 @@
         <form method="dialog"><button aria-label="Close preview" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
         <img alt="">
         <div>
-          <h2 id="postcard-title"></h2>
+          <div class="postcard-bar">
+            <h2 id="postcard-title"></h2>
+            <button type="button" class="send-card" aria-label="Share postcard" title="Share postcard"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V2m-4 4 4-4 4 4M8 9H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-3"/></svg></button>
+          </div>
           <p id="postcard-fact"></p>
+          <span class="card-status" role="status"></span>
+          <input class="card-url" type="url" aria-label="Postcard link" readonly hidden>
         </div>
       </div>
     </dialog>
   </main>
-  <script src="./assets/preview.js?v=adfb9108ee2e" defer></script>
+  <script src="./assets/preview.js?v=f1a202568230" defer></script>
   <footer class="wrap flex flex-col gap-5 border-t border-ink/10 py-9 text-sm text-muted md:flex-row md:items-center md:justify-between">
     <a class="inline-flex items-center gap-2 font-semibold" href="./">
       <img src="./assets/app-icon.png?v=7f6ac3e10b30" width="20" height="20" alt="">© 2026 Jarik Okkerman

@@ -85,7 +85,8 @@ for(const lang of languages){
     assert.match(html,/<p class="summary">[^<]*242[^<]*<\/p>/);
     assert.doesNotMatch(html,/Game Center|data-view="welcome"/);
     assert.ok(html.includes('<h2>'+copy.tourTitle+'</h2><p>'+copy.tourText+'</p>'));
-    assert.ok(html.includes(copy.syncText));
+    assert.ok(html.includes(copy.widgetText));
+    assert.doesNotMatch(html,/iCloud/);
     assert.ok(release.includes(copy.price)&&release.includes(copy.compatibility));
     assert.match(release,/iOS 16\+.*iPadOS 16\+/);
     assert.match(release,/<strong>[^<]*4\.2\.0[^<]*<\/strong>/);
@@ -121,7 +122,7 @@ for(const lang of languages){
     assert.match(html,/class="viewer" aria-labelledby="screen-title"/);
     assert.match(html,/id="whats-new">[^<]*GeoLogic 5/);
     assert.match(html,/class="next"[\s\S]*<h2>[^<]*Pip/);
-    assert.ok(html.includes(copy.quizAlt) && html.includes('iCloud'));
+    assert.ok(html.includes(copy.quizAlt) && html.includes(copy.intro));
     assert.match(html,/data-wave="[^"]*assets\/pip-wave\.webp\?v=/);
   });
   test(lang+' Pip facts match the device previews and visible passport stamps',()=>{
@@ -129,7 +130,7 @@ for(const lang of languages){
     for(const [device,id] of Object.entries({iphone:'IT',ipad:'NO',duo:'JP'})){
       assert.ok(html.includes('class="fact-'+device+'">'+copy['fact'+id]+'</span>'));
     }
-    const stamps=html.match(/<a [^>]+data-stamp="[^"]+"[^>]*>/g);
+    const stamps=html.split('<div class="stamps">')[1].split('</div>')[0].match(/<a [^>]+data-stamp="[^"]+"[^>]*>/g);
     const order=['es','fr'].includes(lang)?['ES','FR','IT','JP']:['FR','IT','JP','NL'];
     assert.equal(stamps.length,order.length);
     for(const [i,id] of order.entries()){
@@ -139,6 +140,33 @@ for(const lang of languages){
       assert.match(stamps[i],/aria-label="[^"]+"/);
     }
     assert.match(html,/<dialog class="postcard" aria-labelledby="postcard-title" aria-describedby="postcard-fact">/);
+  });
+  test(lang+' Build 56 widget, activity and reward previews use the app’s artwork',()=>{
+    const html=index(dir);
+    for(const id of ['widgets','rewards']){
+      assert.ok(html.includes('aria-controls="'+id+'"'));
+      assert.ok(html.includes('id="'+id+'" aria-labelledby="'+id+'-title"'));
+    }
+    const widgets=html.split('id="widgets"')[1].split('</dialog>')[0];
+    for(const name of ['daily','book','lock'])assert.ok(widgets.includes('assets/previews/'+lang+'-'+name+'.webp'));
+    assert.ok(widgets.includes('assets/previews/island.webp')&&widgets.includes('Dynamic Island'));
+    const list=html.split('<ul class="regions">')[1].split('</ul>')[0];
+    const regions=[...list.matchAll(/<li>(.*?)<\/li>/gs)].map(m=>m[1]);
+    const counts={EG:59,JP:53,NL:50,US:38,BR:14,AU:27,AQ:1};
+    assert.equal(regions.length,7);
+    for(const [code,n] of Object.entries(counts)){
+      const row=regions.find(item=>item.includes('data-stamp="'+code+'"'));
+      assert.ok(row.includes('assets/previews/stamp-'+code+'.webp'));
+      assert.ok(row.includes('assets/previews/pip-'+code+'.webp'));
+      assert.ok(row.includes('assets/cards/'+code+'.webp'));
+      assert.ok(row.includes(copy['fact'+code])&&row.includes(copy['scarf'+code]));
+      assert.ok(row.includes(n===1?copy.oneStamp:copy.stampCount.replace('{n}',n)));
+    }
+    assert.ok(html.includes('assets/previews/pip-world.webp')&&html.includes(copy.globeNote));
+    const images=html.match(/<img [^>]*assets\/previews\/[^>]+>/g);
+    assert.equal(images.length,19);
+    for(const image of images)assert.ok(image.includes('loading="lazy"'));
+    assert.ok(html.includes('class="send-card" aria-label="'+copy.sendCard+'"'));
   });
   test(lang+' share and copy actions start with the localized canonical URL',()=>{
     const html=index(dir);
@@ -161,7 +189,9 @@ for(const lang of languages){
     assert.ok(support.includes('href="https://support.apple.com/'+region+'/108096">'+copy.restoreGuide+'</a>'));
     assert.doesNotMatch(support,/\{restore\}/);
     assert.match(support,/GeoLogic\+/);
-    assert.ok(copy.questions.length>=9);
+    assert.ok(copy.questions.length>=12);
+    assert.ok(privacy.includes(copy.widgetPrivacy) && privacy.includes(copy.activityPrivacy));
+    assert.ok(support.includes(copy.globeTitle) && support.includes('242'));
     assert.ok(privacy.includes(copy.syncStatus) && support.includes(copy.syncStatus));
     assert.match(support,/4\.2\.0[^<]+GeoLogic 5/);
     for(const [question] of copy.questions)assert.ok(support.includes('<summary>'+question+'</summary>'));

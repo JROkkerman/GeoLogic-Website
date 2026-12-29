@@ -37,7 +37,7 @@
   "homeDescription": "Meet Pip, your puffin guide in GeoLogic 5. Preview the atlas on iPhone, iPad and iPhone Duo.",
   "line1": "Explore",
   "line2": "with Pip.",
-  "intro": "Learn flags and capitals across 242 countries and territories.",
+  "intro": "Explore 242 places. Learn flags, capitals and more.",
   "deviceLabel": "Preview on your device",
   "tabletAlt": "GeoLogic on iPad in portrait, with Norway highlighted and a pin on Oslo.",
   "duoAlt": "GeoLogic on iPhone Duo with Japan on the map and its country details alongside.",
@@ -46,8 +46,6 @@
   "release": "Pip and the screens shown here are a preview of GeoLogic 5.",
   "practiceTitle": "Offline practice",
   "practiceText": "Solve a riddle from Pip or match flags to countries, even in airplane mode.",
-  "syncTitle": "iCloud sync",
-  "syncText": "We’re testing passport sync between iPhone and iPad in GeoLogic 5.",
   "local": "In GeoLogic 5, maps and quizzes work offline. The app saves bookmarks and practice history on your device. It doesn’t need your location to show the map.",
   "controls": "It’s off by default. If you enable it, your learning progress and passport are stored in your private iCloud account. Turning sync off leaves existing copies in place.",
   "preferences": "This site remembers your language and appearance in your browser. Progress from earlier website games stays in your browser and doesn’t sync with the app. You can remove it by clearing site data.",
@@ -86,6 +84,39 @@
   "tourTitle": "Daily World Tour",
   "tourText": "Explore five places in five questions. A new route awaits each day.",
   "syncStatus": "We’re still testing iCloud sync for GeoLogic 5.",
+  "widgetTitle": "Widgets",
+  "widgetText": "See a new country on your Home Screen and follow a quiz with Live Activities.",
+  "homeWidgets": "Add Country of the Day or Pip’s passport to your iPhone or iPad Home Screen.",
+  "dailyAlt": "Country of the Day widget showing Mount Fuji in Japan.",
+  "bookAlt": "Pip’s passport widget with 72 of 242 stamps, a five-day streak and one gold seal.",
+  "activities": "Live Activities",
+  "activityNote": "Turn on quiz progress to see your score on the Lock Screen and in the Dynamic Island on supported iPhones.",
+  "lockScreen": "Lock Screen",
+  "lockAlt": "GeoLogic quiz with four of six questions answered and three correct.",
+  "islandAlt": "Pip with four of six questions answered.",
+  "collections": "Continents & rewards",
+  "scarves": "Collect three stamps on a continent to earn Pip a scarf. Antarctica takes just one. Complete a continent for a gold seal.",
+  "stampHint": "Tap a stamp to open a postcard.",
+  "oneStamp": "1 stamp",
+  "stampCount": "{n} stamps",
+  "scarfEG": "Savanna sunset",
+  "scarfJP": "Silk road",
+  "scarfNL": "Alpine sky",
+  "scarfUS": "Redwood",
+  "scarfBR": "Amazon canopy",
+  "scarfAU": "Coral reef",
+  "scarfAQ": "Glacier ice",
+  "globeTitle": "Golden globe",
+  "globeNote": "Collect all 242 stamps to unlock Pip’s pendant.",
+  "sendCard": "Share postcard",
+  "cardLink": "Postcard link",
+  "factEG": "Cairo sits beside the Nile near the start of its delta.",
+  "factBR": "Sugarloaf Mountain overlooks Guanabara Bay in Rio de Janeiro.",
+  "factUS": "The Statue of Liberty stands on Liberty Island in New York Harbor.",
+  "factAU": "Canberra, Australia’s capital, lies inland between Sydney and Melbourne.",
+  "factAQ": "The South Pole lies on Antarctica’s ice sheet.",
+  "widgetPrivacy": "For widgets, GeoLogic keeps a local summary of stamp and seal counts, your streak and Pip’s visibility setting, plus eight days of country pictures and facts. Widgets can show this information while your device is locked.",
+  "activityPrivacy": "Quiz Live Activities are off by default. If enabled, they show progress, the number correct and any timer until you finish or close the quiz. Your name, answers and custom quiz titles stay out of the activity.",
   "questions": [
     [
       "Where can I find Pip?",
@@ -106,6 +137,18 @@
     [
       "How do I collect stamps in GeoLogic 5?",
       "Select a country on the map or finish a quiz. Open Profile → Pip’s passport to see your stamps. Tap one to revisit its postcard."
+    ],
+    [
+      "How do I unlock Pip’s rewards?",
+      "In GeoLogic 5, open Profile → Pip’s passport → Continents & rewards. Three stamps on a continent unlock a scarf, or one in Antarctica. Complete a continent for a gold seal. All 242 stamps unlock the Golden globe pendant. All eight accessories are free."
+    ],
+    [
+      "How do I add a GeoLogic 5 widget?",
+      "In the preview, open GeoLogic 5 first. Touch and hold the Home Screen, choose Edit → Add Widget and search for GeoLogic. Pick Pip’s passport or Country of the Day, choose a size and tap Add Widget."
+    ],
+    [
+      "How do I turn quiz Live Activities on or off?",
+      "In the GeoLogic 5 preview, open Profile → Settings → Widgets & Live Activities. Toggle Show quiz progress. It starts off. Finishing or closing the quiz ends the activity."
     ],
     [
       "How do I manage Pip’s notifications?",

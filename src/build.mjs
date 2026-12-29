@@ -14,7 +14,16 @@ const languageDir = lang => lang==='en' ? '' : lang+'/';
 const layout = read('layout.html').replace(/^( *){{(links|modes)}}$/gm, (_,indent,part)=>
   read(part+'.html').split('\n').map(line=>indent+line.trim()).join('\n'));
 const templates = Object.fromEntries(Object.keys(pages).map(page => [page,layout.replace('{{content}}',read(page+'.html'))]));
-const redirects = JSON.parse(read('places.json')).map(place=>place.id.toLowerCase());
+const places = JSON.parse(read('places.json'));
+const redirects = places.map(place=>place.id.toLowerCase());
+// Each sample stamp belongs to one of the app’s seven continent collections.
+const samples = {EG:'002', JP:'142', NL:'150', US:'003', BR:'005', AU:'009', AQ:'AQ'};
+const totals = Object.groupBy(places, place=>place.region);
+const collections = Object.entries(samples).map(([id,region])=>{
+  const group = places.find(place=>place.id===id).region;
+  return {id,region,count:totals[group].length};
+});
+assert.equal(collections.reduce((sum,c)=>sum+c.count,0),242);
 const reference = JSON.parse(read('locales/en.json'));
 const urls = [];
 const captions=JSON.parse(read('captions.json'));
@@ -57,16 +66,27 @@ for(const [lang,native] of Object.entries(names)){
   // The simulator sorts visits by localized name. Each capture shows four stamps.
   const stampOrder=['fr','es'].includes(lang)?['ES','FR','IT','JP']:['FR','IT','JP','NL'];
   const country=new Intl.DisplayNames(lang,{type:'region'});
-  const stamps=stampOrder.map(id=>{
+  const assets=(home?'../':'./')+'assets/';
+  const postcard=(id,content='',description='')=>{
     const scene=format(lang==='en'?profiles[id].scene:captions[id][lang]);
     const name=format(country.of(id));
     const label=strings.openPostcard+' · '+name;
-    return `<a href="${home?'../':'./'}assets/cards/${id}.webp" data-stamp="${id}" data-country="${name}" data-scene="${scene}" data-fact="${strings['fact'+id]}" aria-label="${label}" title="${label}"></a>`;
+    return `<a href="${assets}cards/${id}.webp" data-stamp="${id}" data-country="${name}" data-scene="${scene}" data-fact="${strings['fact'+id]}" aria-label="${description}${label}" title="${label}">${content}</a>`;
+  };
+  const stamps=stampOrder.map(id=>postcard(id)).join('\n            ');
+  const regions=collections.map(({id,region,count})=>{
+    const name=country.of(region);
+    const total=count===1?strings.oneStamp:strings.stampCount.replace('{n}',count);
+    const reward=strings['scarf'+id];
+    const row=`<img src="${assets}previews/stamp-${id}.webp" width="72" height="72" loading="lazy" alt="">
+                <span><strong>${name}</strong><span>${total} · ${reward}</span></span>
+                <img src="${assets}previews/pip-${id}.webp" width="66" height="69" loading="lazy" alt="">`;
+    return '<li>'+postcard(id,row,[name,total,reward,''].join(' · '))+'</li>';
   }).join('\n            ');
   // Only the active thumbnail is loaded by the viewer. Keep usable links and
   // a system-aware picture for visitors browsing without JavaScript.
   const screen=(cls,id,label,alt)=>{
-    const prefix=(home?'../':'./')+'assets/screens/';
+    const prefix=assets+'screens/';
     const file=lang+'-'+id;
     const light=file+'.webp', dark=file+'-dark.webp';
     for(const src of [light,dark]){
@@ -87,7 +107,7 @@ for(const [lang,native] of Object.entries(names)){
     const current=name=>name===page?' aria-current="page"':'';
     const languages=Object.entries(names).map(([code,name])=>
       '<a href="'+root+languageDir(code)+path+'" hreflang="'+code+'" lang="'+code+'"'+(code===lang?' aria-current="true"':'')+'>'+name+'</a>').join('\n          ');
-    const values={...strings,...icons,lang,native,stamps,code:lang.toUpperCase(),page,root,base,questions,canonical,
+    const values={...strings,...icons,lang,native,stamps,regions,code:lang.toUpperCase(),page,root,base,questions,canonical,
       alternates,languages,mail,store,stylesheet,preferencesScript,previewScript,wave,blink,nod,appIcon,badgeWidth:lang==='fr'?127:120,
       phoneScreen:screen('device phone','iphone','iPhone',strings.exploreAlt),
       tabletScreen:screen('device tablet','ipad','iPad',strings.tabletAlt),

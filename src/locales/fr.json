@@ -37,7 +37,7 @@
   "homeDescription": "Découvrez Pip, le macareux de GeoLogic 5, et un aperçu de l’atlas sur iPhone, iPad et iPhone Duo.",
   "line1": "En voyage",
   "line2": "avec Pip.",
-  "intro": "Apprenez les drapeaux et les capitales de 242 pays et territoires.",
+  "intro": "Explorez 242 lieux. Découvrez les drapeaux, les capitales et bien plus.",
   "deviceLabel": "Aperçu par appareil",
   "tabletAlt": "GeoLogic sur iPad en mode portrait avec la Norvège en surbrillance et un repère à Oslo.",
   "duoAlt": "GeoLogic sur iPhone Duo avec la carte du Japon et sa fiche côte à côte.",
@@ -46,8 +46,6 @@
   "release": "Pip et les écrans présentés ici donnent un aperçu de GeoLogic 5.",
   "practiceTitle": "Des quiz hors ligne",
   "practiceText": "Résolvez une énigme de Pip ou associez les drapeaux aux pays, même en mode Avion.",
-  "syncTitle": "Synchro iCloud",
-  "syncText": "Dans GeoLogic 5, nous testons la synchronisation du passeport entre iPhone et iPad.",
   "local": "Dans GeoLogic 5, les cartes et les quiz fonctionnent hors ligne. L’app enregistre vos favoris et vos exercices sur votre appareil. La carte ne nécessite pas votre position.",
   "controls": "La synchronisation iCloud est désactivée par défaut. Si vous l’activez, vos progrès et votre passeport sont enregistrés dans votre compte iCloud privé. Les copies existantes sont conservées si vous la désactivez.",
   "preferences": "Le site mémorise votre langue et l’apparence choisie dans le navigateur. Les progrès des anciens jeux du site restent dans le navigateur, sans synchronisation avec l’app. Vous pouvez les supprimer en effaçant les données du site.",
@@ -59,12 +57,12 @@
   "waveLabel": "Faire coucou à Pip",
   "whatsNew": "Les nouveautés de GeoLogic 5",
   "meet": "Voici Pip",
-  "guide": "Après une bonne réponse, Pip partage une anecdote. Ouvrez la fiche d’un pays ou terminez un quiz pour obtenir un tampon.",
-  "journeys": "Touchez un tampon dans le passeport de Pip pour ouvrir une carte postale.",
+  "guide": "Après une bonne réponse, Pip partage une anecdote. Ouvrez la fiche d’un pays ou terminez un quiz pour obtenir un timbre.",
+  "journeys": "Touchez un timbre dans le passeport de Pip pour ouvrir une carte postale.",
   "previewNote": "Aperçu traduit · Le prototype est disponible en anglais et en néerlandais.",
   "available": "Disponible maintenant · GeoLogic 4.2.0",
   "passport": "Le passeport de Pip",
-  "passportAlt": "Le passeport de Pip ouvert sur une page de tampons dans GeoLogic 5.",
+  "passportAlt": "Le passeport de Pip ouvert sur une page de timbres dans GeoLogic 5.",
   "factIT": "Le Vatican se trouve au cœur de Rome, la capitale italienne.",
   "factNO": "Oslo est plus proche du pôle Nord que de l’équateur.",
   "factJP": "Le mont Fuji se dresse sur Honshū, la plus grande île du Japon.",
@@ -86,6 +84,39 @@
   "tourTitle": "Tour du monde du jour",
   "tourText": "Cinq questions pour découvrir cinq lieux. Le parcours change chaque jour.",
   "syncStatus": "La synchronisation iCloud est encore en phase de test dans GeoLogic 5.",
+  "widgetTitle": "Widgets",
+  "widgetText": "Découvrez un pays sur l’écran d’accueil et suivez votre quiz avec les activités en direct.",
+  "homeWidgets": "Ajoutez Pays du jour ou Passeport de Pip sur l’écran d’accueil de votre iPhone ou iPad.",
+  "dailyAlt": "Widget Pays du jour avec le mont Fuji au Japon.",
+  "bookAlt": "Passeport de Pip avec 72 timbres sur 242, une série de cinq jours et un sceau d’or.",
+  "activities": "Activités en direct",
+  "activityNote": "Activez le suivi du quiz pour voir votre score sur l’écran verrouillé et dans la Dynamic Island des iPhone compatibles.",
+  "lockScreen": "Écran verrouillé",
+  "lockAlt": "Quiz GeoLogic avec quatre réponses sur six, dont trois bonnes.",
+  "islandAlt": "Pip avec quatre réponses sur six.",
+  "collections": "Continents et récompenses",
+  "scarves": "Obtenez trois timbres sur un continent pour offrir une écharpe à Pip. Un seul suffit en Antarctique. Chaque continent complété rapporte un sceau d’or.",
+  "stampHint": "Touchez un timbre pour ouvrir une carte postale.",
+  "oneStamp": "1 timbre",
+  "stampCount": "{n} timbres",
+  "scarfEG": "Coucher de soleil sur la savane",
+  "scarfJP": "Route de la soie",
+  "scarfNL": "Ciel des Alpes",
+  "scarfUS": "Séquoia",
+  "scarfBR": "Canopée d’Amazonie",
+  "scarfAU": "Récif corallien",
+  "scarfAQ": "Glace polaire",
+  "globeTitle": "Globe d’or",
+  "globeNote": "Réunissez les 242 timbres pour débloquer le pendentif de Pip.",
+  "sendCard": "Partager la carte postale",
+  "cardLink": "Lien vers la carte postale",
+  "factEG": "Le Caire se trouve au bord du Nil, près du début de son delta.",
+  "factBR": "Le Pain de Sucre domine la baie de Guanabara à Rio de Janeiro.",
+  "factUS": "La statue de la Liberté se dresse sur Liberty Island, dans le port de New York.",
+  "factAU": "Canberra, capitale de l’Australie, se situe à l’intérieur des terres entre Sydney et Melbourne.",
+  "factAQ": "Le pôle Sud se trouve sur la calotte glaciaire de l’Antarctique.",
+  "widgetPrivacy": "Pour les widgets, GeoLogic conserve sur l’appareil le nombre de timbres et de sceaux, la série et le réglage de visibilité de Pip, ainsi que huit jours d’images et d’anecdotes. Les widgets peuvent afficher ces informations sur l’écran verrouillé.",
+  "activityPrivacy": "Les activités en direct sont désactivées par défaut. Si vous les activez, la progression, le nombre de bonnes réponses et le minuteur éventuel restent visibles jusqu’à la fin ou la fermeture du quiz. Votre nom, vos réponses et les titres personnalisés en sont exclus.",
   "questions": [
     [
       "Où trouver Pip ?",
@@ -104,8 +135,20 @@
       "L’aperçu de GeoLogic 5 intègre les cartes, les cartes postales et les exercices. Ils fonctionnent hors ligne sans compte."
     ],
     [
-      "Comment obtenir des tampons dans GeoLogic 5 ?",
-      "Sélectionnez un pays sur la carte ou terminez un quiz. Ouvrez Profil → Passeport de Pip pour retrouver vos tampons. Touchez-en un pour voir sa carte postale."
+      "Comment obtenir des timbres dans GeoLogic 5 ?",
+      "Sélectionnez un pays sur la carte ou terminez un quiz. Ouvrez Profil → Passeport de Pip pour retrouver vos timbres. Touchez-en un pour voir sa carte postale."
+    ],
+    [
+      "Comment débloquer les récompenses de Pip ?",
+      "Dans GeoLogic 5, ouvrez Profil → Passeport de Pip → Continents et récompenses. Trois timbres par continent débloquent une écharpe. Un seul suffit en Antarctique. Chaque continent complété rapporte un sceau d’or. Les 242 timbres débloquent le pendentif Globe d’or. Les huit accessoires sont gratuits."
+    ],
+    [
+      "Comment ajouter un widget GeoLogic 5 ?",
+      "Ouvrez d’abord la version préliminaire de GeoLogic 5. Maintenez le doigt sur l’écran d’accueil, touchez Modifier → Ajouter un widget et cherchez GeoLogic. Choisissez Passeport de Pip ou Pays du jour, puis une taille et touchez Ajouter le widget."
+    ],
+    [
+      "Comment activer ou désactiver les activités en direct ?",
+      "Dans la version préliminaire de GeoLogic 5, ouvrez Profil → Réglages → Widgets et activités en direct. Activez ou désactivez l’affichage de la progression du quiz. Cette option est désactivée par défaut. L’activité prend fin quand vous terminez ou fermez le quiz."
     ],
     [
       "Comment gérer les notifications de Pip ?",
@@ -113,7 +156,7 @@
     ],
     [
       "Puis-je masquer Pip ?",
-      "Oui. Dans GeoLogic 5, ouvrez Profil → Réglages et désactivez « Afficher Pip ». Vous pourrez toujours lire les anecdotes et collectionner les tampons."
+      "Oui. Dans GeoLogic 5, ouvrez Profil → Réglages et désactivez « Afficher Pip ». Vous pourrez toujours lire les anecdotes et collectionner les timbres."
     ],
     [
       "Comment synchroniser mes progrès dans l’aperçu ?",

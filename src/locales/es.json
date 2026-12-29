@@ -37,7 +37,7 @@
   "homeDescription": "Conoce a Pip, el frailecillo de GeoLogic 5. Descubre el atlas en el iPhone, el iPad y el iPhone Duo.",
   "line1": "De viaje",
   "line2": "con Pip.",
-  "intro": "Aprende las banderas y capitales de 242 países y territorios.",
+  "intro": "Explora 242 lugares. Aprende banderas, capitales y mucho más.",
   "deviceLabel": "Vista previa por dispositivo",
   "tabletAlt": "GeoLogic en el iPad en vertical, con Noruega resaltada y un marcador en Oslo.",
   "duoAlt": "GeoLogic en el iPhone Duo con el mapa de Japón junto a su ficha.",
@@ -46,8 +46,6 @@
   "release": "Pip y las pantallas que ves aquí son un avance de GeoLogic 5.",
   "practiceTitle": "Práctica sin conexión",
   "practiceText": "Resuelve un acertijo de Pip o asocia las banderas con sus países, incluso en modo avión.",
-  "syncTitle": "Sincronización con iCloud",
-  "syncText": "En GeoLogic 5 estamos probando la sincronización del pasaporte entre el iPhone y el iPad.",
   "local": "En GeoLogic 5, los mapas y las preguntas funcionan sin conexión. La app guarda los favoritos y el historial de práctica en tu dispositivo. El mapa no necesita tu ubicación.",
   "controls": "La sincronización con iCloud está desactivada de forma predeterminada. Si la activas, tu progreso y tu pasaporte se guardan en tu cuenta privada de iCloud. Al desactivarla se conservan las copias existentes.",
   "preferences": "La web recuerda el idioma y la apariencia en el navegador. El progreso de los juegos anteriores de la web permanece en el navegador y no se sincroniza con la app. Puedes eliminarlo borrando los datos del sitio.",
@@ -86,6 +84,39 @@
   "tourTitle": "Vuelta al mundo diaria",
   "tourText": "Descubre cinco lugares en cinco preguntas. La ruta cambia cada día.",
   "syncStatus": "La sincronización con iCloud sigue en pruebas en GeoLogic 5.",
+  "widgetTitle": "Widgets",
+  "widgetText": "Descubre un país en la pantalla de inicio y sigue el quiz con las actividades en directo.",
+  "homeWidgets": "Añade País del día o Pasaporte de Pip a la pantalla de inicio del iPhone o iPad.",
+  "dailyAlt": "Widget País del día con el monte Fuji en Japón.",
+  "bookAlt": "Pasaporte de Pip con 72 de 242 sellos, una racha de cinco días y un sello de oro.",
+  "activities": "Actividades en directo",
+  "activityNote": "Activa el progreso del quiz para ver tu puntuación en la pantalla de bloqueo y en la Dynamic Island de los iPhone compatibles.",
+  "lockScreen": "Pantalla de bloqueo",
+  "lockAlt": "Quiz de GeoLogic con cuatro de seis preguntas respondidas y tres aciertos.",
+  "islandAlt": "Pip con cuatro de seis preguntas respondidas.",
+  "collections": "Continentes y premios",
+  "scarves": "Consigue tres sellos de un continente para ganar una bufanda para Pip. En la Antártida basta uno. Completa un continente para ganar un sello de oro.",
+  "stampHint": "Toca un sello para abrir una postal.",
+  "oneStamp": "1 sello",
+  "stampCount": "{n} sellos",
+  "scarfEG": "Atardecer en la sabana",
+  "scarfJP": "Ruta de la seda",
+  "scarfNL": "Cielo alpino",
+  "scarfUS": "Secuoya",
+  "scarfBR": "Selva amazónica",
+  "scarfAU": "Arrecife de coral",
+  "scarfAQ": "Hielo glaciar",
+  "globeTitle": "Globo de oro",
+  "globeNote": "Reúne los 242 sellos para desbloquear el colgante de Pip.",
+  "sendCard": "Compartir postal",
+  "cardLink": "Enlace a la postal",
+  "factEG": "El Cairo está a orillas del Nilo, cerca del inicio de su delta.",
+  "factBR": "El Pan de Azúcar domina la bahía de Guanabara en Río de Janeiro.",
+  "factUS": "La Estatua de la Libertad está en la isla de la Libertad, en el puerto de Nueva York.",
+  "factAU": "Canberra, la capital de Australia, está en el interior, entre Sídney y Melbourne.",
+  "factAQ": "El polo sur se encuentra sobre la capa de hielo de la Antártida.",
+  "widgetPrivacy": "Para los widgets, GeoLogic guarda en el dispositivo el número de sellos y sellos de oro, la racha y la visibilidad de Pip, además de imágenes y datos para ocho días. Los widgets pueden mostrar esta información en la pantalla de bloqueo.",
+  "activityPrivacy": "Las actividades en directo están desactivadas por defecto. Si las activas, muestran el progreso, los aciertos y el temporizador, si lo hay, hasta que termines o cierres el quiz. No muestran tu nombre, tus respuestas ni los títulos personalizados.",
   "questions": [
     [
       "¿Dónde está Pip?",
@@ -106,6 +137,18 @@
     [
       "¿Cómo consigo sellos en GeoLogic 5?",
       "Elige un país en el mapa o completa un cuestionario. Abre Perfil → Pasaporte de Pip para ver tus sellos. Toca uno para volver a ver su postal."
+    ],
+    [
+      "¿Cómo desbloqueo los premios de Pip?",
+      "En GeoLogic 5, abre Perfil → Pasaporte de Pip → Continentes y premios. Tres sellos por continente desbloquean una bufanda. En la Antártida basta uno. Cada continente completo otorga un sello de oro. Los 242 sellos desbloquean el colgante Globo de oro. Los ocho accesorios son gratis."
+    ],
+    [
+      "¿Cómo añado un widget de GeoLogic 5?",
+      "Abre primero la versión preliminar de GeoLogic 5. Mantén pulsada la pantalla de inicio, selecciona Editar → Añadir widget y busca GeoLogic. Elige Pasaporte de Pip o País del día, selecciona el tamaño y toca Añadir widget."
+    ],
+    [
+      "¿Cómo activo o desactivo las actividades en directo?",
+      "En la versión preliminar de GeoLogic 5, abre Perfil → Ajustes → Widgets y actividades en directo. Activa o desactiva Mostrar progreso del quiz. Está desactivado por defecto. La actividad finaliza al terminar o cerrar el quiz."
     ],
     [
       "¿Cómo gestiono las notificaciones de Pip?",

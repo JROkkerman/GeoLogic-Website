@@ -37,7 +37,7 @@
   "homeDescription": "Maak kennis met Pip, de papegaaiduiker van GeoLogic 5. Bekijk de atlas op iPhone, iPad en iPhone Duo.",
   "line1": "Op reis",
   "line2": "met Pip.",
-  "intro": "Leer de vlaggen en hoofdsteden van 242 landen en gebieden.",
+  "intro": "Ontdek 242 plekken. Leer vlaggen, hoofdsteden en meer.",
   "deviceLabel": "Bekijk de app per apparaat",
   "tabletAlt": "GeoLogic op een staande iPad met Noorwegen op de kaart en een speld bij Oslo.",
   "duoAlt": "GeoLogic op iPhone Duo met Japan op de kaart en de gegevens van het land ernaast.",
@@ -46,8 +46,6 @@
   "release": "Pip en de getoonde schermen zijn een voorproefje van GeoLogic 5.",
   "practiceTitle": "Offline oefenen",
   "practiceText": "Los een raadsel van Pip op of zoek het land bij de vlag, zelfs in vliegtuigmodus.",
-  "syncTitle": "iCloud-synchronisatie",
-  "syncText": "We testen in GeoLogic 5 hoe je je paspoort synchroniseert tussen iPhone en iPad.",
   "local": "In GeoLogic 5 werken kaarten en quizzen offline. De app bewaart bladwijzers en oefenresultaten op je apparaat. Voor de kaart is je locatie niet nodig.",
   "controls": "iCloud-synchronisatie staat standaard uit. Als je deze aanzet, worden je voortgang en paspoort in je persoonlijke iCloud-account bewaard. Als je synchronisatie uitzet, blijven bestaande kopieën behouden.",
   "preferences": "Deze website onthoudt je taal en weergave in je browser. Je voortgang uit eerdere webspelletjes blijft in je browser en synchroniseert niet met de app. Je kunt deze verwijderen door de websitegegevens te wissen.",
@@ -86,6 +84,39 @@
   "tourTitle": "Dagelijkse wereldreis",
   "tourText": "Ontdek vijf plekken in vijf vragen. Elke dag wacht er een nieuwe route.",
   "syncStatus": "We testen iCloud-synchronisatie nog in GeoLogic 5.",
+  "widgetTitle": "Widgets",
+  "widgetText": "Ontdek een land op je beginscherm en volg een quiz met live activiteiten.",
+  "homeWidgets": "Zet Land van de dag of Pips paspoort op het beginscherm van je iPhone of iPad.",
+  "dailyAlt": "Widget Land van de dag met de Fuji in Japan.",
+  "bookAlt": "Pips paspoort met 72 van de 242 stempels, een reeks van vijf dagen en één gouden zegel.",
+  "activities": "Live activiteiten",
+  "activityNote": "Zet quizvoortgang aan voor je score op het toegangsscherm en in het Dynamic Island op ondersteunde iPhones.",
+  "lockScreen": "Toegangsscherm",
+  "lockAlt": "GeoLogic-quiz met vier van de zes vragen beantwoord, waarvan drie goed.",
+  "islandAlt": "Pip bij vier van de zes beantwoorde vragen.",
+  "collections": "Continenten en beloningen",
+  "scarves": "Verzamel drie stempels op een continent voor een sjaal voor Pip. Op Antarctica is één genoeg. Maak een continent compleet voor een gouden zegel.",
+  "stampHint": "Tik op een stempel om een ansichtkaart te openen.",
+  "oneStamp": "1 stempel",
+  "stampCount": "{n} stempels",
+  "scarfEG": "Savannezon",
+  "scarfJP": "Zijderoute",
+  "scarfNL": "Alpenlucht",
+  "scarfUS": "Sequoia",
+  "scarfBR": "Amazonewoud",
+  "scarfAU": "Koraalrif",
+  "scarfAQ": "Gletsjerijs",
+  "globeTitle": "Gouden wereldbol",
+  "globeNote": "Verzamel alle 242 stempels om Pips hanger te ontgrendelen.",
+  "sendCard": "Ansichtkaart delen",
+  "cardLink": "Link naar ansichtkaart",
+  "factEG": "Caïro ligt aan de Nijl bij het begin van de delta.",
+  "factBR": "De Suikerbroodberg kijkt uit over de Baai van Guanabara in Rio de Janeiro.",
+  "factUS": "Het Vrijheidsbeeld staat op Liberty Island in de haven van New York.",
+  "factAU": "Canberra, de hoofdstad van Australië, ligt landinwaarts tussen Sydney en Melbourne.",
+  "factAQ": "De Zuidpool ligt op de ijskap van Antarctica.",
+  "widgetPrivacy": "Voor widgets bewaart GeoLogic lokaal het aantal stempels en zegels, je reeks en of Pip zichtbaar is, plus afbeeldingen en weetjes voor acht dagen. Widgets kunnen deze informatie ook tonen als je apparaat is vergrendeld.",
+  "activityPrivacy": "Live activiteiten voor quizzen staan standaard uit. Als je ze aanzet, zie je je voortgang, het aantal goede antwoorden en de eventuele timer tot je de quiz afrondt of sluit. Je naam, antwoorden en eigen quiztitels blijven privé.",
   "questions": [
     [
       "Waar vind ik Pip?",
@@ -106,6 +137,18 @@
     [
       "Hoe verzamel ik stempels in GeoLogic 5?",
       "Kies een land op de kaart of rond een quiz af. Bekijk je stempels via Profiel → Pips paspoort. Tik op een stempel om de ansichtkaart terug te zien."
+    ],
+    [
+      "Hoe ontgrendel ik de beloningen van Pip?",
+      "Ga in GeoLogic 5 naar Profiel → Pips paspoort → Continenten en beloningen. Drie stempels op een continent geven je een sjaal. Op Antarctica is één genoeg. Een compleet continent levert een gouden zegel op. Alle 242 stempels geven je de hanger Gouden wereldbol. Alle acht accessoires zijn gratis."
+    ],
+    [
+      "Hoe voeg ik een widget van GeoLogic 5 toe?",
+      "Open eerst de preview van GeoLogic 5. Houd het beginscherm ingedrukt, kies Wijzig → Voeg widget toe en zoek GeoLogic. Kies Pips paspoort of Land van de dag, kies een formaat en tik op Voeg widget toe."
+    ],
+    [
+      "Hoe zet ik live activiteiten voor quizzen aan of uit?",
+      "Ga in de preview van GeoLogic 5 naar Profiel → Instellingen → Widgets en live activiteiten. Zet Toon quizvoortgang aan of uit. De optie staat standaard uit. De activiteit stopt als je de quiz afrondt of sluit."
     ],
     [
       "Hoe beheer ik meldingen van Pip?",

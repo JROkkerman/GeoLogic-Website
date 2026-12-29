@@ -29,7 +29,7 @@
   <link rel="icon" href="../assets/pip-icon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="../assets/app-icon.png?v=7f6ac3e10b30" sizes="180x180">
   <script src="../assets/preferences.js?v=b465a014bc0b"></script>
-  <link rel="stylesheet" href="../assets/site.css?v=4367c219f55f">
+  <link rel="stylesheet" href="../assets/site.css?v=4273d8b357a2">
 </head>
 <body data-base="./" class="bg-paper text-ink antialiased home">
   <a class="skip" href="#main">Ir al contenido</a>
@@ -97,7 +97,7 @@
       <div class="intro">
         <p class="eyebrow">Avance de GeoLogic 5</p>
         <h1 id="headline">De viaje <br><span>con Pip.</span></h1>
-        <p class="summary">Aprende las banderas y capitales de 242 países y territorios.</p>
+        <p class="summary">Explora 242 lugares. Aprende banderas, capitales y mucho más.</p>
       </div>
       <figure class="preview">
         <fieldset>
@@ -149,7 +149,11 @@
       </div>
     </section>
     <section class="highlights" aria-label="Descubre GeoLogic">
-      <article><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19a4.7 4.7 0 0 1-.5-9.4 7 7 0 0 1 13.6 1.1A4.2 4.2 0 0 1 18 19Z"/></svg><h2>Sincronización con iCloud</h2><p>En GeoLogic 5 estamos probando la sincronización del pasaporte entre el iPhone y el iPad.</p></article>
+      <article>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="9" rx="2.5"/><rect x="2" y="15" width="8" height="7" rx="2"/><rect x="14" y="15" width="8" height="7" rx="2"/></svg>
+        <h2><button class="sheet-link" aria-haspopup="dialog" aria-controls="widgets" disabled>Widgets</button></h2>
+        <p>Descubre un país en la pantalla de inicio y sigue el quiz con las actividades en directo.</p>
+      </article>
       <article><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2v1q0 5 5 5m11-6h4v1q0 5-5 5m-5 3v4m-5 3h10m-9 0 2-3h4l2 3"/></svg><h2>Vuelta al mundo diaria</h2><p>Descubre cinco lugares en cinco preguntas. La ruta cambia cada día.</p></article>
       <article><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 4.8V20Q7 18 12 21Q17 18 22 20V4.8Q16 3 12 6ZM12 6v15"/></svg><h2>Práctica sin conexión</h2><p>Resuelve un acertijo de Pip o asocia las banderas con sus países, incluso en modo avión.</p></article>
     </section>
@@ -165,6 +169,7 @@
           <span class="expand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></svg></span>
         </a>
           <div class="stamps">
+            <button type="button" class="in-book" aria-label="Continentes y premios" aria-haspopup="dialog" aria-controls="rewards" hidden></button>
             <a href="../assets/cards/ES.webp" data-stamp="ES" data-country="España" data-scene="El perfil de Barcelona" data-fact="Barcelona está en la costa mediterránea de España." aria-label="Abrir postal · España" title="Abrir postal · España"></a>
             <a href="../assets/cards/FR.webp" data-stamp="FR" data-country="Francia" data-scene="París desde el Sena" data-fact="El Sena atraviesa París antes de desembocar en el canal de la Mancha." aria-label="Abrir postal · Francia" title="Abrir postal · Francia"></a>
             <a href="../assets/cards/IT.webp" data-stamp="IT" data-country="Italia" data-scene="Positano en la costa amalfitana" data-fact="La Ciudad del Vaticano está dentro de Roma, la capital de Italia." aria-label="Abrir postal · Italia" title="Abrir postal · Italia"></a>
@@ -177,8 +182,75 @@
         <h2>Conoce a Pip</h2>
         <p>Cuando aciertas, Pip te cuenta una curiosidad. Abre la ficha de un país o termina un quiz para conseguir un sello.</p>
         <p>Toca un sello del pasaporte de Pip para abrir una postal.</p>
+        <button class="sheet-link" aria-haspopup="dialog" aria-controls="rewards" hidden>Continentes y premios</button>
       </div>
     </section>
+    <dialog class="sheet widgets" id="widgets" aria-labelledby="widgets-title">
+      <div>
+        <div class="sheet-bar">
+          <span>Avance de GeoLogic 5</span>
+          <form method="dialog"><button aria-label="Cerrar vista previa" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+        </div>
+        <div class="sheet-content">
+          <h2 id="widgets-title">Widgets</h2>
+          <p>Añade País del día o Pasaporte de Pip a la pantalla de inicio del iPhone o iPad.</p>
+          <div class="widget-pair">
+            <img src="../assets/previews/es-daily.webp" width="510" height="510" loading="lazy" alt="Widget País del día con el monte Fuji en Japón.">
+            <img src="../assets/previews/es-book.webp" width="510" height="510" loading="lazy" alt="Pasaporte de Pip con 72 de 242 sellos, una racha de cinco días y un sello de oro.">
+          </div>
+          <h3>Actividades en directo</h3>
+          <p>Activa el progreso del quiz para ver tu puntuación en la pantalla de bloqueo y en la Dynamic Island de los iPhone compatibles.</p>
+          <figure>
+            <img src="../assets/previews/es-lock.webp" width="900" height="223" loading="lazy" alt="Quiz de GeoLogic con cuatro de seis preguntas respondidas y tres aciertos.">
+            <figcaption>Pantalla de bloqueo</figcaption>
+          </figure>
+          <figure class="island">
+            <img src="../assets/previews/island.webp" width="522" height="111" loading="lazy" alt="Pip con cuatro de seis preguntas respondidas.">
+            <figcaption>Dynamic Island</figcaption>
+          </figure>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="sheet rewards" id="rewards" aria-labelledby="rewards-title">
+      <div>
+        <div class="sheet-bar">
+          <span>Avance de GeoLogic 5</span>
+          <form method="dialog"><button aria-label="Cerrar vista previa" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+        </div>
+        <div class="sheet-content">
+          <h2 id="rewards-title">Continentes y premios</h2>
+          <p>Consigue tres sellos de un continente para ganar una bufanda para Pip. En la Antártida basta uno. Completa un continente para ganar un sello de oro.</p>
+          <p>Toca un sello para abrir una postal.</p>
+          <ul class="regions">
+            <li><a href="../assets/cards/EG.webp" data-stamp="EG" data-country="Egipto" data-scene="Las pirámides de Guiza" data-fact="El Cairo está a orillas del Nilo, cerca del inicio de su delta." aria-label="África · 59 sellos · Atardecer en la sabana · Abrir postal · Egipto" title="Abrir postal · Egipto"><img src="../assets/previews/stamp-EG.webp" width="72" height="72" loading="lazy" alt="">
+                <span><strong>África</strong><span>59 sellos · Atardecer en la sabana</span></span>
+                <img src="../assets/previews/pip-EG.webp" width="66" height="69" loading="lazy" alt=""></a></li>
+            <li><a href="../assets/cards/JP.webp" data-stamp="JP" data-country="Japón" data-scene="El monte Fuji en primavera" data-fact="El monte Fuji está en Honshu, la isla más grande de Japón." aria-label="Asia · 53 sellos · Ruta de la seda · Abrir postal · Japón" title="Abrir postal · Japón"><img src="../assets/previews/stamp-JP.webp" width="72" height="72" loading="lazy" alt="">
+                <span><strong>Asia</strong><span>53 sellos · Ruta de la seda</span></span>
+                <img src="../assets/previews/pip-JP.webp" width="66" height="69" loading="lazy" alt=""></a></li>
+            <li><a href="../assets/cards/NL.webp" data-stamp="NL" data-country="Países Bajos" data-scene="Tulipanes junto al canal" data-fact="Ámsterdam es la capital de los Países Bajos. El Parlamento se reúne en La Haya." aria-label="Europa · 50 sellos · Cielo alpino · Abrir postal · Países Bajos" title="Abrir postal · Países Bajos"><img src="../assets/previews/stamp-NL.webp" width="72" height="72" loading="lazy" alt="">
+                <span><strong>Europa</strong><span>50 sellos · Cielo alpino</span></span>
+                <img src="../assets/previews/pip-NL.webp" width="66" height="69" loading="lazy" alt=""></a></li>
+            <li><a href="../assets/cards/US.webp" data-stamp="US" data-country="Estados Unidos" data-scene="El puerto de Nueva York" data-fact="La Estatua de la Libertad está en la isla de la Libertad, en el puerto de Nueva York." aria-label="América del Norte · 38 sellos · Secuoya · Abrir postal · Estados Unidos" title="Abrir postal · Estados Unidos"><img src="../assets/previews/stamp-US.webp" width="72" height="72" loading="lazy" alt="">
+                <span><strong>América del Norte</strong><span>38 sellos · Secuoya</span></span>
+                <img src="../assets/previews/pip-US.webp" width="66" height="69" loading="lazy" alt=""></a></li>
+            <li><a href="../assets/cards/BR.webp" data-stamp="BR" data-country="Brasil" data-scene="El Pan de Azúcar" data-fact="El Pan de Azúcar domina la bahía de Guanabara en Río de Janeiro." aria-label="Sudamérica · 14 sellos · Selva amazónica · Abrir postal · Brasil" title="Abrir postal · Brasil"><img src="../assets/previews/stamp-BR.webp" width="72" height="72" loading="lazy" alt="">
+                <span><strong>Sudamérica</strong><span>14 sellos · Selva amazónica</span></span>
+                <img src="../assets/previews/pip-BR.webp" width="66" height="69" loading="lazy" alt=""></a></li>
+            <li><a href="../assets/cards/AU.webp" data-stamp="AU" data-country="Australia" data-scene="El puerto de Sídney" data-fact="Canberra, la capital de Australia, está en el interior, entre Sídney y Melbourne." aria-label="Oceanía · 27 sellos · Arrecife de coral · Abrir postal · Australia" title="Abrir postal · Australia"><img src="../assets/previews/stamp-AU.webp" width="72" height="72" loading="lazy" alt="">
+                <span><strong>Oceanía</strong><span>27 sellos · Arrecife de coral</span></span>
+                <img src="../assets/previews/pip-AU.webp" width="66" height="69" loading="lazy" alt=""></a></li>
+            <li><a href="../assets/cards/AQ.webp" data-stamp="AQ" data-country="Antártida" data-scene="Icebergs y cumbres" data-fact="El polo sur se encuentra sobre la capa de hielo de la Antártida." aria-label="Antártida · 1 sello · Hielo glaciar · Abrir postal · Antártida" title="Abrir postal · Antártida"><img src="../assets/previews/stamp-AQ.webp" width="72" height="72" loading="lazy" alt="">
+                <span><strong>Antártida</strong><span>1 sello · Hielo glaciar</span></span>
+                <img src="../assets/previews/pip-AQ.webp" width="66" height="69" loading="lazy" alt=""></a></li>
+          </ul>
+          <div class="pendant">
+            <img src="../assets/previews/pip-world.webp" width="88" height="92" loading="lazy" alt="">
+            <div><h3>Globo de oro</h3><p>Reúne los 242 sellos para desbloquear el colgante de Pip.</p></div>
+          </div>
+        </div>
+      </div>
+    </dialog>
     <dialog class="viewer" aria-labelledby="screen-title" aria-describedby="screen-note">
       <div class="viewer-bar">
         <h2 id="screen-title"></h2>
@@ -196,13 +268,18 @@
         <form method="dialog"><button aria-label="Cerrar vista previa" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
         <img alt="">
         <div>
-          <h2 id="postcard-title"></h2>
+          <div class="postcard-bar">
+            <h2 id="postcard-title"></h2>
+            <button type="button" class="send-card" aria-label="Compartir postal" title="Compartir postal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V2m-4 4 4-4 4 4M8 9H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-3"/></svg></button>
+          </div>
           <p id="postcard-fact"></p>
+          <span class="card-status" role="status"></span>
+          <input class="card-url" type="url" aria-label="Enlace a la postal" readonly hidden>
         </div>
       </div>
     </dialog>
   </main>
-  <script src="../assets/preview.js?v=adfb9108ee2e" defer></script>
+  <script src="../assets/preview.js?v=f1a202568230" defer></script>
   <footer class="wrap flex flex-col gap-5 border-t border-ink/10 py-9 text-sm text-muted md:flex-row md:items-center md:justify-between">
     <a class="inline-flex items-center gap-2 font-semibold" href="./">
       <img src="../assets/app-icon.png?v=7f6ac3e10b30" width="20" height="20" alt="">© 2026 Jarik Okkerman

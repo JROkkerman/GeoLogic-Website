@@ -65,30 +65,119 @@
     }
   });
 
-  // Keep each stamp as a real link, even when the dialog cannot open.
-  const postcard = document.querySelector('.postcard');
+  // A postcard can open above either the passport viewer or the collection list.
   const stamps = document.querySelector('.stamps');
   const fullScreen = viewer.querySelector('.full-screen');
+  const postcard = document.querySelector('.postcard');
+  const cardImage = postcard.querySelector('img');
+  const sendCard = postcard.querySelector('.send-card');
+  const cardLabel = sendCard.title;
+  const cardStatus = postcard.querySelector('.card-status');
+  const cardLink = postcard.querySelector('.card-url');
+  let activeCard;
+
+  function openPreview(dialog) {
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    pause();
+  }
+
+  for (const sheet of document.querySelectorAll('.sheet')) {
+    if (!sheet.showModal) continue;
+    for (const trigger of document.querySelectorAll('button[aria-controls="' + sheet.id + '"]')) {
+      trigger.disabled = false;
+      trigger.hidden = false;
+    }
+  }
+
+  // The passport toolbar is available in both the thumbnail and its zoomed copy.
+  document.addEventListener('click', event => {
+    const trigger = event.target.closest('.sheet-link,.in-book');
+    if (trigger) openPreview(document.getElementById(trigger.getAttribute('aria-controls')));
+  });
+
+  for (const dialog of document.querySelectorAll('.sheet,.postcard')) {
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', updateMotion);
+  }
+
+  // Prepare a JPEG while the postcard is visible. Sharing must start directly
+  // from a tap to keep Safari's user activation. No image is uploaded here.
+  async function preparePicture(card, id) {
+    try {
+      await cardImage.decode();
+      if (activeCard !== card) return;
+      const canvas = document.createElement('canvas');
+      canvas.width = cardImage.naturalWidth;
+      canvas.height = cardImage.naturalHeight;
+      canvas.getContext('2d').drawImage(cardImage, 0, 0);
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.94));
+      if (!blob || activeCard !== card) return;
+      const file = new File([blob], 'GeoLogic-' + id + '.jpg', {type:blob.type});
+      if (navigator.canShare({files:[file]})) card.file = file;
+    } catch { /* Link sharing remains available if image export fails. */ }
+    finally { if (activeCard === card) sendCard.disabled = false; }
+  }
+
+  function showCard(stamp) {
+    const {country,scene,fact,stamp:id} = stamp.dataset;
+    const url = new URL(canonical);
+    url.searchParams.set('postcard', id);
+    const link = {title:'GeoLogic · ' + country, url:url.href};
+    const canShare = typeof navigator.share === 'function' && (!navigator.canShare || navigator.canShare(link));
+    activeCard = {link,canShare};
+    cardLink.value = link.url;
+    cardLink.hidden = true;
+    cardStatus.textContent = '';
+    cardImage.src = stamp.href;
+    cardImage.alt = scene;
+    document.getElementById('postcard-title').textContent = country;
+    document.getElementById('postcard-fact').textContent = fact;
+    sendCard.title = (canShare ? cardLabel : share.dataset.copy) + ' · ' + country;
+    sendCard.setAttribute('aria-label', sendCard.title);
+    sendCard.disabled = canShare && typeof navigator.canShare === 'function';
+    openPreview(postcard);
+    if (sendCard.disabled) preparePicture(activeCard, id);
+  }
+
+  sendCard.addEventListener('click', async () => {
+    const card = activeCard;
+    cardLink.hidden = true;
+    cardStatus.textContent = '';
+    try {
+      if (card.canShare) {
+        await navigator.share(card.file ? {files:[card.file]} : card.link);
+      } else {
+        await navigator.clipboard.writeText(card.link.url);
+        if (activeCard === card) cardStatus.textContent = share.dataset.copied;
+      }
+    } catch (error) {
+      if (error.name === 'AbortError' || activeCard !== card) return;
+      cardLink.hidden = false;
+      cardLink.focus();
+      cardLink.select();
+    }
+  });
+
   if (postcard.showModal) {
-    for (const stamp of stamps.children) stamp.setAttribute('aria-haspopup', 'dialog');
+    for (const stamp of document.querySelectorAll('[data-stamp]')) stamp.setAttribute('aria-haspopup', 'dialog');
     document.addEventListener('click', event => {
       const stamp = event.target.closest('[data-stamp]');
       if (!stamp || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      const image = postcard.querySelector('img');
-      image.src = stamp.href;
-      image.alt = stamp.dataset.scene;
-      document.getElementById('postcard-title').textContent = stamp.dataset.country;
-      document.getElementById('postcard-fact').textContent = stamp.dataset.fact;
-      postcard.showModal();
-      pause();
-    });
-    postcard.addEventListener('click', event => {
-      if (event.target === postcard) postcard.close();
+      showCard(stamp);
     });
     postcard.addEventListener('close', () => {
-      postcard.querySelector('img').removeAttribute('src');
-      updateMotion();
+      if (postcard.open) return;
+      activeCard = null;
+      cardImage.removeAttribute('src');
+      const url = new URL(location.href);
+      if (url.searchParams.has('postcard')) {
+        url.searchParams.delete('postcard');
+        history.replaceState(history.state, '', url);
+      }
     });
   }
 
@@ -260,7 +349,7 @@
 
   // Each short animation plays once. Replays reuse the blob already in memory.
   async function play(name) {
-    if (reduced.matches || document.hidden || !visible || viewer.open || postcard.open) return;
+    if (reduced.matches || document.hidden || !visible || document.querySelector('dialog[open]')) return;
     clearTimeout(timer);
     const request = ++sequence;
     if (!clips.has(name)) {
@@ -292,7 +381,7 @@
       pip.title = pip.dataset.label;
       pip.setAttribute('aria-label', pip.title);
     }
-    if (reduced.matches || document.hidden || !visible || viewer.open || postcard.open) {
+    if (reduced.matches || document.hidden || !visible || document.querySelector('dialog[open]')) {
       pause();
     } else if (!greeted) {
       greeted = true;
@@ -309,4 +398,20 @@
     visible = entry.isIntersecting;
     updateMotion();
   }).observe(pip);
+
+  // Only an ID from the translated page can open a shared postcard.
+  const params = new URL(location.href).searchParams;
+  const incoming = params.get('postcard');
+  const preview = [...document.querySelectorAll('.sheet')].find(dialog => dialog.id === params.get('preview'));
+  if (incoming && postcard.showModal) {
+    const stamp = [...document.querySelectorAll('[data-stamp]')].find(link => link.dataset.stamp === incoming);
+    if (stamp) showCard(stamp);
+  } else if (preview?.showModal) {
+    openPreview(preview);
+    preview.addEventListener('close', () => {
+      const url = new URL(location.href);
+      url.searchParams.delete('preview');
+      history.replaceState(history.state, '', url);
+    }, {once:true});
+  }
 })();

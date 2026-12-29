@@ -10,5 +10,5 @@ export const icons = {
   trophy: icon('<path d="M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2v1q0 5 5 5m11-6h4v1q0 5-5 5m-5 3v4m-5 3h10m-9 0 2-3h4l2 3"/>'),
   expand: icon('<path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/>'),
   closeIcon: icon('<path d="m6 6 12 12M6 18 18 6"/>'),
-  cloud: icon('<path d="M6 19a4.7 4.7 0 0 1-.5-9.4 7 7 0 0 1 13.6 1.1A4.2 4.2 0 0 1 18 19Z"/>')
+  widgetIcon: icon('<rect x="2" y="2" width="20" height="9" rx="2.5"/><rect x="2" y="15" width="8" height="7" rx="2"/><rect x="14" y="15" width="8" height="7" rx="2"/>')
 };
