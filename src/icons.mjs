@@ -1,5 +1,8 @@
 const icon = content => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + content + '</svg>';
 export const icons = {
+  suitcase: icon('<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M9 6V4q0-1 1-1h4q1 0 1 1v2M8 6v14m8-14v14"/>'),
+  replay: icon('<path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/>'),
+  shirt: icon('<path d="m8 3-6 3.5L4 12l3-1v10h10V11l3 1 2-5.5L16 3a4 4 0 0 1-8 0Z"/>'),
   shareIcon: icon('<path d="M12 14V2m-4 4 4-4 4 4M8 9H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-3"/>'),
   appPhone: icon('<rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/>'),
   book: icon('<path d="M12 6Q8 3 2 4.8V20Q7 18 12 21Q17 18 22 20V4.8Q16 3 12 6ZM12 6v15"/>'),

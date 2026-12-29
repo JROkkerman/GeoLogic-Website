@@ -69,7 +69,8 @@
   const stamps = document.querySelector('.stamps');
   const fullScreen = viewer.querySelector('.full-screen');
   const postcard = document.querySelector('.postcard');
-  const cardImage = postcard.querySelector('img');
+  const cardImage = postcard.querySelector('.postcard-body > img');
+  const gift = postcard.querySelector('.souvenir');
   const sendCard = postcard.querySelector('.send-card');
   const cardLabel = sendCard.title;
   const cardStatus = postcard.querySelector('.card-status');
@@ -80,6 +81,8 @@
     dialog.showModal();
     dialog.scrollTop = 0;
     pause();
+    if (dialog === journal) showFlight();
+    if (dialog === wardrobe) dressPip();
   }
 
   for (const sheet of document.querySelectorAll('.sheet')) {
@@ -92,7 +95,7 @@
 
   // The passport toolbar is available in both the thumbnail and its zoomed copy.
   document.addEventListener('click', event => {
-    const trigger = event.target.closest('.sheet-link,.in-book');
+    const trigger = event.target.closest('button[aria-haspopup="dialog"][aria-controls]');
     if (trigger) openPreview(document.getElementById(trigger.getAttribute('aria-controls')));
   });
 
@@ -135,6 +138,10 @@
     cardImage.alt = scene;
     document.getElementById('postcard-title').textContent = country;
     document.getElementById('postcard-fact').textContent = fact;
+    gift.querySelector('h3').textContent = stamp.dataset.gift;
+    const [regular,gold] = gift.querySelectorAll('img');
+    regular.src = new URL('../previews/gift-' + id + '.webp', stamp.href);
+    gold.src = new URL('../previews/gift-' + id + '-gold.webp', stamp.href);
     sendCard.title = (canShare ? cardLabel : share.dataset.copy) + ' · ' + country;
     sendCard.setAttribute('aria-label', sendCard.title);
     sendCard.disabled = canShare && typeof navigator.canShare === 'function';
@@ -398,6 +405,97 @@
     visible = entry.isIntersecting;
     updateMotion();
   }).observe(pip);
+
+  const wardrobe = document.getElementById('wardrobe');
+  function dressPip() {
+    const choice = wardrobe.querySelector('input:checked');
+    const room = wardrobe.querySelector('.dressing-room');
+    room.querySelector('img').src = choice.nextElementSibling.src;
+    room.querySelector('h3').textContent = choice.getAttribute('aria-label');
+    room.querySelector('p').textContent = choice.dataset.note;
+  }
+  wardrobe.addEventListener('change', dressPip);
+
+  // Replay the app's curved route with a 9 × 5 sheet of SwiftUI flight frames.
+  // Maps and frames are requested only after the visitor opens the journal.
+  const journal = document.getElementById('journal');
+  const canvas = journal.querySelector('canvas');
+  const replay = journal.querySelector('.replay');
+  const art = new Map();
+  let animation, flightRequest = 0;
+  function loadArt(src) {
+    if (!art.has(src)) {
+      const img = new Image();
+      img.src = src;
+      art.set(src, img.decode().then(() => img).catch(() => {
+        art.delete(src);
+        return null;
+      }));
+    }
+    return art.get(src);
+  }
+  function stopFlight() {
+    ++flightRequest;
+    cancelAnimationFrame(animation);
+  }
+  async function showFlight() {
+    stopFlight();
+    const request = flightRequest;
+    const choice = journal.querySelector('input:checked');
+    for (const route of journal.querySelectorAll('[data-route]')) route.hidden = route.dataset.route !== choice.value;
+    replay.hidden = reduced.matches;
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(2,0,0,2,0,0);
+    ctx.clearRect(0,0,420,238);
+    const [map,still,frames] = await Promise.all([loadArt(choice.dataset.map),loadArt(canvas.dataset.still),
+      reduced.matches || document.hidden ? null : loadArt(canvas.dataset.frames)]);
+    if (request !== flightRequest || !journal.open) return;
+    const [ax,ay,cx,cy,bx,by] = choice.dataset.path.split(' ').map(Number);
+    const start = performance.now();
+    function draw(now) {
+      const t = frames ? Math.max(0,Math.min(1, (now-start)/2250)) : 1;
+      const f = t*t*(3-2*t);
+      // Split the quadratic at Pip's current position to trace the travelled portion.
+      const qx = ax+(cx-ax)*f, qy = ay+(cy-ay)*f;
+      const x = qx+(cx+(bx-cx)*f-qx)*f, y = qy+(cy+(by-cy)*f-qy)*f;
+      ctx.clearRect(0,0,420,238);
+      if (map) ctx.drawImage(map,0,0,420,238);
+      ctx.beginPath();
+      ctx.moveTo(ax,ay);
+      ctx.quadraticCurveTo(cx,cy,bx,by);
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#ffffffab';
+      ctx.setLineDash([4,5]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      ctx.moveTo(ax,ay);
+      ctx.quadraticCurveTo(qx,qy,x,y);
+      ctx.strokeStyle = '#ffda30';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      for (const [px,py,color] of [[ax,ay,'white'],[bx,by,'#ffda30']]) {
+        ctx.beginPath();
+        ctx.arc(px,py,6,0,Math.PI*2);
+        ctx.fillStyle = color;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = 'white';
+        ctx.stroke();
+      }
+      if (t < 1) {
+        const i = Math.floor(t*45);
+        ctx.drawImage(frames,136*(i%9),144*Math.floor(i/9),136,144,x-34,y-66,68,72);
+        animation = requestAnimationFrame(draw);
+      } else if (still) ctx.drawImage(still,x-34,y-66,68,72);
+    }
+    draw(start);
+  }
+  journal.addEventListener('change',showFlight);
+  journal.addEventListener('close',stopFlight);
+  replay.addEventListener('click',showFlight);
+  reduced.addEventListener('change', () => { if (journal.open) showFlight(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && journal.open) showFlight(); });
 
   // Only an ID from the translated page can open a shared postcard.
   const params = new URL(location.href).searchParams;

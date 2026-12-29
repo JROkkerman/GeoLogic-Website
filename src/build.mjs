@@ -18,6 +18,17 @@ const places = JSON.parse(read('places.json'));
 const redirects = places.map(place=>place.id.toLowerCase());
 // Each sample stamp belongs to one of the app’s seven continent collections.
 const samples = {EG:'002', JP:'142', NL:'150', US:'003', BR:'005', AU:'009', AQ:'AQ'};
+// Build 57's Souvenir.forPlace and PipItem.masteryGoal for the sample passport.
+const souvenirs = {EG:'tile', NL:'tile', ES:'tile', IT:'tile', FR:'tag', JP:'globe', US:'tag',
+  BR:'trail', AU:'compass', AQ:'globe'};
+const looks = {postCap:0, paperPlane:0, aviator:1, starlight:3, travelCase:5, summitCrown:10};
+// Same 420 × 238 projection as FlightPath in the app. Each map has its own
+// origin, quadratic control point and destination, in that order.
+const flights = [
+  ['NL','EG',3280,'145 92 210 22 275 202'],
+  ['EG','JP',9567,'46 155.5 210 68.5 374 138.5'],
+  ['JP','AU',7951,'202.7 92 282 22 217.3 202']
+];
 const totals = Object.groupBy(places, place=>place.region);
 const collections = Object.entries(samples).map(([id,region])=>{
   const group = places.find(place=>place.id===id).region;
@@ -71,8 +82,27 @@ for(const [lang,native] of Object.entries(names)){
     const scene=format(lang==='en'?profiles[id].scene:captions[id][lang]);
     const name=format(country.of(id));
     const label=strings.openPostcard+' · '+name;
-    return `<a href="${assets}cards/${id}.webp" data-stamp="${id}" data-country="${name}" data-scene="${scene}" data-fact="${strings['fact'+id]}" aria-label="${description}${label}" title="${label}">${content}</a>`;
+    const gift=strings[souvenirs[id]];
+    assert.ok(gift && strings['fact'+id],id);
+    for (const suffix of ['', '-gold']) assert.ok(existsSync('assets/previews/gift-'+id+suffix+'.webp'));
+    return `<a href="${assets}cards/${id}.webp" data-stamp="${id}" data-country="${name}" data-scene="${scene}" data-fact="${strings['fact'+id]}" data-gift="${gift}" aria-label="${description}${label}" title="${label}">${content}</a>`;
   };
+  const stops=flights.map(([,id,,points])=>
+    `<label><input class="sr-only" type="radio" name="flight" value="${id}" data-path="${points}" data-map="${assets}previews/trip-${id}.webp"${id==='JP'?' checked':''}>
+              <img src="${assets}previews/gift-${id}.webp" width="72" height="75" loading="lazy" alt="">
+              <span>${country.of(id)}</span></label>`).join('\n            ');
+  const routeLabels=flights.map(([from,id,distance])=>
+    `<div data-route="${id}" hidden><strong>${country.of(from)} → ${country.of(id)}</strong>
+              <span>${distance.toLocaleString(lang)} km</span>
+              ${postcard(id,strings.openPostcard)}</div>`).join('\n            ');
+  const outfits=Object.entries(looks).map(([item,count])=>{
+    const note=count===0?strings.unlocked:count===1?strings.masterOne:strings.masterMany.replace('{n}',count);
+    return `<label title="${strings[item]}"><input class="sr-only" type="radio" name="look" value="${item}" aria-label="${strings[item]}" data-note="${note}"${item==='aviator'?' checked':''}>
+              <img src="${assets}previews/look-${item}.webp" width="54" height="56" loading="lazy" alt=""></label>`;
+  }).join('\n            ');
+  const weekday=new Intl.DateTimeFormat(lang,{weekday:'short',timeZone:'UTC'});
+  const week=[4,3,5,'–','–','–','–'].map((stars,i)=>
+    `<li>${weekday.format(Date.UTC(2026,0,5+i))}<strong>${stars}</strong></li>`).join('');
   const stamps=stampOrder.map(id=>postcard(id)).join('\n            ');
   const regions=collections.map(({id,region,count})=>{
     const name=country.of(region);
@@ -107,7 +137,7 @@ for(const [lang,native] of Object.entries(names)){
     const current=name=>name===page?' aria-current="page"':'';
     const languages=Object.entries(names).map(([code,name])=>
       '<a href="'+root+languageDir(code)+path+'" hreflang="'+code+'" lang="'+code+'"'+(code===lang?' aria-current="true"':'')+'>'+name+'</a>').join('\n          ');
-    const values={...strings,...icons,lang,native,stamps,regions,code:lang.toUpperCase(),page,root,base,questions,canonical,
+    const values={...strings,...icons,lang,native,stamps,regions,stops,routeLabels,outfits,week,code:lang.toUpperCase(),page,root,base,questions,canonical,
       alternates,languages,mail,store,stylesheet,preferencesScript,previewScript,wave,blink,nod,appIcon,badgeWidth:lang==='fr'?127:120,
       phoneScreen:screen('device phone','iphone','iPhone',strings.exploreAlt),
       tabletScreen:screen('device tablet','ipad','iPad',strings.tabletAlt),

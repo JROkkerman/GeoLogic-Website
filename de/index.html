@@ -29,7 +29,7 @@
   <link rel="icon" href="../assets/pip-icon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="../assets/app-icon.png?v=7f6ac3e10b30" sizes="180x180">
   <script src="../assets/preferences.js?v=b465a014bc0b"></script>
-  <link rel="stylesheet" href="../assets/site.css?v=4273d8b357a2">
+  <link rel="stylesheet" href="../assets/site.css?v=67d1a410e8fe">
 </head>
 <body data-base="./" class="bg-paper text-ink antialiased home">
   <a class="skip" href="#main">Zum Inhalt</a>
@@ -134,17 +134,19 @@
         </figcaption>
       </figure>
       <div class="download">
+        <p id="release">
+          <strong>Im App Store · GeoLogic 4.2.0</strong>
+          <span>Du siehst eine Vorschau auf GeoLogic 5. Der aktuelle Download enthält Pip noch nicht.</span>
+        </p>
         <div class="download-actions">
           <a href="https://apps.apple.com/app/id1538766182" aria-describedby="release"><img src="../assets/store/de.svg" alt="GeoLogic 4.2.0 im App Store laden" width="120" height="40"></a>
           <button type="button" class="share" aria-label="GeoLogic teilen" title="GeoLogic teilen" data-copy="Link kopieren" data-copied="Link kopiert" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V2m-4 4 4-4 4 4M8 9H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-3"/></svg></button>
           <span class="share-status" role="status"></span>
         </div>
         <input class="share-link" type="url" aria-label="Link zu GeoLogic" value="https://jrokkerman.github.io/GeoLogic-Website/de/" readonly hidden>
-        <p id="release">
-          <strong>Jetzt verfügbar · GeoLogic 4.2.0</strong>
+        <p class="requirements">
           <span>Kostenlos mit optionalen In-App-Käufen</span>
           <span>iOS 16+ · iPadOS 16+ · Nur Englisch</span>
-          <span class="release-note">Pip und die gezeigten Ansichten gehören zur Vorschau auf GeoLogic 5.</span>
         </p>
       </div>
     </section>
@@ -154,7 +156,11 @@
         <h2><button class="sheet-link" aria-haspopup="dialog" aria-controls="widgets" disabled>Widgets</button></h2>
         <p>Entdecke ein Land auf dem Home-Bildschirm und verfolge ein Quiz per Live-Aktivität.</p>
       </article>
-      <article><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2v1q0 5 5 5m11-6h4v1q0 5-5 5m-5 3v4m-5 3h10m-9 0 2-3h4l2 3"/></svg><h2>Tägliche Weltreise</h2><p>Entdecke fünf Orte in fünf Fragen. Jeden Tag gibt es eine neue Route.</p></article>
+      <article>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2v1q0 5 5 5m11-6h4v1q0 5-5 5m-5 3v4m-5 3h10m-9 0 2-3h4l2 3"/></svg>
+        <h2><button class="sheet-link" aria-haspopup="dialog" aria-controls="leagues" disabled>Tägliche Weltreise</button></h2>
+        <p>Fünf Fragen pro Tag. Sammle Sterne und steige durch sechs Ligen auf.</p>
+      </article>
       <article><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 4.8V20Q7 18 12 21Q17 18 22 20V4.8Q16 3 12 6ZM12 6v15"/></svg><h2>Offline üben</h2><p>Löse ein Rätsel von Pip oder ordne Flaggen den Ländern zu, auch im Flugmodus.</p></article>
     </section>
     <section class="next" aria-labelledby="whats-new">
@@ -170,19 +176,22 @@
         </a>
           <div class="stamps">
             <button type="button" class="in-book" aria-label="Kontinente &amp; Belohnungen" aria-haspopup="dialog" aria-controls="rewards" hidden></button>
-            <a href="../assets/cards/FR.webp" data-stamp="FR" data-country="Frankreich" data-scene="Paris von der Seine aus" data-fact="Die Seine fließt durch Paris und mündet in den Ärmelkanal." aria-label="Postkarte öffnen · Frankreich" title="Postkarte öffnen · Frankreich"></a>
-            <a href="../assets/cards/IT.webp" data-stamp="IT" data-country="Italien" data-scene="Positano an der Amalfiküste" data-fact="Die Vatikanstadt liegt in Rom, der Hauptstadt Italiens." aria-label="Postkarte öffnen · Italien" title="Postkarte öffnen · Italien"></a>
-            <a href="../assets/cards/JP.webp" data-stamp="JP" data-country="Japan" data-scene="Der Fuji im Frühling" data-fact="Der Fuji liegt auf Honshū, Japans größter Insel." aria-label="Postkarte öffnen · Japan" title="Postkarte öffnen · Japan"></a>
-            <a href="../assets/cards/NL.webp" data-stamp="NL" data-country="Niederlande" data-scene="Tulpen an der Gracht" data-fact="Amsterdam ist die Hauptstadt der Niederlande. Das Parlament tagt in Den Haag." aria-label="Postkarte öffnen · Niederlande" title="Postkarte öffnen · Niederlande"></a>
+            <button type="button" class="case-button" aria-label="Reisetagebuch" title="Reisetagebuch" aria-haspopup="dialog" aria-controls="journal" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M9 6V4q0-1 1-1h4q1 0 1 1v2M8 6v14m8-14v14"/></svg></button>
+            <a href="../assets/cards/FR.webp" data-stamp="FR" data-country="Frankreich" data-scene="Paris von der Seine aus" data-fact="Die Seine fließt durch Paris und mündet in den Ärmelkanal." data-gift="Gepäckanhänger" aria-label="Postkarte öffnen · Frankreich" title="Postkarte öffnen · Frankreich"></a>
+            <a href="../assets/cards/IT.webp" data-stamp="IT" data-country="Italien" data-scene="Positano an der Amalfiküste" data-fact="Die Vatikanstadt liegt in Rom, der Hauptstadt Italiens." data-gift="Keramikfliese" aria-label="Postkarte öffnen · Italien" title="Postkarte öffnen · Italien"></a>
+            <a href="../assets/cards/JP.webp" data-stamp="JP" data-country="Japan" data-scene="Der Fuji im Frühling" data-fact="Der Fuji liegt auf Honshū, Japans größter Insel." data-gift="Schneekugel" aria-label="Postkarte öffnen · Japan" title="Postkarte öffnen · Japan"></a>
+            <a href="../assets/cards/NL.webp" data-stamp="NL" data-country="Niederlande" data-scene="Tulpen an der Gracht" data-fact="Amsterdam ist die Hauptstadt der Niederlande. Das Parlament tagt in Den Haag." data-gift="Keramikfliese" aria-label="Postkarte öffnen · Niederlande" title="Postkarte öffnen · Niederlande"></a>
           </div>
         </div>
       </div>
       <div class="story">
         <p class="eyebrow" id="whats-new">Neu in GeoLogic 5</p>
         <h2>Das ist Pip</h2>
-        <p>Nach einer richtigen Antwort erzählt dir Pip etwas über das Land. Öffne ein Land oder schließe ein Quiz ab, um einen Stempel zu sammeln.</p>
-        <p>Tippe auf einen Stempel in Pips Reisepass, um eine Postkarte zu öffnen.</p>
-        <button class="sheet-link" aria-haspopup="dialog" aria-controls="rewards" hidden>Kontinente &amp; Belohnungen</button>
+        <p>Nach jeder richtigen Antwort erzählt dir Pip etwas über das Land. Tippe auf einen Stempel im Reisepass, um die Postkarte zu öffnen.</p>
+        <div class="story-links">
+          <button class="sheet-link" aria-haspopup="dialog" aria-controls="journal" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M9 6V4q0-1 1-1h4q1 0 1 1v2M8 6v14m8-14v14"/></svg>Reisetagebuch</button>
+          <button class="sheet-link" aria-haspopup="dialog" aria-controls="rewards" hidden>Kontinente &amp; Belohnungen</button>
+        </div>
       </div>
     </section>
     <dialog class="sheet widgets" id="widgets" aria-labelledby="widgets-title">
@@ -193,10 +202,11 @@
         </div>
         <div class="sheet-content">
           <h2 id="widgets-title">Widgets</h2>
-          <p>Füge „Land des Tages“ oder „Pips Reisepass“ zum Home-Bildschirm deines iPhone oder iPad hinzu.</p>
+          <p>Hol dir „Land des Tages“, „Pips Reisepass“ oder „Pips Fakten“ auf den Home-Bildschirm deines iPhone oder iPad.</p>
           <div class="widget-pair">
             <img src="../assets/previews/de-daily.webp" width="510" height="510" loading="lazy" alt="„Land des Tages“ mit dem Fuji in Japan.">
             <img src="../assets/previews/de-book.webp" width="510" height="510" loading="lazy" alt="Pips Reisepass mit 72 von 242 Stempeln, einer Serie von fünf Tagen und einem Goldsiegel.">
+            <img class="facts-widget" src="../assets/previews/de-facts.webp" width="900" height="410" loading="lazy" alt="Pips Fakten · Der Fuji liegt auf Honshū, Japans größter Insel.">
           </div>
           <h3>Live-Aktivitäten</h3>
           <p>Aktiviere den Quizfortschritt, um deinen Punktestand auf dem Sperrbildschirm und auf unterstützten iPhones in der Dynamic Island zu sehen.</p>
@@ -219,28 +229,29 @@
         </div>
         <div class="sheet-content">
           <h2 id="rewards-title">Kontinente &amp; Belohnungen</h2>
+          <button class="sheet-link" aria-haspopup="dialog" aria-controls="wardrobe" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3-6 3.5L4 12l3-1v10h10V11l3 1 2-5.5L16 3a4 4 0 0 1-8 0Z"/></svg>Pips Garderobe</button>
           <p>Sammle drei Stempel auf einem Kontinent für einen Schal für Pip. In der Antarktis reicht einer. Für jeden vollständigen Kontinent gibt es ein Goldsiegel.</p>
           <p>Tippe auf einen Stempel, um eine Postkarte zu öffnen.</p>
           <ul class="regions">
-            <li><a href="../assets/cards/EG.webp" data-stamp="EG" data-country="Ägypten" data-scene="Die Pyramiden von Gizeh" data-fact="Kairo liegt am Nil, nahe dem Beginn seines Deltas." aria-label="Afrika · 59 Stempel · Abendsonne der Savanne · Postkarte öffnen · Ägypten" title="Postkarte öffnen · Ägypten"><img src="../assets/previews/stamp-EG.webp" width="72" height="72" loading="lazy" alt="">
+            <li><a href="../assets/cards/EG.webp" data-stamp="EG" data-country="Ägypten" data-scene="Die Pyramiden von Gizeh" data-fact="Kairo liegt am Nil, nahe dem Beginn seines Deltas." data-gift="Keramikfliese" aria-label="Afrika · 59 Stempel · Abendsonne der Savanne · Postkarte öffnen · Ägypten" title="Postkarte öffnen · Ägypten"><img src="../assets/previews/stamp-EG.webp" width="72" height="72" loading="lazy" alt="">
                 <span><strong>Afrika</strong><span>59 Stempel · Abendsonne der Savanne</span></span>
                 <img src="../assets/previews/pip-EG.webp" width="66" height="69" loading="lazy" alt=""></a></li>
-            <li><a href="../assets/cards/JP.webp" data-stamp="JP" data-country="Japan" data-scene="Der Fuji im Frühling" data-fact="Der Fuji liegt auf Honshū, Japans größter Insel." aria-label="Asien · 53 Stempel · Seidenstraße · Postkarte öffnen · Japan" title="Postkarte öffnen · Japan"><img src="../assets/previews/stamp-JP.webp" width="72" height="72" loading="lazy" alt="">
+            <li><a href="../assets/cards/JP.webp" data-stamp="JP" data-country="Japan" data-scene="Der Fuji im Frühling" data-fact="Der Fuji liegt auf Honshū, Japans größter Insel." data-gift="Schneekugel" aria-label="Asien · 53 Stempel · Seidenstraße · Postkarte öffnen · Japan" title="Postkarte öffnen · Japan"><img src="../assets/previews/stamp-JP.webp" width="72" height="72" loading="lazy" alt="">
                 <span><strong>Asien</strong><span>53 Stempel · Seidenstraße</span></span>
                 <img src="../assets/previews/pip-JP.webp" width="66" height="69" loading="lazy" alt=""></a></li>
-            <li><a href="../assets/cards/NL.webp" data-stamp="NL" data-country="Niederlande" data-scene="Tulpen an der Gracht" data-fact="Amsterdam ist die Hauptstadt der Niederlande. Das Parlament tagt in Den Haag." aria-label="Europa · 50 Stempel · Alpenhimmel · Postkarte öffnen · Niederlande" title="Postkarte öffnen · Niederlande"><img src="../assets/previews/stamp-NL.webp" width="72" height="72" loading="lazy" alt="">
+            <li><a href="../assets/cards/NL.webp" data-stamp="NL" data-country="Niederlande" data-scene="Tulpen an der Gracht" data-fact="Amsterdam ist die Hauptstadt der Niederlande. Das Parlament tagt in Den Haag." data-gift="Keramikfliese" aria-label="Europa · 50 Stempel · Alpenhimmel · Postkarte öffnen · Niederlande" title="Postkarte öffnen · Niederlande"><img src="../assets/previews/stamp-NL.webp" width="72" height="72" loading="lazy" alt="">
                 <span><strong>Europa</strong><span>50 Stempel · Alpenhimmel</span></span>
                 <img src="../assets/previews/pip-NL.webp" width="66" height="69" loading="lazy" alt=""></a></li>
-            <li><a href="../assets/cards/US.webp" data-stamp="US" data-country="Vereinigte Staaten" data-scene="Der Hafen von New York" data-fact="Die Freiheitsstatue steht auf Liberty Island im Hafen von New York." aria-label="Nordamerika · 38 Stempel · Mammutbaum · Postkarte öffnen · Vereinigte Staaten" title="Postkarte öffnen · Vereinigte Staaten"><img src="../assets/previews/stamp-US.webp" width="72" height="72" loading="lazy" alt="">
+            <li><a href="../assets/cards/US.webp" data-stamp="US" data-country="Vereinigte Staaten" data-scene="Der Hafen von New York" data-fact="Die Freiheitsstatue steht auf Liberty Island im Hafen von New York." data-gift="Gepäckanhänger" aria-label="Nordamerika · 38 Stempel · Mammutbaum · Postkarte öffnen · Vereinigte Staaten" title="Postkarte öffnen · Vereinigte Staaten"><img src="../assets/previews/stamp-US.webp" width="72" height="72" loading="lazy" alt="">
                 <span><strong>Nordamerika</strong><span>38 Stempel · Mammutbaum</span></span>
                 <img src="../assets/previews/pip-US.webp" width="66" height="69" loading="lazy" alt=""></a></li>
-            <li><a href="../assets/cards/BR.webp" data-stamp="BR" data-country="Brasilien" data-scene="Der Zuckerhut" data-fact="Der Zuckerhut überragt die Guanabara-Bucht in Rio de Janeiro." aria-label="Südamerika · 14 Stempel · Amazonaswald · Postkarte öffnen · Brasilien" title="Postkarte öffnen · Brasilien"><img src="../assets/previews/stamp-BR.webp" width="72" height="72" loading="lazy" alt="">
+            <li><a href="../assets/cards/BR.webp" data-stamp="BR" data-country="Brasilien" data-scene="Der Zuckerhut" data-fact="Der Zuckerhut überragt die Guanabara-Bucht in Rio de Janeiro." data-gift="Wanderabzeichen" aria-label="Südamerika · 14 Stempel · Amazonaswald · Postkarte öffnen · Brasilien" title="Postkarte öffnen · Brasilien"><img src="../assets/previews/stamp-BR.webp" width="72" height="72" loading="lazy" alt="">
                 <span><strong>Südamerika</strong><span>14 Stempel · Amazonaswald</span></span>
                 <img src="../assets/previews/pip-BR.webp" width="66" height="69" loading="lazy" alt=""></a></li>
-            <li><a href="../assets/cards/AU.webp" data-stamp="AU" data-country="Australien" data-scene="Der Hafen von Sydney" data-fact="Australiens Hauptstadt Canberra liegt im Landesinneren zwischen Sydney und Melbourne." aria-label="Ozeanien · 27 Stempel · Korallenriff · Postkarte öffnen · Australien" title="Postkarte öffnen · Australien"><img src="../assets/previews/stamp-AU.webp" width="72" height="72" loading="lazy" alt="">
+            <li><a href="../assets/cards/AU.webp" data-stamp="AU" data-country="Australien" data-scene="Der Hafen von Sydney" data-fact="Australiens Hauptstadt Canberra liegt im Landesinneren zwischen Sydney und Melbourne." data-gift="Schiffskompass" aria-label="Ozeanien · 27 Stempel · Korallenriff · Postkarte öffnen · Australien" title="Postkarte öffnen · Australien"><img src="../assets/previews/stamp-AU.webp" width="72" height="72" loading="lazy" alt="">
                 <span><strong>Ozeanien</strong><span>27 Stempel · Korallenriff</span></span>
                 <img src="../assets/previews/pip-AU.webp" width="66" height="69" loading="lazy" alt=""></a></li>
-            <li><a href="../assets/cards/AQ.webp" data-stamp="AQ" data-country="Antarktis" data-scene="Eisberge und Berggipfel" data-fact="Der Südpol liegt auf dem antarktischen Eisschild." aria-label="Antarktis · 1 Stempel · Gletschereis · Postkarte öffnen · Antarktis" title="Postkarte öffnen · Antarktis"><img src="../assets/previews/stamp-AQ.webp" width="72" height="72" loading="lazy" alt="">
+            <li><a href="../assets/cards/AQ.webp" data-stamp="AQ" data-country="Antarktis" data-scene="Eisberge und Berggipfel" data-fact="Der Südpol liegt auf dem antarktischen Eisschild." data-gift="Schneekugel" aria-label="Antarktis · 1 Stempel · Gletschereis · Postkarte öffnen · Antarktis" title="Postkarte öffnen · Antarktis"><img src="../assets/previews/stamp-AQ.webp" width="72" height="72" loading="lazy" alt="">
                 <span><strong>Antarktis</strong><span>1 Stempel · Gletschereis</span></span>
                 <img src="../assets/previews/pip-AQ.webp" width="66" height="69" loading="lazy" alt=""></a></li>
           </ul>
@@ -248,6 +259,100 @@
             <img src="../assets/previews/pip-world.webp" width="88" height="92" loading="lazy" alt="">
             <div><h3>Goldener Globus</h3><p>Sammle alle 242 Stempel für Pips Anhänger.</p></div>
           </div>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="sheet" id="journal" aria-labelledby="journal-title">
+      <div>
+        <div class="sheet-bar">
+          <span>Vorschau auf GeoLogic 5</span>
+          <form method="dialog"><button aria-label="Vorschau schließen" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+        </div>
+        <div class="sheet-content">
+          <h2 id="journal-title">Reisetagebuch</h2>
+          <div class="flight">
+            <canvas width="840" height="476" aria-hidden="true" data-still="../assets/previews/arrival.webp" data-frames="../assets/previews/flight.webp"></canvas>
+            <button type="button" class="replay" aria-label="Flug wiederholen" title="Flug wiederholen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+          </div>
+          <div class="route-label" aria-live="polite" aria-atomic="true"><div data-route="EG" hidden><strong>Niederlande → Ägypten</strong>
+              <span>3.280 km</span>
+              <a href="../assets/cards/EG.webp" data-stamp="EG" data-country="Ägypten" data-scene="Die Pyramiden von Gizeh" data-fact="Kairo liegt am Nil, nahe dem Beginn seines Deltas." data-gift="Keramikfliese" aria-label="Postkarte öffnen · Ägypten" title="Postkarte öffnen · Ägypten">Postkarte öffnen</a></div>
+            <div data-route="JP" hidden><strong>Ägypten → Japan</strong>
+              <span>9.567 km</span>
+              <a href="../assets/cards/JP.webp" data-stamp="JP" data-country="Japan" data-scene="Der Fuji im Frühling" data-fact="Der Fuji liegt auf Honshū, Japans größter Insel." data-gift="Schneekugel" aria-label="Postkarte öffnen · Japan" title="Postkarte öffnen · Japan">Postkarte öffnen</a></div>
+            <div data-route="AU" hidden><strong>Japan → Australien</strong>
+              <span>7.951 km</span>
+              <a href="../assets/cards/AU.webp" data-stamp="AU" data-country="Australien" data-scene="Der Hafen von Sydney" data-fact="Australiens Hauptstadt Canberra liegt im Landesinneren zwischen Sydney und Melbourne." data-gift="Schiffskompass" aria-label="Postkarte öffnen · Australien" title="Postkarte öffnen · Australien">Postkarte öffnen</a></div></div>
+          <p>Wähle ein Souvenir und verfolge Pips Flug.</p>
+          <fieldset class="destinations">
+            <legend class="sr-only">Reisetagebuch</legend>
+            <label><input class="sr-only" type="radio" name="flight" value="EG" data-path="145 92 210 22 275 202" data-map="../assets/previews/trip-EG.webp">
+              <img src="../assets/previews/gift-EG.webp" width="72" height="75" loading="lazy" alt="">
+              <span>Ägypten</span></label>
+            <label><input class="sr-only" type="radio" name="flight" value="JP" data-path="46 155.5 210 68.5 374 138.5" data-map="../assets/previews/trip-JP.webp" checked>
+              <img src="../assets/previews/gift-JP.webp" width="72" height="75" loading="lazy" alt="">
+              <span>Japan</span></label>
+            <label><input class="sr-only" type="radio" name="flight" value="AU" data-path="202.7 92 282 22 217.3 202" data-map="../assets/previews/trip-AU.webp">
+              <img src="../assets/previews/gift-AU.webp" width="72" height="75" loading="lazy" alt="">
+              <span>Australien</span></label>
+          </fieldset>
+          <button class="sheet-link" aria-haspopup="dialog" aria-controls="wardrobe" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3-6 3.5L4 12l3-1v10h10V11l3 1 2-5.5L16 3a4 4 0 0 1-8 0Z"/></svg>Pips Garderobe</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="sheet" id="wardrobe" aria-labelledby="wardrobe-title">
+      <div>
+        <div class="sheet-bar">
+          <span>Vorschau auf GeoLogic 5</span>
+          <form method="dialog"><button aria-label="Vorschau schließen" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+        </div>
+        <div class="sheet-content">
+          <h2 id="wardrobe-title">Pips Garderobe</h2>
+          <div class="dressing-room" aria-live="polite" aria-atomic="true">
+            <img width="166" height="173" alt="">
+            <h3></h3>
+            <p></p>
+          </div>
+          <fieldset class="outfits">
+            <legend class="sr-only">Pips Garderobe</legend>
+            <label title="Luftpostmütze"><input class="sr-only" type="radio" name="look" value="postCap" aria-label="Luftpostmütze" data-note="Von Anfang an verfügbar.">
+              <img src="../assets/previews/look-postCap.webp" width="54" height="56" loading="lazy" alt=""></label>
+            <label title="Papierflieger"><input class="sr-only" type="radio" name="look" value="paperPlane" aria-label="Papierflieger" data-note="Von Anfang an verfügbar.">
+              <img src="../assets/previews/look-paperPlane.webp" width="54" height="56" loading="lazy" alt=""></label>
+            <label title="Fliegerbrille"><input class="sr-only" type="radio" name="look" value="aviator" aria-label="Fliegerbrille" data-note="Meistere einen Ort, um dieses Extra freizuschalten." checked>
+              <img src="../assets/previews/look-aviator.webp" width="54" height="56" loading="lazy" alt=""></label>
+            <label title="Sternenlicht-Schal"><input class="sr-only" type="radio" name="look" value="starlight" aria-label="Sternenlicht-Schal" data-note="Meistere 3 Orte, um dieses Extra freizuschalten.">
+              <img src="../assets/previews/look-starlight.webp" width="54" height="56" loading="lazy" alt=""></label>
+            <label title="Vintage-Koffer"><input class="sr-only" type="radio" name="look" value="travelCase" aria-label="Vintage-Koffer" data-note="Meistere 5 Orte, um dieses Extra freizuschalten.">
+              <img src="../assets/previews/look-travelCase.webp" width="54" height="56" loading="lazy" alt=""></label>
+            <label title="Gipfelkrone"><input class="sr-only" type="radio" name="look" value="summitCrown" aria-label="Gipfelkrone" data-note="Meistere 10 Orte, um dieses Extra freizuschalten.">
+              <img src="../assets/previews/look-summitCrown.webp" width="54" height="56" loading="lazy" alt=""></label>
+          </fieldset>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="sheet" id="leagues" aria-labelledby="leagues-title">
+      <div>
+        <div class="sheet-bar">
+          <span>Vorschau auf GeoLogic 5</span>
+          <form method="dialog"><button aria-label="Vorschau schließen" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+        </div>
+        <div class="sheet-content">
+          <h2 id="leagues-title">Wochenligen</h2>
+          <div class="league-card">
+            <img class="fjord" src="../assets/cards/NZ.webp" loading="lazy" alt="">
+            <div>
+              <img src="../assets/previews/arrival.webp" width="84" height="89" loading="lazy" alt="">
+              <strong>Beispielwoche · 12 von 35 Sternen</strong>
+              <h3>Fjord</h3>
+              <p>Noch 3 Sterne bis zur Gipfelliga</p>
+              <progress max="35" value="12" aria-label="Beispielwoche · 12 von 35 Sternen"></progress>
+            </div>
+          </div>
+          <ol class="week"><li>Mo<strong>4</strong></li><li>Di<strong>3</strong></li><li>Mi<strong>5</strong></li><li>Do<strong>–</strong></li><li>Fr<strong>–</strong></li><li>Sa<strong>–</strong></li><li>So<strong>–</strong></li></ol>
+          <p>Bei deiner besten Tour des Tages zählt jede richtige Antwort einen Stern. Wiederholungen helfen dir beim Aufstieg am Montag, auch offline.</p>
+          <h3>Game Center</h3>
+          <p>Game Center ist optional und wird noch getestet. Verbinde dich vor der ersten Tour. Nur dieser erste Versuch zählt für Apples Bestenlisten.</p>
         </div>
       </div>
     </dialog>
@@ -275,11 +380,15 @@
           <p id="postcard-fact"></p>
           <span class="card-status" role="status"></span>
           <input class="card-url" type="url" aria-label="Link zur Postkarte" readonly hidden>
+          <div class="souvenir">
+            <div><img width="76" height="79" alt="Erster Besuch"><img width="76" height="79" alt="Goldausgabe"></div>
+            <div><h3></h3><p>In GeoLogic 5 erhältst du beim ersten Besuch ein Souvenir. Meistere den Ort für die Goldausgabe.</p></div>
+          </div>
         </div>
       </div>
     </dialog>
   </main>
-  <script src="../assets/preview.js?v=f1a202568230" defer></script>
+  <script src="../assets/preview.js?v=75eaf7d9f730" defer></script>
   <footer class="wrap flex flex-col gap-5 border-t border-ink/10 py-9 text-sm text-muted md:flex-row md:items-center md:justify-between">
     <a class="inline-flex items-center gap-2 font-semibold" href="./">
       <img src="../assets/app-icon.png?v=7f6ac3e10b30" width="20" height="20" alt="">© 2026 Jarik Okkerman

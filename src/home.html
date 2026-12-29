@@ -31,17 +31,19 @@
         </figcaption>
       </figure>
       <div class="download">
+        <p id="release">
+          <strong>{{available}}</strong>
+          <span>{{release}}</span>
+        </p>
         <div class="download-actions">
           <a href="{{store}}" aria-describedby="release"><img src="{{root}}assets/store/{{lang}}.svg" alt="{{badge}}" width="{{badgeWidth}}" height="40"></a>
           <button type="button" class="share" aria-label="{{share}}" title="{{share}}" data-copy="{{copyLink}}" data-copied="{{copied}}" hidden>{{shareIcon}}</button>
           <span class="share-status" role="status"></span>
         </div>
         <input class="share-link" type="url" aria-label="{{siteLink}}" value="{{canonical}}" readonly hidden>
-        <p id="release">
-          <strong>{{available}}</strong>
+        <p class="requirements">
           <span>{{price}}</span>
           <span>{{compatibility}}</span>
-          <span class="release-note">{{release}}</span>
         </p>
       </div>
     </section>
@@ -51,7 +53,11 @@
         <h2><button class="sheet-link" aria-haspopup="dialog" aria-controls="widgets" disabled>{{widgetTitle}}</button></h2>
         <p>{{widgetText}}</p>
       </article>
-      <article>{{trophy}}<h2>{{tourTitle}}</h2><p>{{tourText}}</p></article>
+      <article>
+        {{trophy}}
+        <h2><button class="sheet-link" aria-haspopup="dialog" aria-controls="leagues" disabled>{{tourTitle}}</button></h2>
+        <p>{{tourText}}</p>
+      </article>
       <article>{{book}}<h2>{{practiceTitle}}</h2><p>{{practiceText}}</p></article>
     </section>
     <section class="next" aria-labelledby="whats-new">
@@ -61,6 +67,7 @@
           {{passportScreen}}
           <div class="stamps">
             <button type="button" class="in-book" aria-label="{{collections}}" aria-haspopup="dialog" aria-controls="rewards" hidden></button>
+            <button type="button" class="case-button" aria-label="{{journal}}" title="{{journal}}" aria-haspopup="dialog" aria-controls="journal" hidden>{{suitcase}}</button>
             {{stamps}}
           </div>
         </div>
@@ -69,8 +76,10 @@
         <p class="eyebrow" id="whats-new">{{whatsNew}}</p>
         <h2>{{meet}}</h2>
         <p>{{guide}}</p>
-        <p>{{journeys}}</p>
-        <button class="sheet-link" aria-haspopup="dialog" aria-controls="rewards" hidden>{{collections}}</button>
+        <div class="story-links">
+          <button class="sheet-link" aria-haspopup="dialog" aria-controls="journal" hidden>{{suitcase}}{{journal}}</button>
+          <button class="sheet-link" aria-haspopup="dialog" aria-controls="rewards" hidden>{{collections}}</button>
+        </div>
       </div>
     </section>
     <dialog class="sheet widgets" id="widgets" aria-labelledby="widgets-title">
@@ -85,6 +94,7 @@
           <div class="widget-pair">
             <img src="{{root}}assets/previews/{{lang}}-daily.webp" width="510" height="510" loading="lazy" alt="{{dailyAlt}}">
             <img src="{{root}}assets/previews/{{lang}}-book.webp" width="510" height="510" loading="lazy" alt="{{bookAlt}}">
+            <img class="facts-widget" src="{{root}}assets/previews/{{lang}}-facts.webp" width="900" height="410" loading="lazy" alt="{{factsWidget}} · {{factJP}}">
           </div>
           <h3>{{activities}}</h3>
           <p>{{activityNote}}</p>
@@ -107,6 +117,7 @@
         </div>
         <div class="sheet-content">
           <h2 id="rewards-title">{{collections}}</h2>
+          <button class="sheet-link" aria-haspopup="dialog" aria-controls="wardrobe" hidden>{{shirt}}{{wardrobe}}</button>
           <p>{{scarves}}</p>
           <p>{{stampHint}}</p>
           <ul class="regions">
@@ -116,6 +127,73 @@
             <img src="{{root}}assets/previews/pip-world.webp" width="88" height="92" loading="lazy" alt="">
             <div><h3>{{globeTitle}}</h3><p>{{globeNote}}</p></div>
           </div>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="sheet" id="journal" aria-labelledby="journal-title">
+      <div>
+        <div class="sheet-bar">
+          <span>{{preview}}</span>
+          <form method="dialog"><button aria-label="{{close}}" autofocus>{{closeIcon}}</button></form>
+        </div>
+        <div class="sheet-content">
+          <h2 id="journal-title">{{journal}}</h2>
+          <div class="flight">
+            <canvas width="840" height="476" aria-hidden="true" data-still="{{root}}assets/previews/arrival.webp" data-frames="{{root}}assets/previews/flight.webp"></canvas>
+            <button type="button" class="replay" aria-label="{{replayFlight}}" title="{{replayFlight}}">{{replay}}</button>
+          </div>
+          <div class="route-label" aria-live="polite" aria-atomic="true">{{routeLabels}}</div>
+          <p>{{flightHint}}</p>
+          <fieldset class="destinations">
+            <legend class="sr-only">{{journal}}</legend>
+            {{stops}}
+          </fieldset>
+          <button class="sheet-link" aria-haspopup="dialog" aria-controls="wardrobe" hidden>{{shirt}}{{wardrobe}}</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="sheet" id="wardrobe" aria-labelledby="wardrobe-title">
+      <div>
+        <div class="sheet-bar">
+          <span>{{preview}}</span>
+          <form method="dialog"><button aria-label="{{close}}" autofocus>{{closeIcon}}</button></form>
+        </div>
+        <div class="sheet-content">
+          <h2 id="wardrobe-title">{{wardrobe}}</h2>
+          <div class="dressing-room" aria-live="polite" aria-atomic="true">
+            <img width="166" height="173" alt="">
+            <h3></h3>
+            <p></p>
+          </div>
+          <fieldset class="outfits">
+            <legend class="sr-only">{{wardrobe}}</legend>
+            {{outfits}}
+          </fieldset>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="sheet" id="leagues" aria-labelledby="leagues-title">
+      <div>
+        <div class="sheet-bar">
+          <span>{{preview}}</span>
+          <form method="dialog"><button aria-label="{{close}}" autofocus>{{closeIcon}}</button></form>
+        </div>
+        <div class="sheet-content">
+          <h2 id="leagues-title">{{leagues}}</h2>
+          <div class="league-card">
+            <img class="fjord" src="{{root}}assets/cards/NZ.webp" loading="lazy" alt="">
+            <div>
+              <img src="{{root}}assets/previews/arrival.webp" width="84" height="89" loading="lazy" alt="">
+              <strong>{{weekExample}}</strong>
+              <h3>{{fjord}}</h3>
+              <p>{{promotion}}</p>
+              <progress max="35" value="12" aria-label="{{weekExample}}"></progress>
+            </div>
+          </div>
+          <ol class="week">{{week}}</ol>
+          <p>{{leagueRules}}</p>
+          <h3>Game Center</h3>
+          <p>{{ranked}}</p>
         </div>
       </div>
     </dialog>
@@ -143,6 +221,10 @@
           <p id="postcard-fact"></p>
           <span class="card-status" role="status"></span>
           <input class="card-url" type="url" aria-label="{{cardLink}}" readonly hidden>
+          <div class="souvenir">
+            <div><img width="76" height="79" alt="{{firstVisit}}"><img width="76" height="79" alt="{{goldEdition}}"></div>
+            <div><h3></h3><p>{{goldHint}}</p></div>
+          </div>
         </div>
       </div>
     </dialog>
