@@ -51,7 +51,7 @@ test('only homepages load preview controls, leaving old browser progress alone',
   }
   assert.match(read('assets/preferences.js'),/prefers-color-scheme: dark/);
   assert.doesNotMatch(read('assets/preview.js'),/localStorage|https?:/);
-  assert.doesNotMatch(read('assets/preferences.js'),/serviceWorker|removeItem\(|localStorage\.clear|geologic\.(?!theme|language|outfit|room)/);
+  assert.doesNotMatch(read('assets/preferences.js'),/serviceWorker|removeItem\(|localStorage\.clear|geologic\.(?!theme|language|outfit|room|guideIT)/);
 });
 
 for(const lang of languages){
@@ -170,7 +170,7 @@ for(const lang of languages){
     }
     assert.ok(html.includes('assets/previews/pip-world.webp')&&html.includes(copy.globeNote));
     const images=html.match(/<img [^>]*assets\/previews\/[^>]+>/g);
-    assert.equal(images.length,50);
+    assert.equal(images.length,53);
     for(const image of images)assert.ok(image.includes('loading="lazy"'));
     assert.ok(html.includes('class="send-card" aria-label="'+copy.sendCard+'"'));
   });
@@ -199,7 +199,7 @@ for(const lang of languages){
     assert.equal(new Set(ids).size,10);
     for (const id of ids)assert.ok(spread.includes('assets/previews/stamp-'+id+'.webp'));
     const dialogs=[...html.matchAll(/<dialog (.*?)>([\s\S]*?)<\/dialog>/g)];
-    assert.equal(dialogs.length,12);
+    assert.equal(dialogs.length,13);
     for(const [,attrs,body] of dialogs){
       const card=attrs.includes('class="postcard"');
       assert.ok(body.includes(card?'class="send-card"':'class="send-preview"'));
@@ -209,7 +209,7 @@ for(const lang of languages){
     assert.ok(html.includes(copy.restorePip)&&html.includes(copy.outfitHelp));
     assert.ok(index(dir+'privacy/').includes(copy.sitePreference));
   });
-  test(lang+' travel journal, wardrobe and league examples match Build 58',()=>{
+  test(lang+' travel journal, wardrobe and league examples match Build 59',()=>{
     const html=index(dir);
     for(const id of ['journal','wardrobe','leagues']){
       assert.ok(html.includes('aria-controls="'+id+'"'));
@@ -250,8 +250,44 @@ for(const lang of languages){
     assert.equal(shelf.match(/<button/g).length,3);
     assert.ok(html.includes('aria-controls="room" hidden>'));
     assert.ok(html.includes(copy.showAtHome));
-    assert.ok(html.includes(lang+'-passport.webp?v=58'));
+    assert.ok(html.includes(lang+'-passport.webp?v=59'));
     assert.match(html,/class="globe-button" [^>]*aria-controls="rewards"/);
+  });
+  test(lang+' Duo opens and closes on Japan in both the showcase and the viewer',()=>{
+    const html=index(dir);
+    assert.equal(html.match(/class="fold-control"/g).length,2);
+    assert.ok(html.includes('data-open="'+copy.openDuo+'" data-close="'+copy.closeDuo+'"'));
+    assert.ok(html.includes(lang+'-cover.webp" data-compact="'+copy.coverAlt+'"'));
+    assert.ok(html.includes(lang+'-duo.webp" data-screen="iPhone Duo"'));
+    for (const suffix of ['','-dark']) for (const folder of ['','small/']) {
+      assert.ok(existsSync('assets/screens/'+folder+lang+'-cover'+suffix+'.webp'));
+    }
+  });
+  test(lang+' guided Italy path teaches eight checks with distinct answers across five lessons',()=>{
+    const html=index(dir);
+    const {lessons,labels}=JSON.parse(html.match(/<template class="path-copy">(.+?)<\/template>/)[1].replaceAll('&amp;','&'));
+    assert.deepEqual(lessons.map(l=>l.layer),['location','regions','cities','rivers','mountains']);
+    const checks=lessons.flatMap(l=>l.questions);
+    assert.equal(checks.length,8);
+    assert.equal(new Set(checks.map(q=>q.prompt)).size,8);
+    for(const lesson of lessons){
+      assert.equal(lesson.title,copy[lesson.layer+'Label']);
+      assert.ok(lesson.tip);
+      for (const id of lesson.focus) assert.ok(html.includes('value="'+id+'"'));
+    }
+    for(const q of checks)assert.equal(new Set(q.answers).size,3);
+    assert.equal(checks.find(q=>q.prompt===copy.questionItaly).answers[0],copy.rome);
+    assert.ok(labels.goal.includes('7')&&labels.goal.includes('8'));
+    assert.ok(html.includes('data-view="seal"') && html.includes('guide-IT.webp'));
+    assert.ok(html.includes('aria-controls="path"'));
+  });
+  test(lang+' city, river and summit markers have matching native selector options',()=>{
+    const html=index(dir);
+    for(const [layer,count] of [['cities',8],['rivers',2],['mountains',4]]){
+      const features=Array.from(html.matchAll(new RegExp('data-layer="'+layer+'" data-feature="(\\w+)"','g')),m=>m[1]);
+      assert.equal(new Set(features).size,count);
+      for(const id of features)assert.ok(html.includes('value="'+id+'" data-layer="'+layer+'" data-note="'));
+    }
   });
   test(lang+' study areas pair with a localized capital and a keyboard choice',()=>{
     const study=index(dir).split('id="study"')[1].split('</dialog>')[0];
@@ -298,11 +334,13 @@ for(const lang of languages){
     assert.ok(support.includes('href="https://support.apple.com/'+region+'/108096">'+copy.restoreGuide+'</a>'));
     assert.doesNotMatch(support,/\{restore\}/);
     assert.match(support,/GeoLogic\+/);
-    assert.equal(copy.questions.length,17);
+    assert.equal(copy.questions.length,19);
     const groups=[...support.matchAll(/<section class="faq-group"><h3>(.*?)<\/h3>([\s\S]*?)<\/section>/g)];
     assert.deepEqual(groups.map(m=>m[1]),[copy.gettingStarted,copy.learning,copy.appleFeatures,copy.purchases]
       .map(s=>s.replaceAll('&','&amp;')));
-    assert.deepEqual(groups.map(m=>m[2].match(/<summary>/g).length),[3,8,5,1]);
+    assert.deepEqual(groups.map(m=>m[2].match(/<summary>/g).length),[3,10,5,1]);
+    assert.ok(privacy.includes(copy.pathSync) && privacy.includes(copy.webSeal));
+    assert.ok(support.includes(copy.questions[17][1]) && support.includes(copy.questions[18][1]));
     assert.ok(privacy.includes(copy.friendPrivacy) && privacy.includes(copy.roomSync));
     assert.ok(support.includes(copy.questions[16][1]));
     assert.ok(privacy.includes(copy.widgetPrivacy) && privacy.includes(copy.activityPrivacy));
@@ -331,6 +369,15 @@ for(const lang of languages){
 }
 
 const pipArt=['pip',...['postCap','paperPlane','starlight','travelCase','summitCrown'].map(name=>'previews/outfits/'+name)];
+test('the plane and each pilot outfit use a four by three frame sheet',()=>{
+  const outfits=pipArt.slice(1).map(path=>path.replace('outfits/','outfits/plane-'));
+  for(const name of ['previews/flight',...outfits]){
+    const bytes=readFileSync('assets/'+name+'.webp');
+    assert.equal(bytes.toString('ascii',12,16),'VP8X');
+    assert.equal(bytes.readUIntLE(24,3)+1,176*4);
+    assert.equal(bytes.readUIntLE(27,3)+1,136*3);
+  }
+});
 for(const name of pipArt)for(const clip of ['wave','nod','blink'])test('Pip animation plays once with a still fallback · '+name+' '+clip,()=>{
   assert.ok(existsSync('assets/'+name+'.webp'));
   const data=readFileSync('assets/'+name+'-'+clip+'.webp');
@@ -364,7 +411,7 @@ for(const name of pipArt)for(const clip of ['wave','nod','blink'])test('Pip anim
 });
 
 test('each light and dark preview has five localizations and a smaller thumbnail',()=>{
-  for(const view of ['iphone','ipad','duo','quiz','passport']){
+  for(const view of ['iphone','ipad','duo','cover','quiz','passport','seal']){
     const images=languages.flatMap(lang=>['','-dark'].map(suffix=>{
       const file=lang+'-'+view+suffix+'.webp';
       const original=readFileSync('assets/screens/'+file);

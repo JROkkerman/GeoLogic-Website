@@ -13,6 +13,9 @@
             {{phoneScreen}}
             {{tabletScreen}}
             {{duoScreen}}
+            <button type="button" class="fold-control" data-open="{{openDuo}}" data-close="{{closeDuo}}" hidden>
+              {{duo}}<span>{{closeDuo}}</span>
+            </button>
             <button type="button" class="pip" data-wave="{{root}}{{wave}}" data-blink="{{root}}{{blink}}" data-nod="{{root}}{{nod}}" data-label="{{waveLabel}}" data-outfits="{{root}}assets/previews/outfits/" disabled>
               <img src="{{root}}assets/pip.webp" width="308" height="322" alt="{{pipAlt}}">
             </button>
@@ -117,8 +120,12 @@
         {{sheetBar}}
         <div class="sheet-content">
           <h2 id="practice-title">{{practiceTitle}}</h2>
+          <button type="button" class="practice-art" aria-haspopup="dialog" aria-controls="path" hidden>
+            <img src="{{root}}assets/cards/IT.webp" width="800" height="400" loading="lazy" alt="">
+            <span>{{countryPath}} · {{italyName}}</span>
+            <strong>{{tryPath}} <span aria-hidden="true">→</span></strong>
+          </button>
           <button class="sheet-link" aria-haspopup="dialog" aria-controls="study" hidden>{{globeIcon}}{{studyMap}} · {{italyName}}</button>
-          <img class="practice-art" src="{{root}}assets/cards/IT.webp" width="800" height="400" loading="lazy" alt="">
           <fieldset>
             <legend>{{questionItaly}}</legend>
             <div class="answers">
@@ -136,29 +143,72 @@
         </div>
       </div>
     </dialog>
+    <dialog class="sheet" id="path" aria-labelledby="path-title">
+      <div>
+        {{sheetBar}}
+        <div class="sheet-content">
+          <h2 id="path-title">{{countryPath}} · {{italyName}}</h2>
+          <div class="lesson-layout">
+            <div class="lesson-art">
+              <picture>
+                <img loading="lazy" src="{{root}}assets/previews/europe.svg" alt="{{locationAlt}}">
+              </picture>
+            </div>
+            <div class="lesson-info">
+              <div class="progress-label">
+                <span></span>
+                <button class="sheet-link" aria-haspopup="dialog" aria-controls="study" hidden>{{studyMap}}</button>
+              </div>
+              <progress max="5" value="0" aria-label="{{countryPath}}"></progress>
+              <div class="lesson-body" aria-live="polite" aria-atomic="true"></div>
+              <button type="button" class="lesson-next"></button>
+            </div>
+          </div>
+          <div class="path-finish" hidden>
+            <img src="{{root}}assets/previews/guide-IT.webp" width="114" height="114" loading="lazy" alt="">
+            <h3 tabindex="-1">{{earnedSeal}}</h3>
+            <p>{{sealNote}}</p>
+            {{sealScreen}}
+            <button type="button" class="retry">{{replay}}{{replayPath}}</button>
+          </div>
+          <template class="path-copy">{{pathData}}</template>
+        </div>
+      </div>
+    </dialog>
     <dialog class="sheet" id="study" aria-labelledby="study-title">
       <div>
         {{sheetBar}}
         <div class="sheet-content">
           <h2 id="study-title">{{studyMap}} · {{italyName}}</h2>
-          <p>{{tapRegion}}</p>
+          <label class="layer-list region-list">
+            <span aria-hidden="true">{{regionsLabel}}</span>
+            <select aria-label="{{layerLabel}}">
+              <option value="regions">{{regionsLabel}}</option>
+              <option value="cities">{{citiesLabel}}</option>
+              <option value="rivers">{{riversLabel}}</option>
+              <option value="mountains">{{mountainsLabel}}</option>
+            </select>
+          </label>
           <div class="study-layout">
             <svg viewBox="0 0 316 368" class="study-map" aria-hidden="true">
-              <g>
+              <g class="italy">
                 {{mapPaths}}
               </g>
+              {{featurePaths}}
             </svg>
             <div class="study-controls">
-              <label class="region-list">
+              <p class="study-hint">{{tapRegion}}</p>
+              <label class="region-list places-list">
                 <span aria-hidden="true">{{browseRegions}}</span>
                 <select aria-label="{{browseRegions}}">
-                  <option value="" disabled>{{browseRegions}}</option>{{areaOptions}}
+                  <option value="" disabled>{{browseRegions}}</option>{{areaOptions}}{{featureOptions}}
                 </select>
               </label>
               <div class="study-result" role="status" aria-atomic="true">
                 <h3></h3>
                 <p hidden>{{regionalCapital}} · <strong></strong></p>
-                <span>{{explored}} · <b>0</b>/20</span>
+                <p class="place-note"></p>
+                <span>{{explored}} · <b>0</b>/<em>20</em></span>
               </div>
               <button type="button" class="study-reset" hidden>{{replay}}{{startOver}}</button>
             </div>
@@ -257,7 +307,7 @@
           <div class="itinerary">
             <div>
               <div class="flight">
-                <canvas width="840" height="476" aria-hidden="true" data-still="{{root}}assets/previews/arrival.webp" data-frames="{{root}}assets/previews/flight.webp"></canvas>
+                <canvas width="840" height="476" aria-hidden="true" data-still="{{root}}assets/previews/arrival.webp" data-frames="{{root}}{{planeFrames}}"></canvas>
                 <button type="button" class="replay" aria-label="{{replayFlight}}" title="{{replayFlight}}">{{replay}}</button>
               </div>
               <div class="route-label" aria-live="polite" aria-atomic="true">{{routeLabels}}</div>
@@ -280,7 +330,7 @@
         <div class="sheet-content">
           <h2 id="flight-title">{{rome}} → {{tokyo}}</h2>
           <video controls playsinline muted preload="none" width="800" height="724" aria-label="{{flightCaption}}"
-            data-poster="{{root}}assets/previews/rome-tokyo.webp" src="{{root}}assets/previews/rome-tokyo.mp4"></video>
+            data-poster="{{root}}{{planePoster}}" src="{{root}}{{planeMovie}}"></video>
           <p>{{flightCaption}}</p>
         </div>
       </div>
@@ -341,6 +391,7 @@
     <dialog class="viewer" aria-labelledby="screen-title" aria-describedby="screen-note">
       <div class="viewer-bar">
         <h2 id="screen-title"></h2>
+        <button type="button" class="fold-control" hidden>{{duo}}<span>{{closeDuo}}</span></button>
         <div class="preview-actions">
           <button type="button" class="send-preview" aria-label="{{sharePreview}}">{{shareIcon}}</button>
           <form method="dialog"><button aria-label="{{close}}" autofocus>{{closeIcon}}</button></form>
@@ -365,6 +416,10 @@
             <button type="button" class="send-card" aria-label="{{sendCard}}" title="{{sendCard}}">{{shareIcon}}</button>
           </div>
           <p id="postcard-fact"></p>
+          <div class="earned-seal" hidden>
+            <img src="{{root}}assets/previews/guide-IT.webp" width="48" height="48" loading="lazy" alt="">
+            <strong>{{earnedSeal}}</strong>
+          </div>
           <button class="sheet-link set-window" aria-haspopup="dialog" aria-controls="room" hidden>{{house}}{{showAtHome}}</button>
           <span class="card-status" role="status"></span>
           <input class="card-url" type="url" aria-label="{{cardLink}}" readonly hidden>

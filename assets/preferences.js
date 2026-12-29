@@ -5,6 +5,7 @@
   const languageKey = 'geologic.language';
   const outfitKey = 'geologic.outfit';
   const roomKey = 'geologic.room';
+  const sealKey = 'geologic.guideIT';
   const outfits = ['aviator','paperPlane','starlight','travelCase','postCap','summitCrown'];
   const links = [...document.querySelectorAll('link[hreflang]')];
   const alternates = new Map(links.map(link => [link.hreflang, link.href]));
@@ -37,7 +38,7 @@
     const dark = mode === 'system' ? system.matches : mode === 'dark';
     root.dataset.theme = dark ? 'dark' : 'light';
     document.querySelector('meta[name="theme-color"]').content = dark ? '#081728' : '#ffffff';
-    for (const option of document.querySelectorAll('[data-mode]')) {
+    for (const option of document.querySelectorAll('.picker [data-mode]')) {
       option.setAttribute('aria-pressed', String(mode === option.dataset.mode));
     }
   }
@@ -48,6 +49,9 @@
     for (const link of document.querySelectorAll('header a, footer a')) {
       const url = new URL(link.href);
       url.searchParams.set('device',device);
+      if (device === 'duo' && new URL(location.href).searchParams.get('fold') === 'closed') {
+        url.searchParams.set('fold','closed');
+      }
       link.href = url.href;
     }
   }
@@ -69,6 +73,11 @@
     save(outfitKey,root.dataset.outfit);
   });
   root.dataset.room = read(roomKey) || '';
+  root.dataset.guide = read(sealKey) === 'earned' ? 'earned' : '';
+  document.addEventListener('guideearned', () => {
+    root.dataset.guide = 'earned';
+    save(sealKey,'earned');
+  });
   document.addEventListener('roomchange', event => {
     root.dataset.room = event.detail;
     save(roomKey,event.detail);
@@ -87,7 +96,7 @@
       }
     }
     document.addEventListener('click', event => {
-      const option = event.target.closest('[data-mode]');
+      const option = event.target.closest('.picker [data-mode]');
       if (option) {
         applyTheme(option.dataset.mode);
         save(themeKey, mode);

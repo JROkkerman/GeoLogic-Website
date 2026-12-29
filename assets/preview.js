@@ -4,6 +4,7 @@
   const choices = [...document.querySelectorAll('input[name=device]')];
   const screens = [...document.querySelectorAll('[data-screen]')];
   const viewer = document.querySelector('.viewer');
+  const pathPreview = document.getElementById('path');
   const viewport = viewer.querySelector('.viewport');
   const zoom = viewport.querySelector('button');
   const photo = zoom.querySelector('img');
@@ -17,6 +18,25 @@
   const initial = choices.find(input => input.value === requested) ||
     choices.find(input => input.value === (ipad ? 'ipad' : 'iphone'));
   initial.checked = true;
+  const duo = showcase.querySelector('.duo');
+  const foldButton = showcase.querySelector('.fold-control');
+  const fullFold = viewer.querySelector('.fold-control');
+  let folded = new URL(location.href).searchParams.get('fold') === 'closed';
+  function compactDuo() {
+    return selected() === 'duo' && folded;
+  }
+  function setDevice(url) {
+    url.searchParams.set('device',selected());
+    if (compactDuo()) url.searchParams.set('fold','closed');
+    else url.searchParams.delete('fold');
+  }
+  function showFoldControls() {
+    foldButton.hidden = selected() !== 'duo';
+    fullFold.hidden = opened !== duo;
+    for (const button of [foldButton,fullFold]) {
+      button.querySelector('span').textContent = folded ? foldButton.dataset.open : foldButton.dataset.close;
+    }
+  }
 
   const share = document.querySelector('.share');
   const shareLink = document.querySelector('.share-link');
@@ -34,14 +54,15 @@
     const device = selected();
     const label = screens.find(link => link.dataset.view === device).dataset.screen;
     const url = new URL(canonical);
-    url.searchParams.set('device', device);
+    setDevice(url);
     payload = {title:document.title + ' · ' + label, url:url.href};
     shareLink.value = payload.url;
     nativeShare = typeof navigator.share === 'function' &&
       (!navigator.canShare || navigator.canShare(payload));
     share.title = (nativeShare ? shareLabel : share.dataset.copy) + ' · ' + label;
     share.setAttribute('aria-label', share.title);
-    root.dataset.device = device;
+    root.dataset.device = compactDuo() ? 'cover' : device;
+    showFoldControls();
     for (const link of document.querySelectorAll('header a, footer a')) link.search = url.search;
   }
   updateShare();
@@ -82,7 +103,7 @@
   // focus and scroll position when following a stamp or opening the wardrobe.
   const trail = [];
   let restoring = false, goingBack = false;
-  const routeKeys = ['preview','postcard','fact','flight','look','decor','region'];
+  const routeKeys = ['preview','postcard','fact','flight','look','decor','region','layer','place'];
   function clearRoute(url) {
     for (const key of routeKeys) url.searchParams.delete(key);
     return url;
@@ -94,7 +115,7 @@
       return url;
     }
     const type = dialog === viewer ? opened.dataset.view : dialog.id;
-    url.searchParams.set('device', selected());
+    setDevice(url);
     url.searchParams.set('preview', type === 'book' ? 'passport' : type);
     if (dialog === wardrobe) {
       url.searchParams.set('look',wardrobe.querySelector(':checked')?.value || 'original');
@@ -102,7 +123,10 @@
     if (dialog === journal) url.searchParams.set('flight',journal.querySelector(':checked').value);
     if (dialog === widgets) url.searchParams.set('fact',facts[factIndex].dataset.factId);
     if (dialog === room) url.searchParams.set('decor',decor.join('-'));
-    if (dialog === study && region.value) url.searchParams.set('region',region.value);
+    if (dialog === study) {
+      if (layer.value !== 'regions') url.searchParams.set('layer',layer.value);
+      if (region.value) url.searchParams.set(layer.value === 'regions' ? 'region' : 'place',region.value);
+    }
     return url;
   }
   function refreshRoute() {
@@ -135,6 +159,7 @@
     if (dialog === journal) showFlight();
     if (dialog === wardrobe) dressPip();
     if (dialog === practice) resetQuestion();
+    if (dialog === pathPreview) showPath();
     if (dialog === room) drawRoom();
     if (dialog === mapFlight) movie.poster = movie.dataset.poster;
     if (!restoring) history.pushState({geoPreview:level},'',previewURL(dialog,location.href));
@@ -270,6 +295,7 @@
     const link = {title:'GeoLogic · ' + country, url:url.href};
     const canShare = typeof navigator.share === 'function' && (!navigator.canShare || navigator.canShare(link));
     activeCard = {link,canShare,id};
+    postcard.querySelector('.earned-seal').hidden = id !== 'IT' || !hasSeal;
     cardLink.value = link.url;
     cardLink.hidden = true;
     cardStatus.textContent = '';
@@ -320,8 +346,8 @@
   // Open the same selection when Overview is reached from Support or Privacy.
   function rememberDevice() {
     const url = new URL(location.href);
-    if (url.searchParams.get('device') !== selected()) {
-      url.searchParams.set('device',selected());
+    setDevice(url);
+    if (url.href !== location.href) {
       history.replaceState(history.state,'',url);
     }
     updateShare();
@@ -347,9 +373,16 @@
   function updateScreens() {
     const dark = root.dataset.theme === 'dark';
     for (const link of screens) {
-      const file = link.dataset.light.replace('.webp', dark ? '-dark.webp' : '.webp');
+      const cover = link === duo && folded;
+      const source = cover ? link.dataset.cover : link.dataset.light;
+      const file = source.replace('.webp', dark ? '-dark.webp' : '.webp');
       link.setAttribute('href', file);
-      const active = link.classList.contains('device') ? link.dataset.view === selected() : storyVisible && selected() === 'iphone';
+      if (link === duo) {
+        link.querySelector('img').alt = cover ? link.dataset.compact : link.dataset.alt;
+        if (opened === link) photo.alt = link.querySelector('img').alt;
+      }
+      const active = link.classList.contains('device') ? link.dataset.view === selected()
+        : link.dataset.view === 'seal' ? pathPreview?.open : storyVisible && (selected() === 'iphone' || compactDuo());
       if (!active) continue;
       const image = link.querySelector('img');
       const thumbnail = file.replace('/screens/', '/screens/small/');
@@ -373,11 +406,12 @@
 
   function show(link) {
     opened = link;
+    showFoldControls();
     document.getElementById('screen-title').textContent = link.dataset.screen;
     fullScreen.querySelector('.stamps')?.remove();
     if (link.dataset.view === 'passport') fullScreen.append(stamps.cloneNode(true));
     photo.src = link.href;
-    photo.alt = link.dataset.alt;
+    photo.alt = link.querySelector('img').alt;
     zoom.setAttribute('aria-pressed', 'false');
     if (!viewer.open) openPreview(viewer);
     else refreshRoute();
@@ -440,7 +474,7 @@
     area.addEventListener('pointerdown', event => {
       start = null;
       swiped = false;
-      if (!event.isPrimary || event.button !== 0 || event.target.closest('.pip')) return;
+      if (!event.isPrimary || event.button !== 0 || event.target.closest('.pip,.fold-control')) return;
       if (area === viewport && !canBrowse()) return;
       start = event;
       event.target.setPointerCapture(event.pointerId);
@@ -466,6 +500,38 @@
   const bird = pip.querySelector('img');
   let still = bird.src;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  // The two inside panels meet at the spine. The cover is the back of the
+  // moving panel. Keep both captures out of the accessibility tree mid-turn.
+  function foldDuo() {
+    const image = duo.querySelector('img');
+    const previous = image.src;
+    folded = !folded;
+    showcase.querySelector('.hinge')?.remove();
+    if (viewer.open) {
+      updateShare();
+      updateScreens();
+      show(duo);
+      return;
+    }
+    rememberDevice();
+    if (reduced.matches || !image.animate) return;
+    const hinge = document.createElement('span');
+    hinge.className = 'hinge';
+    hinge.setAttribute('aria-hidden','true');
+    const inner = folded ? previous : image.src;
+    const outer = folded ? image.src : previous;
+    const wing = document.createElement('span');
+    hinge.style.backgroundImage = 'url("' + inner + '")';
+    wing.style.setProperty('--inside','url("' + inner + '")');
+    wing.style.setProperty('--outside','url("' + outer + '")');
+    hinge.append(wing);
+    showcase.append(hinge);
+    const timing = {duration:540,easing:'ease-in-out',direction:folded?'normal':'reverse',fill:'both'};
+    hinge.animate([{transform:'none'},{transform:'translateX(-50%) scale(1.05)'}],timing);
+    const turn = wing.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-180deg)'}],timing);
+    turn.onfinish = () => hinge.remove();
+  }
+  for (const button of [foldButton,fullFold]) button.addEventListener('click',foldDuo);
   const clips = new Map();
   let visible = false, greeted = false, timer, url, sequence = 0;
 
@@ -630,7 +696,7 @@
   selectLook(root.dataset.outfit);
   showOutfit();
 
-  // Replay the app's curved route with a 9 × 5 sheet of SwiftUI flight frames.
+  // Replay the app's curved route with a 4 × 3 sheet of native propeller frames.
   // Maps and frames are requested only after the visitor opens the journal.
   const journal = document.getElementById('journal');
   const canvas = journal.querySelector('canvas');
@@ -661,8 +727,10 @@
     const ctx = canvas.getContext('2d');
     ctx.setTransform(2,0,0,2,0,0);
     ctx.clearRect(0,0,420,238);
-    const [map,still,frames] = await Promise.all([loadArt(choice.dataset.map),loadArt(canvas.dataset.still),
-      !animate || reduced.matches || document.hidden ? null : loadArt(canvas.dataset.frames)]);
+    const pilot = looks.find(input => input.value === root.dataset.outfit);
+    const sheet = pilot ? pip.dataset.outfits + 'plane-' + pilot.value + '.webp' : canvas.dataset.frames;
+    const [map,still,frames] = await Promise.all([loadArt(choice.dataset.map),loadArt(pilot ? pip.dataset.outfits + pilot.value + '.webp' : canvas.dataset.still),
+      !animate || reduced.matches || document.hidden ? null : loadArt(sheet)]);
     if (request !== flightRequest || !journal.open) return;
     const [ax,ay,cx,cy,bx,by] = choice.dataset.path.split(' ').map(Number);
     const start = performance.now();
@@ -698,8 +766,8 @@
         ctx.stroke();
       }
       if (t < 1) {
-        const i = Math.floor(t*45);
-        ctx.drawImage(frames,136*(i%9),144*Math.floor(i/9),136,144,x-34,y-66,68,72);
+        const i = Math.floor((now-start)*31*12/(2000*Math.PI)) % 12;
+        ctx.drawImage(frames,176*(i%4),136*Math.floor(i/4),176,136,x-44,y-64,88,68);
         animation = requestAnimationFrame(draw);
       } else if (still) ctx.drawImage(still,x-34,y-66,68,72);
     }
@@ -718,32 +786,221 @@
   mapFlight.addEventListener('close', () => movie.pause());
 
   const study = document.getElementById('study');
-  const region = study.querySelector('select');
-  const areas = [...study.querySelectorAll('[data-area]')];
+  const map = study.querySelector('.study-map');
+  const layer = study.querySelector('.layer-list select');
+  const region = study.querySelector('.places-list select');
+  const options = [...region.options].slice(1);
+  const placeholder = region.options[0];
   const result = study.querySelector('.study-result');
   const startOver = study.querySelector('.study-reset');
   const explored = new Set();
+  const labelPoints = {
+    'IT-62':[150,140], 'IT-82':[176,286], rome:[156,153], bologna:[131,75],
+    po:[113,59], tiber:[180,139], matterhorn:[65,30], etna:[218,277]
+  };
+
+  function paintMap(svg,mode,focus,visited) {
+    svg.dataset.mapLayer = mode;
+    for (const shape of svg.querySelectorAll('[data-area],[data-feature]')) {
+      const id = shape.dataset.area || shape.dataset.feature;
+      const active = (shape.dataset.layer || 'regions') === mode;
+      shape.classList.toggle('seen',active && Boolean(visited?.has(id)));
+      shape.classList.toggle('current',active && focus.includes(id));
+    }
+    // Keep place names on the teaching map only. The study map reveals one at a time.
+    if (svg !== map) {
+      svg.querySelectorAll('text').forEach(label=>label.remove());
+      for (const id of focus) {
+        const [x,y] = labelPoints[id];
+        const label = document.createElementNS(svg.namespaceURI,'text');
+        label.setAttribute('x',x);
+        label.setAttribute('y',y);
+        label.textContent = options.find(o=>o.value === id).text;
+        svg.append(label);
+      }
+    }
+  }
   function reveal(id) {
     region.value = id;
     const option = region.selectedOptions[0];
-    if (!option?.dataset.seat) {
-      region.value = '';
-      explored.clear();
-    } else explored.add(id);
-    for (const shape of areas) {
-      shape.classList.toggle('seen',explored.has(shape.dataset.area));
-      shape.classList.toggle('current',shape.dataset.area === region.value);
-    }
+    if (!option || !option.value) region.value = '';
+    else explored.add(id);
+    paintMap(map,layer.value,[region.value],explored);
     result.querySelector('h3').textContent = region.value ? option.text : '';
-    result.querySelector('p').hidden = !region.value;
+    result.querySelector('p').hidden = !option?.dataset.seat;
     result.querySelector('strong').textContent = option?.dataset.seat || '';
-    result.querySelector('b').textContent = explored.size;
+    result.querySelector('.place-note').textContent = option?.dataset.note || '';
+    result.querySelector('b').textContent = [...region.options].filter(o=>explored.has(o.value)).length;
+    result.querySelector('em').textContent = region.options.length-1;
     startOver.hidden = !region.value;
     if (study.open) refreshRoute();
   }
-  for (const area of areas) area.addEventListener('click', () => reveal(area.dataset.area));
+  function setLayer(mode,id = '') {
+    layer.value = mode;
+    if (!layer.value) layer.value = 'regions';
+    study.querySelector('.layer-list span').textContent = layer.selectedOptions[0].text;
+    region.replaceChildren(placeholder,...options.filter(o=>(o.dataset.layer || 'regions') === layer.value));
+    reveal(id);
+  }
+  map.addEventListener('click', event => {
+    const target = event.target.closest('[data-area],[data-feature]');
+    if (target) reveal(target.dataset.feature || target.dataset.area);
+  });
+  layer.addEventListener('change', () => setLayer(layer.value));
   region.addEventListener('change', () => reveal(region.value));
-  startOver.addEventListener('click', () => { reveal(''); region.focus(); });
+  startOver.addEventListener('click', () => {
+    for (const item of region.options) explored.delete(item.value);
+    reveal('');
+    region.focus();
+  });
+  setLayer('regions');
+
+  // Only an earned seal survives a reload. Shared links open the lesson,
+  // never somebody else's answers, checkpoint scores or earned state.
+  let hasSeal = root.dataset.guide === 'earned';
+  const {lessons,labels} = JSON.parse(pathPreview.querySelector('template').content.textContent);
+  const layout = pathPreview.querySelector('.lesson-layout');
+  const artwork = layout.querySelector('.lesson-art');
+  const illustration = map.cloneNode(true);
+  artwork.append(illustration);
+  const panel = layout.querySelector('.lesson-body');
+  const next = layout.querySelector('.lesson-next');
+  const progress = layout.querySelector('progress');
+  const counter = layout.querySelector('.progress-label span');
+  const studyLink = layout.querySelector('[aria-controls=study]');
+  const finish = pathPreview.querySelector('.path-finish');
+  const finalChecks = lessons.flatMap(lesson=>lesson.questions);
+  const target = Math.ceil(finalChecks.length * .8);
+  let lessonIndex = 0, finished = hasSeal;
+  function showPath() {
+    layout.hidden = finished;
+    finish.hidden = !finished;
+    if (finished) updateScreens();
+    else if (!panel.childElementCount) teach();
+  }
+  function moveToStep() {
+    pathPreview.scrollTop = 0;
+    panel.querySelector('h3')?.focus({preventScroll:true});
+  }
+  function heading(title) {
+    const h = document.createElement('h3');
+    h.tabIndex = -1;
+    h.textContent = title;
+    panel.replaceChildren(h);
+  }
+  function guidance(text) {
+    const coach = document.createElement('div');
+    coach.className = 'coach';
+    const guide = practice.querySelector('.coach img').cloneNode();
+    const message = document.createElement('p');
+    message.textContent = text;
+    coach.append(guide,message);
+    panel.append(coach);
+  }
+  function action(label,fn) {
+    next.hidden = false;
+    next.textContent = label;
+    next.onclick = fn;
+  }
+  function illustrate(lesson) {
+    const location = !lesson || lesson.layer === 'location';
+    artwork.querySelector('picture').hidden = !location;
+    illustration.classList.toggle('concealed',location);
+    if (!location) paintMap(illustration,lesson.layer,lesson.focus);
+    studyLink.hidden = !lesson;
+    if (lesson) studyLink.onclick = () => setLayer(location?'regions':lesson.layer,lesson.focus[0]);
+  }
+  function teach() {
+    const lesson = lessons[lessonIndex];
+    pathPreview.classList.remove('checking');
+    illustrate(lesson);
+    progress.max = lessons.length;
+    progress.value = lessonIndex;
+    counter.textContent = lesson ? count(labels.steps,lessonIndex+1,lessons.length) : labels.challenge;
+    heading(lesson?.title || labels.challenge);
+    guidance(lesson?.tip || labels.goal);
+    action(lesson ? labels.checkStep : labels.beginFinal, startRound);
+    moveToStep();
+  }
+  function count(label,n,total) {
+    return label.replace('{n}',n).replace('{total}',total);
+  }
+  function shuffle(items) {
+    const order = items.slice();
+    for (let i=order.length-1; i>0; i--) {
+      const j = Math.floor(Math.random()*(i+1));
+      [order[i],order[j]] = [order[j],order[i]];
+    }
+    return order;
+  }
+  function startRound() {
+    const lesson = lessons[lessonIndex];
+    const questions = lesson ? lesson.questions : shuffle(finalChecks);
+    let hits = 0;
+    pathPreview.classList.add('checking');
+    studyLink.hidden = true;
+    progress.max = questions.length;
+    function ask(index) {
+      next.hidden = true;
+      progress.value = index;
+      counter.textContent = count(labels.questionCount,index+1,questions.length);
+      const {prompt,answers} = questions[index];
+      heading(prompt);
+      const list = document.createElement('div');
+      list.className = 'answers';
+      panel.append(list);
+      for (const answer of shuffle(answers)) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = answer;
+        list.append(button);
+        button.addEventListener('click', () => {
+          if (button.hasAttribute('aria-disabled')) return;
+          const right = answer === answers[0];
+          if (right) hits++;
+          progress.value = index+1;
+          for (const option of list.children) {
+            option.setAttribute('aria-disabled','true');
+            if (option.textContent === answers[0]) option.dataset.result = 'right';
+            else if (option === button) option.dataset.result = 'wrong';
+          }
+          guidance(right ? labels.correct : labels.missed.replace('{answer}',answers[0]));
+          if (!right && lesson) action(labels.tryStep,teach);
+          else if (index+1 < questions.length) action(labels.nextCheck,()=>ask(index+1));
+          else if (lesson) action(labels.nextStep,()=>{ lessonIndex++; teach(); });
+          else action(labels.seeScore,()=>score(hits));
+          next.focus({preventScroll:true});
+          next.scrollIntoView({block:'nearest'});
+        });
+      }
+      moveToStep();
+    }
+    ask(0);
+  }
+  function score(hits) {
+    heading(count(labels.score,hits,finalChecks.length));
+    if (hits >= target) {
+      hasSeal = true;
+      document.dispatchEvent(new CustomEvent('guideearned'));
+      guidance(finish.querySelector('h3').textContent);
+      action(labels.seeSeal,()=>{
+        finished = true;
+        showPath();
+        pathPreview.scrollTop = 0;
+        finish.querySelector('h3').focus({preventScroll:true});
+      });
+    } else {
+      guidance(labels.goal);
+      action(labels.tryFinal,startRound);
+    }
+    moveToStep();
+  }
+  finish.querySelector('.retry').addEventListener('click',()=>{
+    lessonIndex = 0;
+    finished = false;
+    panel.replaceChildren();
+    showPath();
+  });
 
   // A shared room is a preview until the visitor makes a change. The window
   // is independent of the three shelf positions. Empty positions use "_".
@@ -810,8 +1067,9 @@
       return;
     }
     const screen = screens.find(link => link.dataset.view === type);
-    if (screen && !(type === 'passport' && selected() !== 'iphone')) {
+    if (screen && !(type === 'passport' && selected() !== 'iphone' && !compactDuo())) {
       if (screen.classList.contains('device')) {
+        if (screen === duo) folded = params.get('fold') === 'closed';
         choices.find(option => option.value === type).checked = true;
         updateScreens();
         updateShare();
@@ -830,7 +1088,7 @@
       if (index >= 0) showFact(index);
     }
     if (panel === wardrobe && params.has('look')) selectLook(params.get('look'));
-    if (panel === study) reveal(params.get('region') || '');
+    if (panel === study) setLayer(params.get('layer') || 'regions',params.get('region') || params.get('place') || '');
     if (panel === room) loadRoom(params.get('decor') || root.dataset.room);
     openPreview(panel);
   }

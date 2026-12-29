@@ -2,6 +2,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { strict as assert } from 'node:assert';
 import { createHash } from 'node:crypto';
 import { icons } from './icons.mjs';
+import { countryPath, locationMap } from './country-path.mjs';
+locationMap();
 
 const origin = 'https://jrokkerman.github.io/GeoLogic-Website/';
 const store = 'https://apps.apple.com/app/id1538766182';
@@ -23,7 +25,7 @@ const samples = {EG:'002', JP:'142', NL:'150', US:'003', BR:'005', AU:'009', AQ:
 const souvenirs = {EG:'tile', NL:'tile', ES:'tile', IT:'tile', FR:'tag', JP:'globe', US:'tag',
   BR:'trail', AU:'compass', AQ:'globe'};
 const looks = {postCap:0, paperPlane:0, aviator:1, starlight:3, travelCase:5, summitCrown:10};
-const groups = {gettingStarted:[0,1,2], learning:[3,14,4,5,6,15,16,11], appleFeatures:[7,8,9,10,12], purchases:[13]};
+const groups = {gettingStarted:[0,1,2], learning:[3,17,18,14,4,5,6,15,16,11], appleFeatures:[7,8,9,10,12], purchases:[13]};
 const italy=JSON.parse(read('italy.json'));
 assert.equal(new Set(italy.map(area=>area.id)).size,20);
 // Same 420 × 238 projection as FlightPath in the app. Each map has its own
@@ -50,6 +52,7 @@ function asset(name) {
   return file+'?v='+createHash('sha256').update(readFileSync(file)).digest('hex').slice(0,12);
 }
 const stylesheet=asset('site.css'), preferencesScript=asset('preferences.js');
+const planeFrames=asset('previews/flight.webp'),planeMovie=asset('previews/rome-tokyo.mp4'),planePoster=asset('previews/rome-tokyo.webp');
 const favicons={favicon:asset('favicon.svg'),favicon16:asset('favicon-16.png'),
   favicon32:asset('favicon-32.png'),favicon64:asset('favicon-64.png')};
 const previewScript=asset('preview.js'), wave=asset('pip-wave.webp'), appIcon=asset('app-icon.png');
@@ -87,6 +90,7 @@ for(const [lang,native] of Object.entries(names)){
   // The simulator sorts visits by localized name. Each capture shows four stamps.
   const stampOrder=['fr','es'].includes(lang)?['ES','FR','IT','JP']:['FR','IT','JP','NL'];
   const country=new Intl.DisplayNames(lang,{type:'region'});
+  const pathPreview=countryPath(italy,lang,copy,format);
   const assets=(home?'../':'./')+'assets/';
   const destinations=Object.keys(souvenirs).sort((a,b)=>country.of(a).localeCompare(country.of(b),lang));
   const windowOptions=destinations.map(id=>`<option value="${id}">${format(country.of(id))}</option>`).join('');
@@ -158,8 +162,9 @@ for(const [lang,native] of Object.entries(names)){
       assert.ok(existsSync('assets/screens/'+src),src);
       assert.ok(existsSync('assets/screens/small/'+src),src);
     }
-    const revision=id==='passport'?'?v=58':'';
-    return `<a class="${cls}" href="${prefix}${light}${revision}" data-screen="${label}" data-view="${id}" data-alt="${alt}" aria-label="${strings.enlarge} · ${label}">
+    const revision=id==='passport'?'?v=59':'';
+    const cover=id==='duo'?` data-cover="${prefix}${lang}-cover.webp" data-compact="${strings.coverAlt}"`:'';
+    return `<a class="${cls}" href="${prefix}${light}${revision}" data-screen="${label}" data-view="${id}" data-alt="${alt}"${cover} aria-label="${strings.enlarge} · ${label}">
           <noscript><picture><source media="(prefers-color-scheme: dark)" srcset="${prefix}small/${dark}${revision}"><img src="${prefix}small/${light}${revision}" alt="${alt}" loading="lazy"></picture></noscript>
           <span class="expand">${icons.expand}</span>
         </a>`;
@@ -175,7 +180,9 @@ for(const [lang,native] of Object.entries(names)){
       '<a href="'+root+languageDir(code)+path+'" hreflang="'+code+'" lang="'+code+'"'+(code===lang?' aria-current="true"':'')+'>'+name+'</a>').join('\n          ');
     const values={...strings,...icons,...favicons,lang,native,stamps,spread,factOptions,regions,stops,routeLabels,outfits,week,code:lang.toUpperCase(),page,root,base,questions,canonical,
       alternates,languages,mail,store,stylesheet,preferencesScript,previewScript,wave,blink,nod,appIcon,badgeWidth:lang==='fr'?127:120,
-      windowOptions,giftChoices,mapPaths,areaOptions,cups,italyName:country.of('IT'),
+      windowOptions,giftChoices,mapPaths,areaOptions,cups,italyName:country.of('IT'),...pathPreview,
+      planeFrames,planeMovie,planePoster,
+      sealScreen:screen('seal-screen','seal',strings.earnedSeal,strings.sealAlt),
       phoneScreen:screen('device phone','iphone','iPhone',strings.exploreAlt),
       tabletScreen:screen('device tablet','ipad','iPad',strings.tabletAlt),
       duoScreen:screen('device duo','duo','iPhone Duo',strings.duoAlt),
