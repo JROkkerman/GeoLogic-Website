@@ -21,8 +21,8 @@
   <meta name="twitter:image" content="{{social}}">
   <meta name="apple-itunes-app" content="app-id=1538766182">
   {{alternates}}
-  <link rel="icon" href="{{root}}assets/terrain.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="{{root}}assets/app-icon.png">
+  <link rel="icon" href="{{root}}assets/pip-icon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="{{root}}{{appIcon}}" sizes="180x180">
   <link rel="preload" href="{{root}}assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <script src="{{root}}{{preferencesScript}}"></script>
   <link rel="stylesheet" href="{{root}}{{stylesheet}}">
@@ -31,7 +31,7 @@
   <a class="skip" href="#main">{{skip}}</a>
   <header class="wrap masthead flex items-center justify-between gap-3">
     <a class="wordmark" href="{{base}}" aria-label="{{homeLabel}}">
-      <img src="{{root}}assets/terrain.svg" width="39" height="39" alt="">GeoLogic
+      <img src="{{root}}{{appIcon}}" width="39" height="39" alt="">GeoLogic
     </a>
     <nav class="navigation" aria-label="{{main}}">
       {{links}}
@@ -47,8 +47,8 @@
       </details>
       <details class="picker appearance" hidden>
         <summary class="theme" aria-label="{{appearance}}" title="{{appearance}}">
-        <svg class="sun size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
-        <svg class="moon size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.1 9.1 0 0 1 9.9 3.2a9.1 9.1 0 1 0 10.9 10.9Z"/></svg>
+          <svg class="sun size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          <svg class="moon size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.1 9.1 0 0 1 9.9 3.2a9.1 9.1 0 1 0 10.9 10.9Z"/></svg>
         </summary>
         <div class="choices">
           <button type="button" data-mode="system">{{system}}</button>
@@ -67,7 +67,7 @@
   {{content}}
   <footer class="wrap flex flex-col gap-5 border-t border-ink/10 py-9 text-sm text-muted md:flex-row md:items-center md:justify-between">
     <a class="inline-flex items-center gap-2 font-semibold" href="{{base}}">
-      <img src="{{root}}assets/terrain.svg" width="20" height="20" alt="">© 2026 Jarik Okkerman
+      <img src="{{root}}{{appIcon}}" width="20" height="20" alt="">© 2026 Jarik Okkerman
     </a>
     <nav aria-label="{{footer}}" class="flex flex-wrap gap-x-6 gap-y-3">
       <a href="{{base}}privacy/">{{policy}}</a>

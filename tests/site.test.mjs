@@ -162,3 +162,19 @@ test('each preview has five distinct localizations',()=>{
     }
   }
 });
+
+test('all pages use the Pip app icon and the new sharing preview',()=>{
+  for(const path of paths){
+    const html=index(path);
+    assert.doesNotMatch(html,/terrain\.svg/);
+    assert.equal(html.split('assets/app-icon.png?v=').length,4);
+    assert.match(html,/rel="icon" href="[^"]+pip-icon\.png" type="image\/png" sizes="64x64"/);
+    assert.match(html,/rel="apple-touch-icon" href="[^"]+app-icon\.png\?v=[a-f0-9]+" sizes="180x180"/);
+    assert.equal(html.split('assets/social/geologic-pip.jpg').length,3);
+  }
+  for(const [name,size] of [['pip-icon',64],['app-icon',180],['icon-192',192],['icon-512',512]]){
+    const png=readFileSync('assets/'+name+'.png');
+    assert.equal(png.readUInt32BE(16),size);
+    assert.equal(png.readUInt32BE(20),size);
+  }
+});

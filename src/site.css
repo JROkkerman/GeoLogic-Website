@@ -52,7 +52,7 @@ a,button,summary { -webkit-tap-highlight-color: transparent; transition: backgro
   display:inline-flex; align-items:center; justify-content:center;
 }
 .wordmark { gap:10px; font-size:28px; font-weight:820; letter-spacing:-.055em }
-[data-theme=dark] .wordmark img, [data-theme=dark] footer img { filter: brightness(1.7) saturate(.7) }
+.wordmark img, footer img { border-radius:22.3% }
 .navigation { margin-left:auto; margin-right:clamp(10px,2.1vw,36px); gap:clamp(21px, 2.4vw, 35px); font-weight:600; font-size:16px }
 .navigation a { position:relative; padding-block:14px }
 [aria-current], .navigation a:hover, .choices a:hover, .tools summary:hover, .theme:hover, footer a:hover, .contents a:hover { color:var(--color-accent) }

@@ -22,7 +22,7 @@ function asset(name) {
   return file+'?v='+createHash('sha256').update(readFileSync(file)).digest('hex').slice(0,12);
 }
 const stylesheet=asset('site.css'), preferencesScript=asset('preferences.js');
-const previewScript=asset('preview.js'), wave=asset('pip-wave.webp');
+const previewScript=asset('preview.js'), wave=asset('pip-wave.webp'), appIcon=asset('app-icon.png');
 function write(dir,html){
   mkdirSync(dir||'.',{recursive:true});
   writeFileSync(dir+'index.html',html+'\n');
@@ -55,9 +55,9 @@ for(const [lang,native] of Object.entries(names)){
     const languages=Object.entries(names).map(([code,name])=>
       '<a href="'+root+languageDir(code)+path+'" hreflang="'+code+'" lang="'+code+'"'+(code===lang?' aria-current="true"':'')+'>'+name+'</a>').join('\n          ');
     const values={...strings,...icons,lang,native,code:lang.toUpperCase(),page,root,base,questions,canonical,
-      alternates,languages,mail,store,stylesheet,preferencesScript,previewScript,wave,badgeWidth:lang==='fr'?127:120,
+      alternates,languages,mail,store,stylesheet,preferencesScript,previewScript,wave,appIcon,badgeWidth:lang==='fr'?127:120,
       title:strings[page+'Meta'],description:strings[page+'Description'],supportSubject:encodeURIComponent(copy.supportMail),
-      homeCurrent:current('home'),privacyCurrent:current('privacy'),supportCurrent:current('support'),social:origin+'assets/social/preview.jpg'};
+      homeCurrent:current('home'),privacyCurrent:current('privacy'),supportCurrent:current('support'),social:origin+'assets/social/geologic-pip.jpg'};
     const html=templates[page].replace(/{{(\w+)}}/g,(_,key)=>{
       assert.ok(Object.hasOwn(values,key),lang+' missing '+key);
       return values[key];
