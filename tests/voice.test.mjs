@@ -28,7 +28,7 @@ for (const lang of languages) {
 
   test(lang+' · speech cues, practice, support and privacy agree',()=>{
     const data = JSON.parse(page.match(/<template class="voice-data"[^>]*>(.+?)<\/template>/)[1]);
-    assert.deepEqual(Object.keys(data).sort(),['07','08','09','10','11','13','14','15']);
+    assert.deepEqual(Object.keys(data).sort(),['07','08','09','10','11','13','14']);
     for (const [id,{cuts,text,frames}] of Object.entries(data)) {
       const file = readFileSync('assets/voice/PipLine'+id+'.wav');
       assert.deepEqual(text,speech[id][lang]);

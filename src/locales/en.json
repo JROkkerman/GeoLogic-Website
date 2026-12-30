@@ -12,7 +12,7 @@
   "privacy": "Privacy",
   "policy": "Privacy policy",
   "preview": "GeoLogic 5 preview",
-  "exploreAlt": "Italy highlighted on the GeoLogic map, with a pin on Rome and a postcard of Positano.",
+  "exploreAlt": "Pip on the Antarctic runway and a boarding pass for France on iPhone.",
   "features": "Inside GeoLogic",
   "supportMeta": "Support — GeoLogic",
   "supportTitle": "GeoLogic support",
@@ -37,15 +37,15 @@
   "homeDescription": "Explore GeoLogic 5 on iPhone, iPad and iPhone Duo. Meet Pip, try a map lesson and create a postcard.",
   "line1": "Explore",
   "line2": "with Pip.",
-  "intro": "Explore 242 places. Learn flags, capitals and more.",
+  "intro": "Fly from Antarctica to 242 destinations. Learn flags, capitals and more.",
   "deviceLabel": "Preview on your device",
-  "tabletAlt": "GeoLogic on iPad in portrait, with Norway highlighted and a pin on Oslo.",
-  "duoAlt": "Japan and its country details side by side on the open iPhone Duo.",
+  "tabletAlt": "iPad showing Pip’s runway, a Netherlands boarding pass and today’s missions in Dutch.",
+  "duoAlt": "Open iPhone Duo preview with the runway and boarding pass side by side.",
   "pipAlt": "Pip, a blue puffin with a yellow scarf and compass.",
   "badge": "Download GeoLogic 4.2.0 on the App Store",
   "release": "This page previews GeoLogic 5. The current download doesn’t include Pip.",
   "practiceTitle": "Offline practice",
-  "practiceText": "Follow Pip through Italy and earn a guide seal in your sample passport.",
+  "practiceText": "Explore Italy’s regions, rivers and mountains on a study map.",
   "local": "In GeoLogic 5, maps and quizzes work offline. The app saves bookmarks and practice history on your device. It doesn’t need your location to show the map.",
   "controls": "It’s off by default. If you enable it, your learning progress and passport are stored in your private iCloud account. Turning sync off leaves existing copies in place.",
   "preferences": "This site remembers your language and appearance in your browser. Progress from earlier website games stays in your browser and doesn’t sync with the app. You can remove it by clearing site data.",
@@ -56,7 +56,7 @@
   "zoom": "Zoom",
   "whatsNew": "What’s new in GeoLogic 5",
   "meet": "Meet Pip",
-  "guide": "Tap a stamp in Pip’s passport to make a postcard. Add a note, a fact or a different outfit for Pip.",
+  "guide": "Each first visit earns a white stamp. Pass three exams to turn its border bronze, silver and gold.",
   "previewNote": "GeoLogic 5 preview · Select the image to zoom.",
   "available": "On the App Store · GeoLogic 4.2.0",
   "passport": "Pip’s passport",
@@ -80,7 +80,7 @@
   "quizTitle": "Capitals quiz",
   "quizAlt": "Rome is the correct answer to “What is the capital of Italy?” Pip explains that Rome surrounds Vatican City.",
   "tourTitle": "Daily World Tour",
-  "tourText": "Five questions a day. Earn weekly cups and climb six leagues.",
+  "tourText": "Take a daily quiz and earn XP across six leagues.",
   "syncStatus": "We’re still testing iCloud sync for GeoLogic 5.",
   "widgetTitle": "Widgets",
   "widgetText": "See a new country on your Home Screen and follow a quiz with Live Activities.",
@@ -139,12 +139,12 @@
   "factsWidget": "Pip’s facts",
   "leagues": "Weekly leagues",
   "fjord": "Fjord",
-  "weekExample": "Sample week · 12 of 35 stars",
-  "promotion": "3 more stars to reach Summit",
-  "leagueRules": "Your best tour each day earns one star per correct answer. Replays can help you move up on Monday, even offline.",
-  "ranked": "Game Center is optional and still in testing. Connect before your first tour. Only that first attempt counts for Apple’s leaderboards.",
+  "weekExample": "Sample week · 475 XP",
+  "promotion": "Top 7 of 30 move up",
+  "leagueRules": "Your weekly XP determines your group ranking. Each new week starts on Monday at 00:00 UTC.",
+  "ranked": "Game Center is optional. Enable weekly XP to compare scores with friends.",
   "journalPrivacy": "The travel journal records places you visit in the app without tracking your physical location. Weekly leagues use your best daily results. Both work offline.",
-  "siteSamples": "The journal, room and standings here are examples with fictional players. This website has no access to the app, Game Center or iCloud.",
+  "siteSamples": "Flights, lessons, passports and standings are examples. This site has no access to the app, Game Center or iCloud.",
   "gettingStarted": "Getting started",
   "learning": "Pip & learning",
   "appleFeatures": "Apple features",
@@ -162,16 +162,8 @@
   "outfitHelp": "Choose an outfit to see Pip wear it on the homepage.",
   "restorePip": "Restore original Pip",
   "originalPip": "Original Pip",
-  "sitePreference": "This browser remembers Pip’s outfit, souvenirs and window postcard. Start over in Pip’s home restores the original room. Preview links include the selected device and can include a room layout or a map region. Practice answers aren’t saved.",
+  "sitePreference": "This browser remembers Pip’s outfit, plane design, last sample destination and stamp borders. Shared links can include a device, destination or map selection.",
   "sharePreview": "Share preview",
-  "pipHome": "Pip’s home",
-  "homeHint": "Tap the window to change the view. Pick a spot on the shelf, then choose a souvenir.",
-  "chooseView": "Choose a postcard for the window",
-  "spot": "Spot {n}",
-  "empty": "Empty",
-  "chooseGift": "Choose a souvenir",
-  "takeOff": "Remove from shelf",
-  "showAtHome": "Show at Pip’s home",
   "startOver": "Start over",
   "studyMap": "Study map",
   "tapRegion": "Tap the map or choose from the list to reveal a place.",
@@ -184,26 +176,21 @@
   "bronze": "Bronze",
   "silver": "Silver",
   "gold": "Gold",
-  "cupNote": "12 stars earn bronze. Three more unlock silver. On Monday, your best cup joins the collection at Pip’s home.",
+  "cupNote": "The top three in each group win gold, silver and bronze.",
   "friends": "Game Center friends",
   "sampleFriends": "Sample standings · Fictional players",
   "you": "You",
   "rank": "Rank",
   "player": "Player",
   "points": "Points",
-  "pts": "pts",
-  "roomSync": "Your synced passport includes the souvenirs on Pip’s shelf and the postcard in the window.",
+  "pts": "XP",
   "friendPrivacy": "Apple provides the weekly comparison with friends who posted a score. Manage friends in Game Center. GeoLogic doesn’t import your contacts.",
   "openDuo": "Open Duo",
   "closeDuo": "Close Duo",
-  "coverAlt": "Japan and Tokyo on the outer screen of the closed iPhone Duo.",
-  "countryPath": "Country path",
+  "coverAlt": "Pip and the Dutch departure lounge on the iPhone Duo cover display.",
+  "countryPath": "Country course",
   "tryPath": "Explore with Pip",
   "locationAlt": "Italy highlighted in southern Europe.",
-  "earnedSeal": "Guide seal earned",
-  "sealAlt": "Italy’s stamp and guide seal in Pip’s GeoLogic 5 passport.",
-  "sealNote": "Open Italy’s stamp in the sample passport to see your seal. Tap the image to see how it looks in the app.",
-  "replayPath": "Repeat the path",
   "layerLabel": "Map layer",
   "locationLabel": "Find Italy",
   "regionsLabel": "Regions",
@@ -246,15 +233,13 @@
   "nextCheck": "Next question",
   "missed": "The answer is {answer}.",
   "tryStep": "Review and retry",
-  "challenge": "Final challenge",
-  "goal": "Get 7 of 8 right to earn Italy’s guide seal. You can try again.",
-  "beginFinal": "Start challenge",
-  "tryFinal": "Retry challenge",
+  "challenge": "Stamp exam",
+  "goal": "Get {n} of {total} right to pass.",
+  "beginFinal": "Start exam",
+  "tryFinal": "Try the exam again",
   "seeScore": "See results",
   "score": "{n} of {total} correct",
-  "seeSeal": "See my seal",
-  "pathSync": "With iCloud sync on, the app keeps your best completed result for each country and step, including earned guide seals. Unfinished attempts and the lesson page you’re reading stay out of iCloud.",
-  "webSeal": "This browser can remember that you earned Italy’s sample guide seal. Your answers and scores stay out of storage and shared links. Clearing site data removes the seal.",
+  "pathSync": "With iCloud sync on, the app syncs completed course results and stamp progress across your devices.",
   "questions": [
     [
       "Where can I find Pip?",
@@ -266,7 +251,7 @@
     ],
     [
       "Which languages does GeoLogic support?",
-      "GeoLogic 4.2.0 is in English. The GeoLogic 5 preview supports English and Dutch. German, French and Spanish translations are for this website and its screenshots only."
+      "GeoLogic 4.2.0 is in English. The GeoLogic 5 preview supports English and Dutch. The website also offers German, French and Spanish. The departure lounge screens show the app in English or Dutch."
     ],
     [
       "Can I use the atlas offline?",
@@ -274,7 +259,7 @@
     ],
     [
       "How do I collect stamps in GeoLogic 5?",
-      "Select a country on the map or finish a quiz. Open Profile → Pip’s passport to see your stamps. Tap one to revisit its postcard."
+      "Visit a destination on the world map to collect a stamp with a white border. Open Explore → Passport to see it. Pass course exams to upgrade the same stamp."
     ],
     [
       "How do I unlock Pip’s rewards?",
@@ -282,11 +267,11 @@
     ],
     [
       "How do I replay a flight or find a souvenir?",
-      "In the GeoLogic 5 preview, tap the suitcase in Profile or Pip’s passport. Choose a souvenir to replay the flight. Visit a place once to collect its souvenir and master its basic skills for gold."
+      "In Explore → World map, tap the plane and choose a past flight. On narrow screens, look under Map style. For souvenirs, open the suitcase in Pip’s passport."
     ],
     [
       "Do I need Game Center for weekly leagues?",
-      "No. In the GeoLogic 5 preview, open Challenge → Weekly leagues. Your daily best counts, up to 35 stars a week, even offline. Only the first eligible attempt counts for Game Center rankings. The connection is still in testing. To compare scores, open Weekly group & friends → Friends. Manage friends in Game Center."
+      "You can practise offline. To compare weekly XP with friends, open Profile → Settings → Game Center and enable Compete with weekly XP."
     ],
     [
       "How do I add a GeoLogic 5 widget?",
@@ -314,23 +299,23 @@
     ],
     [
       "How do I study a map before a quiz?",
-      "In GeoLogic 5, select Italy in Explore → Practice → Study map. Hide names with the eye button. Tap a region or choose it from the list. Choose Start quiz → Quiz explored places to practise only the places you opened."
+      "Open the Italy example under Offline practice and choose Study map. Pick a layer, then tap a place or choose it from the list."
     ],
     [
-      "How do I decorate Pip’s home?",
-      "In GeoLogic 5, open Profile → Pip’s home. Tap one of three spots and pick a souvenir from a stamped country. Choose one already on display to swap them. Tap the window to choose a postcard. Removing a souvenir keeps it in your passport."
+      "How do I personalise Pip’s plane?",
+      "In Explore, tap the runway or palette. On this website, open Pip’s plane to pick a design and colour before takeoff."
     ],
     [
       "How do weekly cups work?",
-      "In GeoLogic 5, open Challenge → Weekly leagues. Each day’s best result counts, including replays offline. Earn bronze at 5 stars, silver at 15 and gold at 25. On Monday only the highest cup goes to Pip’s home."
+      "Open Leagues to see your weekly XP. At the end of the week, the top three in each group win gold, silver and bronze."
     ],
     [
-      "Where do I start a country path?",
-      "In the GeoLogic 5 preview, open Learn → Country paths and choose a destination. All 242 paths are free. Read Pip’s tips and answer every check in a step correctly to advance. After a miss, review and retry the step. Find unfinished paths under In progress."
+      "Where do I start a country course?",
+      "Open Explore → Choose a destination and visit a country. Back at the runway, tap the lower half of the boarding pass to start or resume your lesson. Tap the country picture to switch courses."
     ],
     [
-      "How do I earn a guide seal?",
-      "Finish the country path and score at least 80% in the final challenge. For Italy, get 7 of 8 right. You can retry the challenge. Open Italy’s stamp in Pip’s passport to see your seal. The website’s sample seal stays in your browser and doesn’t transfer to the app."
+      "How do stamp exams work?",
+      "Pass bronze with 10/12 correct, silver with 15/18 and gold with 20/24. You keep your best border if you retry. The website’s sample stamps stay in this browser."
     ],
     [
       "How do I change Pip’s voice, sound effects or haptics?",
@@ -338,7 +323,7 @@
     ],
     [
       "Can I practice with Pip without a score?",
-      "Yes. Open Italy’s country path and choose Show me to watch Pip demonstrate a clue. Choose Try it, then tap the map or pick a place from the list. Retry as often as you like. Only the final challenge counts towards the guide seal."
+      "Yes. Choose Test yourself on a lesson card, then Reveal answer. In the Italy map lesson, use Show me and Try it for unscored practice."
     ],
     [
       "How do I share a postcard?",
@@ -381,5 +366,29 @@
   "shareHint": "Only the image above is shared.",
   "saveHint": "Save your postcard to share it later.",
   "postcardData": "GeoLogic 5 shares your postcard as an image, including any note, fact or stamp you add. It doesn’t attach your passport file, account details or current location.",
-  "webPostcard": "Your browser creates the postcard image. The site keeps your note out of links and browser storage and clears it when you close the editor. Images you save or share include the visible note."
+  "webPostcard": "Your browser creates the postcard image. The site keeps your note out of links and browser storage and clears it when you close the editor. Images you save or share include the visible note.",
+  "boardingPass": "Boarding pass",
+  "chooseFlight": "Fly with Pip",
+  "startLesson": "Take off and try a lesson",
+  "planeName": "Pip’s plane",
+  "design": "Design",
+  "colour": "Colour",
+  "designs": "Explorer|Racing|Wave|Air mail|Plain",
+  "colours": "Cream|Navy|Teal|Sky blue|Orange|Red|Pink|Violet",
+  "hague": "The Hague",
+  "nextCard": "Next card",
+  "testYourself": "Test yourself",
+  "reveal": "Reveal answer",
+  "reviewCards": "Review cards",
+  "cardsIT": "Regions and capitals",
+  "cardsNL": "Provinces and capitals",
+  "cardsFR": "Departments and prefectures",
+  "askIT": "{place} · Which city is the regional capital?",
+  "askNL": "{place} · Which city is the provincial capital?",
+  "askFR": "{place} · Which city is the prefecture?",
+  "reverseIT": "{city} is the capital of which region?",
+  "reverseNL": "{city} is the capital of which province?",
+  "reverseFR": "{city} is the prefecture of which department?",
+  "earnedBorder": "Stamp upgraded · {level}",
+  "webProgress": "Answers and scores stay out of storage and shared links. Clearing site data resets the sample passport."
 }

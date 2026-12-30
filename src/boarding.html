@@ -1,0 +1,89 @@
+    <dialog class="sheet" id="boarding" aria-labelledby="boarding-title" data-assets="{{root}}assets/">
+      <div>
+        {{sheetBar}}
+        <div class="sheet-content">
+          <h2 id="boarding-title" tabindex="-1">{{boardingPass}}</h2>
+          <div class="departures">
+            <div class="ticket">
+              <div class="runway">
+                <span>{{antarctica}}</span>
+                <svg class="aircraft" viewBox="0 0 164 126" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="hull" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+                    <g id="tyre"><circle r="7.5" fill="#16293b"/><circle r="4" fill="#ffcc5d"/><circle r="1.7" fill="#172c46"/></g>
+                    <clipPath id="cockpit"><rect x="28" width="100" height="75"/></clipPath>
+                    <path id="fuselage" d="M15 69C51 64 73 84 117 61Q140 55 142 76C151 120 65 99 15 78Z"/>
+                  </defs>
+                  <path d="M47 89 40 114 60 93M106 89 118 114 119 93" fill="none" stroke="#142a41" stroke-width="3"/>
+                  <use href="#tyre" x="40" y="114"/><use href="#tyre" x="118" y="114"/>
+                  <g stroke="#073674" stroke-width="2.5" stroke-linejoin="round">
+                    <path d="M15 76 7 45Q12 34 26 45L49 74Z" fill="var(--tail)"/>
+                    <path d="m15 56 4-8 5 8-5-3Z" fill="#fff" stroke="none"/>
+                    <ellipse cx="24" cy="74" rx="21" ry="5.5" fill="var(--wings)"/>
+                    <ellipse cx="77" cy="71" rx="42" ry="14" fill="#073674"/>
+                    <image x="35" y="7" width="82" height="86" href="{{root}}assets/pip.webp" clip-path="url(#cockpit)"/>
+                    <use href="#fuselage" fill="var(--body)"/>
+                    <use href="#fuselage" fill="url(#hull)"/>
+                    <path class="stripe" d="M19 74Q83 98 124 72" fill="none" stroke="var(--tail)" stroke-width="5"/>
+                    <rect x="123" y="60" width="20" height="36" rx="10" fill="var(--tail)"/>
+                    <path d="M109 70v7m4-7v7m4-7v7"/>
+                    <path d="M78 86Q116 79 110 91L64 105Q28 109 34 102Z" fill="var(--wings)"/>
+                    <path d="M51 98 69 99" stroke="#fff" stroke-width="5"/>
+                    <g class="prop"><ellipse cx="149" cy="76" rx="4" ry="31" fill="#ffbc28"/></g>
+                    <circle cx="149" cy="76" r="6" fill="#ffce39"/>
+                  </g>
+                </svg>
+              </div>
+              <label class="boarding-route">
+                <span>{{chooseStop}}<strong></strong></span>
+                <b>AQ {{planeIcon}} <span>IT</span></b>
+                <select aria-label="{{chooseStop}}" name="arrival">{{arrivalOptions}}</select>
+              </label>
+            </div>
+            <details class="paint">
+              <summary>{{planeName}}</summary>
+              <label>{{design}}<select name="stripe">{{stripeOptions}}</select></label>
+              <fieldset><legend>{{colour}}</legend><div class="swatches">{{colours}}</div></fieldset>
+            </details>
+            <button type="button" class="lesson-next takeoff">{{startLesson}} {{planeIcon}}</button>
+          </div>
+          <div class="academy" hidden>
+            <div class="progress-label"><span></span><button type="button" class="other-flight">{{boardingPass}}</button></div>
+            <div class="deck">
+              <div class="flip-card" aria-live="polite" aria-atomic="true">
+                <img alt="">
+                <div>
+                  <span></span>
+                  <h3></h3>
+                  <strong></strong>
+                </div>
+              </div>
+              <div class="lesson-tools">
+                <button type="button" class="turn"></button>
+                <button type="button" class="advance">{{nextCard}} →</button>
+              </div>
+            </div>
+            <div class="exam" hidden>
+              <progress max="12" value="0" aria-label="{{challenge}}"></progress>
+              <h3 tabindex="-1"></h3>
+              <div class="answers"></div>
+              <p role="status"></p>
+              <button type="button" class="lesson-next"></button>
+            </div>
+            <div class="exam-start">
+              <div class="border-progress"></div>
+              <p></p>
+              <button type="button" class="lesson-next"></button>
+            </div>
+            <div class="exam-end" hidden>
+              <h3 tabindex="-1"></h3>
+              <p></p>
+              <div class="border-progress"></div>
+              <button type="button" class="lesson-next"></button>
+              <button type="button" class="sheet-link review-cards">{{reviewCards}}</button>
+            </div>
+          </div>
+          <template>{{courseData}}</template>
+        </div>
+      </div>
+    </dialog>

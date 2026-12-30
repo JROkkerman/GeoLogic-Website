@@ -12,7 +12,7 @@
   "privacy": "Privacy",
   "policy": "Privacybeleid",
   "preview": "GeoLogic 5-preview",
-  "exploreAlt": "Italië op de kaart van GeoLogic met een speld bij Rome en een ansichtkaart van Positano.",
+  "exploreAlt": "Pip op de startbaan op Antarctica en een instapkaart voor Frankrijk op iPhone.",
   "features": "Ontdek GeoLogic",
   "supportMeta": "Hulp — GeoLogic",
   "supportTitle": "Hulp bij GeoLogic",
@@ -37,15 +37,15 @@
   "homeDescription": "Ontdek GeoLogic 5 op iPhone, iPad en iPhone Duo. Ontmoet Pip, oefen met de kaart en maak een ansichtkaart.",
   "line1": "Op reis",
   "line2": "met Pip.",
-  "intro": "Ontdek 242 plekken. Leer vlaggen, hoofdsteden en meer.",
+  "intro": "Vlieg vanaf Antarctica naar 242 bestemmingen. Leer vlaggen, hoofdsteden en meer.",
   "deviceLabel": "Bekijk de app per apparaat",
-  "tabletAlt": "GeoLogic op een staande iPad met Noorwegen op de kaart en een speld bij Oslo.",
-  "duoAlt": "Japan en de landgegevens naast elkaar op de opengeklapte iPhone Duo.",
+  "tabletAlt": "iPad met de startbaan van Pip, een instapkaart voor Nederland en de missies van vandaag.",
+  "duoAlt": "Open iPhone Duo met de startbaan en instapkaart naast elkaar.",
   "pipAlt": "Pip, een blauwe papegaaiduiker met een gele sjaal en een kompas.",
   "badge": "Download GeoLogic 4.2.0 in de App Store",
   "release": "Je bekijkt de preview van GeoLogic 5. De huidige download bevat nog geen Pip.",
   "practiceTitle": "Offline oefenen",
-  "practiceText": "Reis met Pip door Italië en verdien een gidszegel in je voorbeeldpaspoort.",
+  "practiceText": "Ontdek de regio’s, rivieren en bergen van Italië op de oefenkaart.",
   "local": "In GeoLogic 5 werken kaarten en quizzen offline. De app bewaart bladwijzers en oefenresultaten op je apparaat. Voor de kaart is je locatie niet nodig.",
   "controls": "iCloud-synchronisatie staat standaard uit. Als je deze aanzet, worden je voortgang en paspoort in je persoonlijke iCloud-account bewaard. Als je synchronisatie uitzet, blijven bestaande kopieën behouden.",
   "preferences": "Deze website onthoudt je taal en weergave in je browser. Je voortgang uit eerdere webspelletjes blijft in je browser en synchroniseert niet met de app. Je kunt deze verwijderen door de websitegegevens te wissen.",
@@ -56,7 +56,7 @@
   "zoom": "Zoomen",
   "whatsNew": "Nieuw in GeoLogic 5",
   "meet": "Dit is Pip",
-  "guide": "Tik op een stempel in Pips paspoort om een ansichtkaart te maken. Voeg een bericht of weetje toe, of geef Pip een andere outfit.",
+  "guide": "Bij je eerste bezoek krijg je een witte postzegel. Haal de drie examens voor een bronzen, zilveren en gouden rand.",
   "previewNote": "Voorproefje van GeoLogic 5 · Tik op de afbeelding om in te zoomen.",
   "available": "In de App Store · GeoLogic 4.2.0",
   "passport": "Het paspoort van Pip",
@@ -80,7 +80,7 @@
   "quizTitle": "Hoofdstedenquiz",
   "quizAlt": "Rome is het juiste antwoord op de vraag “Wat is de hoofdstad van Italië?” Pip vertelt dat Rome Vaticaanstad omsluit.",
   "tourTitle": "Dagelijkse wereldreis",
-  "tourText": "Vijf vragen per dag. Win weekbekers en klim door zes klassen.",
+  "tourText": "Speel de dagquiz en verdien XP in zes competities.",
   "syncStatus": "We testen iCloud-synchronisatie nog in GeoLogic 5.",
   "widgetTitle": "Widgets",
   "widgetText": "Ontdek een land op je beginscherm en volg een quiz met live activiteiten.",
@@ -139,12 +139,12 @@
   "factsWidget": "Weetjes van Pip",
   "leagues": "Weekcompetities",
   "fjord": "Fjord",
-  "weekExample": "Voorbeeldweek · 12 van 35 sterren",
-  "promotion": "Nog 3 sterren tot Bergtop",
-  "leagueRules": "Je beste reis van de dag levert één ster per goed antwoord op. Speel opnieuw om maandag te promoveren, ook offline.",
-  "ranked": "Game Center is optioneel en wordt nog getest. Maak verbinding vóór je eerste reis. Alleen die eerste poging telt voor de ranglijsten van Apple.",
+  "weekExample": "Voorbeeldweek · 475 XP",
+  "promotion": "De beste 7 van 30 promoveren",
+  "leagueRules": "Je week-XP bepaalt je plek in de groep. De week begint op maandag om 00.00 UTC.",
+  "ranked": "Game Center is optioneel. Schakel week-XP in om scores met vrienden te vergelijken.",
   "journalPrivacy": "Je reisdagboek gebruikt bezoeken in de app, zonder je werkelijke locatie te volgen. Je beste dagresultaten bepalen je weekcompetitie. Beide werken offline.",
-  "siteSamples": "Het reisdagboek, de kamer en het klassement zijn voorbeelden met fictieve spelers. Deze website heeft geen toegang tot de app, Game Center of iCloud.",
+  "siteSamples": "Vluchten, lessen, paspoorten en standen zijn voorbeelden. Deze site heeft geen toegang tot de app, Game Center of iCloud.",
   "gettingStarted": "Aan de slag",
   "learning": "Leren met Pip",
   "appleFeatures": "Apple functies",
@@ -162,16 +162,8 @@
   "outfitHelp": "Kies hoe Pip eruitziet op deze website.",
   "restorePip": "Terug naar de originele Pip",
   "originalPip": "Originele Pip",
-  "sitePreference": "De browser onthoudt Pips outfit, souvenirs en ansichtkaart. Met Opnieuw beginnen bij Pip thuis herstel je de kamer. Previewlinks bevatten het gekozen apparaat en soms de kamerindeling of een regio. Oefenantwoorden worden niet bewaard.",
+  "sitePreference": "Deze browser onthoudt Pips outfit, vliegtuigontwerp, laatste voorbeeldbestemming en postzegelranden. Gedeelde links kunnen het apparaat, de bestemming of de kaartkeuze bevatten.",
   "sharePreview": "Voorvertoning delen",
-  "pipHome": "Bij Pip thuis",
-  "homeHint": "Tik op het raam om het uitzicht te veranderen. Kies een plek op de plank en daarna een souvenir.",
-  "chooseView": "Kies een ansichtkaart voor het raam",
-  "spot": "Plek {n}",
-  "empty": "Leeg",
-  "chooseGift": "Kies een souvenir",
-  "takeOff": "Van de plank halen",
-  "showAtHome": "Bij Pip thuis zetten",
   "startOver": "Opnieuw beginnen",
   "studyMap": "Leerkaart",
   "tapRegion": "Tik op de kaart of kies een plek uit de lijst.",
@@ -184,26 +176,21 @@
   "bronze": "Brons",
   "silver": "Zilver",
   "gold": "Goud",
-  "cupNote": "Met 12 sterren heb je brons. Nog drie voor zilver. Op maandag komt je hoogste beker bij Pip thuis te staan.",
+  "cupNote": "De beste drie van elke groep winnen goud, zilver en brons.",
   "friends": "Game Center-vrienden",
   "sampleFriends": "Voorbeeldklassement · Fictieve spelers",
   "you": "Jij",
   "rank": "Plaats",
   "player": "Speler",
   "points": "Punten",
-  "pts": "pnt",
-  "roomSync": "Je gesynchroniseerde paspoort bevat ook de souvenirs op Pips plank en de ansichtkaart voor het raam.",
+  "pts": "XP",
   "friendPrivacy": "Apple levert de weekstand van vrienden die een score hebben geplaatst. Je beheert vrienden in Game Center. GeoLogic importeert je contacten niet.",
   "openDuo": "Duo openen",
   "closeDuo": "Duo sluiten",
-  "coverAlt": "Japan en Tokio op het buitenste scherm van de gesloten iPhone Duo.",
-  "countryPath": "Leerpad",
+  "coverAlt": "Pip en de vertrekhal op het buitenste scherm van de iPhone Duo.",
+  "countryPath": "Landencursus",
   "tryPath": "Ontdek met Pip",
   "locationAlt": "Italië uitgelicht in Zuid-Europa.",
-  "earnedSeal": "Gidszegel verdiend",
-  "sealAlt": "De Italiaanse postzegel en gidszegel in Pips paspoort in GeoLogic 5.",
-  "sealNote": "Open de postzegel van Italië in het voorbeeldpaspoort om je gidszegel te zien. Tik op de afbeelding voor een kijkje in de app.",
-  "replayPath": "Leerpad opnieuw doen",
   "layerLabel": "Kaartlaag",
   "locationLabel": "Zoek Italië",
   "regionsLabel": "Regio’s",
@@ -246,15 +233,13 @@
   "nextCheck": "Volgende vraag",
   "missed": "Het antwoord is {answer}.",
   "tryStep": "Herhalen en opnieuw proberen",
-  "challenge": "Meesterproef",
-  "goal": "Beantwoord 7 van de 8 vragen goed voor de gidszegel van Italië. Je kunt het opnieuw proberen.",
-  "beginFinal": "Start de uitdaging",
-  "tryFinal": "Opnieuw proberen",
+  "challenge": "Postzegelexamen",
+  "goal": "Haal {n} van de {total} om te slagen.",
+  "beginFinal": "Start examen",
+  "tryFinal": "Probeer het examen opnieuw",
   "seeScore": "Bekijk resultaat",
   "score": "{n} van {total} goed",
-  "seeSeal": "Bekijk mijn gidszegel",
-  "pathSync": "Met iCloud-synchronisatie bewaart de app je beste afgeronde resultaat per land en stap, inclusief verdiende gidszegels. Onvoltooide pogingen en de lespagina die je leest worden niet gesynchroniseerd.",
-  "webSeal": "Deze browser kan onthouden dat je de Italiaanse gidszegel hebt verdiend. Antwoorden en scores worden niet bewaard of gedeeld via links. Wis de sitegegevens om de zegel te verwijderen.",
+  "pathSync": "Met iCloud-synchronisatie deelt de app behaalde cursusresultaten en postzegels tussen je apparaten.",
   "questions": [
     [
       "Waar vind ik Pip?",
@@ -266,7 +251,7 @@
     ],
     [
       "Welke talen ondersteunt GeoLogic?",
-      "GeoLogic 4.2.0 is Engelstalig. De preview van GeoLogic 5 ondersteunt Engels en Nederlands. Duits, Frans en Spaans zijn alleen beschikbaar op deze website en in de schermafbeeldingen."
+      "GeoLogic 4.2.0 is Engelstalig. De preview van GeoLogic 5 is er in het Engels en Nederlands. De website is ook beschikbaar in het Duits, Frans en Spaans. De vertrekhal zie je in het Engels of Nederlands."
     ],
     [
       "Kan ik de atlas offline gebruiken?",
@@ -274,7 +259,7 @@
     ],
     [
       "Hoe verzamel ik stempels in GeoLogic 5?",
-      "Kies een land op de kaart of rond een quiz af. Bekijk je stempels via Profiel → Pips paspoort. Tik op een stempel om de ansichtkaart terug te zien."
+      "Bezoek een bestemming op de wereldkaart voor een postzegel met witte rand. Bekijk hem in Ontdek → Paspoort. Met de cursusexamens verbeter je diezelfde postzegel."
     ],
     [
       "Hoe ontgrendel ik de beloningen van Pip?",
@@ -282,11 +267,11 @@
     ],
     [
       "Hoe speel ik een vlucht opnieuw af of vind ik een souvenir?",
-      "Tik in de preview van GeoLogic 5 op de koffer in Profiel of Pips paspoort. Kies een souvenir om de vlucht opnieuw te zien. Je eerste bezoek levert een souvenir op. Beheers de basisvaardigheden van die plek voor goud."
+      "Ga naar Ontdek → Wereldkaart, tik op het vliegtuig en kies een eerdere vlucht. Kijk op smalle schermen bij Kaartstijl. Open voor souvenirs de koffer in het paspoort van Pip."
     ],
     [
       "Heb ik Game Center nodig voor weekcompetities?",
-      "Nee. Open in de preview van GeoLogic 5 Uitdaging → Weekcompetities. Je beste dagscore telt, tot 35 sterren per week, ook offline. Alleen de eerste geldige poging telt voor Game Center. De verbinding wordt nog getest. Kies Weekgroep en vrienden → Vrienden om scores te vergelijken. Je beheert vrienden in Game Center."
+      "Je kunt offline oefenen. Vergelijk je week-XP met vrienden via Profiel → Instellingen → Game Center. Schakel meedoen met week-XP in."
     ],
     [
       "Hoe voeg ik een widget van GeoLogic 5 toe?",
@@ -314,23 +299,23 @@
     ],
     [
       "Hoe leer ik de kaart voor een quiz?",
-      "Kies in GeoLogic 5 Italië bij Ontdek → Oefenen → Leerkaart. Verberg de namen met het oogje. Tik op een regio of kies er een uit de lijst. Start een quiz over alleen de plekken die je hebt verkend."
+      "Open het voorbeeld van Italië bij Offline oefenen en kies de oefenkaart. Kies een kaartlaag en tik op een plek of kies er een uit de lijst."
     ],
     [
-      "Hoe richt ik het bij Pip thuis in?",
-      "Open in GeoLogic 5 Profiel → Bij Pip thuis. Tik op een van de drie plekken en kies een souvenir van een land met een stempel. Kies er een van de plank om te ruilen. Tik op het raam voor een ansichtkaart. Wat je van de plank haalt, blijft in je paspoort."
+      "Hoe pas ik het vliegtuig van Pip aan?",
+      "Tik in Ontdek op de startbaan of het palet. Open op deze site Het vliegtuig van Pip en kies voor vertrek een ontwerp en kleur."
     ],
     [
       "Hoe werken weekbekers?",
-      "Open in GeoLogic 5 Uitdaging → Weekcompetities. Je beste resultaat per dag telt, ook als je offline opnieuw speelt. Je krijgt brons bij 5 sterren, zilver bij 15 en goud bij 25. Op maandag krijgt alleen je hoogste beker een plek bij Pip thuis."
+      "Bekijk je week-XP in Competitie. Aan het eind van de week winnen de beste drie van elke groep goud, zilver en brons."
     ],
     [
-      "Waar begin ik een leerpad?",
-      "Open in de preview van GeoLogic 5 Leren → Leerpaden en kies een bestemming. Alle 242 leerpaden zijn gratis. Lees Pips tips en beantwoord alle vragen van een stap goed. Na een fout herhaal je de stap. Ga verder via Bezig."
+      "Waar start ik een landencursus?",
+      "Ga naar Ontdek → Kies een bestemming en bezoek een land. Tik bij de startbaan op de onderste helft van de instapkaart om een les te starten of te hervatten. Tik op de foto om van land te wisselen."
     ],
     [
-      "Hoe verdien ik een gidszegel?",
-      "Rond het leerpad af en haal minstens 80% bij de meesterproef. Voor Italië zijn dat 7 van de 8 vragen. Je mag de uitdaging herhalen. Open de postzegel van Italië in Pips paspoort om je gidszegel te zien. De gidszegel van de website blijft in je browser en gaat niet mee naar de app."
+      "Hoe werken de postzegelexamens?",
+      "Voor brons heb je 10/12 goed nodig, voor zilver 15/18 en voor goud 20/24. Bij een herkansing behoud je je beste rand. De voorbeeldpostzegels blijven in deze browser."
     ],
     [
       "Hoe pas ik Pips stem, geluidseffecten en trillingen aan?",
@@ -338,7 +323,7 @@
     ],
     [
       "Kan ik met Pip oefenen zonder score?",
-      "Ja. Open het landenpad van Italië en kies ‘Laat zien’ voor een aanwijzing van Pip. Kies ‘Zelf proberen’ en tik op de kaart of kies een plek uit de lijst. Je kunt onbeperkt oefenen. Alleen de einduitdaging telt voor het gidszegel."
+      "Ja. Kies Test jezelf op een leskaart en daarna Toon antwoord. Met Laat zien en Probeer het oefen je ook op de kaart van Italië zonder score."
     ],
     [
       "Hoe deel ik een ansichtkaart?",
@@ -381,5 +366,29 @@
   "shareHint": "Je deelt alleen de afbeelding hierboven.",
   "saveHint": "Bewaar je kaart om die later te delen.",
   "postcardData": "In GeoLogic 5 deel je een kaart als afbeelding, met het bericht, weetje en de stempel die je kiest. GeoLogic voegt geen paspoortbestand, accountgegevens of huidige locatie toe.",
-  "webPostcard": "Je browser maakt de kaart. Je bericht komt niet in links of browseropslag en wordt gewist als je de editor sluit. Opgeslagen of gedeelde afbeeldingen bevatten het zichtbare bericht."
+  "webPostcard": "Je browser maakt de kaart. Je bericht komt niet in links of browseropslag en wordt gewist als je de editor sluit. Opgeslagen of gedeelde afbeeldingen bevatten het zichtbare bericht.",
+  "boardingPass": "Instapkaart",
+  "chooseFlight": "Vlieg mee met Pip",
+  "startLesson": "Vlieg naar je eerste les",
+  "planeName": "Het vliegtuig van Pip",
+  "design": "Ontwerp",
+  "colour": "Kleur",
+  "designs": "Ontdekker|Race|Golf|Luchtpost|Effen",
+  "colours": "Crème|Marineblauw|Blauwgroen|Hemelsblauw|Oranje|Rood|Roze|Violet",
+  "hague": "Den Haag",
+  "nextCard": "Volgende kaart",
+  "testYourself": "Test jezelf",
+  "reveal": "Toon antwoord",
+  "reviewCards": "Kaarten herhalen",
+  "cardsIT": "Regio’s en hoofdsteden",
+  "cardsNL": "Provincies en hoofdsteden",
+  "cardsFR": "Departementen en prefecturen",
+  "askIT": "{place} · Wat is de hoofdstad van deze regio?",
+  "askNL": "{place} · Wat is de provinciehoofdstad?",
+  "askFR": "{place} · Welke stad is de prefectuur?",
+  "reverseIT": "Van welke regio is {city} de hoofdstad?",
+  "reverseNL": "Van welke provincie is {city} de hoofdstad?",
+  "reverseFR": "Van welk departement is {city} de prefectuur?",
+  "earnedBorder": "Postzegel verbeterd · {level}",
+  "webProgress": "Antwoorden en scores worden niet opgeslagen of gedeeld. Wis de sitegegevens om het voorbeeldpaspoort te herstellen."
 }

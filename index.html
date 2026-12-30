@@ -31,8 +31,8 @@
   <link rel="icon" href="./assets/favicon-64.png?v=8b3f3f7464d3" type="image/png" sizes="64x64">
   <link rel="icon" href="./assets/favicon.svg?v=326262d857f0" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="./assets/app-icon.png?v=7f6ac3e10b30" sizes="180x180">
-  <script src="./assets/preferences.js?v=ca720348aefa"></script>
-  <link rel="stylesheet" href="./assets/site.css?v=4cd37bcca11e">
+  <script src="./assets/preferences.js?v=2906fbe5451a"></script>
+  <link rel="stylesheet" href="./assets/site.css?v=43317157cec4">
 </head>
 <body data-base="./" class="bg-paper text-ink antialiased home">
   <a class="skip" href="#main">Skip to content</a>
@@ -100,23 +100,26 @@
       <div class="intro">
         <p class="eyebrow">GeoLogic 5 preview</p>
         <h1 id="headline">Explore <br><span>with Pip.</span></h1>
-        <p class="summary">Explore 242 places. Learn flags, capitals and more.</p>
+        <p class="summary">Fly from Antarctica to 242 destinations. Learn flags, capitals and more.</p>
+        <button type="button" class="pass-link" aria-haspopup="dialog" aria-controls="boarding" hidden>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13v-2l2-1 3 1h2L7 3h3l5 8h5a1.5 1.5 0 0 1 0 3h-5l-5 7H7l3-7H8l-3 1Z" fill="currentColor" stroke-width="1"/></svg> <span>Fly with Pip</span> <span aria-hidden="true">→</span>
+        </button>
       </div>
       <figure class="preview">
         <fieldset>
           <legend class="sr-only">Preview on your device</legend>
           <div class="showcase">
             <div class="landscape" aria-hidden="true"></div>
-            <a class="device phone" href="./assets/screens/en-iphone.webp" data-screen="iPhone" data-view="iphone" data-alt="Italy highlighted on the GeoLogic map, with a pin on Rome and a postcard of Positano." aria-label="View full screen · iPhone">
-          <noscript><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/screens/small/en-iphone-dark.webp"><img src="./assets/screens/small/en-iphone.webp" alt="Italy highlighted on the GeoLogic map, with a pin on Rome and a postcard of Positano." loading="lazy"></picture></noscript>
+            <a class="device phone" href="./assets/screens/lounge-iphone.webp" data-screen="iPhone" data-view="iphone" data-lounge data-alt="Pip on the Antarctic runway and a boarding pass for France on iPhone." aria-label="View full screen · iPhone">
+          <noscript><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/screens/small/lounge-iphone.webp"><img src="./assets/screens/small/lounge-iphone.webp" alt="Pip on the Antarctic runway and a boarding pass for France on iPhone." loading="lazy"></picture></noscript>
           <span class="expand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></svg></span>
         </a>
-            <a class="device tablet" href="./assets/screens/en-ipad.webp" data-screen="iPad" data-view="ipad" data-alt="GeoLogic on iPad in portrait, with Norway highlighted and a pin on Oslo." aria-label="View full screen · iPad">
-          <noscript><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/screens/small/en-ipad-dark.webp"><img src="./assets/screens/small/en-ipad.webp" alt="GeoLogic on iPad in portrait, with Norway highlighted and a pin on Oslo." loading="lazy"></picture></noscript>
+            <a class="device tablet" href="./assets/screens/lounge-ipad.webp" data-screen="iPad" data-view="ipad" data-lounge data-alt="iPad showing Pip’s runway, a Netherlands boarding pass and today’s missions in Dutch." aria-label="View full screen · iPad">
+          <noscript><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/screens/small/lounge-ipad.webp"><img src="./assets/screens/small/lounge-ipad.webp" alt="iPad showing Pip’s runway, a Netherlands boarding pass and today’s missions in Dutch." loading="lazy"></picture></noscript>
           <span class="expand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></svg></span>
         </a>
-            <a class="device duo" href="./assets/screens/en-duo.webp" data-screen="iPhone Duo" data-view="duo" data-alt="Japan and its country details side by side on the open iPhone Duo." data-cover="./assets/screens/en-cover.webp" data-compact="Japan and Tokyo on the outer screen of the closed iPhone Duo." aria-label="View full screen · iPhone Duo">
-          <noscript><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/screens/small/en-duo-dark.webp"><img src="./assets/screens/small/en-duo.webp" alt="Japan and its country details side by side on the open iPhone Duo." loading="lazy"></picture></noscript>
+            <a class="device duo" href="./assets/screens/lounge-duo.webp" data-screen="iPhone Duo" data-view="duo" data-lounge data-alt="Open iPhone Duo preview with the runway and boarding pass side by side." data-cover="./assets/screens/lounge-cover.webp" data-compact="Pip and the Dutch departure lounge on the iPhone Duo cover display." aria-label="View full screen · iPhone Duo">
+          <noscript><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/screens/small/lounge-duo.webp"><img src="./assets/screens/small/lounge-duo.webp" alt="Open iPhone Duo preview with the runway and boarding pass side by side." loading="lazy"></picture></noscript>
           <span class="expand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></svg></span>
         </a>
             <button type="button" class="fold-control" data-open="Open Duo" data-close="Close Duo" hidden>
@@ -135,9 +138,7 @@
         </fieldset>
         <figcaption class="pip-fact" aria-live="polite" aria-atomic="true">
           <strong>Pip</strong>
-          <span class="fact-iphone">Vatican City lies inside Rome, Italy’s capital.</span>
-          <span class="fact-ipad">Oslo is closer to the North Pole than to the equator.</span>
-          <span class="fact-duo">Mount Fuji rises on Honshu, Japan’s main island.</span>
+          <span>The South Pole lies on Antarctica’s ice sheet.</span>
         </figcaption>
       </figure>
       <div class="download">
@@ -166,12 +167,12 @@
       <article>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2v1q0 5 5 5m11-6h4v1q0 5-5 5m-5 3v4m-5 3h10m-9 0 2-3h4l2 3"/></svg>
         <h2><button class="sheet-link" aria-haspopup="dialog" aria-controls="leagues" disabled>Daily World Tour</button></h2>
-        <p>Five questions a day. Earn weekly cups and climb six leagues.</p>
+        <p>Take a daily quiz and earn XP across six leagues.</p>
       </article>
       <article>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 4.8V20Q7 18 12 21Q17 18 22 20V4.8Q16 3 12 6ZM12 6v15"/></svg>
         <h2><button class="sheet-link" aria-haspopup="dialog" aria-controls="practice" disabled>Offline practice</button></h2>
-        <p>Follow Pip through Italy and earn a guide seal in your sample passport.</p>
+        <p>Explore Italy’s regions, rivers and mountains on a study map.</p>
       </article>
     </section>
     <section class="next" aria-labelledby="whats-new">
@@ -218,10 +219,11 @@
       <div class="story">
         <p class="eyebrow" id="whats-new">What’s new in GeoLogic 5</p>
         <h2>Meet Pip<button type="button" class="listen" aria-haspopup="dialog" aria-controls="meet" aria-label="Play Pip’s greeting in English" title="Play Pip’s greeting in English" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8v8l6-4Z" fill="currentColor" stroke-linejoin="round"/></svg></button></h2>
-        <p>Tap a stamp in Pip’s passport to make a postcard. Add a note, a fact or a different outfit for Pip.</p>
+        <p>Each first visit earns a white stamp. Pass three exams to turn its border bronze, silver and gold.</p>
+        <div class="border-progress" data-sample></div>
         <div class="story-links">
           <button class="sheet-link" aria-haspopup="dialog" aria-controls="postcards" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 7.2 6a2.8 2.8 0 0 0 3.6 0L21 6"/></svg>Pip’s postcards</button>
-          <button class="sheet-link" aria-haspopup="dialog" aria-controls="room" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg>Pip’s home</button>
+          <button class="sheet-link" aria-haspopup="dialog" aria-controls="boarding" data-paint hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13v-2l2-1 3 1h2L7 3h3l5 8h5a1.5 1.5 0 0 1 0 3h-5l-5 7H7l3-7H8l-3 1Z" fill="currentColor" stroke-width="1"/></svg>Pip’s plane</button>
           <button class="sheet-link" aria-haspopup="dialog" aria-controls="journal" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M9 6V4q0-1 1-1h4q1 0 1 1v2M8 6v14m8-14v14"/></svg>Travel journal</button>
           <button class="sheet-link" aria-haspopup="dialog" aria-controls="rewards" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>Continents &amp; rewards</button>
         </div>
@@ -295,7 +297,7 @@
           <h2 id="practice-title">Offline practice</h2>
           <button type="button" class="practice-art" aria-haspopup="dialog" aria-controls="path" hidden>
             <img src="./assets/cards/IT.webp" width="800" height="400" loading="lazy" alt="">
-            <span>Country path · Italy</span>
+            <span>Country course · Italy</span>
             <strong>Explore with Pip <span aria-hidden="true">→</span></strong>
           </button>
           <button class="sheet-link" aria-haspopup="dialog" aria-controls="study" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>Study map · Italy</button>
@@ -328,7 +330,7 @@
           <input class="preview-url" type="url" aria-label="Link to GeoLogic" readonly hidden>
         </div>
         <div class="sheet-content">
-          <h2 id="path-title">Country path · Italy</h2>
+          <h2 id="path-title">Country course · Italy</h2>
           <div class="lesson-layout">
             <div class="lesson-art">
               <picture>
@@ -340,7 +342,7 @@
                 <span></span>
                 <button class="sheet-link" aria-haspopup="dialog" aria-controls="study" hidden>Study map</button>
               </div>
-              <progress max="5" value="0" aria-label="Country path"></progress>
+              <progress max="5" value="0" aria-label="Country course"></progress>
               <div class="lesson-body" aria-live="polite" aria-atomic="true"></div>
               <div class="lesson-tools" hidden>
                 <button type="button" class="show-me"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8v8l6-4Z" fill="currentColor" stroke-linejoin="round"/></svg>Show me</button>
@@ -349,17 +351,7 @@
               <button type="button" class="lesson-next"></button>
             </div>
           </div>
-          <div class="path-finish" hidden>
-            <img src="./assets/previews/guide-IT.webp" width="114" height="114" loading="lazy" alt="">
-            <h3 tabindex="-1">Guide seal earned</h3>
-            <p>Open Italy’s stamp in the sample passport to see your seal. Tap the image to see how it looks in the app.</p>
-            <a class="seal-screen" href="./assets/screens/en-seal.webp" data-screen="Guide seal earned" data-view="seal" data-alt="Italy’s stamp and guide seal in Pip’s GeoLogic 5 passport." aria-label="View full screen · Guide seal earned">
-          <noscript><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/screens/small/en-seal-dark.webp"><img src="./assets/screens/small/en-seal.webp" alt="Italy’s stamp and guide seal in Pip’s GeoLogic 5 passport." loading="lazy"></picture></noscript>
-          <span class="expand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></svg></span>
-        </a>
-            <button type="button" class="retry"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>Repeat the path</button>
-          </div>
-          <template class="path-copy">{"lessons":[{"layer":"location","focus":[],"title":"Find Italy","tip":"Look for the boot in southern Europe. That’s Italy, stretching out into the Mediterranean.","task":"Find Italy.","questions":[{"prompt":"Which continent is Italy in?","answers":["Europe","Asia","Africa"]}]},{"layer":"regions","focus":["IT-62","IT-82"],"title":"Regions","tip":"Rome is in Lazio, on the west coast. Follow the boot down to its toe. The island just beyond it is Sicily.","task":"Find Lazio.","questions":[{"prompt":"Which region is Rome in?","answers":["Lazio","Veneto","Sicily"]},{"prompt":"Which island lies just beyond the toe of Italy’s boot?","answers":["Sicily","Tuscany","Lazio"]}]},{"layer":"cities","focus":["rome","bologna"],"title":"Cities","tip":"Start at Rome, Italy’s capital. Head north on the map to find Bologna.","task":"Find Bologna.","questions":[{"prompt":"What is the capital of Italy?","answers":["Rome","Milan","Naples"]},{"prompt":"Which city is north of Rome?","answers":["Bologna","Palermo","Naples"]}]},{"layer":"rivers","focus":["po","tiber"],"title":"Rivers","tip":"Trace the Po across northern Italy. Farther south, the Tiber flows through Rome.","task":"Find the Po.","questions":[{"prompt":"Which river flows across northern Italy to the Adriatic Sea?","answers":["Po","Tiber","Seine"]},{"prompt":"Which river runs through Rome?","answers":["Tiber","Po","Seine"]}]},{"layer":"mountains","focus":["matterhorn","etna"],"title":"Mountains","tip":"Find the Matterhorn on the Swiss border. Now look south for Mount Etna, a volcano on Sicily.","task":"Find the Matterhorn.","questions":[{"prompt":"Which peak is on the border with Switzerland?","answers":["Matterhorn","Mount Etna","Mount Vesuvius"]}]}],"labels":{"steps":"Step {n} of {total}","questionCount":"Question {n} of {total}","checkStep":"Quick quiz","nextStep":"Continue","nextCheck":"Next question","correct":"That’s right!","missed":"The answer is {answer}.","tryStep":"Review and retry","challenge":"Final challenge","goal":"Get 7 of 8 right to earn Italy’s guide seal. You can try again.","beginFinal":"Start challenge","tryFinal":"Retry challenge","seeScore":"See results","score":"{n} of {total} correct","seeSeal":"See my seal"}}</template>
+          <template class="path-copy">{"lessons":[{"layer":"location","focus":[],"title":"Find Italy","tip":"Look for the boot in southern Europe. That’s Italy, stretching out into the Mediterranean.","task":"Find Italy.","questions":[{"prompt":"Which continent is Italy in?","answers":["Europe","Asia","Africa"]}]},{"layer":"regions","focus":["IT-62","IT-82"],"title":"Regions","tip":"Rome is in Lazio, on the west coast. Follow the boot down to its toe. The island just beyond it is Sicily.","task":"Find Lazio.","questions":[{"prompt":"Which region is Rome in?","answers":["Lazio","Veneto","Sicily"]},{"prompt":"Which island lies just beyond the toe of Italy’s boot?","answers":["Sicily","Tuscany","Lazio"]}]},{"layer":"cities","focus":["rome","bologna"],"title":"Cities","tip":"Start at Rome, Italy’s capital. Head north on the map to find Bologna.","task":"Find Bologna.","questions":[{"prompt":"What is the capital of Italy?","answers":["Rome","Milan","Naples"]},{"prompt":"Which city is north of Rome?","answers":["Bologna","Palermo","Naples"]}]},{"layer":"rivers","focus":["po","tiber"],"title":"Rivers","tip":"Trace the Po across northern Italy. Farther south, the Tiber flows through Rome.","task":"Find the Po.","questions":[{"prompt":"Which river flows across northern Italy to the Adriatic Sea?","answers":["Po","Tiber","Seine"]},{"prompt":"Which river runs through Rome?","answers":["Tiber","Po","Seine"]}]},{"layer":"mountains","focus":["matterhorn","etna"],"title":"Mountains","tip":"Find the Matterhorn on the Swiss border. Now look south for Mount Etna, a volcano on Sicily.","task":"Find the Matterhorn.","questions":[{"prompt":"Which peak is on the border with Switzerland?","answers":["Matterhorn","Mount Etna","Mount Vesuvius"]}]}],"labels":{"steps":"Step {n} of {total}","questionCount":"Question {n} of {total}","checkStep":"Quick quiz","nextStep":"Continue","nextCheck":"Next question","correct":"That’s right!","missed":"The answer is {answer}.","tryStep":"Review and retry","boardingPass":"Boarding pass"}}</template>
         </div>
       </div>
     </dialog>
@@ -444,7 +436,7 @@
         </div>
       </div>
     </dialog>
-    <dialog class="sheet" id="room" aria-labelledby="room-title">
+    <dialog class="sheet" id="boarding" aria-labelledby="boarding-title" data-assets="./assets/">
       <div>
         <div class="sheet-bar">
           <span>GeoLogic 5 preview</span>
@@ -456,53 +448,88 @@
           <input class="preview-url" type="url" aria-label="Link to GeoLogic" readonly hidden>
         </div>
         <div class="sheet-content">
-          <h2 id="room-title">Pip’s home</h2>
-          <p>Tap the window to change the view. Pick a spot on the shelf, then choose a souvenir.</p>
-          <div class="room-layout">
-            <div class="cabin">
-              <label class="window">
-                <img alt="">
-                <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="m4 18 5-4 3 2 4-5 5 5"/></svg><b></b></span>
-                <select aria-label="Choose a postcard for the window"><option value="AQ">Antarctica</option><option value="AU">Australia</option><option value="BR">Brazil</option><option value="EG">Egypt</option><option value="FR">France</option><option value="IT">Italy</option><option value="JP">Japan</option><option value="NL">Netherlands</option><option value="ES">Spain</option><option value="US">United States</option></select>
+          <h2 id="boarding-title" tabindex="-1">Boarding pass</h2>
+          <div class="departures">
+            <div class="ticket">
+              <div class="runway">
+                <span>Antarctica</span>
+                <svg class="aircraft" viewBox="0 0 164 126" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="hull" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+                    <g id="tyre"><circle r="7.5" fill="#16293b"/><circle r="4" fill="#ffcc5d"/><circle r="1.7" fill="#172c46"/></g>
+                    <clipPath id="cockpit"><rect x="28" width="100" height="75"/></clipPath>
+                    <path id="fuselage" d="M15 69C51 64 73 84 117 61Q140 55 142 76C151 120 65 99 15 78Z"/>
+                  </defs>
+                  <path d="M47 89 40 114 60 93M106 89 118 114 119 93" fill="none" stroke="#142a41" stroke-width="3"/>
+                  <use href="#tyre" x="40" y="114"/><use href="#tyre" x="118" y="114"/>
+                  <g stroke="#073674" stroke-width="2.5" stroke-linejoin="round">
+                    <path d="M15 76 7 45Q12 34 26 45L49 74Z" fill="var(--tail)"/>
+                    <path d="m15 56 4-8 5 8-5-3Z" fill="#fff" stroke="none"/>
+                    <ellipse cx="24" cy="74" rx="21" ry="5.5" fill="var(--wings)"/>
+                    <ellipse cx="77" cy="71" rx="42" ry="14" fill="#073674"/>
+                    <image x="35" y="7" width="82" height="86" href="./assets/pip.webp" clip-path="url(#cockpit)"/>
+                    <use href="#fuselage" fill="var(--body)"/>
+                    <use href="#fuselage" fill="url(#hull)"/>
+                    <path class="stripe" d="M19 74Q83 98 124 72" fill="none" stroke="var(--tail)" stroke-width="5"/>
+                    <rect x="123" y="60" width="20" height="36" rx="10" fill="var(--tail)"/>
+                    <path d="M109 70v7m4-7v7m4-7v7"/>
+                    <path d="M78 86Q116 79 110 91L64 105Q28 109 34 102Z" fill="var(--wings)"/>
+                    <path d="M51 98 69 99" stroke="#fff" stroke-width="5"/>
+                    <g class="prop"><ellipse cx="149" cy="76" rx="4" ry="31" fill="#ffbc28"/></g>
+                    <circle cx="149" cy="76" r="6" fill="#ffce39"/>
+                  </g>
+                </svg>
+              </div>
+              <label class="boarding-route">
+                <span>Destination<strong></strong></span>
+                <b>AQ <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13v-2l2-1 3 1h2L7 3h3l5 8h5a1.5 1.5 0 0 1 0 3h-5l-5 7H7l3-7H8l-3 1Z" fill="currentColor" stroke-width="1"/></svg> <span>IT</span></b>
+                <select aria-label="Destination" name="arrival"><option value="IT">Italy</option><option value="NL">Netherlands</option><option value="FR">France</option></select>
               </label>
-              <img class="resident" alt="Pip">
-              <div class="shelf" data-slot="Spot {n}" data-empty="Empty">
-                <button type="button"><img alt=""><span></span></button>
-                <button type="button"><img alt=""><span></span></button>
-                <button type="button"><img alt=""><span></span></button>
+            </div>
+            <details class="paint">
+              <summary>Pip’s plane</summary>
+              <label>Design<select name="stripe"><option value="explorer">Explorer</option><option value="racing">Racing</option><option value="wave">Wave</option><option value="mail">Air mail</option><option value="plain">Plain</option></select></label>
+              <fieldset><legend>Colour</legend><div class="swatches"><label style="--paint:#ffe6ad"><input class="sr-only" type="radio" name="paint" value="#ffe6ad" aria-label="Cream" checked><span></span></label><label style="--paint:#12386a"><input class="sr-only" type="radio" name="paint" value="#12386a" aria-label="Navy"><span></span></label><label style="--paint:#008e96"><input class="sr-only" type="radio" name="paint" value="#008e96" aria-label="Teal"><span></span></label><label style="--paint:#32acfa"><input class="sr-only" type="radio" name="paint" value="#32acfa" aria-label="Sky blue"><span></span></label><label style="--paint:#ff9500"><input class="sr-only" type="radio" name="paint" value="#ff9500" aria-label="Orange"><span></span></label><label style="--paint:#e82c3d"><input class="sr-only" type="radio" name="paint" value="#e82c3d" aria-label="Red"><span></span></label><label style="--paint:#e54c91"><input class="sr-only" type="radio" name="paint" value="#e54c91" aria-label="Pink"><span></span></label><label style="--paint:#6546d6"><input class="sr-only" type="radio" name="paint" value="#6546d6" aria-label="Violet"><span></span></label></div></fieldset>
+            </details>
+            <button type="button" class="lesson-next takeoff">Take off and try a lesson <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13v-2l2-1 3 1h2L7 3h3l5 8h5a1.5 1.5 0 0 1 0 3h-5l-5 7H7l3-7H8l-3 1Z" fill="currentColor" stroke-width="1"/></svg></button>
+          </div>
+          <div class="academy" hidden>
+            <div class="progress-label"><span></span><button type="button" class="other-flight">Boarding pass</button></div>
+            <div class="deck">
+              <div class="flip-card" aria-live="polite" aria-atomic="true">
+                <img alt="">
+                <div>
+                  <span></span>
+                  <h3></h3>
+                  <strong></strong>
+                </div>
+              </div>
+              <div class="lesson-tools">
+                <button type="button" class="turn"></button>
+                <button type="button" class="advance">Next card →</button>
               </div>
             </div>
-            <div class="decor">
-              <span class="sr-only" role="status" aria-atomic="true"></span>
-              <div class="gift-options" role="group" aria-label="Choose a souvenir">
-                <button type="button" data-choice="AQ" title="Antarctica" aria-label="Antarctica">
-                  <img src="./assets/previews/gift-AQ.webp" width="64" height="67" loading="lazy" alt=""></button>
-                <button type="button" data-choice="AU" title="Australia" aria-label="Australia">
-                  <img src="./assets/previews/gift-AU.webp" width="64" height="67" loading="lazy" alt=""></button>
-                <button type="button" data-choice="BR" title="Brazil" aria-label="Brazil">
-                  <img src="./assets/previews/gift-BR.webp" width="64" height="67" loading="lazy" alt=""></button>
-                <button type="button" data-choice="EG" title="Egypt" aria-label="Egypt">
-                  <img src="./assets/previews/gift-EG.webp" width="64" height="67" loading="lazy" alt=""></button>
-                <button type="button" data-choice="FR" title="France" aria-label="France">
-                  <img src="./assets/previews/gift-FR.webp" width="64" height="67" loading="lazy" alt=""></button>
-                <button type="button" data-choice="IT" title="Italy" aria-label="Italy">
-                  <img src="./assets/previews/gift-IT.webp" width="64" height="67" loading="lazy" alt=""></button>
-                <button type="button" data-choice="JP" title="Japan" aria-label="Japan">
-                  <img src="./assets/previews/gift-JP.webp" width="64" height="67" loading="lazy" alt=""></button>
-                <button type="button" data-choice="NL" title="Netherlands" aria-label="Netherlands">
-                  <img src="./assets/previews/gift-NL.webp" width="64" height="67" loading="lazy" alt=""></button>
-                <button type="button" data-choice="ES" title="Spain" aria-label="Spain">
-                  <img src="./assets/previews/gift-ES.webp" width="64" height="67" loading="lazy" alt=""></button>
-                <button type="button" data-choice="US" title="United States" aria-label="United States">
-                  <img src="./assets/previews/gift-US.webp" width="64" height="67" loading="lazy" alt=""></button>
-              </div>
-              <button type="button" class="clear-spot">Remove from shelf</button>
-              <div class="room-actions">
-                <button class="sheet-link" aria-haspopup="dialog" aria-controls="wardrobe" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3-6 3.5L4 12l3-1v10h10V11l3 1 2-5.5L16 3a4 4 0 0 1-8 0Z"/></svg>Pip’s wardrobe</button>
-                <button type="button" class="restore-room">Start over</button>
-              </div>
+            <div class="exam" hidden>
+              <progress max="12" value="0" aria-label="Stamp exam"></progress>
+              <h3 tabindex="-1"></h3>
+              <div class="answers"></div>
+              <p role="status"></p>
+              <button type="button" class="lesson-next"></button>
+            </div>
+            <div class="exam-start">
+              <div class="border-progress"></div>
+              <p></p>
+              <button type="button" class="lesson-next"></button>
+            </div>
+            <div class="exam-end" hidden>
+              <h3 tabindex="-1"></h3>
+              <p></p>
+              <div class="border-progress"></div>
+              <button type="button" class="lesson-next"></button>
+              <button type="button" class="sheet-link review-cards">Review cards</button>
             </div>
           </div>
+          <template>{"regions":{"IT":[["Lazio","Rome"],["Veneto","Venice"],["Tuscany","Florence"],["Lombardy","Milan"],["Campania","Naples"],["Sicily","Palermo"],["Liguria","Genoa"],["Emilia-Romagna","Bologna"],["Piedmont","Turin"],["Sardinia","Cagliari"],["Umbria","Perugia"],["Apulia","Bari"]],"NL":[["Drenthe","Assen"],["Flevoland","Lelystad"],["Friesland","Leeuwarden"],["Gelderland","Arnhem"],["Groningen","Groningen"],["Limburg","Maastricht"],["Noord-Brabant","’s-Hertogenbosch"],["Noord-Holland","Haarlem"],["Overijssel","Zwolle"],["Utrecht","Utrecht"],["Zeeland","Middelburg"],["Zuid-Holland","The Hague"]],"FR":[["Alpes-Maritimes","Nice"],["Bouches-du-Rhône","Marseille"],["Côte-d'Or","Dijon"],["Haute-Garonne","Toulouse"],["Gironde","Bordeaux"],["Hérault","Montpellier"],["Ille-et-Vilaine","Rennes"],["Isère","Grenoble"],["Loire-Atlantique","Nantes"],["Nord","Lille"],["Bas-Rhin","Strasbourg"],["Seine-Maritime","Rouen"]]},"labels":{"firstVisit":"First visit","bronze":"Bronze","silver":"Silver","gold":"Gold","boardingPass":"Boarding pass","testYourself":"Test yourself","reveal":"Reveal answer","goal":"Get {n} of {total} right to pass.","beginFinal":"Start exam","tryFinal":"Try the exam again","seeScore":"See results","score":"{n} of {total} correct","correct":"That’s right!","missed":"The answer is {answer}.","nextCheck":"Next question","questionCount":"Question {n} of {total}","steps":"Step {n} of {total}","earnedBorder":"Stamp upgraded · {level}","cardsIT":"Regions and capitals","cardsFR":"Departments and prefectures","cardsNL":"Provinces and capitals","askIT":"{place} · Which city is the regional capital?","askNL":"{place} · Which city is the provincial capital?","askFR":"{place} · Which city is the prefecture?","reverseIT":"{city} is the capital of which region?","reverseNL":"{city} is the capital of which province?","reverseFR":"{city} is the prefecture of which department?"}}</template>
         </div>
       </div>
     </dialog>
@@ -677,11 +704,11 @@
           </video>
           <p class="ice-caption" data-intro="Pip on his iceberg · English · 15 sec">Pip on his iceberg · English · 15 sec</p>
           <details><summary>Transcript</summary><p>Oh! Hi there! I’m Pip! I saved you a spot on my iceberg! Whoa! [giggles] It’s a little slippery! So… What’s your name?</p></details>
-          <button type="button" class="sheet-link" aria-haspopup="dialog" aria-controls="path" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>Country path · Italy</button>
+          <button type="button" class="sheet-link" aria-haspopup="dialog" aria-controls="path" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>Country course · Italy</button>
         </div>
       </div>
     </dialog>
-    <template class="voice-data" data-base="./assets/voice/" data-practice="Practice · No score" data-pick="Tap the map or choose a place" data-choose="Choose a place" data-back="Back to lesson">{"10":{"cuts":[0,2.62],"text":["Follow the river around the bends.","Now try tracing it yourself!"],"frames":"0000032233333333213322223332133333212333333333222212322222222221000000000000000000012333333201123200123332213333211222211123322222100000000000000"},"11":{"cuts":[0,1.6,3.36],"text":["See that peak?","Look at the ridges around it.","That’s your clue!"],"frames":"000000000000000223221233200012233320000000000000000123301330133223331133312322333333332222220000000000000033332012112333300213333333332200000000"},"13":{"cuts":[0],"text":["You found it!"],"frames":"00000000000123322220000333333333222333332220000000000000"},"14":{"cuts":[0,1.7],"text":["Almost!","Let’s take another look."],"frames":"00000000000233333333333223333332322211000000000000000002233332001110001123310232233311322222233210001000000000"},"15":{"cuts":[0,2.36],"text":["Your turn to be my guide.","Let’s earn that seal!"],"frames":"00000000000012233333330112333332112202322222333331022233333222220000000002233230011001233332222233332001111122222222222221100000000"},"07":{"cuts":[0,1.6],"text":["Look for the flag.","Now, can you find this country on your own?"],"frames":"000000000122232001002213200023333332210000000000000012333332221001233332222000233333323312233321101233320012323333333333333332222222100000000"},"08":{"cuts":[0,2.09],"text":["Look at the shape.","Can you spot it again without the label?"],"frames":"000000000012223333200000002331002322222332221000000000000000000000013333333332222003332013312331333333332221123333320003333333332133333200000000"},"09":{"cuts":[0,2.3],"text":["Start at the capital.","Watch which way I go!"],"frames":"0000000000000111102333333311123210022011232101201132222100000000000000000123333100122100000331001212333333333331033333222222100000000"}}</template>
+    <template class="voice-data" data-base="./assets/voice/" data-practice="Practice · No score" data-pick="Tap the map or choose a place" data-choose="Choose a place" data-back="Back to lesson">{"10":{"cuts":[0,2.62],"text":["Follow the river around the bends.","Now try tracing it yourself!"],"frames":"0000032233333333213322223332133333212333333333222212322222222221000000000000000000012333333201123200123332213333211222211123322222100000000000000"},"11":{"cuts":[0,1.6,3.36],"text":["See that peak?","Look at the ridges around it.","That’s your clue!"],"frames":"000000000000000223221233200012233320000000000000000123301330133223331133312322333333332222220000000000000033332012112333300213333333332200000000"},"13":{"cuts":[0],"text":["You found it!"],"frames":"00000000000123322220000333333333222333332220000000000000"},"14":{"cuts":[0,1.7],"text":["Almost!","Let’s take another look."],"frames":"00000000000233333333333223333332322211000000000000000002233332001110001123310232233311322222233210001000000000"},"07":{"cuts":[0,1.6],"text":["Look for the flag.","Now, can you find this country on your own?"],"frames":"000000000122232001002213200023333332210000000000000012333332221001233332222000233333323312233321101233320012323333333333333332222222100000000"},"08":{"cuts":[0,2.09],"text":["Look at the shape.","Can you spot it again without the label?"],"frames":"000000000012223333200000002331002322222332221000000000000000000000013333333332222003332013312331333333332221123333320003333333332133333200000000"},"09":{"cuts":[0,2.3],"text":["Start at the capital.","Watch which way I go!"],"frames":"0000000000000111102333333311123210022011232101201132222100000000000000000123333100122100000331001212333333333331033333222222100000000"}}</template>
     <template class="sound-controls">
       <button type="button" class="speaker" title="Practice audio" aria-label="Practice audio" aria-expanded="false">
         <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -750,28 +777,27 @@
             <img class="fjord" src="./assets/cards/NZ.webp" loading="lazy" alt="">
             <div>
               <img src="./assets/previews/arrival.webp" width="84" height="89" loading="lazy" alt="">
-              <strong>Sample week · 12 of 35 stars</strong>
+              <strong>Sample week · 475 XP</strong>
               <h3>Fjord</h3>
-              <p>3 more stars to reach Summit</p>
-              <progress max="35" value="12" aria-label="Sample week · 12 of 35 stars"></progress>
+              <p>Top 7 of 30 move up</p>
             </div>
           </div>
-          <ol class="week"><li>Mon<strong>4</strong></li><li>Tue<strong>3</strong></li><li>Wed<strong>5</strong></li><li>Thu<strong>–</strong></li><li>Fri<strong>–</strong></li><li>Sat<strong>–</strong></li><li>Sun<strong>–</strong></li></ol>
-          <p>Your best tour each day earns one star per correct answer. Replays can help you move up on Monday, even offline.</p>
+          <ol class="week"><li>Mon<strong>125</strong></li><li>Tue<strong>200</strong></li><li>Wed<strong>150</strong></li><li>Thu<strong>–</strong></li><li>Fri<strong>–</strong></li><li>Sat<strong>–</strong></li><li>Sun<strong>–</strong></li></ol>
+          <p>Your weekly XP determines your group ranking. Each new week starts on Monday at 00:00 UTC.</p>
           <h3>Weekly cups</h3>
-          <ol class="cups"><li class="bronze"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2v1q0 5 5 5m11-6h4v1q0 5-5 5m-5 3v4m-5 3h10m-9 0 2-3h4l2 3"/></svg><strong>Bronze</strong><span>★ 5</span></li><li class="silver"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2v1q0 5 5 5m11-6h4v1q0 5-5 5m-5 3v4m-5 3h10m-9 0 2-3h4l2 3"/></svg><strong>Silver</strong><span>★ 15</span></li><li class="gold"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2v1q0 5 5 5m11-6h4v1q0 5-5 5m-5 3v4m-5 3h10m-9 0 2-3h4l2 3"/></svg><strong>Gold</strong><span>★ 25</span></li></ol>
-          <p>12 stars earn bronze. Three more unlock silver. On Monday, your best cup joins the collection at Pip’s home.</p>
+          <ol class="cups"><li class="gold"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2v1q0 5 5 5m11-6h4v1q0 5-5 5m-5 3v4m-5 3h10m-9 0 2-3h4l2 3"/></svg><strong>Gold</strong><span>#1</span></li><li class="silver"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2v1q0 5 5 5m11-6h4v1q0 5-5 5m-5 3v4m-5 3h10m-9 0 2-3h4l2 3"/></svg><strong>Silver</strong><span>#2</span></li><li class="bronze"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2v1q0 5 5 5m11-6h4v1q0 5-5 5m-5 3v4m-5 3h10m-9 0 2-3h4l2 3"/></svg><strong>Bronze</strong><span>#3</span></li></ol>
+          <p>The top three in each group win gold, silver and bronze.</p>
           <h3>Game Center friends</h3>
           <table class="standings">
             <caption>Sample standings · Fictional players</caption>
             <thead class="sr-only"><tr><th>Rank</th><th>Player</th><th>Points</th></tr></thead>
             <tbody>
-              <tr><td>1</td><th scope="row">Tess</th><td>475 pts</td></tr>
-              <tr class="my-score"><td>1</td><th scope="row">You</th><td>475 pts</td></tr>
-              <tr><td>3</td><th scope="row">Vic</th><td>225 pts</td></tr>
+              <tr><td>1</td><th scope="row">Tess</th><td>475 XP</td></tr>
+              <tr class="my-score"><td>1</td><th scope="row">You</th><td>475 XP</td></tr>
+              <tr><td>3</td><th scope="row">Vic</th><td>225 XP</td></tr>
             </tbody>
           </table>
-          <p>Game Center is optional and still in testing. Connect before your first tour. Only that first attempt counts for Apple’s leaderboards.</p>
+          <p>Game Center is optional. Enable weekly XP to compare scores with friends.</p>
         </div>
       </div>
     </dialog>
@@ -804,11 +830,7 @@
           </div>
           <p id="postcard-fact"></p>
           <button class="sheet-link customize" aria-haspopup="dialog" aria-controls="postcards" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 7.2 6a2.8 2.8 0 0 0 3.6 0L21 6"/></svg>Personalize postcard</button>
-          <div class="earned-seal" hidden>
-            <img src="./assets/previews/guide-IT.webp" width="48" height="48" loading="lazy" alt="">
-            <strong>Guide seal earned</strong>
-          </div>
-          <button class="sheet-link set-window" aria-haspopup="dialog" aria-controls="room" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg>Show at Pip’s home</button>
+          <div class="border-progress" data-postcard hidden></div>
           <span class="card-status" role="status"></span>
           <input class="card-url" type="url" aria-label="Postcard link" readonly hidden>
           <div class="souvenir">
@@ -819,8 +841,9 @@
       </div>
     </dialog>
   </main>
+  <script src="./assets/boarding.js?v=217e1b756fc1" defer></script>
   <script src="./assets/postcards.js?v=e97270f94527" defer></script>
-  <script src="./assets/preview.js?v=1b95ee92dcf1" defer></script>
+  <script src="./assets/preview.js?v=e9f694b5772c" defer></script>
   <footer class="wrap flex flex-col gap-5 border-t border-ink/10 py-9 text-sm text-muted md:flex-row md:items-center md:justify-between">
     <a class="inline-flex items-center gap-2 font-semibold" href="./">
       <img src="./assets/app-icon.png?v=7f6ac3e10b30" width="20" height="20" alt="">© 2026 Jarik Okkerman

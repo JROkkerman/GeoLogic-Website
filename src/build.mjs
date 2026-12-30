@@ -3,6 +3,7 @@ import { strict as assert } from 'node:assert';
 import { createHash } from 'node:crypto';
 import { icons } from './icons.mjs';
 import { countryPath, locationMap } from './country-path.mjs';
+import { boardingPass } from './boarding.mjs';
 import { speech } from './speech.mjs';
 locationMap();
 
@@ -16,7 +17,7 @@ const read = file => readFileSync('src/' + file, 'utf8').trim();
 const languageDir = lang => lang==='en' ? '' : lang+'/';
 const layout = read('layout.html').replace(/^( *){{(links|modes)}}$/gm, (_,indent,part)=>
   read(part+'.html').split('\n').map(line=>indent+line.trim()).join('\n'));
-const templates = Object.fromEntries(Object.keys(pages).map(page => [page,layout.replace('{{content}}',read(page+'.html'))
+const templates = Object.fromEntries(Object.keys(pages).map(page => [page,layout.replace('{{content}}',read(page+'.html')).replace('{{boarding}}',read('boarding.html'))
   .replaceAll('{{sheetBar}}',read('sheet-bar.html'))]));
 const places = JSON.parse(read('places.json'));
 const redirects = places.map(place=>place.id.toLowerCase());
@@ -56,6 +57,7 @@ const stylesheet=asset('site.css'), preferencesScript=asset('preferences.js');
 const planeFrames=asset('previews/flight.webp'),planeMovie=asset('previews/rome-tokyo.mp4'),planePoster=asset('previews/rome-tokyo.webp');
 const favicons={favicon:asset('favicon.svg'),favicon16:asset('favicon-16.png'),
   favicon32:asset('favicon-32.png'),favicon64:asset('favicon-64.png')};
+const boardingScript=asset('boarding.js');
 const postcardScript=asset('postcards.js');
 const previewScript=asset('preview.js'), wave=asset('pip-wave.webp'), appIcon=asset('app-icon.png');
 function write(dir,html){
@@ -96,25 +98,20 @@ for(const [lang,native] of Object.entries(names)){
   const pathPreview=countryPath(italy,lang,copy,format);
   const assets=(home?'../':'./')+'assets/';
   const destinations=Object.keys(souvenirs).sort((a,b)=>country.of(a).localeCompare(country.of(b),lang));
-  const windowOptions=destinations.map(id=>`<option value="${id}">${format(country.of(id))}</option>`).join('');
+  const postcardOptions=destinations.map(id=>`<option value="${id}">${format(country.of(id))}</option>`).join('');
   const accessories=Object.keys(looks).map(id=>'<option value="'+id+'">'+strings[id]+'</option>').join('');
   const continents=['002','005','003','009','150','142','AQ'];
   const cardRegions=JSON.stringify(Object.fromEntries(destinations.map(id=>{
     const region=places.find(p=>p.id===id).region;
     return [id,country.of(continents[region])];
   }))).replaceAll('&','&amp;').replaceAll('<','&lt;');
-  const giftChoices=destinations.map(id=>{
-    const name=format(country.of(id));
-    return `<button type="button" data-choice="${id}" title="${name}" aria-label="${name}">
-                  <img src="${assets}previews/gift-${id}.webp" width="64" height="67" loading="lazy" alt=""></button>`;
-  }).join('\n                ');
   const mapPaths=italy.map(({id,shape})=>`<path data-area="${id}" d="${shape}"/>`).join('\n                ');
   const areaOptions=italy.slice().sort((a,b)=>a[lang][0].localeCompare(b[lang][0],lang)).map(area=>{
     const [name,seat]=area[lang];
     return `<option value="${area.id}" data-seat="${format(seat)}">${format(name)}</option>`;
   }).join('');
-  const cups=[['bronze',5],['silver',15],['gold',25]].map(([metal,stars])=>
-    `<li class="${metal}">${icons.trophy}<strong>${strings[metal]}</strong><span>★ ${stars}</span></li>`).join('');
+  const cups=[['gold',1],['silver',2],['bronze',3]].map(([metal,rank])=>
+    `<li class="${metal}">${icons.trophy}<strong>${strings[metal]}</strong><span>#${rank}</span></li>`).join('');
   const postcard=(id,content='',description='')=>{
     const scene=format(lang==='en'?profiles[id].scene:captions[id][lang]);
     const name=format(country.of(id));
@@ -139,7 +136,7 @@ for(const [lang,native] of Object.entries(names)){
               <img src="${assets}previews/look-${item}.webp" width="54" height="56" loading="lazy" alt=""></label>`;
   }).join('\n            ');
   const weekday=new Intl.DateTimeFormat(lang,{weekday:'short',timeZone:'UTC'});
-  const week=[4,3,5,'–','–','–','–'].map((stars,i)=>
+  const week=[125,200,150,'–','–','–','–'].map((stars,i)=>
     `<li>${weekday.format(Date.UTC(2026,0,5+i))}<strong>${stars}</strong></li>`).join('');
   const stamps=stampOrder.map(id=>postcard(id)).join('\n            ');
   // The expanded passport has four columns on iPad and five on the open Duo.
@@ -165,15 +162,16 @@ for(const [lang,native] of Object.entries(names)){
   // a system-aware picture for visitors browsing without JavaScript.
   const screen=(cls,id,label,alt)=>{
     const prefix=assets+'screens/';
-    const file=lang+'-'+id;
-    const light=file+'.webp', dark=file+'-dark.webp';
+    const lounge=['iphone','ipad','duo'].includes(id);
+    const file=(lounge?'lounge':lang)+'-'+id;
+    const light=file+'.webp', dark=lounge?light:file+'-dark.webp';
     for(const src of [light,dark]){
       assert.ok(existsSync('assets/screens/'+src),src);
       assert.ok(existsSync('assets/screens/small/'+src),src);
     }
     const revision=id==='passport'?'?v=59':'';
-    const cover=id==='duo'?` data-cover="${prefix}${lang}-cover.webp" data-compact="${strings.coverAlt}"`:'';
-    return `<a class="${cls}" href="${prefix}${light}${revision}" data-screen="${label}" data-view="${id}" data-alt="${alt}"${cover} aria-label="${strings.enlarge} · ${label}">
+    const cover=id==='duo'?` data-cover="${prefix}lounge-cover.webp" data-compact="${strings.coverAlt}"`:'';
+    return `<a class="${cls}" href="${prefix}${light}${revision}" data-screen="${label}" data-view="${id}"${lounge?' data-lounge':''} data-alt="${alt}"${cover} aria-label="${strings.enlarge} · ${label}">
           <noscript><picture><source media="(prefers-color-scheme: dark)" srcset="${prefix}small/${dark}${revision}"><img src="${prefix}small/${light}${revision}" alt="${alt}" loading="lazy"></picture></noscript>
           <span class="expand">${icons.expand}</span>
         </a>`;
@@ -189,9 +187,8 @@ for(const [lang,native] of Object.entries(names)){
       '<a href="'+root+languageDir(code)+path+'" hreflang="'+code+'" lang="'+code+'"'+(code===lang?' aria-current="true"':'')+'>'+name+'</a>').join('\n          ');
     const values={...strings,...icons,...favicons,lang,native,stamps,spread,factOptions,regions,stops,routeLabels,outfits,week,code:lang.toUpperCase(),page,root,base,questions,canonical,
       alternates,languages,mail,store,stylesheet,preferencesScript,previewScript,wave,blink,nod,appIcon,badgeWidth:lang==='fr'?127:120,
-      postcardScript,accessories,cardRegions,windowOptions,giftChoices,mapPaths,areaOptions,cups,italyName:country.of('IT'),...pathPreview,
+      postcardScript,accessories,cardRegions,postcardOptions,boardingScript,...boardingPass(italy,lang,country,copy,format),mapPaths,areaOptions,cups,italyName:country.of('IT'),...pathPreview,
       planeFrames,planeMovie,planePoster,...spoken,iceMovie:asset('voice/meet.mp4'),icePoster:asset('voice/ice.webp'),iceTrack:asset('voice/'+lang+'.vtt'),
-      sealScreen:screen('seal-screen','seal',strings.earnedSeal,strings.sealAlt),
       phoneScreen:screen('device phone','iphone','iPhone',strings.exploreAlt),
       tabletScreen:screen('device tablet','ipad','iPad',strings.tabletAlt),
       duoScreen:screen('device duo','duo','iPhone Duo',strings.duoAlt),

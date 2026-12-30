@@ -103,32 +103,6 @@
       "Vamos a mirar otra vez."
     ]
   },
-  "15": {
-    "cuts": [
-      0,
-      2.36
-    ],
-    "en": [
-      "Your turn to be my guide.",
-      "Let’s earn that seal!"
-    ],
-    "nl": [
-      "Nu ben jij mijn gids.",
-      "Laten we dat zegel verdienen!"
-    ],
-    "de": [
-      "Jetzt bist du mein Guide.",
-      "Holen wir uns das Siegel!"
-    ],
-    "fr": [
-      "À vous de me guider.",
-      "Décrochons ce sceau !"
-    ],
-    "es": [
-      "Ahora te toca guiarme.",
-      "¡Vamos a conseguir ese sello!"
-    ]
-  },
   "meet": {
     "cuts": [
       0,

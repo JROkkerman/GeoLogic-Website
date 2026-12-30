@@ -4,6 +4,9 @@
         <p class="eyebrow">{{preview}}</p>
         <h1 id="headline">{{line1}} <br><span>{{line2}}</span></h1>
         <p class="summary">{{intro}}</p>
+        <button type="button" class="pass-link" aria-haspopup="dialog" aria-controls="boarding" hidden>
+          {{planeIcon}} <span>{{chooseFlight}}</span> <span aria-hidden="true">→</span>
+        </button>
       </div>
       <figure class="preview">
         <fieldset>
@@ -29,9 +32,7 @@
         </fieldset>
         <figcaption class="pip-fact" aria-live="polite" aria-atomic="true">
           <strong>Pip</strong>
-          <span class="fact-iphone">{{factIT}}</span>
-          <span class="fact-ipad">{{factNO}}</span>
-          <span class="fact-duo">{{factJP}}</span>
+          <span>{{factAQ}}</span>
         </figcaption>
       </figure>
       <div class="download">
@@ -95,9 +96,10 @@
         <p class="eyebrow" id="whats-new">{{whatsNew}}</p>
         <h2>{{meet}}<button type="button" class="listen" aria-haspopup="dialog" aria-controls="meet" aria-label="{{hearPip}}" title="{{hearPip}}" hidden>{{playIcon}}</button></h2>
         <p>{{guide}}</p>
+        <div class="border-progress" data-sample></div>
         <div class="story-links">
           <button class="sheet-link" aria-haspopup="dialog" aria-controls="postcards" hidden>{{mailIcon}}{{postcards}}</button>
-          <button class="sheet-link" aria-haspopup="dialog" aria-controls="room" hidden>{{house}}{{pipHome}}</button>
+          <button class="sheet-link" aria-haspopup="dialog" aria-controls="boarding" data-paint hidden>{{planeIcon}}{{planeName}}</button>
           <button class="sheet-link" aria-haspopup="dialog" aria-controls="journal" hidden>{{suitcase}}{{journal}}</button>
           <button class="sheet-link" aria-haspopup="dialog" aria-controls="rewards" hidden>{{globeIcon}}{{collections}}</button>
         </div>
@@ -112,7 +114,7 @@
           <div class="card-editor" data-greetings="{{greetings}}">
             <input autocomplete="off" type="text" spellcheck="false" maxlength="72" placeholder="{{noteHint}}" aria-label="{{noteHint}}">
             <div class="card-pickers">
-              <label>{{chooseStop}}<select name="destination">{{windowOptions}}</select></label>
+              <label>{{chooseStop}}<select name="destination">{{postcardOptions}}</select></label>
               <label>{{chooseLook}}<select name="costume"><option value="pip">{{basicPip}}</option>{{accessories}}</select></label>
             </div>
             <div class="card-switches">
@@ -193,13 +195,6 @@
               <button type="button" class="lesson-next"></button>
             </div>
           </div>
-          <div class="path-finish" hidden>
-            <img src="{{root}}assets/previews/guide-IT.webp" width="114" height="114" loading="lazy" alt="">
-            <h3 tabindex="-1">{{earnedSeal}}</h3>
-            <p>{{sealNote}}</p>
-            {{sealScreen}}
-            <button type="button" class="retry">{{replay}}{{replayPath}}</button>
-          </div>
           <template class="path-copy">{{pathData}}</template>
         </div>
       </div>
@@ -245,41 +240,7 @@
         </div>
       </div>
     </dialog>
-    <dialog class="sheet" id="room" aria-labelledby="room-title">
-      <div>
-        {{sheetBar}}
-        <div class="sheet-content">
-          <h2 id="room-title">{{pipHome}}</h2>
-          <p>{{homeHint}}</p>
-          <div class="room-layout">
-            <div class="cabin">
-              <label class="window">
-                <img alt="">
-                <span>{{picture}}<b></b></span>
-                <select aria-label="{{chooseView}}">{{windowOptions}}</select>
-              </label>
-              <img class="resident" alt="Pip">
-              <div class="shelf" data-slot="{{spot}}" data-empty="{{empty}}">
-                <button type="button"><img alt=""><span></span></button>
-                <button type="button"><img alt=""><span></span></button>
-                <button type="button"><img alt=""><span></span></button>
-              </div>
-            </div>
-            <div class="decor">
-              <span class="sr-only" role="status" aria-atomic="true"></span>
-              <div class="gift-options" role="group" aria-label="{{chooseGift}}">
-                {{giftChoices}}
-              </div>
-              <button type="button" class="clear-spot">{{takeOff}}</button>
-              <div class="room-actions">
-                <button class="sheet-link" aria-haspopup="dialog" aria-controls="wardrobe" hidden>{{shirt}}{{wardrobe}}</button>
-                <button type="button" class="restore-room">{{startOver}}</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </dialog>
+    {{boarding}}
     <dialog class="sheet widgets" id="widgets" aria-labelledby="widgets-title">
       <div>
         {{sheetBar}}
@@ -424,7 +385,6 @@
               <strong>{{weekExample}}</strong>
               <h3>{{fjord}}</h3>
               <p>{{promotion}}</p>
-              <progress max="35" value="12" aria-label="{{weekExample}}"></progress>
             </div>
           </div>
           <ol class="week">{{week}}</ol>
@@ -475,11 +435,7 @@
           </div>
           <p id="postcard-fact"></p>
           <button class="sheet-link customize" aria-haspopup="dialog" aria-controls="postcards" hidden>{{mailIcon}}{{personalize}}</button>
-          <div class="earned-seal" hidden>
-            <img src="{{root}}assets/previews/guide-IT.webp" width="48" height="48" loading="lazy" alt="">
-            <strong>{{earnedSeal}}</strong>
-          </div>
-          <button class="sheet-link set-window" aria-haspopup="dialog" aria-controls="room" hidden>{{house}}{{showAtHome}}</button>
+          <div class="border-progress" data-postcard hidden></div>
           <span class="card-status" role="status"></span>
           <input class="card-url" type="url" aria-label="{{cardLink}}" readonly hidden>
           <div class="souvenir">
@@ -490,5 +446,6 @@
       </div>
     </dialog>
   </main>
+  <script src="{{root}}{{boardingScript}}" defer></script>
   <script src="{{root}}{{postcardScript}}" defer></script>
   <script src="{{root}}{{previewScript}}" defer></script>

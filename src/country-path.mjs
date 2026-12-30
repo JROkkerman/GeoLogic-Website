@@ -82,7 +82,7 @@ export function countryPath(italy,lang,copy,format) {
     return {layer,focus,title:copy[layer+'Label'],tip:copy[layer+'Tip'],task:copy[layer+'Task'],questions};
   });
   const labels=Object.fromEntries(['steps','questionCount','checkStep','nextStep','nextCheck','correct','missed',
-    'tryStep','challenge','goal','beginFinal','tryFinal','seeScore','score','seeSeal'].map(key=>{
+    'tryStep','boardingPass'].map(key=>{
     assert.ok(copy[key],key);
     return [key,copy[key]];
   }));

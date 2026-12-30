@@ -12,7 +12,7 @@
   "privacy": "Datenschutz",
   "policy": "Datenschutzerklärung",
   "preview": "Vorschau auf GeoLogic 5",
-  "exploreAlt": "Italien auf der GeoLogic-Karte mit einer Markierung bei Rom und einer Postkarte aus Positano.",
+  "exploreAlt": "Pip auf der Startbahn in der Antarktis und eine Bordkarte für Frankreich auf dem iPhone.",
   "features": "GeoLogic entdecken",
   "supportMeta": "Hilfe — GeoLogic",
   "supportTitle": "Hilfe zu GeoLogic",
@@ -37,15 +37,15 @@
   "homeDescription": "Entdecke GeoLogic 5 auf iPhone, iPad und iPhone Duo. Lerne Pip kennen, übe auf der Karte und gestalte eine Postkarte.",
   "line1": "Auf Tour",
   "line2": "mit Pip.",
-  "intro": "Entdecke 242 Orte. Lerne Flaggen, Hauptstädte und mehr kennen.",
+  "intro": "Fliege von der Antarktis zu 242 Zielen. Lerne Flaggen, Hauptstädte und mehr.",
   "deviceLabel": "Gerätevorschau",
-  "tabletAlt": "GeoLogic auf dem iPad im Hochformat mit hervorgehobenem Norwegen und einer Markierung bei Oslo.",
-  "duoAlt": "Japan und die Landesinfos nebeneinander auf dem aufgeklappten iPhone Duo.",
+  "tabletAlt": "iPad mit Pips Startbahn, Bordkarte für die Niederlande und heutigen Aufgaben auf Niederländisch.",
+  "duoAlt": "Aufgeklapptes iPhone Duo mit Startbahn und Bordkarte nebeneinander.",
   "pipAlt": "Pip, ein blauer Papageitaucher mit gelbem Schal und Kompass.",
   "badge": "GeoLogic 4.2.0 im App Store laden",
   "release": "Du siehst eine Vorschau auf GeoLogic 5. Der aktuelle Download enthält Pip noch nicht.",
   "practiceTitle": "Offline üben",
-  "practiceText": "Reise mit Pip durch Italien und sammle ein Siegel im Beispielpass.",
+  "practiceText": "Erkunde Italiens Regionen, Flüsse und Berge auf der Lernkarte.",
   "local": "Die Karten und Quizfragen in GeoLogic 5 funktionieren offline. Die App speichert Lesezeichen und Übungsergebnisse auf deinem Gerät. Die Karte benötigt deinen Standort nicht.",
   "controls": "Die iCloud-Synchronisierung ist standardmäßig aus. Wenn du sie aktivierst, werden dein Lernfortschritt und dein Reisepass in deiner privaten iCloud gespeichert. Beim Ausschalten bleiben vorhandene Kopien erhalten.",
   "preferences": "Die Website merkt sich Sprache und Erscheinungsbild im Browser. Frühere Spielfortschritte im Browser werden nicht mit der App synchronisiert. Du kannst sie durch Löschen der Websitedaten entfernen.",
@@ -56,8 +56,8 @@
   "zoom": "Zoomen",
   "whatsNew": "Neu in GeoLogic 5",
   "meet": "Das ist Pip",
-  "guide": "Tippe auf einen Stempel in Pips Pass und gestalte eine Postkarte mit einer Nachricht, einem Fakt oder einem anderen Outfit für Pip.",
-  "previewNote": "Übersetzte Vorschau · Der Prototyp ist auf Englisch und Niederländisch verfügbar.",
+  "guide": "Beim ersten Besuch erhältst du eine weiße Marke. Drei Prüfungen färben den Rand erst bronze, dann silber und schließlich gold.",
+  "previewNote": "GeoLogic 5 · Die App-Vorschau ist auf Englisch und Niederländisch verfügbar.",
   "available": "Im App Store · GeoLogic 4.2.0",
   "passport": "Pips Reisepass",
   "passportAlt": "Pips aufgeschlagener Reisepass mit Länderstempeln in GeoLogic 5.",
@@ -80,7 +80,7 @@
   "quizTitle": "Hauptstadtquiz",
   "quizAlt": "Rom ist die richtige Antwort auf die Frage „Was ist die Hauptstadt Italiens?“ Pip erklärt, dass Rom die Vatikanstadt umschließt.",
   "tourTitle": "Tägliche Weltreise",
-  "tourText": "Fünf Fragen am Tag. Gewinne Wochenpokale und steige durch sechs Ligen auf.",
+  "tourText": "Spiele täglich und sammle XP in sechs Ligen.",
   "syncStatus": "Die iCloud-Synchronisierung in GeoLogic 5 wird noch getestet.",
   "widgetTitle": "Widgets",
   "widgetText": "Entdecke ein Land auf dem Home-Bildschirm und verfolge ein Quiz per Live-Aktivität.",
@@ -139,12 +139,12 @@
   "factsWidget": "Pips Fakten",
   "leagues": "Wochenligen",
   "fjord": "Fjord",
-  "weekExample": "Beispielwoche · 12 von 35 Sternen",
-  "promotion": "Noch 3 Sterne bis zur Gipfelliga",
-  "leagueRules": "Bei deiner besten Tour des Tages zählt jede richtige Antwort einen Stern. Wiederholungen helfen dir beim Aufstieg am Montag, auch offline.",
-  "ranked": "Game Center ist optional und wird noch getestet. Verbinde dich vor der ersten Tour. Nur dieser erste Versuch zählt für Apples Bestenlisten.",
+  "weekExample": "Beispielwoche · 475 XP",
+  "promotion": "Die besten 7 von 30 steigen auf",
+  "leagueRules": "Deine wöchentlichen XP bestimmen deinen Gruppenrang. Die Woche beginnt montags um 00:00 UTC.",
+  "ranked": "Game Center ist optional. Aktiviere wöchentliche XP für den Vergleich mit Freunden.",
   "journalPrivacy": "Dein Reisetagebuch nutzt Besuche in der App und benötigt keinen Standort. Deine besten Tagesergebnisse bestimmen den Fortschritt in der Wochenliga. Beides funktioniert offline.",
-  "siteSamples": "Reisetagebuch, Zimmer und Rangliste sind Beispiele mit fiktiven Spielern. Diese Website hat keinen Zugriff auf die App, Game Center oder iCloud.",
+  "siteSamples": "Flüge, Lektionen, Pässe und Ranglisten sind Beispiele. Die Website hat keinen Zugriff auf die App, Game Center oder iCloud.",
   "gettingStarted": "Erste Schritte",
   "learning": "Lernen mit Pip",
   "appleFeatures": "Apple-Funktionen",
@@ -162,16 +162,8 @@
   "outfitHelp": "Wähle Pips Outfit für diese Website.",
   "restorePip": "Pips ursprüngliches Outfit",
   "originalPip": "Pips Standardlook",
-  "sitePreference": "Dieser Browser merkt sich Pips Outfit, Souvenirs und Fensterbild. „Neu starten“ setzt das Zimmer zurück. Vorschaulinks enthalten das gewählte Gerät und können die Einrichtung oder eine Region enthalten. Übungsantworten werden nicht gespeichert.",
+  "sitePreference": "Der Browser merkt sich Pips Outfit, Flugzeugdesign, letztes Reiseziel und Markenränder. Links können Gerät, Ziel oder Kartenauswahl enthalten.",
   "sharePreview": "Vorschau teilen",
-  "pipHome": "Pips Zuhause",
-  "homeHint": "Tippe auf das Fenster, um die Aussicht zu ändern. Wähle einen Platz im Regal und dann ein Souvenir.",
-  "chooseView": "Postkarte fürs Fenster auswählen",
-  "spot": "Platz {n}",
-  "empty": "Leer",
-  "chooseGift": "Souvenir auswählen",
-  "takeOff": "Aus dem Regal nehmen",
-  "showAtHome": "Bei Pip zu Hause zeigen",
   "startOver": "Neu starten",
   "studyMap": "Lernkarte",
   "tapRegion": "Tippe auf die Karte oder wähle einen Ort aus der Liste.",
@@ -184,26 +176,21 @@
   "bronze": "Bronze",
   "silver": "Silber",
   "gold": "Gold",
-  "cupNote": "Mit 12 Sternen hast du Bronze. Noch drei bis Silber. Am Montag kommt dein bester Pokal zu Pips Sammlung.",
+  "cupNote": "Die ersten drei jeder Gruppe erhalten Gold, Silber und Bronze.",
   "friends": "Game Center-Freunde",
   "sampleFriends": "Beispielrangliste · Fiktive Spieler",
   "you": "Du",
   "rank": "Rang",
   "player": "Spieler",
   "points": "Punkte",
-  "pts": "Pkt.",
-  "roomSync": "Dein synchronisierter Pass enthält auch die Souvenirs in Pips Regal und die Postkarte im Fenster.",
+  "pts": "XP",
   "friendPrivacy": "Apple liefert die Wochenwertung von Freunden, die eine Punktzahl eingereicht haben. Du verwaltest Freunde in Game Center. GeoLogic importiert keine Kontakte.",
   "openDuo": "Duo öffnen",
   "closeDuo": "Duo schließen",
-  "coverAlt": "Japan und Tokio auf dem Außendisplay des geschlossenen iPhone Duo.",
-  "countryPath": "Lernpfad",
+  "coverAlt": "Pip und die Abflughalle auf Niederländisch auf dem Außendisplay des iPhone Duo.",
+  "countryPath": "Länderkurs",
   "tryPath": "Mit Pip entdecken",
   "locationAlt": "Italien in Südeuropa hervorgehoben.",
-  "earnedSeal": "Reiseführer-Siegel verdient",
-  "sealAlt": "Italiens Briefmarke und Reiseführer-Siegel in Pips Pass in GeoLogic 5.",
-  "sealNote": "Öffne Italiens Briefmarke im Beispielpass, um dein Siegel zu sehen. Tippe auf das Bild für die App-Vorschau.",
-  "replayPath": "Lernpfad wiederholen",
   "layerLabel": "Kartenebene",
   "locationLabel": "Italien finden",
   "regionsLabel": "Regionen",
@@ -246,15 +233,13 @@
   "nextCheck": "Nächste Frage",
   "missed": "Die Antwort ist {answer}.",
   "tryStep": "Schritt wiederholen",
-  "challenge": "Abschlussrunde",
-  "goal": "Beantworte 7 von 8 Fragen richtig für Italiens Siegel. Du kannst es erneut versuchen.",
-  "beginFinal": "Runde starten",
-  "tryFinal": "Runde wiederholen",
+  "challenge": "Markenprüfung",
+  "goal": "Zum Bestehen brauchst du {n} von {total} richtigen Antworten.",
+  "beginFinal": "Prüfung starten",
+  "tryFinal": "Prüfung wiederholen",
   "seeScore": "Ergebnis ansehen",
   "score": "{n} von {total} richtig",
-  "seeSeal": "Mein Siegel ansehen",
-  "pathSync": "Bei aktivierter iCloud-Synchronisierung speichert die App dein bestes abgeschlossenes Ergebnis pro Land und Schritt samt verdienten Siegeln. Laufende Versuche und die aktuelle Lektionsseite werden nicht synchronisiert.",
-  "webSeal": "Dieser Browser kann sich das verdiente Italien-Siegel merken. Antworten und Punkte werden weder gespeichert noch in Links geteilt. Beim Löschen der Websitedaten wird das Siegel entfernt.",
+  "pathSync": "Bei aktiver iCloud-Synchronisierung gleicht die App Kursergebnisse und Markenfortschritte zwischen deinen Geräten ab.",
   "questions": [
     [
       "Wo finde ich Pip?",
@@ -266,7 +251,7 @@
     ],
     [
       "Welche Sprachen unterstützt GeoLogic?",
-      "GeoLogic 4.2.0 ist auf Englisch verfügbar. Die Vorschau auf GeoLogic 5 unterstützt Englisch und Niederländisch. Deutsch, Französisch und Spanisch gibt es nur auf der Website und in den Bildschirmfotos."
+      "GeoLogic 4.2.0 ist auf Englisch verfügbar. Die Vorschau von GeoLogic 5 unterstützt Englisch und Niederländisch. Die Website gibt es auch auf Deutsch, Französisch und Spanisch. Die Abflughalle ist auf Englisch oder Niederländisch zu sehen."
     ],
     [
       "Kann ich den Atlas offline nutzen?",
@@ -274,7 +259,7 @@
     ],
     [
       "Wie sammle ich Stempel in GeoLogic 5?",
-      "Wähle auf der Karte ein Land aus oder schließe ein Quiz ab. Unter „Profil“ → „Pips Reisepass“ findest du deine Stempel. Tippe auf einen Stempel, um die Postkarte zu öffnen."
+      "Besuche ein Ziel auf der Weltkarte, um eine Marke mit weißem Rand zu erhalten. Öffne Explore → Passport. Kursprüfungen werten dieselbe Marke auf."
     ],
     [
       "Wie schalte ich Pips Belohnungen frei?",
@@ -282,11 +267,11 @@
     ],
     [
       "Wie wiederhole ich einen Flug oder finde ein Souvenir?",
-      "Tippe in der Vorschau von GeoLogic 5 im Profil oder in Pips Reisepass auf den Koffer. Wähle ein Souvenir, um den Flug erneut zu sehen. Beim ersten Besuch erhältst du das Souvenir. Meistere die Grundkenntnisse zu diesem Ort für Gold."
+      "Öffne Explore → World map, tippe auf das Flugzeug und wähle einen früheren Flug. Auf schmalen Geräten findest du die Option unter Map style. Souvenirs findest du im Koffer in Pips Pass."
     ],
     [
       "Brauche ich Game Center für die Wochenligen?",
-      "Nein. Öffne in der Vorschau von GeoLogic 5 „Herausforderung“ → „Wochenligen“. Dein Tagesbestwert zählt, bis zu 35 Sterne pro Woche, auch offline. Für Game Center zählt nur der erste gültige Versuch. Die Verbindung wird noch getestet. Vergleiche Ergebnisse unter „Wochengruppe und Freunde“ → „Freunde“. Verwalte Freunde in Game Center."
+      "Du kannst offline üben. Öffne Profile → Settings → Game Center und aktiviere Compete with weekly XP für den Vergleich mit Freunden."
     ],
     [
       "Wie füge ich ein Widget von GeoLogic 5 hinzu?",
@@ -314,23 +299,23 @@
     ],
     [
       "Wie übe ich vor einem Quiz mit der Karte?",
-      "Wähle in GeoLogic 5 Italien unter „Entdecken“ → „Üben“ → „Lernkarte“. Blende die Namen mit dem Auge aus. Tippe auf eine Region oder wähle sie aus der Liste. Beim Quizstart kannst du nur die erkundeten Orte abfragen lassen."
+      "Öffne das Italien-Beispiel unter Offline üben und wähle die Lernkarte. Wähle eine Ebene und tippe auf einen Ort oder wähle ihn aus der Liste."
     ],
     [
-      "Wie richte ich Pips Zuhause ein?",
-      "Öffne in GeoLogic 5 „Profil“ → „Pips Zuhause“. Wähle einen der drei Plätze und ein Souvenir aus einem Land mit Stempel. Wähle eines aus dem Regal zum Tauschen. Tippe auf das Fenster für eine Postkarte. Entfernte Souvenirs bleiben im Pass."
+      "Wie gestalte ich Pips Flugzeug?",
+      "Tippe in Explore auf die Startbahn oder die Palette. Öffne hier Pips Flugzeug und wähle vor dem Start Design und Farbe."
     ],
     [
       "Wie verdiene ich Wochenpokale?",
-      "Öffne in GeoLogic 5 „Herausforderung“ → „Wochenligen“. Dein bestes Tagesergebnis zählt, auch bei Wiederholungen offline. Ab 5 Sternen gibt es Bronze, ab 15 Silber und ab 25 Gold. Montags kommt nur der höchste Pokal zu Pip nach Hause."
+      "Öffne Leagues für deine wöchentlichen XP. Am Ende der Woche erhalten die ersten drei jeder Gruppe Gold, Silber und Bronze."
     ],
     [
-      "Wie starte ich einen Lernpfad?",
-      "Öffne in der Vorschau von GeoLogic 5 „Lernen“ → „Lernpfade“ und wähle ein Ziel. Alle 242 Pfade sind kostenlos. Lies Pips Tipps und beantworte alle Fragen eines Schritts richtig. Wiederhole den Schritt nach einem Fehler. Unter „In Arbeit“ kannst du fortfahren."
+      "Wie starte ich einen Länderkurs?",
+      "Öffne Explore → Choose a destination und besuche ein Land. Tippe zurück auf der Startbahn auf die untere Hälfte der Bordkarte, um die Lektion zu starten oder fortzusetzen. Über das Länderbild wechselst du den Kurs."
     ],
     [
-      "Wie verdiene ich ein Reiseführer-Siegel?",
-      "Schließe den Lernpfad mit mindestens 80 % in der Abschlussrunde ab. Für Italien brauchst du 7 von 8 richtigen Antworten. Du kannst die Runde wiederholen. Öffne Italiens Briefmarke in Pips Pass, um dein Siegel zu sehen. Das Beispielsiegel bleibt im Browser und wird nicht in die App übertragen."
+      "Wie funktionieren die Markenprüfungen?",
+      "Für Bronze brauchst du 10/12 richtige Antworten, für Silber 15/18 und für Gold 20/24. Bei neuen Versuchen behältst du deinen besten Rand. Die Beispielmarken bleiben in diesem Browser."
     ],
     [
       "Wie ändere ich Pips Stimme, Toneffekte und Haptik?",
@@ -338,7 +323,7 @@
     ],
     [
       "Kann ich mit Pip ohne Punkte üben?",
-      "Ja. Öffne den Lernpfad für Italien und wähle „Zeig es mir“ für einen Hinweis von Pip. Wähle „Ausprobieren“ und tippe auf die Karte oder wähle einen Ort aus der Liste. Übe so oft du möchtest. Nur die letzte Herausforderung zählt für das Siegel."
+      "Ja. Wähle auf einer Lernkarte Teste dich und dann Antwort zeigen. Du kannst auch auf der Italienkarte ohne Wertung üben."
     ],
     [
       "Wie teile ich eine Postkarte?",
@@ -381,5 +366,29 @@
   "shareHint": "Nur das Bild oben wird geteilt.",
   "saveHint": "Speichere die Postkarte, um sie später zu teilen.",
   "postcardData": "In GeoLogic 5 teilst du deine Postkarte als Bild mit deiner Nachricht, dem gewählten Fakt und Stempel. GeoLogic fügt weder deine Passdatei noch Kontodaten oder deinen Standort hinzu.",
-  "webPostcard": "Dein Browser erstellt die Postkarte. Die Website speichert deine Nachricht weder in Links noch im Browserspeicher und löscht sie beim Schließen des Editors. Gespeicherte oder geteilte Bilder enthalten die sichtbare Nachricht."
+  "webPostcard": "Dein Browser erstellt die Postkarte. Die Website speichert deine Nachricht weder in Links noch im Browserspeicher und löscht sie beim Schließen des Editors. Gespeicherte oder geteilte Bilder enthalten die sichtbare Nachricht.",
+  "boardingPass": "Bordkarte",
+  "chooseFlight": "Mit Pip fliegen",
+  "startLesson": "Abheben und eine Lektion ausprobieren",
+  "planeName": "Pips Flugzeug",
+  "design": "Design",
+  "colour": "Farbe",
+  "designs": "Entdecker|Rennen|Welle|Luftpost|Einfarbig",
+  "colours": "Creme|Dunkelblau|Petrol|Himmelblau|Orange|Rot|Rosa|Violett",
+  "hague": "Den Haag",
+  "nextCard": "Nächste Karte",
+  "testYourself": "Teste dich",
+  "reveal": "Antwort zeigen",
+  "reviewCards": "Karten wiederholen",
+  "cardsIT": "Regionen und Hauptstädte",
+  "cardsNL": "Provinzen und Hauptstädte",
+  "cardsFR": "Départements und Präfekturen",
+  "askIT": "{place} · Wie heißt die Hauptstadt dieser Region?",
+  "askNL": "{place} · Wie heißt die Hauptstadt dieser Provinz?",
+  "askFR": "{place} · Wo liegt die Präfektur?",
+  "reverseIT": "In welcher Region ist {city} die Hauptstadt?",
+  "reverseNL": "In welcher Provinz ist {city} die Hauptstadt?",
+  "reverseFR": "Zu welchem Département gehört die Präfektur {city}?",
+  "earnedBorder": "Neuer Markenrand · {level}",
+  "webProgress": "Antworten und Punktzahlen werden weder gespeichert noch geteilt. Das Löschen der Websitedaten setzt den Beispielpass zurück."
 }

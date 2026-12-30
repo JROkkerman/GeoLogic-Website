@@ -34,6 +34,8 @@ test('retired links keep the language, valid devices and postcard destinations',
   const base='https://example.test/GeoLogic-Website/nl/';
   for(const [input,output] of [
     ['?device=watch&preview=watch',''],
+    ['?preview=room&decor=FR-JP-NL-BR','?preview=boarding'],
+    ['?preview=seal','?preview=passport'],
     ['?device=watch&preview=watch-screen',''],
     ['?device=ipad&preview=messages&sticker=Pilot','?device=ipad'],
     ['?preview=messages&card=JP','?preview=postcards&card=JP'],

@@ -4,8 +4,7 @@
   const themeKey = 'geologic.theme';
   const languageKey = 'geologic.language';
   const outfitKey = 'geologic.outfit';
-  const roomKey = 'geologic.room';
-  const sealKey = 'geologic.guideIT';
+  const flightKey = 'geologic.flights';
   const outfits = ['aviator','paperPlane','starlight','travelCase','postCap','summitCrown'];
   const links = [...document.querySelectorAll('link[hreflang]')];
   const alternates = new Map(links.map(link => [link.hreflang, link.href]));
@@ -29,6 +28,9 @@
     if (params.get('preview')==='messages' && params.has('card')) params.set('preview','postcards');
     else params.delete('preview');
   }
+  if (params.get('preview')==='room') params.set('preview','boarding');
+  if (params.get('preview')==='seal') params.set('preview','passport');
+  params.delete('decor');
   if (params.has('sticker')) params.delete('sticker');
   if (legacy.href!==location.href) history.replaceState(history.state,'',legacy);
 
@@ -86,15 +88,13 @@
     applyOutfit(event.detail);
     save(outfitKey,root.dataset.outfit);
   });
-  root.dataset.room = read(roomKey) || '';
-  root.dataset.guide = read(sealKey) === 'earned' ? 'earned' : '';
-  document.addEventListener('guideearned', () => {
-    root.dataset.guide = 'earned';
-    save(sealKey,'earned');
-  });
-  document.addEventListener('roomchange', event => {
-    root.dataset.room = event.detail;
-    save(roomKey,event.detail);
+  const loadFlights = () => {
+    root.dataset.flights = read(flightKey) || '{}';
+  };
+  loadFlights();
+  document.addEventListener('flightschange',event=>{
+    root.dataset.flights = JSON.stringify(event.detail);
+    save(flightKey,root.dataset.flights);
   });
   applyTheme(read(themeKey));
   system.addEventListener('change', () => applyTheme(mode));
@@ -139,7 +139,10 @@
     window.addEventListener('storage', event => {
       if (event.key === themeKey || event.key === null) applyTheme(event.newValue);
       if (event.key === outfitKey || event.key === null) applyOutfit(event.newValue);
-      if (event.key === roomKey || event.key === null) root.dataset.room = event.newValue || '';
+      if (event.key === flightKey || event.key === null) {
+        loadFlights();
+        document.dispatchEvent(new Event('flightsloaded'));
+      }
     });
   });
 })();
