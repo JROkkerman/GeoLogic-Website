@@ -103,7 +103,7 @@
   // focus and scroll position when following a stamp or opening the wardrobe.
   const trail = [];
   let restoring = false, goingBack = false;
-  const routeKeys = ['preview','postcard','fact','flight','look','decor','region','layer','place','sticker','card'];
+  const routeKeys = ['preview','postcard','fact','flight','look','decor','region','layer','place','card'];
   function clearRoute(url) {
     for (const key of routeKeys) url.searchParams.delete(key);
     return url;
@@ -114,10 +114,10 @@
       url.searchParams.set('postcard', activeCard.id);
       return url;
     }
-    const type = dialog === viewer ? (opened.dataset.view==='watch'?'watch-screen':opened.dataset.view) : dialog.id;
+    const type = dialog === viewer ? opened.dataset.view : dialog.id;
     setDevice(url);
     url.searchParams.set('preview', type === 'book' ? 'passport' : type);
-    if (dialog.id==='messages') companions.link(url);
+    if (dialog.id === 'postcards') postcards.link(url);
     if (dialog === wardrobe) {
       url.searchParams.set('look',wardrobe.querySelector(':checked')?.value || 'original');
     }
@@ -142,7 +142,7 @@
     dialog.querySelector('.preview-url').hidden = true;
     dialog.querySelector('.preview-feedback').textContent = '';
   }
-  function openPreview(dialog,source) {
+  function openPreview(dialog,card) {
     silence();
     if (dialog.id === 'book' && !dialog.querySelector('[data-stamp]')) {
       dialog.querySelector('.spread').replaceWith(document.querySelector('.wide-book .spread').cloneNode(true));
@@ -156,8 +156,7 @@
     const level = restoring ? history.state.geoPreview : (parent?.level || 0) + 1;
     trail.push({dialog,level});
     dialog.showModal();
-    if (dialog.id==='watch') companions.watch(source==='quiz');
-    if (dialog.id==='messages') companions.messages(source);
+    if (dialog.id === 'postcards') postcards.show(card);
     dialog.scrollTop = 0;
     pause();
     if (dialog === journal) showFlight();
@@ -190,7 +189,7 @@
     silence();
     while (trail.length && trail.at(-1).level > level) {
       const {dialog} = trail.pop();
-      if (dialog.id==='messages') companions.clear();
+      if (dialog.id === 'postcards') postcards.clear();
       dialog.close();
       if (dialog === viewer) {
         fullScreen.querySelector('.stamps')?.remove();
@@ -273,7 +272,7 @@
           saveRoom();
         }
       }
-      openPreview(dialog,trigger.classList.contains('customize') ? {card:activeCard.id} : undefined);
+      openPreview(dialog,trigger.classList.contains('customize') ? activeCard.id : undefined);
       // Only a deliberate tap can start the greeting. Shared links stay paused.
       if (dialog === meet && !reduced.matches) greeting.play().catch(()=>{});
     }
@@ -391,7 +390,7 @@
         if (opened === link) photo.alt = link.querySelector('img').alt;
       }
       const active = link.classList.contains('device') ? link.dataset.view === selected()
-        : link.dataset.view === 'seal' ? pathPreview?.open : storyVisible && (['iphone','watch'].includes(selected()) || compactDuo());
+        : link.dataset.view === 'seal' ? pathPreview?.open : storyVisible && (selected() === 'iphone' || compactDuo());
       if (!active) continue;
       const image = link.querySelector('img');
       const thumbnail = file.replace('/screens/', '/screens/small/');
@@ -432,12 +431,6 @@
       link.addEventListener('click', event => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        if (link.dataset.view==='watch' && !event.target.closest('.expand')) {
-          const box = link.querySelector('img').getBoundingClientRect();
-          const y = (event.clientY-box.top)/box.height;
-          openPreview(document.getElementById('watch'),event.detail && y>.43 && y<.72 ? 'quiz' : 'daily');
-          return;
-        }
         show(link);
       });
     }
@@ -1411,7 +1404,7 @@
     moveToStep();
   });
 
-  const companions = createCompanions({root,reduced,loadArt,shuffle,refreshRoute});
+  const postcards = createPostcards({root,loadArt,places:cards,refreshRoute});
   function openIncoming(params) {
     const incoming = params.get('postcard');
     const type = params.get('preview');
@@ -1420,8 +1413,8 @@
       if (stamp) showCard(stamp);
       return;
     }
-    const screen = type==='watch'?null:screens.find(link => link.dataset.view === (type==='watch-screen'?'watch':type));
-    if (screen && !(type === 'passport' && !['iphone','watch'].includes(selected()) && !compactDuo())) {
+    const screen = screens.find(link => link.dataset.view === type);
+    if (screen && !(type === 'passport' && selected() !== 'iphone' && !compactDuo())) {
       if (screen.classList.contains('device')) {
         if (screen === duo) folded = params.get('fold') === 'closed';
         choices.find(option => option.value === type).checked = true;
@@ -1444,7 +1437,7 @@
     if (panel === wardrobe && params.has('look')) selectLook(params.get('look'));
     if (panel === study) setLayer(params.get('layer') || 'regions',params.get('region') || params.get('place') || '');
     if (panel === room) loadRoom(params.get('decor') || root.dataset.room);
-    openPreview(panel,{card:params.get('card'),sticker:params.get('sticker')});
+    openPreview(panel,params.get('card'));
   }
   if (viewer.showModal) {
     const params = new URL(location.href).searchParams;

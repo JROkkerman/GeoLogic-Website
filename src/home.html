@@ -13,13 +13,6 @@
             {{phoneScreen}}
             {{tabletScreen}}
             {{duoScreen}}
-            <div class="wrist-band" aria-hidden="true"></div>
-            <a class="device watch" href="{{root}}{{watchImage}}" data-screen="Apple Watch" data-view="watch" data-alt="{{watchAlt}}" aria-label="{{tryWatch}}">
-              <noscript><img src="{{root}}{{watchImage}}" alt="{{watchAlt}}" loading="lazy"></noscript>
-              <span class="crown" aria-hidden="true"></span>
-              <span class="expand">{{expand}}</span>
-            </a>
-            <button type="button" class="watch-launch" aria-haspopup="dialog" aria-controls="watch" hidden>{{wrist}}{{tryWatch}}</button>
             <button type="button" class="fold-control" data-open="{{openDuo}}" data-close="{{closeDuo}}" hidden>
               {{duo}}<span>{{closeDuo}}</span>
             </button>
@@ -32,7 +25,6 @@
             <label><input class="sr-only" type="radio" name="device" value="iphone" checked><span>{{appPhone}}iPhone</span></label>
             <label><input class="sr-only" type="radio" name="device" value="ipad"><span>{{tablet}}iPad</span></label>
             <label title="iPhone Duo"><input class="sr-only" type="radio" name="device" value="duo" aria-label="iPhone Duo"><span>{{duo}}Duo</span></label>
-            <label title="Apple Watch"><input class="sr-only" type="radio" name="device" value="watch" aria-label="Apple Watch"><span>{{wrist}}Watch</span></label>
           </div>
         </fieldset>
         <figcaption class="pip-fact" aria-live="polite" aria-atomic="true">
@@ -40,7 +32,6 @@
           <span class="fact-iphone">{{factIT}}</span>
           <span class="fact-ipad">{{factNO}}</span>
           <span class="fact-duo">{{factJP}}</span>
-          <span class="fact-watch">{{watchHint}}</span>
         </figcaption>
       </figure>
       <div class="download">
@@ -105,14 +96,36 @@
         <h2>{{meet}}<button type="button" class="listen" aria-haspopup="dialog" aria-controls="meet" aria-label="{{hearPip}}" title="{{hearPip}}" hidden>{{playIcon}}</button></h2>
         <p>{{guide}}</p>
         <div class="story-links">
-          <button class="sheet-link" aria-haspopup="dialog" aria-controls="messages" hidden>{{messagesIcon}}{{messagesLink}}</button>
+          <button class="sheet-link" aria-haspopup="dialog" aria-controls="postcards" hidden>{{mailIcon}}{{postcards}}</button>
           <button class="sheet-link" aria-haspopup="dialog" aria-controls="room" hidden>{{house}}{{pipHome}}</button>
           <button class="sheet-link" aria-haspopup="dialog" aria-controls="journal" hidden>{{suitcase}}{{journal}}</button>
           <button class="sheet-link" aria-haspopup="dialog" aria-controls="rewards" hidden>{{globeIcon}}{{collections}}</button>
         </div>
       </div>
     </section>
-    {{companions}}
+    <dialog class="sheet" id="postcards" aria-labelledby="postcards-title" data-assets="{{root}}assets/">
+      <div>
+        {{sheetBar}}
+        <div class="sheet-content">
+          <h2 id="postcards-title">{{postcards}}</h2>
+          <canvas width="1244" height="940" class="outgoing" role="img" aria-label="{{printCard}}"></canvas>
+          <div class="card-editor" data-greetings="{{greetings}}">
+            <input autocomplete="off" type="text" spellcheck="false" maxlength="72" placeholder="{{noteHint}}" aria-label="{{noteHint}}">
+            <div class="card-pickers">
+              <label>{{chooseStop}}<select name="destination">{{windowOptions}}</select></label>
+              <label>{{chooseLook}}<select name="costume"><option value="pip">{{basicPip}}</option>{{accessories}}</select></label>
+            </div>
+            <div class="card-switches">
+              <label>{{addFact}}<input type="checkbox" name="with-fact" role="switch"></label>
+              <label>{{addStamp}}<input type="checkbox" name="with-stamp" role="switch" checked></label>
+            </div>
+          </div>
+          <button type="button" class="export-image" data-card="{{sendCard}}" data-save="{{saveImage}}" disabled>{{shareIcon}}{{saveIcon}}<span>{{sendCard}}</span></button>
+          <p role="status" class="export-note" data-share="{{shareHint}}" data-save="{{saveHint}}" data-error="{{loadError}}"></p>
+          <template>{{cardRegions}}</template>
+        </div>
+      </div>
+    </dialog>
     <dialog class="sheet" id="book" aria-labelledby="book-title">
       <div>
         {{sheetBar}}
@@ -461,7 +474,7 @@
             <button type="button" class="send-card" aria-label="{{sendCard}}" title="{{sendCard}}">{{shareIcon}}</button>
           </div>
           <p id="postcard-fact"></p>
-          <button class="sheet-link customize" aria-haspopup="dialog" aria-controls="messages" hidden>{{messagesIcon}}{{personalize}}</button>
+          <button class="sheet-link customize" aria-haspopup="dialog" aria-controls="postcards" hidden>{{mailIcon}}{{personalize}}</button>
           <div class="earned-seal" hidden>
             <img src="{{root}}assets/previews/guide-IT.webp" width="48" height="48" loading="lazy" alt="">
             <strong>{{earnedSeal}}</strong>
@@ -477,5 +490,5 @@
       </div>
     </dialog>
   </main>
-  <script src="{{root}}{{companionScript}}" defer></script>
+  <script src="{{root}}{{postcardScript}}" defer></script>
   <script src="{{root}}{{previewScript}}" defer></script>

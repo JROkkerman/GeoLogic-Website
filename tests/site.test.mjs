@@ -44,7 +44,8 @@ test('only homepages load preview controls, leaving old browser progress alone',
     const html=index(dir);
     const home=languages.some(lang=>folder(lang)===dir);
     assert.equal((html.match(/<script/g)||[]).length,home?3:1);
-    assert.equal(html.includes('assets/companions.js?v='),home);
+    assert.equal(html.includes('assets/postcards.js?v='),home);
+    assert.doesNotMatch(html,/Apple Watch|watchOS|iMessage|sticker|assets\/(watch|companions)|aria-controls="messages"/i);
     assert.equal(html.includes('assets/preview.js?v='),home);
     for(const mode of ['system','light','dark'])assert.ok(html.includes('data-mode="'+mode+'"'));
     assert.match(html,/assets\/preferences\.js\?v=/);
@@ -79,7 +80,7 @@ for(const lang of languages){
       }
     }
   });
-  test(lang+' homepage distinguishes the preview and shipping app, with four accessible screen choices',()=>{
+  test(lang+' homepage distinguishes the preview and shipping app, with three accessible screen choices',()=>{
     const html=index(dir);
     assert.ok(html.includes('assets/pip.webp'));
     assert.match(html,/<p class="eyebrow">[^<]*GeoLogic 5/);
@@ -106,9 +107,7 @@ for(const lang of languages){
       ['ipad','tablet'],
       ['duo','duo']
     ];
-    assert.equal((html.match(/type="radio" name="device"/g)||[]).length,screens.length+1);
-    assert.ok(html.includes('value="watch" aria-label="Apple Watch"'));
-    assert.ok(html.includes('data-screen="Apple Watch" data-view="watch" data-alt="'+copy.watchAlt+'"'));
+    assert.equal((html.match(/type="radio" name="device"/g)||[]).length,screens.length);
     assert.ok(html.includes('aria-label="iPhone Duo"'));
     for(const [device,cls] of screens){
       assert.ok(html.includes('type="radio" name="device" value="'+device+'"'));
@@ -202,7 +201,7 @@ for(const lang of languages){
     assert.equal(new Set(ids).size,10);
     for (const id of ids)assert.ok(spread.includes('assets/previews/stamp-'+id+'.webp'));
     const dialogs=[...html.matchAll(/<dialog (.*?)>([\s\S]*?)<\/dialog>/g)];
-    assert.equal(dialogs.length,16);
+    assert.equal(dialogs.length,15);
     for(const [,attrs,body] of dialogs){
       const card=attrs.includes('class="postcard"');
       assert.ok(body.includes(card?'class="send-card"':'class="send-preview"'));
@@ -338,11 +337,14 @@ for(const lang of languages){
     assert.ok(support.includes('href="https://support.apple.com/'+region+'/108096">'+copy.restoreGuide+'</a>'));
     assert.doesNotMatch(support,/\{restore\}/);
     assert.match(support,/GeoLogic\+/);
-    assert.equal(copy.questions.length,24);
+    assert.equal(copy.questions.length,22);
     const groups=[...support.matchAll(/<section class="faq-group"><h3>(.*?)<\/h3>([\s\S]*?)<\/section>/g)];
     assert.deepEqual(groups.map(m=>m[1]),[copy.gettingStarted,copy.learning,copy.appleFeatures,copy.purchases]
       .map(s=>s.replaceAll('&','&amp;')));
-    assert.deepEqual(groups.map(m=>m[2].match(/<summary>/g).length),[3,12,8,1]);
+    assert.deepEqual(groups.map(m=>m[2].match(/<summary>/g).length),[3,13,5,1]);
+    assert.match(support,/iOS 26.*iPadOS 26/);
+    assert.ok(support.includes(copy.questions[21][1]));
+    assert.ok(privacy.includes(copy.postcardData) && privacy.includes(copy.webPostcard));
     assert.ok(privacy.includes(copy.pathSync) && privacy.includes(copy.webSeal));
     assert.ok(support.includes(copy.questions[17][1]) && support.includes(copy.questions[18][1]));
     assert.ok(privacy.includes(copy.friendPrivacy) && privacy.includes(copy.roomSync));

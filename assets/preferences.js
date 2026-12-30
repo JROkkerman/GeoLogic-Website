@@ -18,6 +18,20 @@
     try { localStorage.setItem(key, value); } catch { /* Storage is optional. */ }
   }
 
+  // Retire old preview links without losing a saved postcard destination.
+  const legacy = new URL(location.href);
+  const params = legacy.searchParams;
+  if (params.get('device')==='watch') {
+    params.delete('device');
+    params.delete('fold');
+  }
+  if (['watch','watch-screen','messages'].includes(params.get('preview'))) {
+    if (params.get('preview')==='messages' && params.has('card')) params.set('preview','postcards');
+    else params.delete('preview');
+  }
+  if (params.has('sticker')) params.delete('sticker');
+  if (legacy.href!==location.href) history.replaceState(history.state,'',legacy);
+
   // Localized paths are direct links. Only the original English URLs negotiate language.
   if (root.lang === 'en' && navigator.onLine !== false) {
     const preferred = (navigator.languages || [navigator.language]).map(tag => tag.split('-')[0]);
@@ -45,7 +59,7 @@
 
   // Keep the selected device on internal navigation without storing device data.
   function linkDevice(device) {
-    if (!['iphone','ipad','duo','watch'].includes(device)) return;
+    if (!['iphone','ipad','duo'].includes(device)) return;
     for (const link of document.querySelectorAll('header a, footer a')) {
       const url = new URL(link.href);
       url.searchParams.set('device',device);

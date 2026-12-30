@@ -4,7 +4,6 @@ import { createHash } from 'node:crypto';
 import { icons } from './icons.mjs';
 import { countryPath, locationMap } from './country-path.mjs';
 import { speech } from './speech.mjs';
-import { companions } from './companions.mjs';
 locationMap();
 
 const origin = 'https://jrokkerman.github.io/GeoLogic-Website/';
@@ -18,7 +17,6 @@ const languageDir = lang => lang==='en' ? '' : lang+'/';
 const layout = read('layout.html').replace(/^( *){{(links|modes)}}$/gm, (_,indent,part)=>
   read(part+'.html').split('\n').map(line=>indent+line.trim()).join('\n'));
 const templates = Object.fromEntries(Object.keys(pages).map(page => [page,layout.replace('{{content}}',read(page+'.html'))
-  .replace('{{companions}}',read('companions.html'))
   .replaceAll('{{sheetBar}}',read('sheet-bar.html'))]));
 const places = JSON.parse(read('places.json'));
 const redirects = places.map(place=>place.id.toLowerCase());
@@ -28,7 +26,7 @@ const samples = {EG:'002', JP:'142', NL:'150', US:'003', BR:'005', AU:'009', AQ:
 const souvenirs = {EG:'tile', NL:'tile', ES:'tile', IT:'tile', FR:'tag', JP:'globe', US:'tag',
   BR:'trail', AU:'compass', AQ:'globe'};
 const looks = {postCap:0, paperPlane:0, aviator:1, starlight:3, travelCase:5, summitCrown:10};
-const groups = {gettingStarted:[0,1,2], learning:[3,17,20,18,19,14,4,5,6,15,16,11], appleFeatures:[21,22,23,7,8,9,10,12], purchases:[13]};
+const groups = {gettingStarted:[0,1,2], learning:[3,17,20,18,19,21,14,4,5,6,15,16,11], appleFeatures:[7,8,9,10,12], purchases:[13]};
 const italy=JSON.parse(read('italy.json'));
 assert.equal(new Set(italy.map(area=>area.id)).size,20);
 // Same 420 × 238 projection as FlightPath in the app. Each map has its own
@@ -58,6 +56,7 @@ const stylesheet=asset('site.css'), preferencesScript=asset('preferences.js');
 const planeFrames=asset('previews/flight.webp'),planeMovie=asset('previews/rome-tokyo.mp4'),planePoster=asset('previews/rome-tokyo.webp');
 const favicons={favicon:asset('favicon.svg'),favicon16:asset('favicon-16.png'),
   favicon32:asset('favicon-32.png'),favicon64:asset('favicon-64.png')};
+const postcardScript=asset('postcards.js');
 const previewScript=asset('preview.js'), wave=asset('pip-wave.webp'), appIcon=asset('app-icon.png');
 function write(dir,html){
   mkdirSync(dir||'.',{recursive:true});
@@ -67,13 +66,11 @@ function write(dir,html){
 for(const [lang,native] of Object.entries(names)){
   const copy=JSON.parse(read('locales/'+lang+'.json'));
   const spoken = speech(lang,looks);
-  const companionData = companions(lang,copy,formatText,places,looks,asset);
   assert.deepEqual(Object.keys(copy).sort(),Object.keys(reference).sort(),lang);
   const subject=encodeURIComponent(copy.privacyMail);
   const region=lang==='en'?'en-us':lang+'-'+lang;
   const restoreURL='https://support.apple.com/'+region+'/108096';
-  function formatText(text) { return text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'); }
-  const format=text=>formatText(text)
+  const format=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
     .replace(/\[(.+?)\]/g,'<a href="'+github+'">$1</a>')
     .replace('{email}','<a href="mailto:'+mail+'?subject='+subject+'">'+mail+'</a>');
   const strings={};
@@ -85,9 +82,7 @@ for(const [lang,native] of Object.entries(names)){
   }
   const restoreGuide=`<a href="${restoreURL}">${strings.restoreGuide}</a>`;
   const answers=copy.questions.map(([q,a],i)=>{
-    const answer=format(a).replace('{restore}',restoreGuide)
-      .replace('{watchHelp}',`<a href="https://support.apple.com/${region}/guide/watch/apd8d0b9c582/watchos">${strings.watchHelp}</a>`)
-      .replace('{stickerHelp}',`<a href="https://support.apple.com/${region}/guide/iphone/iph37b0bfe7b/ios">${strings.stickerHelp}</a>`);
+    const answer=format(a).replace('{restore}',restoreGuide);
     return `<details${i===0?' open':''}><summary>${format(q)}</summary><p>${answer}</p></details>`;
   });
   assert.deepEqual(Object.values(groups).flat().sort((a,b)=>a-b),Object.keys(answers).map(Number));
@@ -102,6 +97,12 @@ for(const [lang,native] of Object.entries(names)){
   const assets=(home?'../':'./')+'assets/';
   const destinations=Object.keys(souvenirs).sort((a,b)=>country.of(a).localeCompare(country.of(b),lang));
   const windowOptions=destinations.map(id=>`<option value="${id}">${format(country.of(id))}</option>`).join('');
+  const accessories=Object.keys(looks).map(id=>'<option value="'+id+'">'+strings[id]+'</option>').join('');
+  const continents=['002','005','003','009','150','142','AQ'];
+  const cardRegions=JSON.stringify(Object.fromEntries(destinations.map(id=>{
+    const region=places.find(p=>p.id===id).region;
+    return [id,country.of(continents[region])];
+  }))).replaceAll('&','&amp;').replaceAll('<','&lt;');
   const giftChoices=destinations.map(id=>{
     const name=format(country.of(id));
     return `<button type="button" data-choice="${id}" title="${name}" aria-label="${name}">
@@ -188,8 +189,7 @@ for(const [lang,native] of Object.entries(names)){
       '<a href="'+root+languageDir(code)+path+'" hreflang="'+code+'" lang="'+code+'"'+(code===lang?' aria-current="true"':'')+'>'+name+'</a>').join('\n          ');
     const values={...strings,...icons,...favicons,lang,native,stamps,spread,factOptions,regions,stops,routeLabels,outfits,week,code:lang.toUpperCase(),page,root,base,questions,canonical,
       alternates,languages,mail,store,stylesheet,preferencesScript,previewScript,wave,blink,nod,appIcon,badgeWidth:lang==='fr'?127:120,
-      windowOptions,giftChoices,mapPaths,areaOptions,cups,italyName:country.of('IT'),...pathPreview,
-      ...companionData,companionScript:asset('companions.js'),
+      postcardScript,accessories,cardRegions,windowOptions,giftChoices,mapPaths,areaOptions,cups,italyName:country.of('IT'),...pathPreview,
       planeFrames,planeMovie,planePoster,...spoken,iceMovie:asset('voice/meet.mp4'),icePoster:asset('voice/ice.webp'),iceTrack:asset('voice/'+lang+'.vtt'),
       sealScreen:screen('seal-screen','seal',strings.earnedSeal,strings.sealAlt),
       phoneScreen:screen('device phone','iphone','iPhone',strings.exploreAlt),
