@@ -3,9 +3,7 @@
       <div class="intro">
         <h1 id="headline"><span class="eyebrow">{{preview}}</span> {{line1}} <br><span>{{line2}}</span></h1>
         <p class="summary">{{intro}}</p>
-        <button type="button" class="pass-link" aria-haspopup="dialog" aria-controls="boarding" hidden>
-          {{planeIcon}} <span>{{chooseFlight}}</span> <span aria-hidden="true">→</span>
-        </button>
+        <a class="pass-link" href="{{base}}places/">{{globeIcon}} {{browse}} <span aria-hidden="true">→</span></a>
       </div>
       <figure class="preview">
         <fieldset>
@@ -40,7 +38,7 @@
           <span>{{release}}</span>
         </p>
         <div class="download-actions">
-          <a href="{{store}}" aria-describedby="release"><img src="{{root}}assets/store/{{lang}}.svg" alt="{{badge}}" width="{{badgeWidth}}" height="40"></a>
+          <a href="{{store}}" aria-describedby="release"><img src="{{root}}assets/store/{{badgeLang}}.svg" alt="{{badge}}" width="{{badgeWidth}}" height="40"></a>
           <button type="button" class="share" aria-label="{{share}}" title="{{share}}" data-copy="{{copyLink}}" data-copied="{{copied}}" hidden>{{shareIcon}}</button>
           <span class="share-status" role="status"></span>
         </div>
@@ -56,23 +54,6 @@
       <strong>{{lessonsTitle}}</strong>
       {{guideLinks}}
     </nav>
-    <section class="highlights" aria-label="{{features}}">
-      <article>
-        {{widgetIcon}}
-        <h2><button class="sheet-link" aria-haspopup="dialog" aria-controls="widgets" disabled>{{widgetTitle}}</button></h2>
-        <p>{{widgetText}}</p>
-      </article>
-      <article>
-        {{trophy}}
-        <h2><button class="sheet-link" aria-haspopup="dialog" aria-controls="leagues" disabled>{{tourTitle}}</button></h2>
-        <p>{{tourText}}</p>
-      </article>
-      <article>
-        {{book}}
-        <h2><button class="sheet-link" aria-haspopup="dialog" aria-controls="practice" disabled>{{practiceTitle}}</button></h2>
-        <p>{{practiceText}}</p>
-      </article>
-    </section>
     <section class="next" aria-labelledby="whats-new">
       <div class="pip-screens">
         <div class="wide-book">
@@ -90,7 +71,6 @@
             <button type="button" data-turn="1" aria-label="{{pageNext}}">›</button>
           </div>
         </div>
-        {{quizScreen}}
         <div class="stamp-book">
           {{passportScreen}}
           <div class="stamps">
@@ -107,7 +87,6 @@
         <p class="eyebrow" id="whats-new">{{whatsNew}}</p>
         <h2>{{meet}}<button type="button" class="listen" aria-haspopup="dialog" aria-controls="meet" aria-label="{{hearPip}}" title="{{hearPip}}" hidden>{{playIcon}}</button></h2>
         <p>{{guide}}</p>
-        <div class="border-progress" data-sample></div>
         <div class="story-links">
           <button class="sheet-link" aria-haspopup="dialog" aria-controls="postcards" hidden>{{mailIcon}}{{postcards}}</button>
           <button class="sheet-link" aria-haspopup="dialog" aria-controls="boarding" data-paint hidden>{{planeIcon}}{{planeName}}</button>
@@ -154,134 +133,7 @@
         </div>
       </div>
     </dialog>
-    <dialog class="sheet" id="practice" aria-labelledby="practice-title">
-      <div>
-        {{sheetBar}}
-        <div class="sheet-content">
-          <h2 id="practice-title">{{practiceTitle}}</h2>
-          <button type="button" class="practice-art" aria-haspopup="dialog" aria-controls="path" hidden>
-            <img src="{{root}}assets/cards/IT.webp" width="800" height="400" loading="lazy" alt="">
-            <span>{{countryPath}} · {{italyName}}</span>
-            <strong>{{tryPath}} <span aria-hidden="true">→</span></strong>
-          </button>
-          <button class="sheet-link" aria-haspopup="dialog" aria-controls="study" hidden>{{globeIcon}}{{studyMap}} · {{italyName}}</button>
-          <fieldset>
-            <legend>{{questionItaly}}</legend>
-            <div class="answers">
-              <button type="button"><span>A</span>{{london}}</button>
-              <button type="button"><span>B</span>{{vilnius}}</button>
-              <button type="button" data-correct><span>C</span>{{rome}}</button>
-              <button type="button"><span>D</span>{{bern}}</button>
-            </div>
-          </fieldset>
-          <div class="coach">
-            <img src="{{root}}assets/pip.webp" width="64" height="67" loading="lazy" alt="Pip">
-            <p role="status" data-prompt="{{tryAnswer}}" data-yes="{{correct}} {{factIT}}" data-no="{{tryAgain}}">{{tryAnswer}}</p>
-          </div>
-          <button type="button" class="retry" hidden>{{replay}}{{retry}}</button>
-        </div>
-      </div>
-    </dialog>
-    <dialog class="sheet" id="path" aria-labelledby="path-title">
-      <div>
-        {{sheetBar}}
-        <div class="sheet-content">
-          <h2 id="path-title">{{countryPath}} · {{italyName}}</h2>
-          <div class="lesson-layout">
-            <div class="lesson-art">
-              <picture>
-                <img loading="lazy" src="{{root}}assets/previews/europe.svg" alt="{{locationAlt}}">
-              </picture>
-            </div>
-            <div class="lesson-info">
-              <div class="progress-label">
-                <span></span>
-                <button class="sheet-link" aria-haspopup="dialog" aria-controls="study" hidden>{{studyMap}}</button>
-              </div>
-              <progress max="5" value="0" aria-label="{{countryPath}}"></progress>
-              <div class="lesson-body" aria-live="polite" aria-atomic="true"></div>
-              <div class="lesson-tools" hidden>
-                <button type="button" class="show-me">{{playIcon}}{{showMe}}</button>
-                <button type="button" class="try-map">{{tryMap}}</button>
-              </div>
-              <button type="button" class="lesson-next"></button>
-            </div>
-          </div>
-          <template class="path-copy">{{pathData}}</template>
-        </div>
-      </div>
-    </dialog>
-    <dialog class="sheet" id="study" aria-labelledby="study-title">
-      <div>
-        {{sheetBar}}
-        <div class="sheet-content">
-          <h2 id="study-title">{{studyMap}} · {{italyName}}</h2>
-          <label class="layer-list region-list">
-            <span aria-hidden="true">{{regionsLabel}}</span>
-            <select aria-label="{{layerLabel}}">
-              <option value="regions">{{regionsLabel}}</option>
-              <option value="cities">{{citiesLabel}}</option>
-              <option value="rivers">{{riversLabel}}</option>
-              <option value="mountains">{{mountainsLabel}}</option>
-            </select>
-          </label>
-          <div class="study-layout">
-            <svg viewBox="0 0 316 368" class="study-map" aria-hidden="true">
-              <g class="italy">
-                {{mapPaths}}
-              </g>
-              {{featurePaths}}
-            </svg>
-            <div class="study-controls">
-              <p class="study-hint">{{tapRegion}}</p>
-              <label class="region-list places-list">
-                <span aria-hidden="true">{{browseRegions}}</span>
-                <select aria-label="{{browseRegions}}">
-                  <option value="" disabled>{{browseRegions}}</option>{{areaOptions}}{{featureOptions}}
-                </select>
-              </label>
-              <div class="study-result" role="status" aria-atomic="true">
-                <h3></h3>
-                <p hidden>{{regionalCapital}} · <strong></strong></p>
-                <p class="place-note"></p>
-                <span>{{explored}} · <b>0</b>/<em>20</em></span>
-              </div>
-              <button type="button" class="study-reset" hidden>{{replay}}{{startOver}}</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </dialog>
     {{boarding}}
-    <dialog class="sheet widgets" id="widgets" aria-labelledby="widgets-title">
-      <div>
-        {{sheetBar}}
-        <div class="sheet-content">
-          <h2 id="widgets-title">{{widgetTitle}}</h2>
-          <p>{{homeWidgets}}</p>
-          <div class="widget-pair">
-            <img src="{{root}}assets/previews/{{lang}}-daily.webp" width="510" height="510" loading="lazy" alt="{{dailyAlt}}">
-            <img src="{{root}}assets/previews/{{lang}}-book.webp" width="510" height="510" loading="lazy" alt="{{bookAlt}}">
-            <button type="button" class="facts-widget">
-              <img src="{{root}}assets/previews/{{lang}}-facts.webp" width="900" height="410" loading="lazy" alt="{{factsWidget}} · {{factJP}}">
-              <span>{{replay}}{{nextFact}}</span>
-            </button>
-            <span class="sr-only" aria-live="polite" id="read-fact"></span>
-            {{factOptions}}
-          </div>
-          <h3>{{activities}}</h3>
-          <p>{{activityNote}}</p>
-          <figure>
-            <img src="{{root}}assets/previews/{{lang}}-lock.webp" width="900" height="223" loading="lazy" alt="{{lockAlt}}">
-            <figcaption>{{lockScreen}}</figcaption>
-          </figure>
-          <figure class="island">
-            <img src="{{root}}assets/previews/island.webp" width="522" height="111" loading="lazy" alt="{{islandAlt}}">
-            <figcaption>Dynamic Island</figcaption>
-          </figure>
-        </div>
-      </div>
-    </dialog>
     <dialog class="sheet rewards" id="rewards" aria-labelledby="rewards-title">
       <div>
         {{sheetBar}}
@@ -348,24 +200,10 @@
           </video>
           <p class="ice-caption" data-intro="{{greeting}}">{{greeting}}</p>
           <details><summary>{{transcript}}</summary><p>{{iceText}}</p></details>
-          <button type="button" class="sheet-link" aria-haspopup="dialog" aria-controls="path" hidden>{{globeIcon}}{{countryPath}} · {{italyName}}</button>
+          <a class="sheet-link" href="{{base}}places/">{{globeIcon}}{{browse}}</a>
         </div>
       </div>
     </dialog>
-    <template class="voice-data" data-base="{{root}}assets/voice/" data-practice="{{noScore}}" data-pick="{{pickMap}}" data-choose="{{choosePlace}}" data-back="{{backLesson}}">{{voiceData}}</template>
-    <template class="sound-controls">
-      <button type="button" class="speaker" title="{{soundMenu}}" aria-label="{{soundMenu}}" aria-expanded="false">
-        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3Z"/>
-          <path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/>
-        </svg>
-      </button>
-      <fieldset class="sound-panel" hidden>
-        <legend class="sr-only">{{soundMenu}}</legend>
-        <label><span>{{pipVoice}}<small>{{englishVoice}}</small></span><input type="checkbox" role="switch" name="voice"></label>
-        <label>{{effects}}<input type="checkbox" role="switch" name="effects"></label>
-      </fieldset>
-    </template>
     <dialog class="sheet" id="wardrobe" aria-labelledby="wardrobe-title">
       <div>
         {{sheetBar}}
@@ -382,40 +220,6 @@
           </fieldset>
           <p class="outfit-help">{{outfitHelp}}</p>
           <button type="button" class="reset-outfit">{{restorePip}}</button>
-        </div>
-      </div>
-    </dialog>
-    <dialog class="sheet" id="leagues" aria-labelledby="leagues-title">
-      <div>
-        {{sheetBar}}
-        <div class="sheet-content">
-          <h2 id="leagues-title">{{leagues}}</h2>
-          <div class="league-card">
-            <img class="fjord" src="{{root}}assets/cards/NZ.webp" loading="lazy" alt="">
-            <div>
-              <img src="{{root}}assets/previews/arrival.webp" width="84" height="89" loading="lazy" alt="">
-              <strong>{{weekExample}}</strong>
-              <h3>{{sampleLeague}}</h3>
-              <p>{{promotion}}</p>
-            </div>
-          </div>
-          <ol class="week">{{week}}</ol>
-          <p>{{leagueRules}}</p>
-          <details class="league-list"><summary>{{pilotLeagues}}</summary><ol>{{pilotRanks}}</ol></details>
-          <h3>{{weeklyCups}}</h3>
-          <ol class="cups">{{cups}}</ol>
-          <p>{{cupNote}}</p>
-          <h3>{{friends}}</h3>
-          <table class="standings">
-            <caption>{{sampleFriends}}</caption>
-            <thead class="sr-only"><tr><th>{{rank}}</th><th>{{player}}</th><th>{{points}}</th></tr></thead>
-            <tbody>
-              <tr><td>1</td><th scope="row">Tess</th><td>475 {{pts}}</td></tr>
-              <tr class="my-score"><td>1</td><th scope="row">{{you}}</th><td>475 {{pts}}</td></tr>
-              <tr><td>3</td><th scope="row">Vic</th><td>225 {{pts}}</td></tr>
-            </tbody>
-          </table>
-          <p>{{ranked}}</p>
         </div>
       </div>
     </dialog>
@@ -448,9 +252,8 @@
           </div>
           <p id="postcard-fact"></p>
           <dl class="card-profile" data-capital="{{mapCapital}}" data-reference="{{mapReference}}" data-area="{{mapArea}}"></dl>
-          <button type="button" class="sheet-link card-lesson" aria-haspopup="dialog" aria-controls="boarding" hidden>{{book}}{{lessonNow}}</button>
+          <a class="sheet-link card-lesson" href="{{base}}places/">{{book}}{{openCountry}}</a>
           <button class="sheet-link customize" aria-haspopup="dialog" aria-controls="postcards" hidden>{{mailIcon}}{{personalize}}</button>
-          <div class="border-progress" data-postcard hidden></div>
           <span class="card-status" role="status"></span>
           <input class="card-url" type="url" aria-label="{{cardLink}}" readonly hidden>
           <div class="souvenir">

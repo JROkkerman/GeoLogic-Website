@@ -1,0 +1,37 @@
+<main id="main" class="wrap guide atlas-page">
+    <nav class="crumb" aria-label="{{main}}"><a href="../"><span aria-hidden="true">‹</span> {{atlasHeading}}</a></nav>
+    <div class="country-intro">
+      <div>
+        <p class="eyebrow">{{placeFlag}} {{placeRegion}}</p>
+        <h1>{{placeName}}</h1>
+        <div class="place-alias">{{englishName}}</div>
+        <a class="pass-link" href="{{mapURL}}">{{globeIcon}} {{appleMaps}} <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure>
+        <img src="{{root}}assets/social/{{placeCode}}.jpg" width="1200" height="630" alt="{{scene}}">
+        <figcaption>{{scene}}</figcaption>
+      </figure>
+    </div>
+    <section class="country-facts">
+      <div>
+        <h2>{{factsTitle}}</h2>
+        <dl>{{factsHtml}}</dl>
+      </div>
+      <aside>
+        <img class="country-outline" src="{{root}}assets/outlines/{{placeCode}}.svg" width="640" height="420" alt="{{outline}} · {{placeName}}">
+        {{flight}}
+      </aside>
+    </section>
+    <div class="place-study">
+      {{borders}}
+      {{groups}}
+      {{study}}
+    </div>
+    <details class="sources">
+      <summary>{{sourceTitle}}</summary>
+      <p>{{sourceText}}</p>
+      <p><a href="https://data.worldbank.org/indicator/SP.POP.TOTL">{{population}}</a> · <a href="https://data.worldbank.org/indicator/AG.LND.TOTL.K2">{{area}}</a> · <a href="https://cldr.unicode.org/">Unicode CLDR</a> · <a href="https://www.iana.org/time-zones">IANA</a> · <a href="https://www.geonames.org/">GeoNames</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Natural Earth</p>
+    </details>
+    {{storeFooter}}
+  </main>
+  <script src="{{root}}{{atlasScript}}" defer></script>

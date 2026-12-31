@@ -1,5 +1,7 @@
 @import "tailwindcss" source(none);
 @source "./home.html";
+@source "./directory.html";
+@source "./place.html";
 @source "./world.html";
 @source "./lesson.html";
 @source "./guide-footer.html";
@@ -244,7 +246,7 @@ fieldset { min-width:0 }
 .highlights h2 { font-size:clamp(1.25rem,1.65vw,1.5rem); font-weight:720; letter-spacing:-.04em; line-height:1.2 }
 .highlights p { align-self:start; grid-column:2; font-size:1rem; line-height:1.55; color:var(--color-muted); text-wrap:pretty }
 
-/* Keep the stamp book larger than its companion quiz screenshot. */
+/* Passport preview */
 .next {
   display:grid; grid-template-columns:minmax(250px,46%) minmax(0,420px); justify-content:center;
   gap:clamp(36px,6vw,84px); align-items:center; background:var(--color-surface);
@@ -252,12 +254,12 @@ fieldset { min-width:0 }
 }
 .next h2 { font-size:clamp(2.25rem,3.8vw,3.25rem); font-weight:770; letter-spacing:-.04em; line-height:1.04; margin:9px 0 18px }
 .next p:not(.eyebrow) { font-size:clamp(1rem,1.42vw,1.1875rem); line-height:1.55; color:var(--color-muted); margin-top:12px; text-wrap:pretty }
-.pip-screens { display:grid; grid-template-columns:41% 53%; gap:6%; align-items:center; width:100%; max-width:406px; justify-self:center }
+.pip-screens { display:grid; grid-template-columns:minmax(0,1fr); align-items:center; width:100%; max-width:406px; justify-self:center }
 .pip-screens [data-screen] { display:block; position:relative; aspect-ratio:1000/2174; border-radius:18% / 8.5%; box-shadow:var(--shadow); background:var(--color-paper) }
-.stamp-book { position:relative }
+.stamp-book { position:relative; width:min(100%,218px); margin:auto }
 .wide-book { display:none }
 :root:is([data-device=ipad],[data-device=duo]) .pip-screens { display:block }
-:root:is([data-device=ipad],[data-device=duo]) .pip-screens :is(.stamp-book,.quiz) { display:none }
+:root:is([data-device=ipad],[data-device=duo]) .pip-screens .stamp-book { display:none }
 :root:is([data-device=ipad],[data-device=duo]) .wide-book {
   display:block; padding:10px clamp(8px,2vw,18px) 20px; border-radius:24px;
   background:var(--color-paper); box-shadow:var(--shadow); container-type:inline-size
@@ -1217,4 +1219,97 @@ html:has(dialog[open]) { overflow:hidden }
 }
 @media (max-width:23rem) {
   .learn-links { grid-template-columns:1fr; gap:0 }
+}
+
+/* The atlas is a static directory. Search and local clocks enhance it in place. */
+[hidden] { display:none!important }
+.home .hero h1 { font-size:clamp(2rem,4.35vw,3.8rem); line-height:1.09 }
+.home .hero h1 br { display:block }
+:lang(ja) .hero h1,:lang(ko) .hero h1,:lang(ja) .guide h1,:lang(ko) .guide h1 { line-height:1.24; letter-spacing:-.03em }
+:lang(ko) { word-break:keep-all }
+.atlas-search { display:flex; gap:16px; margin:30px 0 24px; align-items:end }
+.atlas-search label { display:grid; min-width:0; gap:6px; font-size:.875rem; font-weight:600; color:var(--color-muted) }
+.atlas-search label:first-child { flex:1 }
+.atlas-search :is(input,select) { border-radius:12px; background:var(--color-surface); border:1px solid var(--color-line); min-width:0; width:100%; min-height:48px; padding:10px 14px; font:400 1rem/1.4 var(--font-sans); color:var(--color-ink) }
+.atlas-search select { cursor:pointer }
+.atlas-search button { min-height:48px }
+.atlas-search button:disabled { opacity:.58; text-decoration:none; cursor:default }
+.featured-places,.place-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px }
+.destination,.country-intro figure { position:relative; border-radius:22px; background:var(--color-surface); overflow:hidden; isolation:isolate }
+.destination img,.country-intro figure img { width:100%; height:100%; object-fit:cover }
+.destination img { aspect-ratio:2/1 }
+.destination span,.country-intro figcaption { position:absolute; inset:auto 0 0; color:white; background:linear-gradient(transparent,rgba(0,12,32,.78)); padding:42px 20px 16px; font-size:.95rem; font-weight:550; text-shadow:0 1px 5px #0006 }
+.destination span { display:flex; align-items:center; justify-content:space-between; font-size:clamp(1.05rem,2vw,1.55rem); font-weight:690; letter-spacing:-.025em }
+.destination b,.fly-to b,.place-list i { font:500 1.45rem/1 var(--font-sans) }
+.destination:hover img { filter:brightness(1.06) }
+.library-title { display:flex; align-items:baseline; gap:10px; margin:32px 0 12px }
+.library-title h2,.country-facts h2 { font-size:clamp(1.5rem,2.4vw,2rem); font-weight:740; letter-spacing:-.035em }
+.library-title output,.empty-places,.place-alias,.place-list small,.fly-to small { color:var(--color-muted) }
+.place-list { gap:0 40px; margin-bottom:22px }
+.place-list li { border-top:1px solid var(--color-line) }
+.place-list a,.fly-to,.neighbours a,.country-intro .eyebrow,.crumb a { display:flex; align-items:center; gap:14px; font-weight:640; letter-spacing:-.015em }
+.place-list a { padding:14px 0; line-height:1.32; font-size:1.09rem }
+.place-list i,.fly-to b { margin-left:auto; color:var(--color-muted) }
+.place-list small,.fly-to small { display:block; font-size:.9rem; font-weight:460; margin-top:3px }
+:is(.atlas-page,.atlas-library) img.flag { width:36px; height:27px; border-radius:5px; box-shadow:0 0 0 1px #8098ae3b; flex:none; object-fit:cover }
+:is(.atlas-page,.atlas-library) img.land,.country-outline { background:#1262af }
+.atlas-library>.text-link { margin:0 0 26px }
+.crumb a,.neighbours a,.sources a,.place-list a:hover,.fly-to:hover,.fly-to:hover b { color:var(--color-accent) }
+.crumb a { min-height:44px; margin:12px 0; width:fit-content; gap:8px }
+.crumb span { font-size:1.5rem }
+.crumb a:hover,.neighbours a:hover,.sources a:hover { text-decoration:underline }
+.country-intro,.country-facts { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); align-items:center; gap:6% }
+.country-intro { padding-bottom:clamp(26px,4vw,52px) }
+.country-intro figure { aspect-ratio:1200/630 }
+.place-alias:has(span) { font-size:1.18rem; margin-top:9px }
+.country-intro .pass-link svg { transform:none }
+.country-facts { padding:32px 0; border-top:1px solid var(--color-line); align-items:start }
+.country-facts dl { margin-top:12px }
+.country-facts dl>div { display:grid; grid-template-columns:40% minmax(0,1fr); gap:12px; padding:10px 0; line-height:1.4 }
+.country-facts dl>div+div { border-top:1px solid var(--color-line) }
+.country-facts dt,.sources p { color:var(--color-muted) }
+.country-facts dd { font-weight:570 }
+.zone { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 9px; font-variant-numeric:tabular-nums }
+.zone span { font-size:.875rem; font-weight:440; color:var(--color-muted) }
+.zone+.zone { margin-top:6px }
+.country-facts aside { background:var(--color-surface); overflow:hidden; border-radius:22px }
+.country-outline { width:100%; height:clamp(190px,23vw,300px); object-fit:contain; padding:16px; background:linear-gradient(150deg,#227dce,#0e519f) }
+.fly-to { padding:18px 20px }
+.fly-to svg { flex:none; width:25px; height:25px; color:var(--color-accent) }
+.place-study section { padding:23px 0; border-top:1px solid var(--color-line) }
+.place-study h3 { font-weight:710; font-size:1.32rem; letter-spacing:-.025em; margin-bottom:12px }
+.neighbours { display:flex; gap:4px 26px; flex-wrap:wrap }
+.neighbours a { min-height:44px; gap:9px }
+.neighbours a img.flag { width:26px; height:20px; border-radius:4px }
+.names { columns:3 210px; column-gap:36px; line-height:1.5 }
+.names li { break-inside:avoid; padding:4px 0 }
+.sources { margin:24px 0 }
+.sources summary { display:list-item; color:var(--color-muted); font-weight:600; padding-block:12px; cursor:pointer }
+.sources p { max-width:76ch; margin:6px 0; font-size:.95rem }
+@media (max-width:65em) {
+  .navigation,.tools>.languages,.tools>.appearance { display:none }
+  .compact { display:block }
+  .place-list { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media (max-width:50em) {
+  .home .hero h1 { font-size:min(9vw,3.5rem) }
+  .country-intro,.country-facts { grid-template-columns:minmax(0,1fr); gap:24px }
+  .country-outline { height:260px }
+  .featured-places { gap:10px }
+  .destination { border-radius:15px }
+  .destination img { aspect-ratio:1 }
+  .destination span { padding:38px 10px 10px; font-size:1rem }
+  .destination b { display:none }
+}
+@media (max-width:39em) {
+  .place-list { grid-template-columns:minmax(0,1fr) }
+  .atlas-search { display:grid; grid-template-columns:1fr auto; margin:20px 0; gap:10px 14px }
+  .atlas-search label:first-child { grid-column:1/-1 }
+  .atlas-search button { font-size:.95rem }
+  .library-title { margin:20px 0 10px }
+  .country-facts { padding-block:20px }
+  .country-intro figcaption { padding:32px 14px 11px; font-size:.875rem }
+  .country-outline { height:205px }
+  .featured-places { gap:8px }
+  .destination span { padding:36px 6px 8px; line-height:1.2; font-size:clamp(.8rem,3.45vw,1rem) }
 }

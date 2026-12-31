@@ -1,0 +1,7870 @@
+{
+  "AD": {
+    "aliases": [],
+    "nature": [
+      "Pyrenees"
+    ],
+    "regions": [
+      "Ordino",
+      "Canillo",
+      "Encamp",
+      "La Massana",
+      "Sant Julià de Lòria",
+      "Escaldes-Engordany",
+      "Andorra la Vella"
+    ]
+  },
+  "AE": {
+    "aliases": [
+      "UAE"
+    ],
+    "cities": [
+      "Dubai",
+      "Sharjah",
+      "Al Ayn",
+      "Ras al Khaymah",
+      "Al Fujayrah",
+      "Jabal Ali",
+      "Umm al Qaywayn"
+    ],
+    "nature": [
+      "Rub’ al Khali"
+    ],
+    "regions": [
+      "Emirate of Fujairah",
+      "Emirate of Sharjah",
+      "Emirate of Ras Al Khaimah",
+      "Emirate of Dubai",
+      "Emirate of Abu Dhabi",
+      "Emirate of Umm Al Quwain",
+      "Emirate of Ajman"
+    ]
+  },
+  "AF": {
+    "aliases": [],
+    "cities": [
+      "Kandahar",
+      "Jalalabad",
+      "Herat",
+      "Mazar-i-Sharif",
+      "Kondoz",
+      "Baghlan"
+    ],
+    "nature": [
+      "Shāh Fōlādī",
+      "Hindu Kush",
+      "Panj"
+    ],
+    "regions": [
+      "Kandahar",
+      "Zabul",
+      "Uruzgan",
+      "Daykundi",
+      "Ghazni",
+      "Paktika",
+      "Khost",
+      "Paktia",
+      "Logar",
+      "Wardak",
+      "Kabul",
+      "Nangarhar",
+      "Laghman",
+      "Kapisa",
+      "Parwan",
+      "Panjshir",
+      "Kunar",
+      "Nuristan",
+      "Baghlan",
+      "Bamyan",
+      "Samangan",
+      "Kunduz",
+      "Takhar",
+      "Balkh",
+      "Sar-e Pol",
+      "Jowzjan",
+      "Faryab",
+      "Badghis",
+      "Ghor",
+      "Herat",
+      "Farah",
+      "Nimruz",
+      "Helmand",
+      "Badakhshan"
+    ]
+  },
+  "AG": {
+    "aliases": [],
+    "regions": [
+      "Saint Paul",
+      "Saint Philip",
+      "Saint Peter",
+      "Saint George",
+      "Saint John",
+      "Saint Mary",
+      "Barbuda",
+      "Redonda"
+    ]
+  },
+  "AI": {
+    "aliases": [],
+    "regions": [
+      "East End",
+      "Stoney Ground",
+      "North Side",
+      "The Valley",
+      "North Hill",
+      "Sandy Ground",
+      "South Hill",
+      "West End",
+      "Blowing Point",
+      "The Farrington",
+      "Sandy Hill Bay",
+      "Island Harbour",
+      "George Hill",
+      "The Quarter"
+    ]
+  },
+  "AL": {
+    "aliases": [],
+    "cities": [
+      "Elbasan",
+      "Shkodër",
+      "Durrës",
+      "Vlorë",
+      "Fier",
+      "Korçë"
+    ],
+    "nature": [
+      "Maja Jezercë",
+      "Dinaric Alps",
+      "Drin"
+    ],
+    "regions": [
+      "Dibër",
+      "Kukës",
+      "Korçë",
+      "Elbasan",
+      "Gjirokastër",
+      "Vlorë",
+      "Shkodër",
+      "Fier",
+      "Tirana",
+      "Durrës",
+      "Lezhë",
+      "Berat"
+    ]
+  },
+  "AM": {
+    "aliases": [],
+    "cities": [
+      "Gyumri",
+      "Vanadzor",
+      "Gavarr",
+      "Artashat",
+      "Ijevan",
+      "Yeghegnadzor"
+    ],
+    "nature": [
+      "Mount Aragats"
+    ],
+    "regions": [
+      "Tavush",
+      "Lori",
+      "Shirak",
+      "Gegharkunik",
+      "Vayots Dzor",
+      "Syunik",
+      "Ararat",
+      "Aragatsotn",
+      "Armavir",
+      "Kotayk",
+      "Yerevan"
+    ]
+  },
+  "AO": {
+    "aliases": [],
+    "cities": [
+      "Benguela",
+      "Huambo",
+      "Lobito",
+      "Moçâmedes",
+      "Malanje",
+      "Lubango",
+      "Kuito"
+    ],
+    "nature": [
+      "Namib Desert",
+      "Mount Moco",
+      "Okavango",
+      "Zambezi"
+    ],
+    "regions": [
+      "Cabinda",
+      "Cuando Cubango",
+      "Moxico",
+      "Namibe",
+      "Cunene",
+      "Zaire",
+      "Uíge",
+      "Lunda Norte",
+      "Malanje",
+      "Lunda Sul",
+      "Cuanza Sul",
+      "Benguela",
+      "Bengo",
+      "Luanda",
+      "Bié",
+      "Cuanza Norte",
+      "Huíla",
+      "Huambo"
+    ]
+  },
+  "AQ": {
+    "aliases": [],
+    "nature": [
+      "Vinson Massif",
+      "Mount Sidley",
+      "Weddell Sea"
+    ],
+    "sites": [
+      "McMurdo Station",
+      "Davis Station",
+      "Showa Station",
+      "Mawson Station",
+      "SANAE IV Station"
+    ]
+  },
+  "AR": {
+    "aliases": [],
+    "cities": [
+      "Córdoba",
+      "Mendoza",
+      "Rosario",
+      "Tucumán",
+      "La Plata",
+      "Mar del Plata",
+      "Salta",
+      "Santa Fe",
+      "San Juan"
+    ],
+    "regions": [
+      "Salta",
+      "Buenos Aires",
+      "San Luis",
+      "Entre Ríos",
+      "La Rioja",
+      "Santiago del Estero",
+      "Chaco",
+      "San Juan",
+      "Catamarca",
+      "La Pampa",
+      "Mendoza",
+      "Misiones",
+      "Formosa",
+      "Neuquén",
+      "Río Negro",
+      "Santa Fe",
+      "Tucumán",
+      "Chubut",
+      "Tierra del Fuego",
+      "Corrientes",
+      "Córdoba",
+      "Jujuy",
+      "Santa Cruz"
+    ],
+    "nature": [
+      "Mount Fitz Roy",
+      "Aconcagua",
+      "Mount Champaquí",
+      "Andes",
+      "Paraná",
+      "Pilcomayo"
+    ]
+  },
+  "AS": {
+    "aliases": [],
+    "regions": [
+      "Western District",
+      "Eastern District",
+      "Manu'a Islands",
+      "Rose Atoll",
+      "Swains Island"
+    ]
+  },
+  "AT": {
+    "aliases": [],
+    "cities": [
+      "Salzburg",
+      "Innsbruck",
+      "Linz",
+      "Graz",
+      "Klagenfurt",
+      "Wiener Neustadt",
+      "Bregenz",
+      "Eisenstadt"
+    ],
+    "regions": [
+      "Burgenland",
+      "Carinthia",
+      "Lower Austria",
+      "Upper Austria",
+      "Salzburg",
+      "Styria",
+      "Tyrol",
+      "Vorarlberg",
+      "Vienna"
+    ],
+    "nature": [
+      "Lake Constance",
+      "Grossglockner",
+      "Zugspitze",
+      "Alps",
+      "Danube",
+      "Morava",
+      "Mur"
+    ]
+  },
+  "ATC": {
+    "aliases": [],
+    "sites": [
+      "Cartier Islet",
+      "West Island",
+      "Middle Island",
+      "East Island"
+    ]
+  },
+  "AU": {
+    "aliases": [],
+    "cities": [
+      "Sydney",
+      "Melbourne",
+      "Brisbane",
+      "Perth",
+      "Adelaide",
+      "Darwin",
+      "Cairns",
+      "Hobart",
+      "Newcastle",
+      "Gold Coast",
+      "Cranbourne",
+      "Wollongong",
+      "Geelong",
+      "Townsville"
+    ],
+    "regions": [
+      "Australian Capital Territory",
+      "New South Wales",
+      "Northern Territory",
+      "Queensland",
+      "South Australia",
+      "Tasmania",
+      "Victoria",
+      "Western Australia"
+    ],
+    "nature": [
+      "Simpson Desert",
+      "Tanami Desert",
+      "Gibson Desert",
+      "Great Sandy Desert",
+      "Great Victoria Desert",
+      "Mount Buller",
+      "Mount Kosciuszko",
+      "Great Dividing Range",
+      "Darling",
+      "Murray",
+      "Coral Sea",
+      "Tasman Sea",
+      "Arafura Sea",
+      "Timor Sea"
+    ]
+  },
+  "AW": {
+    "aliases": [],
+    "sites": [
+      "Oranjestad",
+      "Noord",
+      "Santa Cruz",
+      "San Nicolas",
+      "Savaneta"
+    ]
+  },
+  "AX": {
+    "aliases": [],
+    "regions": [
+      "Lumparland",
+      "Eckerö",
+      "Vårdö",
+      "Kumlinge",
+      "Jomala",
+      "Mariehamn",
+      "Kökar",
+      "Föglö",
+      "Sottunga",
+      "Lemland",
+      "Brändö"
+    ]
+  },
+  "AZ": {
+    "aliases": [],
+    "cities": [
+      "Ganca",
+      "Sumqayt",
+      "Naxcivan",
+      "Şirvan",
+      "Saki",
+      "Lankaran"
+    ],
+    "nature": [
+      "Caucasus Mountains",
+      "Kura"
+    ],
+    "regions": [
+      "Qazax",
+      "Agstafa",
+      "Tovuz",
+      "Gadabay",
+      "Dashkasan",
+      "Kalbajar",
+      "Lachin",
+      "Qubadli",
+      "Zangilan",
+      "Sharur",
+      "Sadarak",
+      "Kangarli",
+      "Babek",
+      "Shahbuz",
+      "Julfa",
+      "Ordubad",
+      "Balakan",
+      "Zaqatala",
+      "Khachmaz",
+      "Qusar",
+      "Oghuz",
+      "Sheki",
+      "Qakh",
+      "Qabala",
+      "Samukh",
+      "Imishli",
+      "Bilasuvar",
+      "Jalilabad",
+      "Yardimli",
+      "Lerik",
+      "Jabrayil",
+      "Fuzuli",
+      "Beylagan",
+      "Astara",
+      "Shabran",
+      "Siyazan",
+      "Khizi",
+      "Sumqayit",
+      "Baku",
+      "Salyan",
+      "Neftchala",
+      "Lankaran District",
+      "Masally",
+      "Lankaran City",
+      "Nakhchivan",
+      "Susa",
+      "Khojali",
+      "Shusha",
+      "Agdam",
+      "Tartar",
+      "Goranboy",
+      "Khojavend",
+      "Hajigabul",
+      "Absheron",
+      "Goygol",
+      "Kurdamir",
+      "Zardab",
+      "Sabirabad",
+      "Şirvan",
+      "Saatly",
+      "Barda",
+      "Shamkir",
+      "Agsu",
+      "Shamakhi",
+      "Quba",
+      "Ujar",
+      "Gobustan",
+      "Ismayilli",
+      "Yevlakh District",
+      "Ganja",
+      "Mingachevir",
+      "Goychay",
+      "Agdash",
+      "Aghjabadi",
+      "Stepanakert",
+      "Yevlakh City",
+      "Naftalan",
+      "Shaki"
+    ]
+  },
+  "BA": {
+    "aliases": [],
+    "cities": [
+      "Mostar",
+      "Banja Luka",
+      "Zenica",
+      "Tuzla",
+      "Prijedor"
+    ],
+    "nature": [
+      "Dinaric Alps",
+      "Drina",
+      "Sava"
+    ],
+    "regions": [
+      "Herzegovina-Neretva Canton",
+      "Trebinje",
+      "Foča",
+      "Banja Luka",
+      "Una-Sana Canton",
+      "Doboj",
+      "Posavina Canton",
+      "Brčko",
+      "Bijeljina",
+      "Livno",
+      "West Herzegovina Canton",
+      "Vlasenica",
+      "Central Bosnia Canton",
+      "Zenica-Doboj Canton",
+      "Tuzla Canton",
+      "Sarajevo-Romanija",
+      "Sarajevo Canton",
+      "Bosnian Podrinje Canton"
+    ]
+  },
+  "BB": {
+    "aliases": [],
+    "nature": [
+      "Mount Hillaby"
+    ],
+    "regions": [
+      "Saint Joseph",
+      "Saint Andrew",
+      "Saint Peter",
+      "Saint Lucy",
+      "Saint James",
+      "Saint Michael",
+      "Christ Church",
+      "Saint Philip",
+      "Saint John",
+      "Saint George",
+      "Saint Thomas"
+    ]
+  },
+  "BD": {
+    "aliases": [],
+    "cities": [
+      "Chattogram",
+      "Khulna",
+      "Rajshahi",
+      "Comilla",
+      "Mymensingh",
+      "Rangpur"
+    ],
+    "nature": [
+      "Brahmaputra",
+      "Ganges",
+      "Teesta"
+    ],
+    "regions": [
+      "Chittagong",
+      "Dhaka",
+      "Mymensingh",
+      "Rajshahi",
+      "Rangpur",
+      "Sylhet",
+      "Khulna",
+      "Barisal"
+    ]
+  },
+  "BE": {
+    "aliases": [],
+    "cities": [
+      "Antwerp",
+      "Liège",
+      "Ghent",
+      "Bruges",
+      "Charleroi",
+      "Namur",
+      "Mons",
+      "Hasselt",
+      "Arlon"
+    ],
+    "regions": [
+      "Antwerp",
+      "Flemish Brabant",
+      "Limburg",
+      "East Flanders",
+      "West Flanders",
+      "Walloon Brabant",
+      "Hainaut",
+      "Liège",
+      "Luxembourg",
+      "Namur"
+    ],
+    "nature": [
+      "Signal de Botrange",
+      "Meuse",
+      "Scheldt",
+      "North Sea"
+    ]
+  },
+  "BF": {
+    "aliases": [],
+    "cities": [
+      "Bobo Dioulasso",
+      "Koudougou",
+      "Ouahigouya",
+      "Banfora",
+      "Dédougou",
+      "Kaya"
+    ],
+    "nature": [
+      "Mount Tenakourou",
+      "Black Volta"
+    ],
+    "regions": [
+      "Tapoa",
+      "Kompienga",
+      "Léraba",
+      "Comoé",
+      "Poni",
+      "Noumbiel",
+      "Oudalan",
+      "Soum",
+      "Loroum",
+      "Yatenga",
+      "Sourou",
+      "Kossi",
+      "Banwa",
+      "Houet",
+      "Kénédougou",
+      "Séno",
+      "Yagha",
+      "Komondjari",
+      "Koulpélogo",
+      "Boulgou",
+      "Nahouri",
+      "Sissili",
+      "Ioba",
+      "Balé",
+      "Sanguié",
+      "Tuy",
+      "Bougouriba",
+      "Mouhoun",
+      "Kouritenga",
+      "Ganzourgou",
+      "Zoundwéogo",
+      "Ziro",
+      "Boulkiemdé",
+      "Kadiogo",
+      "Oubritenga",
+      "Gourma",
+      "Gnagna",
+      "Bazèga",
+      "Kourwéogo",
+      "Nayala",
+      "Passoré",
+      "Zondoma",
+      "Namentenga",
+      "Sanmatenga",
+      "Bam"
+    ]
+  },
+  "BG": {
+    "aliases": [],
+    "cities": [
+      "Plovdiv",
+      "Varna",
+      "Burgas",
+      "Ruse",
+      "Stara Zagora",
+      "Pleven"
+    ],
+    "nature": [
+      "Musala",
+      "Balkan Mountains",
+      "Danube",
+      "Maritsa",
+      "Black Sea"
+    ],
+    "regions": [
+      "Burgas",
+      "Yambol",
+      "Haskovo",
+      "Vidin",
+      "Pernik",
+      "Sofia Province",
+      "Montana",
+      "Kyustendil",
+      "Blagoevgrad",
+      "Silistra",
+      "Ruse",
+      "Dobrich",
+      "Vratsa",
+      "Pleven",
+      "Veliko Tarnovo",
+      "Kardzhali",
+      "Smolyan",
+      "Varna",
+      "Plovdiv",
+      "Stara Zagora",
+      "Sliven",
+      "Shumen",
+      "Razgrad",
+      "Targovishte",
+      "Gabrovo",
+      "Pazardzhik",
+      "Lovech",
+      "Sofia City"
+    ]
+  },
+  "BH": {
+    "aliases": [],
+    "nature": [
+      "Mountain of Smoke"
+    ],
+    "regions": [
+      "Capital",
+      "Northern",
+      "Southern",
+      "Central",
+      "Muharraq"
+    ]
+  },
+  "BI": {
+    "aliases": [
+      "Bujumbura"
+    ],
+    "cities": [
+      "Muyinga",
+      "Ruyigi",
+      "Ngozi",
+      "Rutana",
+      "Bururi",
+      "Makamba"
+    ],
+    "nature": [
+      "Lake Tanganyika",
+      "Mount Heha",
+      "Kagera"
+    ],
+    "regions": [
+      "Muyinga",
+      "Kirundo",
+      "Ngozi",
+      "Cibitoke",
+      "Kayanza",
+      "Cankuzo",
+      "Ruyigi",
+      "Rutana",
+      "Makamba",
+      "Bubanza",
+      "Bujumbura Rural",
+      "Bujumbura Mairie",
+      "Bururi",
+      "Gitega",
+      "Muramvya",
+      "Mwaro",
+      "Karuzi"
+    ]
+  },
+  "BJ": {
+    "aliases": [
+      "Cotonou"
+    ],
+    "cities": [
+      "Djougou",
+      "Parakou",
+      "Kandi",
+      "Lokossa",
+      "Ouidah",
+      "Abomey"
+    ],
+    "nature": [
+      "Niger",
+      "Ouémé"
+    ],
+    "regions": [
+      "Alibori",
+      "Borgou",
+      "Plateau",
+      "Collines",
+      "Ouémé",
+      "Atakora",
+      "Donga",
+      "Zou",
+      "Kouffo",
+      "Mono",
+      "Atlantique",
+      "Littoral"
+    ]
+  },
+  "BL": {
+    "aliases": [],
+    "sites": [
+      "Gustavia",
+      "Toiny",
+      "Saint-Jean",
+      "Marigot",
+      "Lurin"
+    ]
+  },
+  "BM": {
+    "aliases": [],
+    "regions": [
+      "Hamilton Parish",
+      "Smith's Parish",
+      "Devonshire",
+      "Pembroke Parish",
+      "City of Hamilton",
+      "Paget Parish",
+      "Warwick",
+      "Southampton",
+      "Sandys Parish",
+      "Saint George",
+      "St. George"
+    ]
+  },
+  "BN": {
+    "aliases": [
+      "Brunei Darussalam"
+    ],
+    "nature": [
+      "South China Sea"
+    ],
+    "regions": [
+      "Temburong",
+      "Brunei-Muara",
+      "Tutong",
+      "Belait"
+    ]
+  },
+  "BO": {
+    "aliases": [
+      "La Paz"
+    ],
+    "cities": [
+      "Santa Cruz",
+      "Cochabamba",
+      "Oruro",
+      "Santa Ana",
+      "Potosí",
+      "Tarija"
+    ],
+    "regions": [
+      "Beni",
+      "Cochabamba",
+      "Chuquisaca",
+      "La Paz",
+      "Pando",
+      "Oruro",
+      "Potosí",
+      "Santa Cruz",
+      "Tarija"
+    ],
+    "nature": [
+      "Lake Titicaca",
+      "Nevado Sajama",
+      "Andes",
+      "Pilcomayo"
+    ]
+  },
+  "BR": {
+    "aliases": [],
+    "cities": [
+      "São Paulo",
+      "Rio de Janeiro",
+      "Recife",
+      "Manaus",
+      "Salvador",
+      "Porto Alegre",
+      "Belo Horizonte",
+      "Fortaleza",
+      "Curitiba",
+      "Campinas",
+      "Belém",
+      "Goiânia"
+    ],
+    "regions": [
+      "Acre",
+      "Alagoas",
+      "Amazonas",
+      "Amapá",
+      "Bahia",
+      "Ceará",
+      "Espírito Santo",
+      "Goiás",
+      "Maranhão",
+      "Minas Gerais",
+      "Mato Grosso do Sul",
+      "Mato Grosso",
+      "Pará",
+      "Paraíba",
+      "Pernambuco",
+      "Piauí",
+      "Paraná",
+      "Rio de Janeiro",
+      "Rio Grande do Norte",
+      "Rondônia",
+      "Roraima",
+      "Rio Grande do Sul",
+      "Santa Catarina",
+      "Sergipe",
+      "São Paulo",
+      "Tocantins"
+    ],
+    "nature": [
+      "Pico da Neblina",
+      "Mount Roraima",
+      "Pico da Bandeira",
+      "Pico do Jabre",
+      "Amazon",
+      "Paraná",
+      "São Francisco"
+    ]
+  },
+  "BS": {
+    "aliases": [],
+    "cities": [
+      "Freeport"
+    ],
+    "regions": [
+      "Inagua",
+      "Mayaguana",
+      "Acklins",
+      "Crooked Island",
+      "Exuma",
+      "Long Island",
+      "Rum Cay",
+      "Black Point",
+      "San Salvador Island",
+      "Central Andros",
+      "Mangrove Cay",
+      "South Andros",
+      "Cat Island",
+      "New Providence",
+      "North Andros",
+      "Central Eleuthera",
+      "North Eleuthera",
+      "South Eleuthera",
+      "Berry Islands",
+      "Moore's Island",
+      "Freeport",
+      "West Grand Bahama",
+      "East Grand Bahama",
+      "Central Abaco",
+      "South Abaco",
+      "North Abaco",
+      "Bimini",
+      "Ragged Island",
+      "Harbour Island",
+      "Spanish Wells"
+    ]
+  },
+  "BT": {
+    "aliases": [],
+    "cities": [
+      "Paro",
+      "Punakha"
+    ],
+    "nature": [
+      "Himalayas"
+    ],
+    "regions": [
+      "Trashiyangtse",
+      "Lhuntse",
+      "Bumthang",
+      "Haa",
+      "Samtse",
+      "Chukha",
+      "Geylegphug",
+      "Zhemgang",
+      "Samdrup Jongkhar",
+      "Trashigang",
+      "Thimphu",
+      "Paro",
+      "Gasa",
+      "Tsirang",
+      "Wangdue Phodrang",
+      "Dagana",
+      "Punakha",
+      "Mongar",
+      "Trongsa",
+      "Pemagatshel"
+    ]
+  },
+  "BW": {
+    "aliases": [],
+    "cities": [
+      "Francistown",
+      "Lobatse",
+      "Molepolole",
+      "Mahalapye",
+      "Maun",
+      "Serowe"
+    ],
+    "nature": [
+      "Kalahari Desert",
+      "Limpopo",
+      "Okavango",
+      "Zambezi"
+    ],
+    "regions": [
+      "North-West",
+      "Central",
+      "North-East",
+      "Kgatleng",
+      "South-East",
+      "Southern",
+      "Kgalagadi",
+      "Ghanzi",
+      "Kweneng",
+      "Gaborone",
+      "Jwaneng",
+      "Francistown",
+      "Lobatse",
+      "Selebi-Phikwe",
+      "Sowa"
+    ]
+  },
+  "BY": {
+    "aliases": [],
+    "cities": [
+      "Homyel",
+      "Mahilyow",
+      "Vitsyebsk",
+      "Hrodna",
+      "Brest",
+      "Babruysk"
+    ],
+    "nature": [
+      "Dzyarzhynskaya Hara",
+      "Daugava",
+      "Dnieper",
+      "Neris"
+    ],
+    "regions": [
+      "Gomel",
+      "Brest",
+      "Vitebsk",
+      "Grodno",
+      "Mahilioŭ",
+      "Minsk Region",
+      "Minsk City"
+    ]
+  },
+  "BZ": {
+    "aliases": [],
+    "cities": [
+      "Belize City",
+      "Orange Walk",
+      "El Cayo",
+      "Dangriga",
+      "Corozal",
+      "Punta Gorda"
+    ],
+    "nature": [
+      "Doyle's Delight"
+    ],
+    "regions": [
+      "Cayo",
+      "Orange Walk",
+      "Corozal",
+      "Toledo",
+      "Stann Creek",
+      "Belize"
+    ]
+  },
+  "CA": {
+    "aliases": [],
+    "cities": [
+      "Toronto",
+      "Montréal",
+      "Vancouver",
+      "Calgary",
+      "Edmonton",
+      "Winnipeg",
+      "Québec City",
+      "Halifax",
+      "Hamilton",
+      "Oshawa",
+      "Kitchener",
+      "London",
+      "Windsor",
+      "Victoria"
+    ],
+    "regions": [
+      "Alberta",
+      "British Columbia",
+      "Manitoba",
+      "New Brunswick",
+      "Newfoundland and Labrador",
+      "Nova Scotia",
+      "Northwest Territories",
+      "Nunavut",
+      "Ontario",
+      "Prince Edward Island",
+      "Quebec",
+      "Saskatchewan",
+      "Yukon"
+    ],
+    "nature": [
+      "Great Bear Lake",
+      "Great Slave Lake",
+      "Lake Winnipeg",
+      "Lake Erie",
+      "Lake Ontario",
+      "Lake Superior",
+      "Lake Huron",
+      "Mount Waddington",
+      "Mount Logan",
+      "Appalachian Mountains",
+      "Cascade Range",
+      "Rocky Mountains",
+      "Columbia",
+      "Mackenzie",
+      "Peace",
+      "St. Lawrence",
+      "Yukon",
+      "Beaufort Sea",
+      "Labrador Sea"
+    ]
+  },
+  "CD": {
+    "aliases": [
+      "Congo-Kinshasa",
+      "DRC",
+      "DR Congo"
+    ],
+    "cities": [
+      "Lubumbashi",
+      "Mbuji-Mayi",
+      "Kananga",
+      "Kikwit",
+      "Kisangani",
+      "Bukavu",
+      "Likasi"
+    ],
+    "nature": [
+      "Lake Albert",
+      "Lake Tanganyika",
+      "Lake Kivu",
+      "Mount Stanley",
+      "Congo",
+      "Lualaba",
+      "Ubangi"
+    ],
+    "regions": [
+      "Équateur",
+      "Bandundu",
+      "Kinshasa",
+      "Kongo Central",
+      "Orientale",
+      "South Kivu",
+      "Katanga",
+      "North Kivu",
+      "Kasaï-Occidental",
+      "Kasaï-Oriental",
+      "Maniema"
+    ]
+  },
+  "CF": {
+    "aliases": [],
+    "cities": [
+      "Mbaïki",
+      "Bossangoa",
+      "Bambari",
+      "Berbérati",
+      "Kaga Bandoro",
+      "Bozoum"
+    ],
+    "nature": [
+      "Chari",
+      "Ubangi"
+    ],
+    "regions": [
+      "Vakaga Prefecture",
+      "Haute-Kotto Prefecture",
+      "Haut-Mbomou Prefecture",
+      "Kémo Prefecture",
+      "Ouaka Prefecture",
+      "Basse-Kotto Prefecture",
+      "Mbomou Prefecture",
+      "Ombella-M'Poko Prefecture",
+      "Bangui",
+      "Lobaye Prefecture",
+      "Bamingui-Bangoran Prefecture",
+      "Ouham Prefecture",
+      "Ouham-Pendé Prefecture",
+      "Sangha-Mbaéré",
+      "Nana-Mambéré Prefecture",
+      "Mambéré-Kadéï",
+      "Nana-Grébizi Economic Prefecture"
+    ]
+  },
+  "CG": {
+    "aliases": [
+      "Congo-Brazzaville"
+    ],
+    "cities": [
+      "Pointe-Noire",
+      "Loubomo",
+      "Kayes",
+      "Owando",
+      "Mossendjo",
+      "Ouésso"
+    ],
+    "nature": [
+      "Congo",
+      "Ubangi"
+    ],
+    "regions": [
+      "Likouala",
+      "Cuvette",
+      "Plateaux",
+      "Pool",
+      "Brazzaville",
+      "Bouenza",
+      "Niari",
+      "Kouilou",
+      "Sangha",
+      "Cuvette-Ouest",
+      "Lékoumou",
+      "Pointe-Noire"
+    ]
+  },
+  "CH": {
+    "aliases": [],
+    "cities": [
+      "Geneva",
+      "Zürich",
+      "Basel",
+      "Lausanne",
+      "Luzern",
+      "Lugano",
+      "Biel",
+      "Saint Gallen",
+      "Chur"
+    ],
+    "regions": [
+      "Aargau",
+      "Appenzell Innerrhoden",
+      "Appenzell Ausserrhoden",
+      "Bern",
+      "Basel-Landschaft",
+      "Basel-Stadt",
+      "Fribourg",
+      "Geneva",
+      "Glarus",
+      "Graubünden",
+      "Jura",
+      "Lucerne",
+      "Neuchâtel",
+      "Nidwalden",
+      "Obwalden",
+      "St. Gallen",
+      "Schaffhausen",
+      "Solothurn",
+      "Schwyz",
+      "Thurgau",
+      "Ticino",
+      "Uri",
+      "Vaud",
+      "Valais",
+      "Zug",
+      "Zürich"
+    ],
+    "nature": [
+      "Lake Geneva",
+      "Lake Constance",
+      "Matterhorn",
+      "Finsteraarhorn",
+      "Alps",
+      "Rhine",
+      "Rhône"
+    ]
+  },
+  "CI": {
+    "aliases": [
+      "Ivory Coast",
+      "Abidjan"
+    ],
+    "cities": [
+      "Bouaké",
+      "Daloa",
+      "San-Pedro",
+      "Korhogo",
+      "Man",
+      "Divo"
+    ],
+    "nature": [
+      "Sassandra"
+    ],
+    "regions": [
+      "Bas-Sassandra",
+      "Denguele",
+      "District Autonome D'Abidjan",
+      "District Autonome De Yamoussoukro",
+      "Goh-Djiboua",
+      "Lacs",
+      "Montagnes",
+      "Sassandra-Marahoue",
+      "Savanes",
+      "Valle Du Bandama",
+      "Woroba",
+      "Zanzan",
+      "Lagunes",
+      "Comoe"
+    ]
+  },
+  "CK": {
+    "aliases": [],
+    "regions": [
+      "Mangaia",
+      "Mitiaro",
+      "Penrhyn Atoll",
+      "Rarotonga",
+      "Mauke",
+      "Atiu",
+      "Aitutaki",
+      "Pukapuka",
+      "Manihiki",
+      "Rakahanga",
+      "Palmerston Island"
+    ]
+  },
+  "CL": {
+    "aliases": [],
+    "cities": [
+      "Valparaíso",
+      "Antofagasta",
+      "Concepción",
+      "Temuco",
+      "Rancagua",
+      "Iquique",
+      "Talca",
+      "Arica"
+    ],
+    "regions": [
+      "Aysén",
+      "Antofagasta",
+      "Arica y Parinacota",
+      "La Araucanía",
+      "Atacama",
+      "Biobío",
+      "Coquimbo",
+      "O’Higgins",
+      "Los Lagos",
+      "Los Ríos",
+      "Magallanes y Antártica Chilena",
+      "Maule",
+      "Ñuble",
+      "Santiago Metropolitan",
+      "Tarapacá",
+      "Valparaíso"
+    ],
+    "nature": [
+      "Atacama Desert",
+      "Mount Fitz Roy",
+      "Aucanquilcha",
+      "Andes",
+      "Biobío"
+    ]
+  },
+  "CM": {
+    "aliases": [],
+    "cities": [
+      "Douala",
+      "Bamenda",
+      "Garoua",
+      "Maroua",
+      "Bafoussam",
+      "Ngaoundéré",
+      "Bertoua"
+    ],
+    "nature": [
+      "Mount Oku",
+      "Benue"
+    ],
+    "regions": [
+      "South",
+      "Far North",
+      "North",
+      "Adamawa",
+      "Northwest",
+      "Southwest",
+      "East",
+      "Littoral",
+      "West",
+      "Centre"
+    ]
+  },
+  "CN": {
+    "aliases": [],
+    "cities": [
+      "Shanghai",
+      "Guangzhou",
+      "Shenzhen",
+      "Wuhan",
+      "Chongqing",
+      "Chengdu",
+      "Xi’an",
+      "Harbin",
+      "Tianjin",
+      "Shenyang",
+      "Dongguan",
+      "Hechi",
+      "Nanjing",
+      "Guiyang"
+    ],
+    "nature": [
+      "Taklamakan Desert",
+      "Gobi Desert",
+      "Mount Gongga",
+      "Mount Everest",
+      "K2",
+      "Mount Kailash",
+      "Altai Mountains",
+      "Karakoram",
+      "Tian Shan",
+      "Himalayas",
+      "Mekong",
+      "Tumen",
+      "Yangtze",
+      "Yellow River",
+      "South China Sea",
+      "Yellow Sea",
+      "East China Sea"
+    ],
+    "regions": [
+      "Xinjiang",
+      "Tibet",
+      "Inner Mongolia",
+      "Gansu",
+      "Yunnan",
+      "Heilongjiang",
+      "Jilin",
+      "Liaoning",
+      "Guangxi",
+      "Guangdong",
+      "Hainan",
+      "Fujian",
+      "Zhejiang",
+      "Shanghai",
+      "Jiangsu",
+      "Shandong",
+      "Hebei",
+      "Tianjin",
+      "Beijing",
+      "Sichuan",
+      "Chongqing",
+      "Guizhou",
+      "Hunan",
+      "Ningxia",
+      "Shaanxi",
+      "Qinghai",
+      "Shanxi",
+      "Jiangxi",
+      "Henan",
+      "Hubei",
+      "Anhui"
+    ]
+  },
+  "CO": {
+    "aliases": [],
+    "cities": [
+      "Medellín",
+      "Cali",
+      "Cartagena",
+      "Barranquilla",
+      "Bucaramanga",
+      "Cúcuta",
+      "Pereira",
+      "Santa Marta",
+      "Ibagué"
+    ],
+    "nature": [
+      "Nevado del Ruiz",
+      "Andes",
+      "Amazon",
+      "Magdalena",
+      "Orinoco",
+      "Caribbean Sea"
+    ],
+    "regions": [
+      "Nariño",
+      "Putumayo",
+      "Chocó",
+      "Guainía",
+      "Vaupés",
+      "Amazonas",
+      "La Guajira",
+      "Cesar",
+      "Norte de Santander",
+      "Arauca",
+      "Boyacá",
+      "Vichada",
+      "Cauca",
+      "Valle del Cauca",
+      "Antioquia",
+      "Córdoba",
+      "Sucre",
+      "Bolívar",
+      "Atlántico",
+      "Magdalena",
+      "Archipelago of Saint Andréws",
+      "Caquetá",
+      "Huila",
+      "Guaviare",
+      "Caldas",
+      "Casanare",
+      "Meta",
+      "Bogotá",
+      "Santander",
+      "Tolima",
+      "Quindío",
+      "Cundinamarca",
+      "Risaralda"
+    ]
+  },
+  "CR": {
+    "aliases": [],
+    "cities": [
+      "Limón",
+      "Puntarenas",
+      "Liberia",
+      "Quesada",
+      "Cañas",
+      "Golfito"
+    ],
+    "regions": [
+      "Alajuela",
+      "Cartago",
+      "Guanacaste",
+      "Heredia",
+      "Limón",
+      "Puntarenas",
+      "San José"
+    ],
+    "nature": [
+      "Cerro Chirripó",
+      "San Juan",
+      "Caribbean Sea"
+    ]
+  },
+  "CU": {
+    "aliases": [],
+    "cities": [
+      "Santiago de Cuba",
+      "Camagüey",
+      "Holguín",
+      "Guantánamo",
+      "Santa Clara",
+      "Las Tunas",
+      "Bayamo"
+    ],
+    "nature": [
+      "Pico Turquino",
+      "Caribbean Sea"
+    ],
+    "regions": [
+      "Guantánamo",
+      "Camagüey",
+      "Ciego de Ávila",
+      "Holguín",
+      "Isla de la Juventud",
+      "Sancti Spíritus",
+      "Villa Clara",
+      "Matanzas",
+      "Las Tunas",
+      "Mayabeque",
+      "Havana",
+      "Artemisa",
+      "Pinar del Río",
+      "Cienfuegos",
+      "Granma",
+      "Santiago de Cuba"
+    ]
+  },
+  "CV": {
+    "aliases": [
+      "Cape Verde",
+      "Republic of Cabo Verde"
+    ],
+    "cities": [
+      "Mindelo"
+    ],
+    "nature": [
+      "Pico do Fogo"
+    ],
+    "regions": [
+      "Brava",
+      "Santa Catarina do Fogo",
+      "Mosteiros",
+      "São Filipe",
+      "Tarrafal",
+      "Santa Catarina",
+      "Ribeira Grande de Santiago",
+      "Praia",
+      "São Domingos",
+      "Santa Cruz",
+      "São Miguel",
+      "Maio",
+      "Boa Vista",
+      "Ribeira Brava",
+      "Tarrafal de São Nicolau",
+      "Sal",
+      "São Vicente",
+      "Ribeira Grande",
+      "Porto Novo",
+      "Paul",
+      "São Salvador do Mundo",
+      "São Lourenço dos Órgãos"
+    ]
+  },
+  "CW": {
+    "aliases": [],
+    "sites": [
+      "Willemstad",
+      "Barber",
+      "Santa Rosa",
+      "Dorp Soto",
+      "St. Michiel"
+    ]
+  },
+  "CY": {
+    "aliases": [
+      "Lefkosia"
+    ],
+    "cities": [
+      "Lemosos",
+      "Larnaka",
+      "Paphos"
+    ],
+    "nature": [
+      "Mediterranean Sea"
+    ],
+    "regions": [
+      "Larnaca",
+      "Famagusta",
+      "Nicosia",
+      "Limassol",
+      "Paphos"
+    ]
+  },
+  "CYN": {
+    "aliases": [
+      "Lefkoşa"
+    ],
+    "sites": [
+      "Kyrenia",
+      "Famagusta",
+      "Rizokárpaso"
+    ]
+  },
+  "CZ": {
+    "aliases": [
+      "Czech Republic"
+    ],
+    "cities": [
+      "Brno",
+      "Ostrava",
+      "Pizen",
+      "Zlín",
+      "Pardubice",
+      "Liberec",
+      "Olomouc"
+    ],
+    "regions": [
+      "Jihočeský",
+      "Jihomoravský",
+      "Karlovarský",
+      "Královéhradecký",
+      "Liberecký",
+      "Moravskoslezský",
+      "Olomoucký",
+      "Pardubický",
+      "Plzeňský",
+      "Prague",
+      "Středočeský",
+      "Ústecký",
+      "Vysočina",
+      "Zlínský"
+    ],
+    "nature": [
+      "Carpathian Mountains",
+      "Elbe",
+      "Morava",
+      "Oder"
+    ]
+  },
+  "DE": {
+    "aliases": [],
+    "cities": [
+      "Hamburg",
+      "Munich",
+      "Cologne",
+      "Frankfurt",
+      "Dresden",
+      "Stuttgart",
+      "Bremen",
+      "Mannheim",
+      "Essen",
+      "Düsseldorf",
+      "Wuppertal",
+      "Saarbrücken",
+      "Nürnberg"
+    ],
+    "regions": [
+      "Brandenburg",
+      "Berlin",
+      "Baden-Württemberg",
+      "Bavaria",
+      "Bremen",
+      "Hesse",
+      "Hamburg",
+      "Mecklenburg-Western Pomerania",
+      "Lower Saxony",
+      "North Rhine-Westphalia",
+      "Rhineland-Palatinate",
+      "Schleswig-Holstein",
+      "Saarland",
+      "Saxony",
+      "Saxony-Anhalt",
+      "Thuringia"
+    ],
+    "nature": [
+      "Lake Constance",
+      "Feldberg",
+      "Zugspitze",
+      "Alps",
+      "Danube",
+      "Elbe",
+      "Oder",
+      "Rhine",
+      "Baltic Sea",
+      "North Sea"
+    ]
+  },
+  "DJ": {
+    "aliases": [],
+    "cities": [
+      "Ali Sabih",
+      "Tadjoura",
+      "Obock",
+      "Dikhil"
+    ],
+    "nature": [
+      "Red Sea"
+    ],
+    "regions": [
+      "Ali Sabieh",
+      "Arta",
+      "Dikhil",
+      "Tadjourah",
+      "Obock",
+      "Djibouti"
+    ]
+  },
+  "DK": {
+    "aliases": [],
+    "cities": [
+      "Aarhus",
+      "Odense",
+      "Aalborg",
+      "Esbjerg",
+      "Vejle",
+      "Roskilde",
+      "Viborg"
+    ],
+    "nature": [
+      "Møllehøj",
+      "Baltic Sea",
+      "North Sea"
+    ],
+    "regions": [
+      "Southern Denmark",
+      "Central Denmark",
+      "North Denmark",
+      "Zealand",
+      "Denmark"
+    ]
+  },
+  "DM": {
+    "aliases": [],
+    "nature": [
+      "Morne Diablotins"
+    ],
+    "regions": [
+      "Saint Patrick",
+      "Saint David",
+      "Saint Andrew",
+      "Saint John",
+      "Saint Peter",
+      "Saint Joseph",
+      "Saint Paul",
+      "Saint George",
+      "Saint Luke",
+      "Saint Mark"
+    ]
+  },
+  "DO": {
+    "aliases": [],
+    "cities": [
+      "Santiago",
+      "San Pedro de Macorís",
+      "La Romana",
+      "La Vega",
+      "San Cristóbal",
+      "San Francisco de Macorís"
+    ],
+    "nature": [
+      "Pico Duarte",
+      "Yaque del Norte",
+      "Caribbean Sea"
+    ],
+    "regions": [
+      "Monte Cristi",
+      "Dajabón",
+      "La Estrelleta",
+      "Independencia",
+      "Pedernales",
+      "La Altagracia",
+      "El Seibo",
+      "Hato Mayor",
+      "Samaná",
+      "María Trinidad Sánchez",
+      "Espaillat",
+      "Puerto Plata",
+      "Barahona",
+      "Azua",
+      "Peravia",
+      "San Cristóbal",
+      "Santo Domingo",
+      "Nacional",
+      "San Pedro de Macorís",
+      "La Romana",
+      "Valverde",
+      "Santiago Rodríguez",
+      "La Vega",
+      "Hermanas Mirabal",
+      "Duarte",
+      "Santiago",
+      "Baoruco",
+      "San Juan",
+      "Monseñor Nouel",
+      "Sánchez Ramírez",
+      "San José de Ocoa",
+      "Monte Plata"
+    ]
+  },
+  "DZ": {
+    "aliases": [],
+    "cities": [
+      "Oran",
+      "Constantine",
+      "Blida",
+      "Annaba",
+      "Chlef",
+      "Arak",
+      "Béjaïa"
+    ],
+    "nature": [
+      "Sahara",
+      "Mount Tahat",
+      "Atlas Mountains",
+      "Mediterranean Sea"
+    ],
+    "regions": [
+      "Adrar",
+      "Tamanghasset",
+      "Tindouf",
+      "Béchar",
+      "El Tarf",
+      "El Oued",
+      "Tébessa",
+      "Souk Ahras",
+      "Ouargla",
+      "Illizi",
+      "Naama",
+      "Tlemcen",
+      "Annaba",
+      "Skikda",
+      "Jijel",
+      "Béjaïa",
+      "Tizi Ouzou",
+      "Boumerdès",
+      "Algiers",
+      "Tipasa",
+      "Chlef",
+      "Mostaganem",
+      "Oran",
+      "Aïn Témouchent",
+      "Sétif",
+      "Bordj Bou Arréridj",
+      "Bouïra",
+      "Blida",
+      "Tissemsilt",
+      "Aïn Defla",
+      "Relizane",
+      "El Bayadh",
+      "Saïda",
+      "Sidi Bel Abbès",
+      "Mascara",
+      "Ghardaïa",
+      "Laghouat",
+      "Médéa",
+      "Tiaret",
+      "M'Sila",
+      "Batna",
+      "Khenchela",
+      "Guelma",
+      "Constantine",
+      "Mila",
+      "Oum El Bouaghi",
+      "Biskra",
+      "Djelfa"
+    ]
+  },
+  "EC": {
+    "aliases": [],
+    "cities": [
+      "Guayaquil",
+      "Cuenca",
+      "Ambato",
+      "Portoviejo",
+      "Machala",
+      "Manta",
+      "Esmeraldas"
+    ],
+    "regions": [
+      "Azuay",
+      "Bolívar",
+      "Carchi",
+      "Orellana",
+      "Esmeraldas",
+      "Cañar",
+      "Guayas",
+      "Chimborazo",
+      "Imbabura",
+      "Loja",
+      "Manabí",
+      "Napo",
+      "El Oro",
+      "Pichincha",
+      "Los Ríos",
+      "Morona Santiago",
+      "Santo Domingo de los Tsáchilas",
+      "Santa Elena",
+      "Tungurahua",
+      "Sucumbíos",
+      "Galápagos",
+      "Cotopaxi",
+      "Pastaza",
+      "Zamora Chinchipe"
+    ],
+    "nature": [
+      "Chimborazo",
+      "Andes",
+      "Napo"
+    ]
+  },
+  "EE": {
+    "aliases": [],
+    "cities": [
+      "Tartu",
+      "Narva",
+      "Kohtla-Järve",
+      "Pärnu",
+      "Viljandi",
+      "Haapsalu"
+    ],
+    "nature": [
+      "Suur Munamägi",
+      "Narva",
+      "Baltic Sea"
+    ],
+    "regions": [
+      "Viljandi",
+      "Pärnu",
+      "Valga",
+      "Võru",
+      "Ida-Viru",
+      "Põlva",
+      "Tartu",
+      "Jõgeva",
+      "Lääne",
+      "Harju",
+      "Lääne-Viru",
+      "Saare",
+      "Hiiu",
+      "Rapla",
+      "Järva"
+    ]
+  },
+  "EG": {
+    "aliases": [],
+    "cities": [
+      "Alexandria",
+      "Luxor",
+      "Ismaïlia",
+      "Bur Said",
+      "El Mansura",
+      "Sohag",
+      "Suez",
+      "Damanhûr"
+    ],
+    "nature": [
+      "Sahara",
+      "Nile",
+      "Rosetta Branch",
+      "Mediterranean Sea",
+      "Red Sea"
+    ],
+    "regions": [
+      "North Sinai",
+      "Aswan",
+      "Red Sea",
+      "Matrouh",
+      "New Valley",
+      "Suez",
+      "South Sinai",
+      "Port Said",
+      "Dakahlia",
+      "Al Sharqia",
+      "Ismailia",
+      "Damietta",
+      "Kafr el-Sheikh",
+      "Beheira",
+      "Alexandria",
+      "Cairo",
+      "Giza",
+      "Minya",
+      "Faiyum",
+      "Beni Suef",
+      "Monufia",
+      "Qalyubia",
+      "Gharbia",
+      "Sohag",
+      "Qena",
+      "Asyut",
+      "Luxor"
+    ]
+  },
+  "EH": {
+    "aliases": [
+      "El Aaiún"
+    ],
+    "sites": [
+      "Laayoune",
+      "Dakhla",
+      "Boujdour",
+      "El Marsa"
+    ]
+  },
+  "ER": {
+    "aliases": [],
+    "cities": [
+      "Mendefera",
+      "Keren",
+      "Massawa",
+      "Assab",
+      "Agordat",
+      "Tessenei"
+    ],
+    "nature": [
+      "Setit",
+      "Red Sea"
+    ],
+    "regions": [
+      "Southern Red Sea",
+      "Debub",
+      "Northern Red Sea",
+      "Gash-Barka",
+      "Maekel",
+      "Anseba"
+    ]
+  },
+  "ES": {
+    "aliases": [],
+    "cities": [
+      "Barcelona",
+      "Seville",
+      "Bilbao",
+      "Valencia",
+      "Zaragoza",
+      "Málaga",
+      "Murcia",
+      "Granada",
+      "Vigo",
+      "Las Palmas",
+      "Palma"
+    ],
+    "regions": [
+      "Andalusia",
+      "Aragon",
+      "Asturias",
+      "Cantabria",
+      "Castile and León",
+      "Castile-La Mancha",
+      "Canary Islands",
+      "Catalonia",
+      "Extremadura",
+      "Galicia",
+      "Balearic Islands",
+      "Region of Murcia",
+      "Community of Madrid",
+      "Navarre",
+      "Basque Country",
+      "La Rioja",
+      "Valencian Community"
+    ],
+    "nature": [
+      "Mulhacén",
+      "Teide",
+      "Pyrenees",
+      "Ebro",
+      "Garonne",
+      "Tagus",
+      "Mediterranean Sea"
+    ]
+  },
+  "ET": {
+    "aliases": [],
+    "cities": [
+      "Dire Dawa",
+      "Nazret",
+      "Bahir Dar",
+      "Dese",
+      "Harar",
+      "Gondar",
+      "Awasa"
+    ],
+    "nature": [
+      "Lake Tana",
+      "Lake Turkana",
+      "Ras Dashen",
+      "Blue Nile",
+      "Setit"
+    ],
+    "regions": [
+      "Southern Nations",
+      "Somali",
+      "Afar",
+      "Amhara",
+      "Tigray",
+      "Benishangul-Gumuz",
+      "Gambela",
+      "Oromia",
+      "Dire Dawa",
+      "Addis Ababa",
+      "Harari"
+    ]
+  },
+  "FI": {
+    "aliases": [],
+    "cities": [
+      "Turku",
+      "Tampere",
+      "Oulu",
+      "Lahti",
+      "Jyväskylä",
+      "Kuopio",
+      "Pori"
+    ],
+    "regions": [
+      "South Karelia",
+      "Southern Ostrobothnia",
+      "Southern Savonia",
+      "Kainuu",
+      "Tavastia Proper",
+      "Central Ostrobothnia",
+      "Central Finland",
+      "Kymenlaakso",
+      "Lapland",
+      "Pirkanmaa",
+      "Ostrobothnia",
+      "North Karelia",
+      "Northern Ostrobothnia",
+      "Northern Savonia",
+      "Päijät-Häme",
+      "Satakunta",
+      "Uusimaa",
+      "Finland Proper"
+    ],
+    "nature": [
+      "Koli",
+      "Kemijoki",
+      "Baltic Sea"
+    ]
+  },
+  "FJ": {
+    "aliases": [],
+    "cities": [
+      "Lautoka",
+      "Nandi",
+      "Labasa"
+    ],
+    "nature": [
+      "Mount Tomanivi"
+    ],
+    "regions": [
+      "Eastern",
+      "Western",
+      "Central",
+      "Northern",
+      "Rotuma"
+    ]
+  },
+  "FK": {
+    "aliases": [
+      "Port Stanley"
+    ],
+    "nature": [
+      "Mount Usborne"
+    ],
+    "sites": [
+      "Stanley",
+      "Port Howard",
+      "Goose Green Settlement",
+      "Douglas Settlement",
+      "North Arm Settlement"
+    ]
+  },
+  "FM": {
+    "aliases": [],
+    "nature": [
+      "Mount Nanlaud"
+    ],
+    "regions": [
+      "Kosrae",
+      "Pohnpei State",
+      "Chuuk State",
+      "Yap State"
+    ]
+  },
+  "FO": {
+    "aliases": [
+      "Føroyar",
+      "Faeroe Islands"
+    ],
+    "cities": [
+      "Klaksvík"
+    ],
+    "nature": [
+      "Slættaratindur"
+    ],
+    "sites": [
+      "Tórshavn",
+      "Klaksvík",
+      "Fuglafjørður",
+      "Hoyvík"
+    ]
+  },
+  "FR": {
+    "aliases": [
+      "French Guiana",
+      "Guadeloupe",
+      "Martinique",
+      "Mayotte",
+      "Réunion"
+    ],
+    "cities": [
+      "Lyon",
+      "Marseille",
+      "Lille",
+      "Nice",
+      "Toulouse",
+      "Bordeaux",
+      "Strasbourg",
+      "Nantes",
+      "Rouen",
+      "Metz",
+      "Grenoble",
+      "Toulon",
+      "Montpellier",
+      "Nancy"
+    ],
+    "regions": [
+      "Ain",
+      "Aisne",
+      "Allier",
+      "Alpes-de-Haute-Provence",
+      "Hautes-Alpes",
+      "Alpes-Maritimes",
+      "Ardèche",
+      "Ardennes",
+      "Ariège",
+      "Aube",
+      "Aude",
+      "Aveyron",
+      "Bouches-du-Rhône",
+      "Calvados",
+      "Cantal",
+      "Charente",
+      "Charente-Maritime",
+      "Cher",
+      "Corrèze",
+      "Côte-d'Or",
+      "Côtes-d'Armor",
+      "Creuse",
+      "Dordogne",
+      "Doubs",
+      "Drôme",
+      "Eure",
+      "Eure-et-Loir",
+      "Finistère",
+      "Corse-du-Sud",
+      "Haute-Corse",
+      "Gard",
+      "Haute-Garonne",
+      "Gers",
+      "Gironde",
+      "Hérault",
+      "Ille-et-Vilaine",
+      "Indre",
+      "Indre-et-Loire",
+      "Isère",
+      "Jura",
+      "Landes",
+      "Loir-et-Cher",
+      "Loire",
+      "Haute-Loire",
+      "Loire-Atlantique",
+      "Loiret",
+      "Lot",
+      "Lot-et-Garonne",
+      "Lozère",
+      "Maine-et-Loire",
+      "Manche",
+      "Marne",
+      "Haute-Marne",
+      "Mayenne",
+      "Meurthe-et-Moselle",
+      "Meuse",
+      "Morbihan",
+      "Moselle",
+      "Nièvre",
+      "Nord",
+      "Oise",
+      "Orne",
+      "Pas-de-Calais",
+      "Puy-de-Dôme",
+      "Pyrénées-Atlantiques",
+      "Hautes-Pyrénées",
+      "Pyrénées-Orientales",
+      "Bas-Rhin",
+      "Haut-Rhin",
+      "Rhône",
+      "Haute-Saône",
+      "Saône-et-Loire",
+      "Sarthe",
+      "Savoie",
+      "Haute-Savoie",
+      "Paris",
+      "Seine-Maritime",
+      "Seine-et-Marne",
+      "Yvelines",
+      "Deux-Sèvres",
+      "Somme",
+      "Tarn",
+      "Tarn-et-Garonne",
+      "Var",
+      "Vaucluse",
+      "Vendée",
+      "Vienne",
+      "Haute-Vienne",
+      "Vosges",
+      "Yonne",
+      "Territoire de Belfort",
+      "Essonne",
+      "Hauts-de-Seine",
+      "Seine-Saint-Denis",
+      "Val-de-Marne",
+      "Val-d'Oise",
+      "Guyane",
+      "Guadeloupe",
+      "Martinique",
+      "La Réunion",
+      "Mayotte"
+    ],
+    "nature": [
+      "Lake Geneva",
+      "Mont Blanc",
+      "Piton des Neiges",
+      "Pyrenees",
+      "Alps",
+      "Garonne",
+      "Loire",
+      "Meuse",
+      "Rhine",
+      "Rhône",
+      "Scheldt",
+      "Seine",
+      "Mediterranean Sea",
+      "North Sea"
+    ]
+  },
+  "GA": {
+    "aliases": [],
+    "cities": [
+      "Port-Gentil",
+      "Oyem",
+      "Franceville",
+      "Moanda",
+      "Mouila",
+      "Lambaréné"
+    ],
+    "nature": [
+      "Mont Bengoué",
+      "Ivindo"
+    ],
+    "regions": [
+      "Woleu-Ntem",
+      "Ogooué-Ivindo",
+      "Haut-Ogooué",
+      "Ogooué-Lolo",
+      "Ngounié",
+      "Nyanga",
+      "Estuaire",
+      "Ogooué-Maritime",
+      "Moyen-Ogooué"
+    ]
+  },
+  "GB": {
+    "aliases": [
+      "Great Britain",
+      "UK"
+    ],
+    "cities": [
+      "Manchester",
+      "Glasgow",
+      "Cardiff",
+      "Edinburgh",
+      "Birmingham",
+      "Liverpool",
+      "Belfast",
+      "Bristol",
+      "Leeds",
+      "Sheffield",
+      "Newcastle",
+      "Nottingham",
+      "Southend-on-Sea",
+      "Brighton"
+    ],
+    "nature": [
+      "Loch Ness",
+      "Ben Nevis",
+      "Yr Wyddfa (Snowdon)",
+      "Severn",
+      "Thames",
+      "North Sea",
+      "Irish Sea"
+    ],
+    "regions": [
+      "Northern Ireland",
+      "England",
+      "Scotland",
+      "Wales"
+    ]
+  },
+  "GD": {
+    "aliases": [],
+    "nature": [
+      "Mount Saint Catherine"
+    ],
+    "regions": [
+      "Saint George",
+      "Saint David",
+      "Saint Andrew",
+      "Saint Patrick",
+      "Saint Mark",
+      "Saint John",
+      "Carriacou and Petite Martinique"
+    ]
+  },
+  "GE": {
+    "aliases": [],
+    "cities": [
+      "Kutaisi",
+      "Rustavi",
+      "Batumi",
+      "Sukhumi",
+      "Poti",
+      "Tskhinvali"
+    ],
+    "nature": [
+      "Caucasus Mountains",
+      "Kura",
+      "Black Sea"
+    ],
+    "regions": [
+      "Abkhazia",
+      "Samegrelo-Zemo Svaneti",
+      "Shida Kartli",
+      "Racha-Lechkhumi and Kvemo Svaneti",
+      "Mtskheta-Mtianeti",
+      "Kakheti",
+      "Samtskhe–Javakheti",
+      "Adjara",
+      "Kvemo Kartli",
+      "Guria",
+      "Tbilisi",
+      "Imereti"
+    ]
+  },
+  "GG": {
+    "aliases": [
+      "Saint Peter Port"
+    ],
+    "sites": [
+      "Sark",
+      "Alderney",
+      "Herm",
+      "Guernsey"
+    ]
+  },
+  "GH": {
+    "aliases": [],
+    "cities": [
+      "Kumasi",
+      "Tamale",
+      "Sekondi",
+      "Tema",
+      "Obuasi",
+      "Koforidua",
+      "Cape Coast"
+    ],
+    "nature": [
+      "Mount Afadja",
+      "Black Volta",
+      "Oti",
+      "Volta"
+    ],
+    "regions": [
+      "Upper East",
+      "Northern",
+      "Volta",
+      "Brong-Ahafo",
+      "Western",
+      "Upper West",
+      "Central",
+      "Greater Accra",
+      "Ashanti",
+      "Eastern"
+    ]
+  },
+  "GL": {
+    "aliases": [],
+    "cities": [
+      "Sisimiut",
+      "Ilulissat",
+      "Qaqortoq",
+      "Paamiut",
+      "Tasiilaq",
+      "Qasigiannguit"
+    ],
+    "nature": [
+      "Gunnbjørn Fjeld",
+      "Labrador Sea",
+      "Greenland Sea"
+    ],
+    "regions": [
+      "Sermersooq",
+      "Northeast Greenland National Park",
+      "Qaasuitsup",
+      "Pituffik",
+      "Qeqqata",
+      "Kujalleq"
+    ]
+  },
+  "GM": {
+    "aliases": [],
+    "cities": [
+      "Brikama",
+      "Mansa Konko",
+      "Basse Santa Su",
+      "Bansang",
+      "Kerewan"
+    ],
+    "nature": [
+      "Gambia"
+    ],
+    "regions": [
+      "Banjul",
+      "Basse",
+      "Brikama",
+      "Janjanbureh",
+      "Kanifing",
+      "Kerewan",
+      "Kuntaur",
+      "Mansakonko"
+    ]
+  },
+  "GN": {
+    "aliases": [],
+    "cities": [
+      "Gueckedou",
+      "Nzérékoré",
+      "Labé",
+      "Kindia",
+      "Boké",
+      "Kankan"
+    ],
+    "nature": [
+      "Bafing",
+      "Gambia",
+      "Niger"
+    ],
+    "regions": [
+      "Faranah",
+      "Kindia",
+      "Mamou Prefecture",
+      "Dabola Prefecture",
+      "Forécariah Prefecture",
+      "Guéckédou Prefecture",
+      "Kankan",
+      "Mandiana Prefecture",
+      "Beyla Prefecture",
+      "Lola Prefecture",
+      "Koundara Prefecture",
+      "Mali Prefecture",
+      "Macenta Prefecture",
+      "Yomou Prefecture",
+      "Nzérékoré Prefecture",
+      "Gaoual Prefecture",
+      "Boké",
+      "Siguiri Prefecture",
+      "Koubia Prefecture",
+      "Tougué Prefecture",
+      "Dinguiraye Prefecture",
+      "Boffa Prefecture",
+      "Dubréka Prefecture",
+      "Conakry",
+      "Coyah Prefecture",
+      "Kissidougou Prefecture",
+      "Kérouané Prefecture",
+      "Télimélé Prefecture",
+      "Lélouma Prefecture",
+      "Dalaba Prefecture",
+      "Labé Prefecture",
+      "Pita Prefecture",
+      "Kouroussa Prefecture",
+      "Fria Prefecture"
+    ]
+  },
+  "GQ": {
+    "aliases": [
+      "Malabo"
+    ],
+    "cities": [
+      "Bata",
+      "Luba",
+      "Evinayong",
+      "Mongomo"
+    ],
+    "nature": [
+      "Pico Basilé",
+      "Mbini"
+    ],
+    "regions": [
+      "Litoral",
+      "Kié-Ntem",
+      "Centro Sur",
+      "Wele-Nzas",
+      "Annobón",
+      "Bioko Norte",
+      "Bioko Sur"
+    ]
+  },
+  "GR": {
+    "aliases": [],
+    "cities": [
+      "Thessaloniki",
+      "Patra",
+      "Iraklio",
+      "Larissa",
+      "Volos",
+      "Ioanina",
+      "Hania"
+    ],
+    "nature": [
+      "Mount Olympus",
+      "Mount Ida",
+      "Maritsa",
+      "Mediterranean Sea"
+    ],
+    "regions": [
+      "West Macedonia",
+      "Epirus",
+      "Centre Macedonia",
+      "East Macedonia and Thrace",
+      "Mount Athos",
+      "Thessalia",
+      "Central Greece",
+      "Attica",
+      "Peloponnese",
+      "West Greece",
+      "Crete",
+      "South Aegean",
+      "North Aegean",
+      "Ionian Islands"
+    ]
+  },
+  "GS": {
+    "aliases": [],
+    "nature": [
+      "Scotia Sea"
+    ],
+    "sites": [
+      "South Georgia",
+      "Zavodovski Island",
+      "Visokoi Island",
+      "Saunders Island"
+    ]
+  },
+  "GT": {
+    "aliases": [],
+    "cities": [
+      "Quetzaltenango",
+      "El Progreso",
+      "San Luis",
+      "Escuintla",
+      "Huehuetenango",
+      "Chimaltenango"
+    ],
+    "nature": [
+      "Chixoy",
+      "Lempa"
+    ],
+    "regions": [
+      "Jutiapa",
+      "Chiquimula",
+      "Petén",
+      "San Marcos",
+      "Huehuetenango",
+      "Quiché",
+      "Alta Verapaz",
+      "Izabal",
+      "Zacapa",
+      "Retalhuleu",
+      "Suchitepéquez",
+      "Escuintla",
+      "Santa Rosa",
+      "Chimaltenango",
+      "Sacatepéquez",
+      "Guatemala",
+      "Jalapa",
+      "El Progreso",
+      "Sololá",
+      "Quetzaltenango",
+      "Baja Verapaz",
+      "Totonicapán"
+    ]
+  },
+  "GU": {
+    "aliases": [],
+    "nature": [
+      "Mount Lamlam"
+    ],
+    "sites": [
+      "Dededo Village",
+      "Yigo Village",
+      "Tamuning-Tumon-Harmon Village",
+      "Hagåtña"
+    ]
+  },
+  "GW": {
+    "aliases": [],
+    "cities": [
+      "Bafatá",
+      "Gabú",
+      "Bolama",
+      "Cacheu",
+      "Catió",
+      "Farim"
+    ],
+    "nature": [
+      "Gêba"
+    ],
+    "regions": [
+      "Gabú",
+      "Tombali",
+      "Bafatá",
+      "Oio",
+      "Cacheu",
+      "Biombo",
+      "Bissau",
+      "Quinara",
+      "Bolama"
+    ]
+  },
+  "GY": {
+    "aliases": [],
+    "cities": [
+      "New Amsterdam",
+      "Linden",
+      "Corriverton",
+      "Bartica",
+      "Anna Regina",
+      "Mabaruma"
+    ],
+    "nature": [
+      "Mount Roraima",
+      "Essequibo"
+    ],
+    "sites": [
+      "Georgetown",
+      "Linden",
+      "New Amsterdam",
+      "Anna Regina",
+      "Bartica",
+      "Mabaruma"
+    ]
+  },
+  "HK": {
+    "aliases": [
+      "Hong Kong SAR"
+    ],
+    "nature": [
+      "Tai Mo Shan"
+    ],
+    "regions": [
+      "North District",
+      "Lantau Island",
+      "Southern District",
+      "Central and Western District",
+      "Wan Chai",
+      "Siu Ma Shan",
+      "Tsuen Wan",
+      "Tai Po",
+      "Sha Tin",
+      "Sai Kung",
+      "Kwun Tong",
+      "Kowloon City",
+      "Yau Tsim Mong",
+      "Sham Shui Po",
+      "Kwai Tsing",
+      "Tuen Mun",
+      "Yuen Long",
+      "Wong Tai Sin District"
+    ]
+  },
+  "HM": {
+    "aliases": [],
+    "sites": [
+      "Heard Island",
+      "McDonald Island",
+      "Shag Island",
+      "Red Island"
+    ]
+  },
+  "HN": {
+    "aliases": [],
+    "cities": [
+      "San Pedro Sula",
+      "La Ceiba",
+      "Choluteca",
+      "Comayagua",
+      "Nacaome",
+      "Juticalpa"
+    ],
+    "nature": [
+      "Cerro Las Minas",
+      "Coco",
+      "Lempa",
+      "Caribbean Sea"
+    ],
+    "regions": [
+      "Ocotepeque",
+      "Lempira",
+      "Intibucá",
+      "La Paz",
+      "Valle",
+      "Olancho",
+      "Gracias a Dios",
+      "El Paraíso",
+      "Choluteca",
+      "Cortés",
+      "Santa Bárbara",
+      "Copán",
+      "Colón",
+      "Atlántida",
+      "Bay Islands",
+      "Comayagua",
+      "Yoro",
+      "Francisco Morazán"
+    ]
+  },
+  "HR": {
+    "aliases": [],
+    "cities": [
+      "Split",
+      "Dubrovnik",
+      "Rijeka",
+      "Slavonski Brod",
+      "Osijek",
+      "Zadar",
+      "Pula",
+      "Karlovac"
+    ],
+    "nature": [
+      "Dinaric Alps",
+      "Danube",
+      "Sava"
+    ],
+    "regions": [
+      "Međimurje",
+      "Virovitica-Podravina",
+      "Koprivnica-Križevci",
+      "Osijek-Baranja",
+      "Istria",
+      "Dubrovnik-Neretva",
+      "Sisak-Moslavina",
+      "Brod-Posavina",
+      "Karlovac",
+      "Zadar",
+      "Vukovar-Syrmia",
+      "Split-Dalmatia",
+      "Varaždin",
+      "Krapina-Zagorje",
+      "Zagreb County",
+      "Primorje-Gorski",
+      "Šibenik-Knin",
+      "Lika-Senj",
+      "Bjelovar-Bilogora",
+      "Zagreb City",
+      "Požega-Slavonia"
+    ]
+  },
+  "HT": {
+    "aliases": [],
+    "cities": [
+      "Cap-Haïtien",
+      "Les Cayes",
+      "Gonaïves",
+      "Port-De-Paix",
+      "Jacmel",
+      "Jérémie"
+    ],
+    "nature": [
+      "Pic la Selle",
+      "Caribbean Sea"
+    ],
+    "regions": [
+      "Nord-Est",
+      "Centre",
+      "Ouest",
+      "Sud-Est",
+      "Sud",
+      "Grand'Anse",
+      "Nord-Ouest",
+      "Nord",
+      "Artibonite",
+      "Nippes"
+    ]
+  },
+  "HU": {
+    "aliases": [],
+    "cities": [
+      "Miskolc",
+      "Debrecen",
+      "Szeged",
+      "Pécs",
+      "Nyíregyháza",
+      "Székesfehérvár"
+    ],
+    "nature": [
+      "Lake Balaton",
+      "Kékes",
+      "Carpathian Mountains",
+      "Danube",
+      "Tisza"
+    ],
+    "regions": [
+      "Pest",
+      "Szabolcs-Szatmár-Bereg",
+      "Hajdú-Bihar",
+      "Borsod-Abaúj-Zemplén",
+      "Nógrád",
+      "Heves",
+      "Békés",
+      "Csongrád-Csanád",
+      "Jász-Nagykun-Szolnok",
+      "Komárom-Esztergom",
+      "Győr-Moson-Sopron",
+      "Vas",
+      "Zala",
+      "Veszprém",
+      "Baranya",
+      "Somogy",
+      "Tolna",
+      "Bács-Kiskun",
+      "Fejér"
+    ]
+  },
+  "ID": {
+    "aliases": [
+      "Nusantara"
+    ],
+    "cities": [
+      "Surabaya",
+      "Medan",
+      "Bandung",
+      "Palembang",
+      "Semarang",
+      "Makassar",
+      "Cilacap",
+      "Bogor"
+    ],
+    "nature": [
+      "Lake Toba",
+      "Mount Kerinci",
+      "Puncak Jaya",
+      "Barito",
+      "Java Sea",
+      "Andaman Sea",
+      "Arafura Sea",
+      "Timor Sea"
+    ],
+    "regions": [
+      "East Kalimantan",
+      "East Nusa Tenggara",
+      "West Kalimantan",
+      "Papua",
+      "East Java",
+      "Maluku",
+      "West Nusa Tenggara",
+      "South Sulawesi",
+      "Central Java",
+      "West Java",
+      "Jakarta",
+      "Banten",
+      "Yogyakarta",
+      "Southeast Sulawesi",
+      "West Papua",
+      "Central Sulawesi",
+      "North Maluku",
+      "Riau Islands",
+      "Riau",
+      "Gorontalo",
+      "North Sulawesi",
+      "West Sulawesi",
+      "Jambi",
+      "South Sumatra",
+      "Lampung",
+      "Bengkulu",
+      "West Sumatra",
+      "North Sumatra",
+      "Aceh",
+      "Central Kalimantan",
+      "South Kalimantan",
+      "Bali",
+      "Bangka Belitung Islands"
+    ]
+  },
+  "IE": {
+    "aliases": [],
+    "cities": [
+      "Cork",
+      "Limerick",
+      "Galway",
+      "Waterford",
+      "Dundalk",
+      "Drogheda",
+      "Tralee"
+    ],
+    "nature": [
+      "Carrauntoohil",
+      "Shannon",
+      "Irish Sea"
+    ],
+    "regions": [
+      "Clare",
+      "Kildare",
+      "Waterford",
+      "Roscommon",
+      "Tipperary",
+      "Sligo",
+      "Carlow",
+      "Kerry",
+      "Longford",
+      "Louth",
+      "Laois",
+      "Cork",
+      "Donegal",
+      "Cavan",
+      "Westmeath",
+      "Limerick",
+      "Leitrim",
+      "Monaghan",
+      "Dublin",
+      "Mayo",
+      "Galway",
+      "Kilkenny",
+      "Wicklow",
+      "Offaly",
+      "Wexford",
+      "Meath"
+    ]
+  },
+  "IL": {
+    "aliases": [],
+    "cities": [
+      "Haifa",
+      "Beer Sheva",
+      "Nazareth",
+      "Ramla"
+    ],
+    "nature": [
+      "Meron",
+      "Mediterranean Sea",
+      "Red Sea"
+    ],
+    "regions": [
+      "Southern",
+      "Northern",
+      "Haifa",
+      "Central",
+      "Jerusalem",
+      "Tel Aviv"
+    ]
+  },
+  "IM": {
+    "aliases": [],
+    "nature": [
+      "Snaefell"
+    ],
+    "sites": [
+      "Douglas",
+      "Ramsey",
+      "Peel",
+      "Port Erin",
+      "Onchan"
+    ]
+  },
+  "IN": {
+    "aliases": [],
+    "cities": [
+      "Mumbai",
+      "Kolkata",
+      "Chennai",
+      "Bengaluru",
+      "Hyderabad",
+      "Jaipur",
+      "Agra",
+      "Amaravati",
+      "Ahmedabad",
+      "Pune",
+      "Surat",
+      "Kanpur",
+      "Lucknow"
+    ],
+    "nature": [
+      "Thar Desert",
+      "Nanda Devi",
+      "Western Ghats",
+      "Eastern Ghats",
+      "Karakoram",
+      "Himalayas",
+      "Brahmaputra",
+      "Chenab",
+      "Ganges",
+      "Indus",
+      "Teesta",
+      "Arabian Sea",
+      "Andaman Sea"
+    ],
+    "regions": [
+      "Ladakh",
+      "Arunachal Pradesh",
+      "Sikkim",
+      "West Bengal",
+      "Assam",
+      "Uttarakhand",
+      "Nagaland",
+      "Manipur",
+      "Mizoram",
+      "Tripura",
+      "Meghalaya",
+      "Punjab",
+      "Rajasthan",
+      "Gujarat",
+      "Himachal Pradesh",
+      "Jammu and Kashmir",
+      "Bihar",
+      "Uttar Pradesh",
+      "Andhra Pradesh",
+      "Odisha",
+      "Dadra and Nagar Haveli and Daman and Diu",
+      "Maharashtra",
+      "Goa",
+      "Karnataka",
+      "Kerala",
+      "Puducherry",
+      "Tamil Nadu",
+      "Lakshadweep",
+      "Andaman and Nicobar Islands",
+      "Jharkhand",
+      "Delhi",
+      "Chandigarh",
+      "Madhya Pradesh",
+      "Chhattisgarh",
+      "Haryana",
+      "Telangana"
+    ]
+  },
+  "IO": {
+    "aliases": [
+      "Chagos Archipelago"
+    ],
+    "sites": [
+      "Diego Garcia",
+      "Peros Banhos",
+      "Salomon Islands",
+      "Egmont Islands",
+      "Three Brothers"
+    ]
+  },
+  "IOA": {
+    "aliases": [
+      "Cocos Islands",
+      "Keeling Islands"
+    ],
+    "sites": [
+      "Christmas Island",
+      "Home Island",
+      "West Island"
+    ]
+  },
+  "IQ": {
+    "aliases": [],
+    "cities": [
+      "Basra",
+      "Mosul",
+      "Duhok",
+      "Irbil",
+      "As Sulaymaniyah",
+      "Najaf",
+      "Kirkuk"
+    ],
+    "nature": [
+      "Syrian Desert",
+      "Zagros Mountains",
+      "Euphrates",
+      "Shatt al Arab",
+      "Tigris"
+    ],
+    "regions": [
+      "Duhok",
+      "Erbil",
+      "Basra",
+      "Al Muthanna",
+      "Sulaymaniyah",
+      "Diyala",
+      "Wasit",
+      "Maysan",
+      "Al Anbar",
+      "Najaf",
+      "Nineveh",
+      "Saladin",
+      "Kirkuk",
+      "Baghdad",
+      "Babylon",
+      "Al-Qādisiyyah",
+      "Dhi Qar",
+      "Karbala"
+    ]
+  },
+  "IR": {
+    "aliases": [],
+    "cities": [
+      "Isfahan",
+      "Shiraz",
+      "Mashhad",
+      "Karaj",
+      "Tabriz",
+      "Ahvaz",
+      "Qom",
+      "Kermanshah"
+    ],
+    "nature": [
+      "Dasht-e Kavir",
+      "Lut Desert",
+      "Damavand",
+      "Kūh-e Hezār",
+      "Zagros Mountains",
+      "Shatt al Arab"
+    ],
+    "regions": [
+      "West Azerbaijan",
+      "East Azerbaijan",
+      "Ardabil",
+      "Gilan",
+      "Kurdistan",
+      "Kermanshah",
+      "Ilam",
+      "Khuzestan",
+      "North Khorasan",
+      "Golestan",
+      "Razavi Khorasan",
+      "South Khorasan",
+      "Sistan and Baluchestan",
+      "Bushehr",
+      "Hormozgan",
+      "Mazandaran",
+      "Semnan",
+      "Zanjan",
+      "Qazvin",
+      "Markazi",
+      "Isfahan",
+      "Chaharmahal and Bakhtiari",
+      "Kohgiluyeh and Boyer-Ahmad",
+      "Fars",
+      "Kerman",
+      "Hamadan",
+      "Lorestan",
+      "Yazd",
+      "Qom",
+      "Tehran",
+      "Alborz"
+    ]
+  },
+  "IS": {
+    "aliases": [],
+    "cities": [
+      "Akureyri",
+      "Keflavík",
+      "Selfoss",
+      "Sauðárkrókur",
+      "Ísafjörður",
+      "Egilsstaðir"
+    ],
+    "nature": [
+      "Hvannadalshnúkur",
+      "Norwegian Sea",
+      "Greenland Sea"
+    ],
+    "regions": [
+      "Austurland",
+      "Southern",
+      "Southern Peninsula",
+      "Reykjavík",
+      "Capital",
+      "Western",
+      "Westfjords",
+      "Northwestern",
+      "Northeastern"
+    ]
+  },
+  "IT": {
+    "aliases": [],
+    "cities": [
+      "Venice",
+      "Milan",
+      "Naples",
+      "Turin",
+      "Florence",
+      "Palermo",
+      "Bologna",
+      "Salerno",
+      "Catania",
+      "Genoa",
+      "Bari",
+      "Verona",
+      "Pescara"
+    ],
+    "regions": [
+      "Piedmont",
+      "Aosta Valley",
+      "Lombardy",
+      "Trentino-Alto Adige/Südtirol",
+      "Veneto",
+      "Friuli Venezia Giulia",
+      "Liguria",
+      "Emilia-Romagna",
+      "Tuscany",
+      "Umbria",
+      "Marche",
+      "Lazio",
+      "Abruzzo",
+      "Molise",
+      "Campania",
+      "Apulia",
+      "Basilicata",
+      "Calabria",
+      "Sicily",
+      "Sardinia"
+    ],
+    "nature": [
+      "Lake Como",
+      "Lake Garda",
+      "Corno Grande",
+      "Matterhorn",
+      "Mount Vesuvius",
+      "Mont Blanc",
+      "Mount Etna",
+      "Apennines",
+      "Alps",
+      "Po",
+      "Tiber",
+      "Mediterranean Sea"
+    ]
+  },
+  "JE": {
+    "aliases": [
+      "Saint Helier"
+    ],
+    "sites": [
+      "Saint Helier",
+      "Saint Brelade",
+      "Saint Clement",
+      "Saint Ouen",
+      "Saint Peter"
+    ]
+  },
+  "JM": {
+    "aliases": [],
+    "cities": [
+      "May Pen",
+      "Montego Bay",
+      "Mandeville",
+      "Savanna-la-Mar",
+      "Port Antonio",
+      "Saint Ann's Bay"
+    ],
+    "nature": [
+      "Blue Mountain Peak",
+      "Caribbean Sea"
+    ],
+    "regions": [
+      "Saint Ann",
+      "Trelawny",
+      "Saint James",
+      "Hanover",
+      "Westmoreland",
+      "Saint Elizabeth",
+      "Manchester",
+      "Clarendon",
+      "Saint Catherine",
+      "Saint Andrew",
+      "Kingston",
+      "Saint Thomas",
+      "Portland",
+      "Saint Mary"
+    ]
+  },
+  "JO": {
+    "aliases": [],
+    "cities": [
+      "Az Zarqa",
+      "Irbid",
+      "As Salt",
+      "Al Aqabah",
+      "Al Karak",
+      "Al Mafraq"
+    ],
+    "nature": [
+      "Syrian Desert",
+      "Jabal Ram",
+      "Red Sea"
+    ],
+    "regions": [
+      "Irbid",
+      "Madaba",
+      "Karak",
+      "Tafilah",
+      "Aqaba",
+      "Balqa",
+      "Mafraq",
+      "Ma'an",
+      "Amman",
+      "Zarqa",
+      "Ajloun",
+      "Jerash"
+    ]
+  },
+  "JP": {
+    "aliases": [],
+    "cities": [
+      "Osaka",
+      "Kyoto",
+      "Sapporo",
+      "Hiroshima",
+      "Nagoya",
+      "Fukuoka",
+      "Yokohama",
+      "Sendai",
+      "Kōbe",
+      "Kitakyūshū",
+      "Hamamatsu",
+      "Naha"
+    ],
+    "regions": [
+      "Hokkaidō",
+      "Aomori",
+      "Iwate",
+      "Miyagi",
+      "Akita",
+      "Yamagata",
+      "Fukushima",
+      "Ibaraki",
+      "Tochigi",
+      "Gunma",
+      "Saitama",
+      "Chiba",
+      "Tokyo",
+      "Kanagawa",
+      "Niigata",
+      "Toyama",
+      "Ishikawa",
+      "Fukui",
+      "Yamanashi",
+      "Nagano",
+      "Gifu",
+      "Shizuoka",
+      "Aichi",
+      "Mie",
+      "Shiga",
+      "Kyoto",
+      "Osaka",
+      "Hyōgo",
+      "Nara",
+      "Wakayama",
+      "Tottori",
+      "Shimane",
+      "Okayama",
+      "Hiroshima",
+      "Yamaguchi",
+      "Tokushima",
+      "Kagawa",
+      "Ehime",
+      "Kōchi",
+      "Fukuoka",
+      "Saga",
+      "Nagasaki",
+      "Kumamoto",
+      "Ōita",
+      "Miyazaki",
+      "Kagoshima",
+      "Okinawa"
+    ],
+    "nature": [
+      "Lake Biwa",
+      "Mount Fuji",
+      "Asahi-dake",
+      "Ishikari",
+      "Philippine Sea",
+      "Sea of Okhotsk",
+      "East China Sea"
+    ]
+  },
+  "KAS": {
+    "aliases": [],
+    "sites": [
+      "Indira Col East",
+      "Sia La",
+      "Siachen Glacier"
+    ]
+  },
+  "KE": {
+    "aliases": [],
+    "cities": [
+      "Mombasa",
+      "Kisumu",
+      "Nakuru",
+      "Eldoret",
+      "Kitale",
+      "Machakos",
+      "Thika"
+    ],
+    "nature": [
+      "Lake Victoria",
+      "Lake Turkana",
+      "Mount Elgon",
+      "Mount Satima",
+      "Mount Kenya",
+      "Tana"
+    ],
+    "regions": [
+      "Turkana",
+      "Marsabit",
+      "Mandera",
+      "Wajir",
+      "West Pokot",
+      "Samburu",
+      "Isiolo",
+      "Baringo",
+      "Elgeyo-Marakwet",
+      "Trans Nzoia",
+      "Bungoma",
+      "Garissa",
+      "Uasin Gishu",
+      "Kakamega",
+      "Laikipia",
+      "Busia",
+      "Meru",
+      "Nandi",
+      "Siaya",
+      "Nakuru",
+      "Vihiga",
+      "Nyandarua",
+      "Tharaka",
+      "Kericho",
+      "Kisumu",
+      "Nyeri",
+      "Tana River",
+      "Kitui",
+      "Kirinyaga",
+      "Embu",
+      "Homa Bay",
+      "Bomet",
+      "Nyamira",
+      "Narok",
+      "Kisii",
+      "Murang'a",
+      "Migori",
+      "Kiambu",
+      "Machakos",
+      "Kajiado",
+      "Nairobi",
+      "Makueni",
+      "Lamu",
+      "Kilifi",
+      "Taita Taveta",
+      "Kwale",
+      "Mombasa"
+    ]
+  },
+  "KG": {
+    "aliases": [],
+    "cities": [
+      "Osh",
+      "Jalal Abad",
+      "Tokmak",
+      "Kara Balta",
+      "Karakol",
+      "Naryn"
+    ],
+    "nature": [
+      "Issyk-Kul",
+      "Pik Karakol",
+      "Tian Shan",
+      "Naryn"
+    ],
+    "regions": [
+      "Issyk-Kul",
+      "Naryn",
+      "Osh",
+      "Chuy",
+      "Talas",
+      "Jalal-Abad",
+      "Batken",
+      "Bishkek"
+    ]
+  },
+  "KH": {
+    "aliases": [],
+    "cities": [
+      "Battambang",
+      "Siem Reap",
+      "Kampong Cham",
+      "Kompong Chhnang",
+      "Prey Veng",
+      "Pursat"
+    ],
+    "nature": [
+      "Phnom Aural",
+      "Mekong",
+      "Srepok"
+    ],
+    "regions": [
+      "Ratanakiri",
+      "Mondulkiri",
+      "Kratié",
+      "Kampong Cham",
+      "Svay Rieng",
+      "Prey Veng",
+      "Kandal",
+      "Takéo",
+      "Kampot",
+      "Oddar Meanchey",
+      "Preah Vihear",
+      "Siem Reap",
+      "Banteay Meanchey",
+      "Koh Kong",
+      "Pursat",
+      "Battambang",
+      "Pailin",
+      "Stung Treng",
+      "Sihanoukville",
+      "Kep",
+      "Kampong Chhnang",
+      "Kampong Thom",
+      "Kam",
+      "Phnom Penh"
+    ]
+  },
+  "KI": {
+    "aliases": [
+      "Tarawa",
+      "Bairiki"
+    ],
+    "sites": [
+      "Banaba",
+      "Kiritimati",
+      "Butaritari",
+      "Kanton",
+      "Tabuaeran",
+      "Tarawa"
+    ]
+  },
+  "KM": {
+    "aliases": [],
+    "nature": [
+      "Kartala"
+    ],
+    "regions": [
+      "Mohéli",
+      "Anjouan",
+      "Andjazîdja"
+    ]
+  },
+  "KN": {
+    "aliases": [],
+    "regions": [
+      "Saint Paul Charlestown",
+      "Saint John Figtree",
+      "Saint George Gingerland",
+      "Saint James Windward",
+      "Saint Thomas Lowland",
+      "Saint Paul Capisterre",
+      "Saint Anne Sandy Point",
+      "Saint Thomas Middle Island",
+      "Trinity Palmetto Point",
+      "Saint George Basseterre",
+      "Saint Peter Basseterre",
+      "Saint Mary Cayon",
+      "Christ Church Nichola Town",
+      "Saint John Capisterre"
+    ]
+  },
+  "KP": {
+    "aliases": [
+      "DPRK",
+      "Democratic People’s Republic of Korea"
+    ],
+    "cities": [
+      "Nampo",
+      "Hamhung",
+      "Chongjin",
+      "Sunchon",
+      "Kaesong",
+      "Wonsan"
+    ],
+    "nature": [
+      "Tumen",
+      "Yellow Sea"
+    ],
+    "regions": [
+      "Kangwon",
+      "North Hwanghae",
+      "North Hamgyong",
+      "Rason",
+      "Ryanggang",
+      "Chagang",
+      "North Pyongan",
+      "South Pyongan",
+      "South Hwanghae",
+      "South Hamgyong",
+      "Pyongyang"
+    ]
+  },
+  "KR": {
+    "aliases": [
+      "South Korea"
+    ],
+    "cities": [
+      "Busan",
+      "Incheon",
+      "Daegu",
+      "Daejeon",
+      "Gwangju",
+      "Changwon",
+      "Suwon",
+      "Ulsan"
+    ],
+    "regions": [
+      "Seoul",
+      "Busan",
+      "Daegu",
+      "Incheon",
+      "Gwangju",
+      "Daejeon",
+      "Ulsan",
+      "Gyeonggi",
+      "Gangwon",
+      "North Chungcheong",
+      "South Chungcheong",
+      "North Jeolla",
+      "South Jeolla",
+      "North Gyeongsang",
+      "South Gyeongsang",
+      "Jeju",
+      "Sejong"
+    ],
+    "nature": [
+      "Jirisan",
+      "Namhan",
+      "Yellow Sea",
+      "East China Sea"
+    ]
+  },
+  "KW": {
+    "aliases": [],
+    "cities": [
+      "Al Jahra",
+      "Al Ahmadi"
+    ],
+    "regions": [
+      "Al Jahra",
+      "Al Ahmadi",
+      "Mubarak Al-Kabeer",
+      "Hawally",
+      "Capital",
+      "Al Farwaniyah"
+    ]
+  },
+  "KY": {
+    "aliases": [],
+    "sites": [
+      "Grand Cayman",
+      "Little Cayman",
+      "Cayman Brac Island"
+    ]
+  },
+  "KZ": {
+    "aliases": [
+      "Nur-Sultan"
+    ],
+    "cities": [
+      "Almaty",
+      "Shymkent",
+      "Qaraghandy",
+      "Taraz",
+      "Pavlodar",
+      "Oskemen",
+      "Semey"
+    ],
+    "nature": [
+      "Kyzylkum Desert",
+      "Lake Balkhash",
+      "Pik Talgar",
+      "Altai Mountains",
+      "Tian Shan",
+      "Ural Mountains"
+    ],
+    "regions": [
+      "East Kazakhstan",
+      "Almaty Region",
+      "Jambyl",
+      "Turkistan",
+      "Mangystau",
+      "Kyzylorda",
+      "Aktobe",
+      "North Kazakhstan",
+      "Kostanay",
+      "Pavlodar",
+      "West Kazakhstan",
+      "Atyrau",
+      "Akmola",
+      "Karaganda",
+      "Almaty City",
+      "Nur-Sultan"
+    ]
+  },
+  "LA": {
+    "aliases": [
+      "Lao PDR"
+    ],
+    "cities": [
+      "Louangphrabang",
+      "Pakxe",
+      "Savannakhet",
+      "Thakhek",
+      "Xam Nua",
+      "Phonsavan"
+    ],
+    "nature": [
+      "Phou Bia",
+      "Mekong",
+      "Nam Ou"
+    ],
+    "regions": [
+      "Phongsaly",
+      "Oudomxay",
+      "Luang Namtha",
+      "Bokeo",
+      "Sainyabuli",
+      "Bolikhamsai",
+      "Khammouane",
+      "Savannakhet",
+      "Salavan",
+      "Vientiane Prefecture",
+      "Vientiane",
+      "Champasak",
+      "Luang Prabang",
+      "Houaphanh",
+      "Xiangkhouang",
+      "Sekong",
+      "Attapeu"
+    ]
+  },
+  "LB": {
+    "aliases": [],
+    "cities": [
+      "Ṭarābulus",
+      "Saida",
+      "Nabatiye et Tahta",
+      "Zahlé"
+    ],
+    "nature": [
+      "Qurnat as Sawda'",
+      "Mediterranean Sea"
+    ],
+    "regions": [
+      "Baalbek-Hermel",
+      "Beyrouth",
+      "Liban-Nord",
+      "Mont-Liban",
+      "Liban-Sud",
+      "Nabatîyé",
+      "Béqaa",
+      "Aakkâr",
+      "Keserwan-Jbeil"
+    ]
+  },
+  "LC": {
+    "aliases": [],
+    "nature": [
+      "Mount Gimie"
+    ],
+    "regions": [
+      "Gros Islet Quarter",
+      "Castries Quarter",
+      "Anse la Raye Quarter",
+      "Soufrière Quarter",
+      "Choiseul Quarter",
+      "Laborie Quarter",
+      "Vieux Fort Quarter",
+      "Micoud Quarter",
+      "Praslin Quarter",
+      "Dennery Quarter",
+      "Dauphin Quarter"
+    ]
+  },
+  "LI": {
+    "aliases": [],
+    "nature": [
+      "Alps"
+    ],
+    "regions": [
+      "Triesen",
+      "Schaan",
+      "Triesenberg",
+      "Balzers",
+      "Planken",
+      "Eschen",
+      "Mauren",
+      "Schellenberg",
+      "Ruggell",
+      "Vaduz",
+      "Gamprin"
+    ]
+  },
+  "LK": {
+    "aliases": [
+      "Colombo",
+      "Sri Jayawardenepura Kotte",
+      "Kotte"
+    ],
+    "cities": [
+      "Jaffna",
+      "Batticaloa",
+      "Anuradhapura",
+      "Kandy",
+      "Trincomalee",
+      "Kilinochchi"
+    ],
+    "nature": [
+      "Pidurutalagala",
+      "Mahaweli"
+    ],
+    "regions": [
+      "Trincomalee",
+      "Mullaitivu",
+      "Jaffna",
+      "Kilinochchi",
+      "Mannar",
+      "Puttalam",
+      "Gampaha",
+      "Colombo",
+      "Kalutara",
+      "Galle",
+      "Matara",
+      "Hambantota",
+      "Ampara",
+      "Batticaloa",
+      "Ratnapura",
+      "Monaragala",
+      "Kegalle",
+      "Badulla",
+      "Matale",
+      "Polonnaruwa",
+      "Kurunegala",
+      "Anuradhapura",
+      "Nuwara Eliya",
+      "Vavuniya",
+      "Kandy"
+    ]
+  },
+  "LR": {
+    "aliases": [],
+    "cities": [
+      "Buchanan",
+      "Gbarnga",
+      "Kakata",
+      "Harper",
+      "Voinjama",
+      "Zwedru"
+    ],
+    "nature": [
+      "Mount Wuteve",
+      "St. Paul"
+    ],
+    "regions": [
+      "Grand Cape Mount",
+      "Gbarpolu",
+      "Lofa",
+      "Nimba",
+      "Grand Gedeh",
+      "River Gee",
+      "Maryland",
+      "Bong",
+      "Bomi",
+      "Montserrado",
+      "Margibi",
+      "Grand Bassa",
+      "River Cess",
+      "Sinoe",
+      "Grand Kru"
+    ]
+  },
+  "LS": {
+    "aliases": [],
+    "cities": [
+      "Mafetang",
+      "Hlotse",
+      "Mohales Hoek",
+      "Moyeni",
+      "Butha-Buthe",
+      "Mokhotlong"
+    ],
+    "nature": [
+      "Drakensberg",
+      "Caledon"
+    ],
+    "regions": [
+      "Mokhotlong",
+      "Butha-Buthe",
+      "Leribe",
+      "Qacha's Nek",
+      "Thaba-Tseka",
+      "Berea",
+      "Maseru",
+      "Mafeteng",
+      "Mohale's Hoek",
+      "Quthing"
+    ]
+  },
+  "LT": {
+    "aliases": [],
+    "cities": [
+      "Kaunas",
+      "Klaipėda",
+      "Šiauliai",
+      "Panevežys"
+    ],
+    "nature": [
+      "Neris",
+      "Baltic Sea"
+    ],
+    "regions": [
+      "Utena",
+      "Vilnius",
+      "Alytus",
+      "Panevėžys",
+      "Telšiai",
+      "Klaipėda",
+      "Šiauliai",
+      "Marijampolė",
+      "Tauragė",
+      "Kaunas"
+    ]
+  },
+  "LU": {
+    "aliases": [],
+    "cities": [
+      "Diekirch",
+      "Grevenmacher"
+    ],
+    "sites": [
+      "Luxembourg",
+      "Esch-sur-Alzette",
+      "Capellen",
+      "Mersch",
+      "Diekirch"
+    ]
+  },
+  "LV": {
+    "aliases": [],
+    "cities": [
+      "Daugavpils",
+      "Liepaga",
+      "Jelgava",
+      "Ventspils",
+      "Rēzekne"
+    ],
+    "nature": [
+      "Daugava",
+      "Baltic Sea"
+    ],
+    "regions": [
+      "Alūksnes novads",
+      "Līvānu novads",
+      "Gulbenes novads",
+      "Ventspils novads",
+      "Valkas novads",
+      "Salaspils novads",
+      "Jelgavas",
+      "Rēzeknes",
+      "Jūrmalas",
+      "Ventspils",
+      "Rīga",
+      "Liepājas",
+      "Dienvidkurzemes novads",
+      "Kuldīgas novads",
+      "Saldus novads",
+      "Talsu novads",
+      "Tukuma novads",
+      "Dobeles novads",
+      "Jelgavas novads",
+      "Mārupes novads",
+      "Bauskas novads",
+      "Ogres novads",
+      "Aizkraukles novads",
+      "Jēkabpils novads",
+      "Ludzas novads",
+      "Rēzeknes novads",
+      "Balvu novads",
+      "Madonas novads",
+      "Smiltenes novads",
+      "Cēsu novads",
+      "Valmieras novads",
+      "Ādažu novads",
+      "Ropažu novads",
+      "Siguldas novads",
+      "Preiļu novads",
+      "Krāslavas novads",
+      "Daugavpils",
+      "Ķekavas novads",
+      "Olaines novads",
+      "Saulkrastu novads",
+      "Limbažu novads",
+      "Augšdaugavas novads",
+      "Varakļānu novads"
+    ]
+  },
+  "LY": {
+    "aliases": [],
+    "cities": [
+      "Banghazi",
+      "Misrata",
+      "Tubruq",
+      "Al Khums",
+      "Az Zawiyah",
+      "Zuwara"
+    ],
+    "nature": [
+      "Sahara",
+      "Mediterranean Sea"
+    ],
+    "regions": [
+      "Ghadames",
+      "Nuqat al Khams",
+      "Kufra",
+      "Murzuq",
+      "Butnan",
+      "Ajdabiya",
+      "Ash Shati",
+      "Ghat",
+      "Sirte",
+      "Misrata",
+      "Murqub",
+      "Tripoli District",
+      "Zawiya",
+      "Al Qubbah",
+      "Jabal al Akhdar",
+      "Marj",
+      "Benghazi",
+      "Jafara",
+      "Mizdah",
+      "Jufra",
+      "Sabha",
+      "Wadi al Hayaa"
+    ]
+  },
+  "MA": {
+    "aliases": [],
+    "cities": [
+      "Casablanca",
+      "Marrakesh",
+      "Tangier",
+      "Fez",
+      "Agadir",
+      "Meknes",
+      "Kenitra",
+      "Oujda",
+      "Safi"
+    ],
+    "nature": [
+      "Sahara",
+      "Jbel Tidirhine",
+      "Jbel Toubkal",
+      "Atlas Mountains",
+      "Sebou",
+      "Mediterranean Sea"
+    ],
+    "regions": [
+      "Guelmim-Es Semara",
+      "Laâyoune-Boujdour-Sakia El Hamra",
+      "Oued Ed-Dahab",
+      "Tangier-Tetouan",
+      "Oriental",
+      "Meknès-Tafilalet",
+      "Suss-Massa-Draa",
+      "Taza-Al Hoceïma-Taounate",
+      "Gharb-Chrarda-Béni Hssen",
+      "Rabat-Salé-Zemmour-Zaër",
+      "Chaouia-Ouardigha",
+      "Grand Casablanca",
+      "Doukkala Abda",
+      "Marrakesh-Tensift-El Haouz",
+      "Fès-méknas-boulmane",
+      "Tadla-Azilal"
+    ]
+  },
+  "MC": {
+    "aliases": [],
+    "sites": [
+      "Monte-Carlo",
+      "La Condamine",
+      "Fontvieille",
+      "Moneghetti",
+      "Saint-Roman"
+    ]
+  },
+  "MD": {
+    "aliases": [],
+    "cities": [
+      "Tiraspol",
+      "Bălți",
+      "Cahul",
+      "Dubăsari"
+    ],
+    "nature": [
+      "Danube",
+      "Dniester"
+    ],
+    "regions": [
+      "Cahul",
+      "Gagauzia",
+      "Taraclia",
+      "Cantemir",
+      "Basarabeasca",
+      "Leova",
+      "Cimislia",
+      "Stefan Voda",
+      "Bender",
+      "Causeni",
+      "Hincesti",
+      "Ialoveni",
+      "Nisporeni",
+      "Chisinau",
+      "Anenii Noi",
+      "Criuleni",
+      "Straseni",
+      "Ungheni",
+      "Dubasari",
+      "Calarasi",
+      "Transnistria",
+      "Falesti",
+      "Orhei",
+      "Glodeni",
+      "Balti",
+      "Telenesti",
+      "SIngerei",
+      "RIscani",
+      "Rezina",
+      "Soldanesti",
+      "Floresti",
+      "Drochia",
+      "Edinet",
+      "Briceni",
+      "Soroca",
+      "Donduseni",
+      "Ocnita"
+    ]
+  },
+  "ME": {
+    "aliases": [],
+    "nature": [
+      "Dinaric Alps",
+      "Drina"
+    ],
+    "regions": [
+      "Herceg Novi",
+      "Rožaje",
+      "Berane",
+      "Plav",
+      "Pljevlja",
+      "Bijelo Polje",
+      "Žabljak",
+      "Plužine",
+      "Nikšić",
+      "Kotor",
+      "Andrijevica",
+      "Podgorica",
+      "Bar",
+      "Ulcinj",
+      "Budva",
+      "Tivat",
+      "Mojkovac",
+      "Cetinje",
+      "Šavnik",
+      "Kolašin",
+      "Danilovgrad"
+    ]
+  },
+  "MF": {
+    "aliases": [
+      "Saint Martin"
+    ],
+    "nature": [
+      "Pic Paradis"
+    ],
+    "sites": [
+      "Marigot",
+      "Colombier",
+      "Oyster Pond",
+      "Sandy Ground",
+      "Concordia"
+    ]
+  },
+  "MG": {
+    "aliases": [],
+    "cities": [
+      "Antsirabe",
+      "Toamasina",
+      "Fianarantsoa",
+      "Mahajanga",
+      "Toliara",
+      "Antsiranana"
+    ],
+    "nature": [
+      "Pic Boby",
+      "Mangoky"
+    ],
+    "regions": [
+      "Boeny",
+      "Sofia",
+      "Diana",
+      "Sava",
+      "Analanjirofo",
+      "Atsinanana",
+      "Vatovavy-Fitovinany",
+      "Atsimo-Atsinanana",
+      "Anosy",
+      "Androy",
+      "Atsimo-Andrefana",
+      "Menabe",
+      "Melaky",
+      "Analamanga",
+      "Betsiboka",
+      "Bongolava",
+      "Vakinankaratra",
+      "Amoron'i Mania",
+      "Alaotra-Mangoro",
+      "Ihorombe",
+      "Haute Matsiatra",
+      "Itasy"
+    ]
+  },
+  "MH": {
+    "aliases": [],
+    "regions": [
+      "Ralik Chain",
+      "Ratak Chain"
+    ]
+  },
+  "MK": {
+    "aliases": [
+      "Macedonia"
+    ],
+    "cities": [
+      "Tetovo",
+      "Bitola"
+    ],
+    "regions": [
+      "Struga",
+      "Centar Župa",
+      "Debar",
+      "Mavrovo and Rostuša",
+      "Gostivar",
+      "Vevčani",
+      "Ohrid",
+      "Debarca",
+      "Resen",
+      "Novo Selo",
+      "Dojran",
+      "Valandovo",
+      "Strumica",
+      "Bogdanci",
+      "Gevgelija",
+      "Kavadarci",
+      "Novaci",
+      "Prilep",
+      "Bitola",
+      "Lipkovo",
+      "Čučer-Sandevo",
+      "Gjorče Petrov",
+      "Saraj",
+      "Jegunovce",
+      "Tearce",
+      "Tetovo",
+      "Bogovinje",
+      "Vrapčište",
+      "Kriva Palanka",
+      "Rankovce",
+      "Staro Nagoričane",
+      "Kumanovo",
+      "Delčevo",
+      "Makedonska Kamenica",
+      "Berovo",
+      "Pehčevo",
+      "Želino",
+      "Brvenica",
+      "Makedonski Brod",
+      "Oslomej",
+      "Sopište",
+      "Karpoš",
+      "Šuto Orizari",
+      "Butel",
+      "Čair",
+      "Centar",
+      "Zajas",
+      "Dolneni",
+      "Krivogaštani",
+      "Mogila",
+      "Čaška",
+      "Rosoman",
+      "Negotino",
+      "Drugovo",
+      "Gazi Baba",
+      "Kruševo",
+      "Demir Hisar",
+      "Aerodrom",
+      "Studeničani",
+      "Kisela Voda",
+      "Probištip",
+      "Češinovo-Obleševo",
+      "Aračinovo",
+      "Zelenikovo",
+      "Kičevo",
+      "Plasnica",
+      "Vraneštica",
+      "Skopje",
+      "Lozovo",
+      "Sveti Nikole",
+      "Gradsko",
+      "Kratovo",
+      "Ilinden",
+      "Karbinci",
+      "Štip",
+      "Kočani",
+      "Zrnovci",
+      "Veles",
+      "Demir Kapija",
+      "Vinica",
+      "Bosilovo",
+      "Radoviš",
+      "Vasilevo",
+      "Konče"
+    ]
+  },
+  "ML": {
+    "aliases": [],
+    "cities": [
+      "Sikasso",
+      "Ségou",
+      "Gao",
+      "Mopti",
+      "Koutiala",
+      "Kayes"
+    ],
+    "nature": [
+      "Sahara",
+      "Mount Hombori",
+      "Bafing",
+      "Niger"
+    ],
+    "regions": [
+      "Kayes",
+      "Tombouctou",
+      "Gao",
+      "Mopti",
+      "Ségou",
+      "Wassoulou",
+      "Koulikoro",
+      "Kidal",
+      "Bamako"
+    ]
+  },
+  "MM": {
+    "aliases": [
+      "Burma",
+      "Nay Pyi Taw"
+    ],
+    "cities": [
+      "Mandalay",
+      "Mawlamyine",
+      "Bago",
+      "Myeik",
+      "Pathein",
+      "Monywa"
+    ],
+    "nature": [
+      "Irrawaddy",
+      "Mekong",
+      "Andaman Sea"
+    ],
+    "regions": [
+      "Rakhine State",
+      "Chin State",
+      "Kachin State",
+      "Sagaing",
+      "Shan State",
+      "Kayah State",
+      "Kayin State",
+      "Mon State",
+      "Tanintharyi",
+      "Ayeyarwady",
+      "Yangon",
+      "Bago",
+      "Magway",
+      "Mandalay"
+    ]
+  },
+  "MN": {
+    "aliases": [],
+    "cities": [
+      "Erdenet",
+      "Darkhan",
+      "Ulaangom",
+      "Olgiy",
+      "Choibalsan",
+      "Altai"
+    ],
+    "nature": [
+      "Gobi Desert",
+      "Otgontenger",
+      "Altai Mountains",
+      "Selenga"
+    ],
+    "regions": [
+      "Dornod",
+      "Bayan-Ölgii",
+      "Khovd",
+      "Sükhbaatar",
+      "Dornogovi",
+      "Govi-Altai",
+      "Bayankhongor",
+      "Ömnögovi",
+      "Khövsgöl",
+      "Bulgan",
+      "Uvs",
+      "Selenge",
+      "Zavkhan",
+      "Khentii",
+      "Darkhan-Uul",
+      "Töv",
+      "Arkhangai",
+      "Orkhon",
+      "Dundgovi",
+      "Övörkhangai",
+      "Govisümber",
+      "Ulaanbaatar"
+    ]
+  },
+  "MO": {
+    "aliases": [
+      "Macau"
+    ],
+    "sites": [
+      "Macau",
+      "Taipa",
+      "Ilha de Coloane"
+    ]
+  },
+  "MP": {
+    "aliases": [],
+    "regions": [
+      "Rota",
+      "Tinian",
+      "Saipan",
+      "Northern Mariana Islands"
+    ]
+  },
+  "MR": {
+    "aliases": [],
+    "cities": [
+      "Saint-Louis",
+      "Nema",
+      "Nouadhibou",
+      "Kiffa",
+      "Zouirat",
+      "Rosso"
+    ],
+    "nature": [
+      "Sahara",
+      "Senegal River"
+    ],
+    "regions": [
+      "Tiris Zemmour",
+      "Dakhlet Nouadhibou",
+      "Adrar",
+      "Brakna",
+      "Trarza",
+      "Gorgol",
+      "Guidimaka",
+      "Hodh Ech Chargui",
+      "Hodh El Gharbi",
+      "Assaba",
+      "Inchiri",
+      "Nouakchott",
+      "Tagant"
+    ]
+  },
+  "MS": {
+    "aliases": [
+      "Plymouth"
+    ],
+    "nature": [
+      "Soufrière Hills"
+    ],
+    "regions": [
+      "Saint Peter",
+      "Saint Anthony",
+      "Saint George"
+    ]
+  },
+  "MT": {
+    "aliases": [],
+    "nature": [
+      "Mediterranean Sea"
+    ],
+    "regions": [
+      "Kalkara",
+      "Valletta",
+      "Sliema",
+      "St. Julian's",
+      "Pembroke",
+      "Naxxar",
+      "St. Paul's Bay",
+      "Mellieħa",
+      "Mġarr",
+      "Rabat",
+      "Dingli",
+      "Siġġiewi",
+      "Qrendi",
+      "Żurrieq",
+      "Birżebbuġa",
+      "Marsaxlokk",
+      "Marsaskala",
+      "Żabbar",
+      "Xgħajra",
+      "Saint Lawrence",
+      "Kerċem",
+      "Munxar",
+      "Sannat",
+      "Għajnsielem",
+      "Qala",
+      "Nadur",
+      "Xagħra",
+      "Żebbuġ",
+      "Għasri",
+      "Għarb",
+      "Victoria",
+      "Fontana",
+      "Xewkija",
+      "Mosta",
+      "Lija",
+      "Attard",
+      "Mtarfa",
+      "Mdina",
+      "Żebbuġ Gozo",
+      "Qormi",
+      "Swieqi",
+      "Għargħur",
+      "San Ġwann",
+      "Iklin",
+      "Birkirkara",
+      "Balzan",
+      "Santa Venera",
+      "Ħamrun",
+      "Marsa",
+      "Luqa",
+      "Mqabba",
+      "Kirkop",
+      "Safi",
+      "Għaxaq",
+      "Żejtun",
+      "Fgura",
+      "Tarxien",
+      "Santa Luċija",
+      "Gudja",
+      "Paola",
+      "Gżira",
+      "Floriana",
+      "Ta' Xbiex",
+      "Senglea",
+      "Cospicua",
+      "Pietà",
+      "Msida",
+      "Birgu"
+    ]
+  },
+  "MU": {
+    "aliases": [],
+    "nature": [
+      "Piton de la Petite Rivière Noire"
+    ],
+    "regions": [
+      "Rivière du Rempart",
+      "Pamplemousses",
+      "Port Louis City",
+      "Rivière Noire",
+      "Savanne",
+      "Grand Port",
+      "Flacq",
+      "Agaléga",
+      "Rodrigues",
+      "Moka",
+      "Plaines Wilhems",
+      "Beau Bassin-Rose Hill",
+      "Port Louis District",
+      "Quatre Bornes",
+      "Vacoas-Phoenix",
+      "Curepipe"
+    ]
+  },
+  "MV": {
+    "aliases": [],
+    "regions": [
+      "Addu Atoll",
+      "Gnaviyani Atoll",
+      "Gaafu Dhaalu Atoll",
+      "Gaafu Alif Atoll",
+      "Alif Dhaal Atoll",
+      "Kaafu Atoll",
+      "Alif Alif Atoll",
+      "Baa Atoll",
+      "Lhaviyani Atoll",
+      "Raa Atoll",
+      "Shaviyani Atoll",
+      "Laamu Atoll",
+      "Thaa Atoll",
+      "Dhaalu Atoll",
+      "Meemu Atoll",
+      "Faafu Atoll",
+      "Vaavu Atoll",
+      "Malé",
+      "Noonu Atoll",
+      "Haa Dhaalu Atoll",
+      "Haa Alif Atoll"
+    ]
+  },
+  "MW": {
+    "aliases": [],
+    "cities": [
+      "Blantyre",
+      "Mzuzu",
+      "Mangochi",
+      "Zomba",
+      "Salima",
+      "Nkhotakota"
+    ],
+    "nature": [
+      "Lake Malawi",
+      "Sapitwa",
+      "Shire"
+    ],
+    "sites": [
+      "Lilongwe",
+      "Blantyre",
+      "Mzuzu",
+      "Zomba",
+      "Karonga",
+      "Kasungu",
+      "Mangochi"
+    ]
+  },
+  "MX": {
+    "aliases": [],
+    "cities": [
+      "Guadalajara",
+      "Monterrey",
+      "Tijuana",
+      "Puebla",
+      "Toluca",
+      "León",
+      "Ciudad Juárez",
+      "Torreón",
+      "San Luis Potosí",
+      "Mérida"
+    ],
+    "regions": [
+      "Aguascalientes",
+      "Baja California",
+      "Baja California Sur",
+      "Campeche",
+      "Chihuahua",
+      "Chiapas",
+      "Coahuila",
+      "Colima",
+      "Durango",
+      "Guerrero",
+      "Guanajuato",
+      "Hidalgo",
+      "Jalisco",
+      "State of Mexico",
+      "Michoacán",
+      "Morelos",
+      "Nayarit",
+      "Nuevo León",
+      "Oaxaca",
+      "Puebla",
+      "Querétaro",
+      "Quintana Roo",
+      "Sinaloa",
+      "San Luis Potosí",
+      "Sonora",
+      "Tabasco",
+      "Tamaulipas",
+      "Tlaxcala",
+      "Veracruz",
+      "Yucatán",
+      "Zacatecas"
+    ],
+    "nature": [
+      "Chihuahuan Desert",
+      "Sonoran Desert",
+      "Pico de Orizaba",
+      "Popocatépetl",
+      "Sierra Madre Occidental",
+      "Colorado",
+      "Rio Grande",
+      "Caribbean Sea"
+    ]
+  },
+  "MY": {
+    "aliases": [
+      "Putrajaya"
+    ],
+    "cities": [
+      "George Town",
+      "Kelang",
+      "Johor Bahru",
+      "Malacca",
+      "Ipoh",
+      "Kuching",
+      "Kota Kinabalu"
+    ],
+    "nature": [
+      "Mount Tahan",
+      "Mount Kinabalu",
+      "Rajang",
+      "South China Sea"
+    ],
+    "regions": [
+      "Sabah",
+      "Perlis",
+      "Kedah",
+      "Kelantan",
+      "Perak",
+      "Sarawak",
+      "Penang",
+      "Selangor",
+      "Negeri Sembilan",
+      "Melaka",
+      "Johor",
+      "Pahang",
+      "Terengganu",
+      "Labuan",
+      "Kuala Lumpur",
+      "Putrajaya"
+    ]
+  },
+  "MZ": {
+    "aliases": [],
+    "cities": [
+      "Beira",
+      "Nampula",
+      "Chimoio",
+      "Nacala",
+      "Quelimane",
+      "Tete",
+      "Xai-Xai"
+    ],
+    "nature": [
+      "Lake Malawi",
+      "Mount Namuli",
+      "Limpopo",
+      "Save",
+      "Shire",
+      "Zambezi"
+    ],
+    "regions": [
+      "Maputo Province",
+      "Cabo Delgado",
+      "Niassa",
+      "Tete",
+      "Manica",
+      "Gaza",
+      "Zambezia",
+      "Maputo City",
+      "Inhambane",
+      "Sofala",
+      "Nampula"
+    ]
+  },
+  "NA": {
+    "aliases": [],
+    "cities": [
+      "Rundu",
+      "Walvis Bay",
+      "Swakopmund",
+      "Rehoboth",
+      "Ongwediva",
+      "Katima Mulilo"
+    ],
+    "nature": [
+      "Namib Desert",
+      "Kalahari Desert",
+      "Brandberg",
+      "Okavango",
+      "Orange",
+      "Zambezi"
+    ],
+    "regions": [
+      "Karas",
+      "Kunene",
+      "Omusati",
+      "Ohangwena",
+      "Kavango",
+      "Zambezi",
+      "Hardap",
+      "Otjozondjupa",
+      "Omaheke",
+      "Erongo",
+      "Khomas",
+      "Oshana",
+      "Oshikoto"
+    ]
+  },
+  "NC": {
+    "aliases": [],
+    "nature": [
+      "Mount Humboldt"
+    ],
+    "regions": [
+      "North",
+      "South",
+      "Loyalty Islands"
+    ]
+  },
+  "NE": {
+    "aliases": [],
+    "cities": [
+      "Zinder",
+      "Agadez",
+      "Tahoua",
+      "Arlit",
+      "Birni Nkonni",
+      "Dosso"
+    ],
+    "nature": [
+      "Sahara",
+      "Niger"
+    ],
+    "regions": [
+      "Tahoua",
+      "Dosso",
+      "Diffa",
+      "Maradi",
+      "Zinder",
+      "Tillabéri",
+      "Agadez",
+      "Niamey"
+    ]
+  },
+  "NF": {
+    "aliases": [],
+    "sites": [
+      "Kingston",
+      "Burnt Pine",
+      "Cascade",
+      "Mount Pitt",
+      "Philip Island"
+    ]
+  },
+  "NG": {
+    "aliases": [],
+    "cities": [
+      "Lagos",
+      "Kano",
+      "Ibadan",
+      "Kaduna",
+      "Benin City",
+      "Ikare",
+      "Port Harcourt",
+      "Ogbomosho"
+    ],
+    "nature": [
+      "Mount Dimlang",
+      "Benue",
+      "Niger"
+    ],
+    "regions": [
+      "Kebbi State",
+      "Niger State",
+      "Kwara State",
+      "Ogun State",
+      "Oyo State",
+      "Lagos",
+      "Borno State",
+      "Adamawa State",
+      "Taraba State",
+      "Benue State",
+      "Cross River State",
+      "Sokoto State",
+      "Zamfara State",
+      "Yobe State",
+      "Katsina State",
+      "Jigawa State",
+      "Ondo State",
+      "Delta State",
+      "Bayelsa State",
+      "Rivers State",
+      "Akwa Ibom State",
+      "Abia State",
+      "Ebonyi State",
+      "Anambra State",
+      "Edo State",
+      "Bauchi State",
+      "Plateau State",
+      "Nasarawa State",
+      "Gombe State",
+      "Enugu State",
+      "Kogi State",
+      "Osun State",
+      "Imo State",
+      "Ekiti State",
+      "Kaduna State",
+      "Kano State",
+      "Federal Capital Territory"
+    ]
+  },
+  "NI": {
+    "aliases": [],
+    "cities": [
+      "León",
+      "Chinandega",
+      "Masaya",
+      "Matagalpa",
+      "Estelí",
+      "Juigalpa"
+    ],
+    "nature": [
+      "Lake Nicaragua",
+      "Coco",
+      "San Juan",
+      "Caribbean Sea"
+    ],
+    "regions": [
+      "Río San Juan",
+      "North Caribbean Coast",
+      "Jinotega",
+      "Nueva Segovia",
+      "Chinandega",
+      "Madriz",
+      "Rivas",
+      "South Caribbean Coast",
+      "León",
+      "Managua",
+      "Carazo",
+      "Matagalpa",
+      "Boaco",
+      "Chontales",
+      "Estelí",
+      "Granada",
+      "Masaya"
+    ]
+  },
+  "NL": {
+    "aliases": [
+      "The Hague",
+      "Den Haag"
+    ],
+    "cities": [
+      "Rotterdam",
+      "The Hague",
+      "Utrecht",
+      "Eindhoven",
+      "Groningen",
+      "Maastricht",
+      "Arnhem",
+      "Leeuwarden",
+      "'s-Hertogenbosch",
+      "Zwolle",
+      "Assen",
+      "Middelburg"
+    ],
+    "regions": [
+      "Drenthe",
+      "Flevoland",
+      "Friesland",
+      "Gelderland",
+      "Groningen",
+      "Limburg",
+      "Noord-Brabant",
+      "Noord-Holland",
+      "Overijssel",
+      "Utrecht",
+      "Zeeland",
+      "Zuid-Holland"
+    ],
+    "nature": [
+      "IJsselmeer",
+      "IJssel",
+      "Meuse",
+      "Rhine",
+      "Waal",
+      "North Sea"
+    ]
+  },
+  "NO": {
+    "aliases": [],
+    "cities": [
+      "Bergen",
+      "Trondheim",
+      "Stavanger",
+      "Bærum",
+      "Drammen",
+      "Skien",
+      "Kristiansand",
+      "Tromsø"
+    ],
+    "nature": [
+      "Galdhøpiggen",
+      "Scandinavian Mountains",
+      "Glomma",
+      "Norwegian Sea",
+      "Greenland Sea",
+      "Barents Sea",
+      "North Sea"
+    ],
+    "regions": [
+      "Troms",
+      "Nordland",
+      "Akershus",
+      "Østfold",
+      "Finnmark",
+      "Oslo",
+      "Buskerud",
+      "Vestfold",
+      "Telemark",
+      "Rogaland",
+      "Møre og Romsdal",
+      "Trøndelag",
+      "Innlandet",
+      "Agder",
+      "Vestland"
+    ]
+  },
+  "NP": {
+    "aliases": [],
+    "cities": [
+      "Hetauda",
+      "Pokhara",
+      "Biratnagar",
+      "Birganj",
+      "Dhangarhi",
+      "Nepalganj"
+    ],
+    "nature": [
+      "Dhaulagiri",
+      "Mount Everest",
+      "Himalayas"
+    ],
+    "regions": [
+      "Koshi",
+      "Madhesh",
+      "Bagmati",
+      "Gandaki",
+      "Lumbini",
+      "Karnali",
+      "Sudurpaschim"
+    ]
+  },
+  "NR": {
+    "aliases": [],
+    "regions": [
+      "Anetan",
+      "Ewa",
+      "Baiti",
+      "Uaboe",
+      "Nibok",
+      "Denigomodu",
+      "Aiwo",
+      "Boe",
+      "Yaren",
+      "Meneng",
+      "Anibare",
+      "Ijuw",
+      "Anabar",
+      "Buada"
+    ]
+  },
+  "NU": {
+    "aliases": [],
+    "sites": [
+      "Alofi",
+      "Hakupu",
+      "Avatele",
+      "Lakepa",
+      "Mutalau"
+    ]
+  },
+  "NZ": {
+    "aliases": [
+      "Aotearoa"
+    ],
+    "cities": [
+      "Auckland",
+      "Christchurch",
+      "Dunedin",
+      "Manukau",
+      "Hamilton",
+      "Tauranga",
+      "Palmerston North",
+      "Hastings",
+      "Nelson"
+    ],
+    "nature": [
+      "Lake Taupō",
+      "Aoraki / Mount Cook",
+      "Mount Ruapehu",
+      "Southern Alps",
+      "Waikato",
+      "Tasman Sea"
+    ],
+    "regions": [
+      "Southland",
+      "Marlborough",
+      "Nelson",
+      "Tasman",
+      "West Coast",
+      "Otago",
+      "Canterbury",
+      "Auckland",
+      "Waikato",
+      "Wellington",
+      "Manawatū-Whanganui",
+      "Taranaki",
+      "Northland",
+      "Bay of Plenty",
+      "Gisborne",
+      "Hawke's Bay"
+    ]
+  },
+  "OM": {
+    "aliases": [],
+    "cities": [
+      "Seeb",
+      "Salalah",
+      "Suhar",
+      "Ibri",
+      "Nizwa",
+      "Sur"
+    ],
+    "nature": [
+      "Rub’ al Khali",
+      "Jebel Shams",
+      "Arabian Sea"
+    ],
+    "regions": [
+      "Musandam",
+      "Al Batinah North",
+      "Al Buraimi",
+      "Ad Dhahirah",
+      "Dhofar",
+      "Al Wusta",
+      "Ash Sharqiyah",
+      "Ash Sharqiyah North",
+      "Muscat",
+      "Al Batinah South",
+      "Ad Dakhiliyah"
+    ]
+  },
+  "PA": {
+    "aliases": [],
+    "cities": [
+      "Colón",
+      "David",
+      "Santiago",
+      "Chitré",
+      "Penonome",
+      "Puerto Armuelles"
+    ],
+    "nature": [
+      "Barú Volcano",
+      "Caribbean Sea"
+    ],
+    "regions": [
+      "comarca Ngäbe-Buglé",
+      "Chiriquí",
+      "Guna Yala",
+      "Emberá-Wounaan Comarca",
+      "Darién",
+      "Panamá",
+      "Coclé",
+      "Veraguas",
+      "Colón",
+      "Ngöbe-Buglé Comarca",
+      "Los Santos",
+      "Herrera"
+    ]
+  },
+  "PE": {
+    "aliases": [],
+    "cities": [
+      "Arequipa",
+      "Iquitos",
+      "Trujillo",
+      "Chiclayo",
+      "Huancayo",
+      "Piura",
+      "Cusco",
+      "Chimbote"
+    ],
+    "nature": [
+      "Lake Titicaca",
+      "Coropuna",
+      "Huascarán",
+      "Andes",
+      "Amazon",
+      "Napo",
+      "Ucayali"
+    ],
+    "regions": [
+      "Tacna",
+      "Madre de Dios",
+      "Loreto",
+      "Amazonas",
+      "Cajamarca",
+      "Tumbes",
+      "Piura",
+      "Ucayali",
+      "Puno",
+      "Moquegua",
+      "Arequipa",
+      "Ica",
+      "Lima Region",
+      "Lima Province",
+      "Callao",
+      "Áncash",
+      "La Libertad",
+      "Lambayeque",
+      "Cusco Departament",
+      "Ayacucho",
+      "Apurímac",
+      "Huancavelica",
+      "San Martín",
+      "Huanuco",
+      "Pasco",
+      "Junín"
+    ]
+  },
+  "PF": {
+    "aliases": [],
+    "nature": [
+      "Mont Orohena"
+    ],
+    "regions": [
+      "Tuamotu Archipelago",
+      "Windward Islands",
+      "Leeward Islands",
+      "Austral Islands",
+      "Marquesas Islands"
+    ]
+  },
+  "PG": {
+    "aliases": [],
+    "cities": [
+      "Lae",
+      "Madang",
+      "Mt. Hagen",
+      "Arawa",
+      "Goroka",
+      "Popondetta",
+      "Mendi"
+    ],
+    "nature": [
+      "Mount Wilhelm",
+      "Purari",
+      "Coral Sea",
+      "Arafura Sea"
+    ],
+    "regions": [
+      "Autonomous Region of Bougainville",
+      "Central Province",
+      "Chimbu (Simbu) Province",
+      "East New Britain Province",
+      "East Sepik Province",
+      "Eastern Highlands Province",
+      "Enga Province",
+      "Gulf Province",
+      "Hela Province",
+      "Jiwaka Province",
+      "Madang Province",
+      "Manus Province",
+      "Milne Bay Province",
+      "Morobe Province",
+      "National Capital District",
+      "New Ireland Province",
+      "Northern (Oro) Province",
+      "Southern Highlands Province",
+      "West New Britain Province",
+      "West Sepik (Sandaun) Province",
+      "Western Highlands Province",
+      "Western Province"
+    ]
+  },
+  "PH": {
+    "aliases": [],
+    "cities": [
+      "Davao",
+      "Cagayan de Oro",
+      "General Santos",
+      "Bacolod",
+      "Cebu",
+      "Zamboanga",
+      "Naga"
+    ],
+    "nature": [
+      "Mount Pulag",
+      "Cagayan",
+      "Philippine Sea",
+      "South China Sea"
+    ],
+    "regions": [
+      "ARMM",
+      "CAR",
+      "NCR",
+      "Ilocos Region",
+      "Cagayan Valley",
+      "Central Luzon",
+      "Calabarzon",
+      "Mimaropa",
+      "Zamboanga Peninsula",
+      "Bicol Region",
+      "Western Visayas",
+      "Central Visayas",
+      "Eastern Visayas",
+      "Northern Mindanao",
+      "Davao Region",
+      "Soccsksargen",
+      "Caraga"
+    ]
+  },
+  "PK": {
+    "aliases": [],
+    "cities": [
+      "Karachi",
+      "Lahore",
+      "Faisalabad",
+      "Saidu",
+      "Multan",
+      "Gujranwala",
+      "Hyderabad",
+      "Peshawar"
+    ],
+    "nature": [
+      "Thar Desert",
+      "Batura Sar",
+      "K2",
+      "Hindu Kush",
+      "Karakoram",
+      "Himalayas",
+      "Chenab",
+      "Indus",
+      "Arabian Sea"
+    ],
+    "regions": [
+      "Gilgit-Baltistan",
+      "Khyber Pakhtunkhwa",
+      "Federally Administered Tribal Areas",
+      "Balochistan",
+      "Punjab",
+      "Sindh",
+      "Azad Kashmir",
+      "Islamabad Capital Territory"
+    ]
+  },
+  "PL": {
+    "aliases": [],
+    "cities": [
+      "Kraków",
+      "Gdańsk",
+      "Katowice",
+      "Łódź",
+      "Wrocław",
+      "Poznań",
+      "Gliwice",
+      "Szczecin"
+    ],
+    "regions": [
+      "Lower Silesian",
+      "Kuyavian-Pomeranian",
+      "Lubusz",
+      "Łódź",
+      "Lublin",
+      "Lesser Poland",
+      "Masovian",
+      "Opole",
+      "Podlachian",
+      "Subcarpathian",
+      "Pomeranian",
+      "Świętokrzyskie",
+      "Silesian",
+      "Warmian-Masurian",
+      "Greater Poland",
+      "West Pomeranian"
+    ],
+    "nature": [
+      "Carpathian Mountains",
+      "Oder",
+      "Vistula",
+      "Baltic Sea"
+    ]
+  },
+  "PM": {
+    "aliases": [],
+    "regions": [
+      "Saint-Pierre",
+      "Miquelon-Langlade"
+    ]
+  },
+  "PN": {
+    "aliases": [],
+    "sites": [
+      "Pitcairn Island",
+      "Henderson Island",
+      "Ducie Atoll",
+      "Oeno Atoll"
+    ]
+  },
+  "PR": {
+    "aliases": [],
+    "cities": [
+      "Mayagüez",
+      "Ponce",
+      "Arecibo"
+    ],
+    "nature": [
+      "El Yunque"
+    ],
+    "sites": [
+      "San Juan",
+      "Ponce",
+      "Mayagüez",
+      "Caguas",
+      "Arecibo",
+      "Fajardo"
+    ]
+  },
+  "PS": {
+    "aliases": [
+      "East Jerusalem",
+      "West Bank",
+      "Gaza"
+    ],
+    "cities": [
+      "Gaza City",
+      "Al Khalil",
+      "Nablus"
+    ],
+    "regions": [
+      "Gaza",
+      "West Bank"
+    ]
+  },
+  "PT": {
+    "aliases": [],
+    "cities": [
+      "Porto",
+      "Braga",
+      "Funchal",
+      "Setúbal",
+      "Coimbra",
+      "Ponta Delgada",
+      "Portimão"
+    ],
+    "regions": [
+      "Aveiro",
+      "Beja",
+      "Braga",
+      "Bragança",
+      "Castelo Branco",
+      "Coimbra",
+      "Évora",
+      "Faro",
+      "Guarda",
+      "Leiria",
+      "Lisbon",
+      "Portalegre",
+      "Porto",
+      "Santarém",
+      "Setúbal",
+      "Viana do Castelo",
+      "Vila Real",
+      "Viseu"
+    ],
+    "nature": [
+      "Mount Pico",
+      "Tagus"
+    ]
+  },
+  "PW": {
+    "aliases": [
+      "Melekeok"
+    ],
+    "cities": [
+      "Koror"
+    ],
+    "regions": [
+      "Peleliu",
+      "Koror",
+      "Ngeremlengui",
+      "Ngatpang",
+      "Aimeliik",
+      "Airai",
+      "Ngchesar",
+      "Melekeok",
+      "Ngiwal",
+      "Ngaraard",
+      "Ngarchelong",
+      "Ngardmau",
+      "Hatohobei",
+      "Sonsorol",
+      "Angaur",
+      "Kayangel"
+    ]
+  },
+  "PY": {
+    "aliases": [],
+    "cities": [
+      "Encarnación",
+      "Ciudad del Este",
+      "Pedro Juan Caballero",
+      "Coronel Oviedo",
+      "Concepción",
+      "Villarrica"
+    ],
+    "regions": [
+      "Concepción",
+      "Alto Paraná",
+      "Central",
+      "Ñeembucú",
+      "Amambay",
+      "Canindeyú",
+      "Presidente Hayes",
+      "Alto Paraguay",
+      "Boquerón",
+      "San Pedro",
+      "Cordillera",
+      "Guairá",
+      "Caaguazú",
+      "Caazapá",
+      "Itapúa",
+      "Misiones",
+      "Paraguarí"
+    ],
+    "nature": [
+      "Cerro Tres Kandú",
+      "Paraná",
+      "Pilcomayo"
+    ]
+  },
+  "QA": {
+    "aliases": [],
+    "regions": [
+      "Al Rayyan",
+      "Al Wakrah",
+      "Doha",
+      "Al Daayen",
+      "Al Khor",
+      "Madinat ash Shamal",
+      "Umm Salal"
+    ]
+  },
+  "RO": {
+    "aliases": [],
+    "cities": [
+      "Cluj-Napoca",
+      "Iași",
+      "Timișoara",
+      "Galați",
+      "Brașov",
+      "Craiova",
+      "Constanța"
+    ],
+    "nature": [
+      "Moldoveanu Peak",
+      "Carpathian Mountains",
+      "Danube",
+      "Black Sea"
+    ],
+    "regions": [
+      "Satu Mare",
+      "Arad",
+      "Bihor",
+      "Timiș",
+      "Mehedinți",
+      "Dolj",
+      "Călărași",
+      "Teleorman",
+      "Giurgiu",
+      "Constanța",
+      "Olt",
+      "Caraș-Severin",
+      "Botoșani",
+      "Iași",
+      "Vaslui",
+      "Galați",
+      "Suceava",
+      "Maramureș",
+      "Tulcea",
+      "Cluj",
+      "Bistrița-Năsăud",
+      "Sălaj",
+      "Dâmbovița",
+      "Ilfov",
+      "Argeș",
+      "Gorj",
+      "Hunedoara",
+      "Vâlcea",
+      "Prahova",
+      "Covasna",
+      "Vrancea",
+      "Buzău",
+      "Brașov",
+      "Sibiu",
+      "Mureș",
+      "Harghita",
+      "Neamț",
+      "Bacău",
+      "Alba",
+      "Brăila",
+      "Ialomița",
+      "Bucharest"
+    ]
+  },
+  "RS": {
+    "aliases": [],
+    "cities": [
+      "Niš",
+      "Novi Sad",
+      "Kragujevac",
+      "Čačak",
+      "Subotica",
+      "Zrenjanin"
+    ],
+    "nature": [
+      "Balkan Mountains",
+      "Carpathian Mountains",
+      "Danube",
+      "Drina",
+      "Sava",
+      "Tisza"
+    ],
+    "regions": [
+      "North Bačka",
+      "West Bačka",
+      "North Banat",
+      "Pčinja",
+      "Bor",
+      "Zaječar",
+      "Pirot",
+      "Jablanica",
+      "Raška",
+      "Rasina",
+      "Toplica",
+      "Zlatibor",
+      "Srem",
+      "Mačva",
+      "South Bačka",
+      "Central Banat",
+      "South Banat",
+      "Braničevo",
+      "Belgrade",
+      "Podunavlje",
+      "Nišava",
+      "Pomoravski",
+      "Šumadija",
+      "Moravica",
+      "Kolubara"
+    ]
+  },
+  "RU": {
+    "aliases": [
+      "Russia"
+    ],
+    "cities": [
+      "Saint Petersburg",
+      "Novosibirsk",
+      "Vladivostok",
+      "Yekaterinburg",
+      "Nizhny Novgorod",
+      "Samara",
+      "Omsk",
+      "Kazan",
+      "Chelyabinsk"
+    ],
+    "nature": [
+      "Lake Ladoga",
+      "Lake Baikal",
+      "Lake Onega",
+      "Klyuchevskaya Sopka",
+      "Mount Elbrus",
+      "Altai Mountains",
+      "Ural Mountains",
+      "Caucasus Mountains",
+      "Daugava",
+      "Dnieper",
+      "Lena",
+      "Narva",
+      "Ob",
+      "Selenga",
+      "Tumen",
+      "Volga",
+      "Black Sea",
+      "Sea of Okhotsk",
+      "Baltic Sea",
+      "Barents Sea",
+      "Kara Sea",
+      "White Sea"
+    ],
+    "regions": [
+      "Altai Republic",
+      "Pskov",
+      "Krasnodar Krai",
+      "Karachay-Cherkess Republic",
+      "Kabardino-Balkaria",
+      "Republic of North Ossetia-Alania",
+      "Republic of Ingushetia",
+      "Chechen Republic",
+      "Republic of Dagestan",
+      "Murmansk",
+      "Karelia",
+      "Leningrad",
+      "Kaliningrad",
+      "Smolensk",
+      "Bryansk",
+      "Kursk",
+      "Belgorod",
+      "Voronezh",
+      "Rostov",
+      "Republic of Buryatia",
+      "Tuva Republic",
+      "Zabaykalsky Krai",
+      "Amur",
+      "Jewish",
+      "Khabarovsk Krai",
+      "Primorsky Krai",
+      "Tyumen",
+      "Kurgan",
+      "Omsk",
+      "Novosibirsk",
+      "Chelyabinsk",
+      "Altai Krai",
+      "Orenburg",
+      "Saratov",
+      "Astrakhan",
+      "Volgograd",
+      "Magadan",
+      "Sakhalin",
+      "Chukotka Autonomous Okrug",
+      "Yamalo-Nenets Autonomous Okrug",
+      "Nenets Autonomous Okrug",
+      "Sakha Republic",
+      "Saint Petersburg",
+      "Arkhangelsk",
+      "Krasnoyarsk Krai",
+      "Republic of Kalmykia",
+      "Kamchatka Krai",
+      "Bashkortostan",
+      "Sverdlovsk",
+      "Khanty-Mansi Autonomous Okrug",
+      "Lipetsk",
+      "Tambov",
+      "Tomsk",
+      "Republic of Tatarstan",
+      "Ulyanovsk",
+      "Penza",
+      "Kemerovo",
+      "Oryol",
+      "Irkutsk",
+      "Republic of Khakassia",
+      "Republic of Mordovia",
+      "Kaluga",
+      "Kostroma",
+      "Yaroslavl",
+      "Vladimir",
+      "Ryazan",
+      "Ivanovo",
+      "Nizhny Novgorod",
+      "Tula",
+      "Chuvash Republic",
+      "Vologda",
+      "Novgorod",
+      "Tver",
+      "Moscow Oblast",
+      "Moscow City",
+      "Mari El Republic",
+      "Kirov",
+      "Udmurt Republic",
+      "Komi Republic",
+      "Perm Krai",
+      "Samara",
+      "Stavropol Krai",
+      "Republic of Adygea"
+    ]
+  },
+  "RW": {
+    "aliases": [],
+    "cities": [
+      "Nyanza",
+      "Gitarama",
+      "Ruhengeri",
+      "Gisenyi",
+      "Butare",
+      "Byumba"
+    ],
+    "nature": [
+      "Lake Kivu",
+      "Kagera"
+    ],
+    "regions": [
+      "Eastern",
+      "Southern",
+      "Western",
+      "Northern",
+      "Kigali"
+    ]
+  },
+  "SA": {
+    "aliases": [],
+    "cities": [
+      "Jeddah",
+      "Mecca",
+      "Dammam",
+      "Medina",
+      "At Taif",
+      "Hofuf",
+      "Al Hillah",
+      "Tabuk"
+    ],
+    "nature": [
+      "Syrian Desert",
+      "Rub’ al Khali",
+      "Red Sea"
+    ],
+    "regions": [
+      "Eastern",
+      "Northern Borders",
+      "Al-Jowf",
+      "Najran",
+      "'Asir",
+      "Jazan",
+      "Tabuk",
+      "Al Madinah",
+      "Makkah",
+      "Riyadh",
+      "Al-Qassim",
+      "Ha'il",
+      "Al-Baha"
+    ]
+  },
+  "SB": {
+    "aliases": [],
+    "cities": [
+      "Gizo"
+    ],
+    "nature": [
+      "Mount Popomanaseu"
+    ],
+    "regions": [
+      "Rennell and Bellona",
+      "Makira-Ulawa",
+      "Temotu",
+      "Malaita",
+      "Honiara",
+      "Guadalcanal",
+      "Central",
+      "Western",
+      "Isabel",
+      "Choiseul"
+    ]
+  },
+  "SC": {
+    "aliases": [],
+    "regions": [
+      "La Digue",
+      "Anse Aux Pins",
+      "Anse Boileau",
+      "Au Cap",
+      "Anse Etoile",
+      "Anse Royale",
+      "Bel Air",
+      "Baie Lazare",
+      "Belombre",
+      "Beau Vallon",
+      "Cascade",
+      "Glacis",
+      "Grand Anse Mahe",
+      "Les Mamelles",
+      "Mont Buxton",
+      "Mont Fleuri",
+      "Plaisance",
+      "Port Glaud",
+      "Pointe Larue",
+      "Roche Caiman",
+      "Saint Louis",
+      "Takamaka",
+      "Baie Sainte Anne",
+      "Grand Anse Praslin",
+      "Other Islands",
+      "English River",
+      "Perseverance Island"
+    ]
+  },
+  "SD": {
+    "aliases": [],
+    "cities": [
+      "Port Sudan",
+      "Kassala",
+      "Al-Ubayyid",
+      "Nyala",
+      "Kosti",
+      "Medani"
+    ],
+    "nature": [
+      "Sahara",
+      "Blue Nile",
+      "Nile",
+      "White Nile",
+      "Red Sea"
+    ],
+    "regions": [
+      "Central Darfur",
+      "South Darfur",
+      "Al Qadarif",
+      "Blue Nile",
+      "Sennar",
+      "Northern",
+      "River Nile",
+      "North Darfur",
+      "West Soudan",
+      "Red Sea",
+      "Kassala",
+      "White Nile",
+      "South Kordofan",
+      "East Darfur",
+      "Al Jazirah",
+      "Khartoum",
+      "North Kordofan"
+    ]
+  },
+  "SE": {
+    "aliases": [],
+    "cities": [
+      "Gothenburg",
+      "Malmö",
+      "Uppsala",
+      "Västerås",
+      "Örebro",
+      "Linköping",
+      "Helsingborg",
+      "Jönköping"
+    ],
+    "regions": [
+      "Stockholm",
+      "Västerbotten",
+      "Norrbotten",
+      "Uppsala",
+      "Södermanland",
+      "Östergötland",
+      "Jönköping",
+      "Kronoberg",
+      "Kalmar",
+      "Gotland",
+      "Blekinge",
+      "Skåne",
+      "Halland",
+      "Västra Götaland",
+      "Värmland",
+      "Örebro",
+      "Västmanland",
+      "Dalarna",
+      "Gävleborg",
+      "Västernorrland",
+      "Jämtland"
+    ],
+    "nature": [
+      "Lake Vänern",
+      "Kebnekaise",
+      "Scandinavian Mountains",
+      "Dalälven",
+      "Baltic Sea"
+    ]
+  },
+  "SG": {
+    "aliases": [],
+    "nature": [
+      "Bukit Timah"
+    ],
+    "regions": [
+      "South West Community Development Council",
+      "Central Singapore Community Development Council",
+      "South East Community Development Council",
+      "North East Community Development Council",
+      "North West"
+    ]
+  },
+  "SH": {
+    "aliases": [],
+    "regions": [
+      "Tristan da Cunha",
+      "Saint Helena",
+      "Ascension"
+    ]
+  },
+  "SI": {
+    "aliases": [],
+    "cities": [
+      "Maribor"
+    ],
+    "nature": [
+      "Triglav",
+      "Alps",
+      "Dinaric Alps",
+      "Sava"
+    ],
+    "regions": [
+      "Piran",
+      "Moravske Toplice",
+      "Šalovci",
+      "Hodoš",
+      "Gornji Petrovci",
+      "Kuzma",
+      "Lendava",
+      "Dobrovnik",
+      "Kobilje",
+      "Kranjska Gora",
+      "Bovec",
+      "Kobarid",
+      "Tolmin",
+      "Kanal ob Soči",
+      "Brda",
+      "Nova Gorica",
+      "Šempeter–Vrtojba",
+      "Miren–Kostanjevica",
+      "Komen",
+      "Sežana",
+      "Hrpelje-Kozina",
+      "Koper",
+      "Rogašovci",
+      "Cankova",
+      "Gornja Radgona",
+      "Apače",
+      "Šentilj",
+      "Kungota",
+      "Maribor",
+      "Selnica ob Dravi",
+      "Radlje ob Dravi",
+      "Muta",
+      "Dravograd",
+      "Podvelka",
+      "Ravne na Koroškem",
+      "Prevalje",
+      "Mežica",
+      "Črna na Koroškem",
+      "Tržič",
+      "Žirovnica",
+      "Jesenice",
+      "Solčava",
+      "Jezersko",
+      "Črenšovci",
+      "Ljutomer",
+      "Razkrižje",
+      "Ormož",
+      "Zavrč",
+      "Gorišnica",
+      "Videm",
+      "Podlehnik",
+      "Žetale",
+      "Rogatec",
+      "Rogaška Slatina",
+      "Bistrica ob Sotli",
+      "Podčetrtek",
+      "Brežice",
+      "Krško",
+      "Šentjernej",
+      "Novo Mesto",
+      "Metlika",
+      "Črnomelj",
+      "Kočevje",
+      "Kostel",
+      "Loški Potok",
+      "Loška Dolina",
+      "Ilirska Bistrica",
+      "Izola",
+      "Pesnica",
+      "Duplek",
+      "Miklavž na Dravskem Polju",
+      "Hoče-Slivnica",
+      "Lenart",
+      "Sveta Ana",
+      "Lovrenc na Pohorju",
+      "Ribnica na Pohorju",
+      "Slovenj Gradec",
+      "Vuzenica",
+      "Preddvor",
+      "Šenčur",
+      "Cerklje na Gorenjskem",
+      "Kamnik",
+      "Medvode",
+      "Kranj",
+      "Škofja Loka",
+      "Železniki",
+      "Bohinj",
+      "Naklo",
+      "Radovljica",
+      "Šoštanj",
+      "Ljubno",
+      "Luče",
+      "Lukovica",
+      "Benedikt",
+      "Laško",
+      "Dobje",
+      "Ruše",
+      "Vodice",
+      "Komenda",
+      "Mengeš",
+      "Vrhnika",
+      "Horjul",
+      "Cerkvenjak",
+      "Trzin",
+      "Puconci",
+      "Grad",
+      "Murska Sobota",
+      "Sveti Andraž v Slovenskih Goricah",
+      "Brezovica",
+      "Dobrova–Polhov Gradec",
+      "Občina Gorenja vas-Poljane",
+      "Logatec",
+      "Trnovska Vas",
+      "Destrnik",
+      "Rače–Fram",
+      "Starše",
+      "Vransko",
+      "Velenje",
+      "Polzela",
+      "Šmartno ob Paki",
+      "Mozirje",
+      "Vitanje",
+      "Vojnik",
+      "Zreče",
+      "Mislinja",
+      "Zagorje ob Savi",
+      "Litija",
+      "Gornji Grad",
+      "Cerknica",
+      "Velike Lašče",
+      "Borovnica",
+      "Postojna",
+      "Pivka",
+      "Dobrna",
+      "Celje",
+      "Nazarje",
+      "Domžale",
+      "Ivančna Gorica",
+      "Ljubljana",
+      "Šmartno pri Litiji",
+      "Ig",
+      "Dol pri Ljubljani",
+      "Prebold",
+      "Moravče",
+      "Dobrepolje",
+      "Radeče",
+      "Štore",
+      "Slovenske Konjice",
+      "Žiri",
+      "Oplotnica",
+      "Cerkno",
+      "Bled",
+      "Ajdovščina",
+      "Divača",
+      "Idrija",
+      "Vipava",
+      "Bloke",
+      "Šentjur",
+      "Kozje",
+      "Šmarje pri Jelšah",
+      "Sevnica",
+      "Mirna Peč",
+      "Trebnje",
+      "Žužemberk",
+      "Turnišče",
+      "Radenci",
+      "Sveti Jurij ob Ščavnici",
+      "Velika Polana",
+      "Beltinci",
+      "Veržej",
+      "Odranci",
+      "Grosuplje",
+      "Škofljica",
+      "Hrastnik",
+      "Žalec",
+      "Trbovlje",
+      "Braslovče",
+      "Tabor",
+      "Krsko",
+      "Hajdina",
+      "Ptuj",
+      "Majšperk",
+      "Slovenska Bistrica",
+      "Markovci",
+      "Kidričevo",
+      "Dornava",
+      "Križevci",
+      "Juršinci",
+      "Semič",
+      "Dolenjske Toplice",
+      "Sodražica",
+      "Ribnica",
+      "Škocjan"
+    ]
+  },
+  "SK": {
+    "aliases": [],
+    "cities": [
+      "Košice",
+      "Prešov",
+      "Žilina",
+      "Banská Bystrica",
+      "Trnava"
+    ],
+    "regions": [
+      "Banskobystrický",
+      "Bratislavský",
+      "Košický",
+      "Nitriansky",
+      "Prešovský",
+      "Trnavský",
+      "Trenčiansky",
+      "Žilinský"
+    ],
+    "nature": [
+      "Gerlachovský štít",
+      "Carpathian Mountains",
+      "Danube",
+      "Morava"
+    ]
+  },
+  "SL": {
+    "aliases": [],
+    "cities": [
+      "Bo",
+      "Kenema",
+      "Makeni",
+      "Koidu"
+    ],
+    "nature": [
+      "Mount Bintumani",
+      "Rokel"
+    ],
+    "regions": [
+      "Northern",
+      "Eastern",
+      "Southern",
+      "Western Area"
+    ]
+  },
+  "SM": {
+    "aliases": [],
+    "regions": [
+      "Serravalle",
+      "Domagnano",
+      "Faetano",
+      "Montegiardino",
+      "Fiorentino",
+      "Chiesanuova",
+      "San Marino",
+      "Acquaviva",
+      "Borgo Maggiore"
+    ]
+  },
+  "SN": {
+    "aliases": [],
+    "cities": [
+      "Thiès",
+      "Kaolack",
+      "Ziguinchor",
+      "Diourbel",
+      "Tambacounda",
+      "Louga",
+      "Kolda"
+    ],
+    "nature": [
+      "Gambia",
+      "Senegal River"
+    ],
+    "regions": [
+      "Kédougou",
+      "Tambacounda",
+      "Kolda",
+      "Sédhiou",
+      "Ziguinchor",
+      "Saint-Louis",
+      "Matam",
+      "Kaffrine",
+      "Kaolack",
+      "Fatick",
+      "Louga",
+      "Thiès",
+      "Dakar",
+      "Diourbel"
+    ]
+  },
+  "SO": {
+    "aliases": [],
+    "cities": [
+      "Kismaayo",
+      "Jamaame",
+      "Baydhabo",
+      "Jawhar",
+      "Beledweyne",
+      "Gaalkacyo"
+    ],
+    "nature": [
+      "Jubba",
+      "Arabian Sea"
+    ],
+    "regions": [
+      "Nugal",
+      "Mudug",
+      "Galguduud",
+      "Hiran",
+      "Bakool",
+      "Gedo",
+      "Bari",
+      "Lower Juba",
+      "Middle Juba",
+      "Lower Shebelle",
+      "Banaadir",
+      "Middle Shebelle",
+      "Bay"
+    ]
+  },
+  "SOL": {
+    "aliases": [
+      "Hargeysa"
+    ],
+    "sites": [
+      "Berbera",
+      "Hargeysa",
+      "Burao",
+      "Borama",
+      "Ceerigaabo"
+    ]
+  },
+  "SR": {
+    "aliases": [
+      "Surinam"
+    ],
+    "cities": [
+      "Cottica",
+      "Nieuw Nickerie",
+      "Brokopondo",
+      "Moengo",
+      "Groningen",
+      "Onverwacht"
+    ],
+    "nature": [
+      "Julianatop"
+    ],
+    "regions": [
+      "Sipaliwini",
+      "Nickerie",
+      "Marowijne",
+      "Coronie",
+      "Saramacca",
+      "Wanica",
+      "Paramaribo",
+      "Commewijne",
+      "Para",
+      "Brokopondo"
+    ]
+  },
+  "SS": {
+    "aliases": [],
+    "cities": [
+      "Yei",
+      "Malakal",
+      "Wau",
+      "Gogrial",
+      "Aweil",
+      "Yambio"
+    ],
+    "nature": [
+      "White Nile"
+    ],
+    "regions": [
+      "Eastern Equatoria",
+      "Western Bahr el Ghazal",
+      "Western Equatoria",
+      "Central Equatoria",
+      "Upper Nile",
+      "Jonglei",
+      "Unity",
+      "Northern Bahr el Ghazal",
+      "Lakes",
+      "Warrap"
+    ]
+  },
+  "ST": {
+    "aliases": [],
+    "cities": [
+      "Santo António"
+    ],
+    "nature": [
+      "Pico de São Tomé"
+    ],
+    "regions": [
+      "São Tomé",
+      "Príncipe"
+    ]
+  },
+  "SV": {
+    "aliases": [],
+    "cities": [
+      "Santa Ana",
+      "San Miguel",
+      "Sonsonate",
+      "Usulután",
+      "Cojutepeque",
+      "Zacatecoluca"
+    ],
+    "nature": [
+      "Lempa"
+    ],
+    "regions": [
+      "Ahuachapán",
+      "Santa Ana",
+      "Chalatenango",
+      "Cabañas",
+      "Morazán",
+      "San Miguel",
+      "La Unión",
+      "Sonsonate",
+      "La Libertad",
+      "La Paz",
+      "San Vicente",
+      "Usulután",
+      "Cuscatlán",
+      "San Salvador"
+    ]
+  },
+  "SX": {
+    "aliases": [],
+    "sites": [
+      "Philipsburg",
+      "Koolbaai",
+      "Lower Prince’s Quarter",
+      "Simson Bay Village"
+    ]
+  },
+  "SY": {
+    "aliases": [],
+    "cities": [
+      "Aleppo",
+      "Homs",
+      "Latakia",
+      "Hamah",
+      "Dayr az Zawr",
+      "Ar Raqqah"
+    ],
+    "nature": [
+      "Syrian Desert",
+      "Euphrates",
+      "Mediterranean Sea"
+    ],
+    "regions": [
+      "Western al-Samadania",
+      "Homs",
+      "Tartus",
+      "Rif Dimashq",
+      "Al-Hasakah",
+      "Al-Raqqah",
+      "Aleppo",
+      "Idlib",
+      "Latakia",
+      "As-Suwayda",
+      "Daraa",
+      "Deir ez-Zor",
+      "Quneitra",
+      "Hama",
+      "Damascus"
+    ]
+  },
+  "SZ": {
+    "aliases": [
+      "Lobamba",
+      "Swaziland"
+    ],
+    "cities": [
+      "Manzini",
+      "Siteki",
+      "Piggs Peak",
+      "Golela",
+      "Hlatikulu"
+    ],
+    "regions": [
+      "Lubombo",
+      "Hhohho",
+      "Manzini",
+      "Shiselweni"
+    ]
+  },
+  "TC": {
+    "aliases": [
+      "Cockburn Town"
+    ],
+    "regions": [
+      "Providenciales and West Caicos",
+      "South Caicos and East Caicos",
+      "Middle Caicos",
+      "North Caicos",
+      "Grand Turk",
+      "Salt Cay"
+    ]
+  },
+  "TD": {
+    "aliases": [],
+    "cities": [
+      "Bongor",
+      "Sarh",
+      "Abéché",
+      "Moundou",
+      "Kelo",
+      "Pala"
+    ],
+    "nature": [
+      "Sahara",
+      "Emi Koussi",
+      "Chari"
+    ],
+    "regions": [
+      "Lac",
+      "Sila",
+      "Salamat",
+      "Moyen-Chari",
+      "Mandoul",
+      "Logone Oriental",
+      "Hadjer-Lamis",
+      "Chari-Baguirmi",
+      "N'Djamena",
+      "Mayo-Kebbi Est",
+      "Mayo-Kebbi Ouest",
+      "Ennedi",
+      "Borkou",
+      "Tibesti",
+      "Kanem",
+      "Ouaddaï",
+      "Wadi Fira",
+      "Bahr el Gazel",
+      "Tandjilé",
+      "Logone Occidental",
+      "Guéra",
+      "Batha"
+    ]
+  },
+  "TF": {
+    "aliases": [
+      "French Southern and Antarctic Lands"
+    ],
+    "nature": [
+      "Mont Ross"
+    ],
+    "regions": [
+      "Scattered Islands in the Indian Ocean",
+      "Kerguelen Islands",
+      "Crozet Islands",
+      "Amsterdam and Saint-Paul Islands"
+    ]
+  },
+  "TG": {
+    "aliases": [],
+    "cities": [
+      "Sokodé",
+      "Kpalimé",
+      "Atakpamé",
+      "Bassar",
+      "Mango",
+      "Sotouboua"
+    ],
+    "nature": [
+      "Mount Agou",
+      "Oti"
+    ],
+    "regions": [
+      "Savanes",
+      "Kara",
+      "Centre",
+      "Plateaux",
+      "Maritime"
+    ]
+  },
+  "TH": {
+    "aliases": [],
+    "cities": [
+      "Chiang Mai",
+      "Nakhon Ratchasima",
+      "Hat Yai",
+      "Ubon Ratchathani",
+      "Khon Kaen",
+      "Udon Thani",
+      "Nakhon Si Thammarat"
+    ],
+    "nature": [
+      "Khao Luang",
+      "Mekong",
+      "Yom",
+      "Andaman Sea"
+    ],
+    "regions": [
+      "Surin",
+      "Si Sa Ket",
+      "Ubon Ratchathani",
+      "Sa Kaeo",
+      "Buri Ram",
+      "Trat",
+      "Chanthaburi",
+      "Satun",
+      "Songkhla",
+      "Yala",
+      "Narathiwat",
+      "Chiang Rai",
+      "Chiang Mai",
+      "Mae Hong Son",
+      "Tak",
+      "Kanchanaburi",
+      "Prachuap Khiri Khan",
+      "Phetchaburi",
+      "Ratchaburi",
+      "Chumphon",
+      "Ranong",
+      "Phayao",
+      "Nan",
+      "Uttaradit",
+      "Phitsanulok",
+      "Loei",
+      "Bueng Kan",
+      "Nong Khai",
+      "Nakhon Phanom",
+      "Mukdahan",
+      "Amnat Charoen",
+      "Phang Nga",
+      "Krabi",
+      "Trang",
+      "Pattani",
+      "Phatthalung",
+      "Nakhon Si Thammarat",
+      "Surat Thani",
+      "Samut Songkhram",
+      "Samut Sakhon",
+      "Bangkok",
+      "Samut Prakan",
+      "Chachoengsao",
+      "Chon Buri",
+      "Rayong",
+      "Phuket",
+      "Khon Kaen",
+      "Sakon Nakhon",
+      "Suphan Buri",
+      "Sing Buri",
+      "Chai Nat",
+      "Ang Thong",
+      "Saraburi",
+      "Nakhon Ratchasima",
+      "Nakhon Nayok",
+      "Pathum Thani",
+      "Uthai Thani",
+      "Kalasin",
+      "Roi Et",
+      "Maha Sarakham",
+      "Nong Bua Lam Phu",
+      "Lopburi",
+      "Udon Thani",
+      "Phra Nakhon Si Ayutthaya",
+      "Nonthaburi",
+      "Nakhon Pathom",
+      "Kamphaeng Phet",
+      "Lampang",
+      "Sukhothai",
+      "Nakhon Sawan",
+      "Phetchabun",
+      "Phichit",
+      "Chaiyaphum",
+      "Phrae",
+      "Lamphun",
+      "Prachin Buri",
+      "Yasothon"
+    ]
+  },
+  "TJ": {
+    "aliases": [],
+    "cities": [
+      "Khujand",
+      "Qurghonteppa",
+      "Konibodom",
+      "Uroteppa",
+      "Kulob",
+      "Khorugh"
+    ],
+    "nature": [
+      "Ismoil Somoni Peak",
+      "Panj"
+    ],
+    "regions": [
+      "Khujand",
+      "districts of Republican Subordination",
+      "Gorno-Badakhshan",
+      "Khatlon",
+      "Dushanbe"
+    ]
+  },
+  "TL": {
+    "aliases": [
+      "East Timor"
+    ],
+    "nature": [
+      "Tatamailau",
+      "Timor Sea"
+    ],
+    "regions": [
+      "Oe-Cusse Ambeno",
+      "Bobonaro",
+      "Cova Lima",
+      "Ainaro",
+      "Manufahi",
+      "Manatuto",
+      "Viqueque",
+      "Lautém",
+      "Baucau",
+      "Dili",
+      "Liquiçá",
+      "Ermera",
+      "Aileu"
+    ]
+  },
+  "TM": {
+    "aliases": [],
+    "cities": [
+      "Türkmenabat",
+      "Daşoguz",
+      "Mary",
+      "Balkanabat",
+      "Türkmenbaşy",
+      "Tejen"
+    ],
+    "nature": [
+      "Karakum Desert"
+    ],
+    "regions": [
+      "Lebap",
+      "Mary",
+      "Ahal",
+      "Balkan",
+      "Daşoguz"
+    ]
+  },
+  "TN": {
+    "aliases": [],
+    "cities": [
+      "Sfax",
+      "Sousse",
+      "Gabès",
+      "Zarzis",
+      "Qairouan",
+      "Bizerte",
+      "Gafsa"
+    ],
+    "nature": [
+      "Sahara",
+      "Jebel ech Chambi",
+      "Atlas Mountains",
+      "Mediterranean Sea"
+    ],
+    "regions": [
+      "Tataouine",
+      "Medenine",
+      "Jendouba",
+      "Kebili",
+      "Tozeur",
+      "Gafsa",
+      "Kasserine",
+      "Kef",
+      "Gabès",
+      "Sfax",
+      "Mahdia",
+      "Monastir",
+      "Sousse",
+      "Nabeul",
+      "Ben Arous",
+      "Tunis",
+      "Manouba",
+      "Bizerte",
+      "Beja",
+      "Siliana",
+      "Sidi Bouzid",
+      "Kairouan",
+      "Zaghouan"
+    ]
+  },
+  "TO": {
+    "aliases": [],
+    "cities": [
+      "Neiafu"
+    ],
+    "regions": [
+      "Vavaʻu",
+      "ʻEua",
+      "Tongatapu",
+      "Haʻapai",
+      "Niuas"
+    ]
+  },
+  "TR": {
+    "aliases": [
+      "Turkey"
+    ],
+    "cities": [
+      "Istanbul",
+      "İzmir",
+      "Antalya",
+      "Bursa",
+      "Adana",
+      "Gaziantep",
+      "Konya",
+      "Tarsus",
+      "Trabzon"
+    ],
+    "nature": [
+      "Lake Van",
+      "Kaçkar Dağı",
+      "Mount Ararat",
+      "Euphrates",
+      "Maritsa",
+      "Black Sea",
+      "Mediterranean Sea"
+    ],
+    "regions": [
+      "Ardahan",
+      "Artvin",
+      "Şırnak",
+      "Hakkâri",
+      "Iğdır",
+      "Ağrı",
+      "Van",
+      "Kırklareli",
+      "Edirne",
+      "Kars",
+      "Mardin",
+      "Şanlıurfa",
+      "Kilis",
+      "Gaziantep",
+      "Hatay",
+      "Istanbul",
+      "Tekirdağ",
+      "Çanakkale",
+      "Rize",
+      "Trabzon",
+      "Giresun",
+      "Ordu",
+      "Samsun",
+      "Sinop",
+      "Kastamonu",
+      "Bartın",
+      "Zonguldak",
+      "Düzce",
+      "Sakarya",
+      "Kocaeli",
+      "Yalova",
+      "Bursa",
+      "Balıkesir",
+      "İzmir",
+      "Aydın",
+      "Muğla",
+      "Antalya",
+      "Mersin",
+      "Adana",
+      "Bolu",
+      "Ankara",
+      "Bilecik",
+      "Eskişehir",
+      "Çankırı",
+      "Karabük",
+      "Tokat",
+      "Sivas",
+      "Çorum",
+      "Amasya",
+      "Kütahya",
+      "Konya",
+      "Karaman",
+      "Niğde",
+      "Kayseri",
+      "Isparta",
+      "Manisa",
+      "Denizli",
+      "Burdur",
+      "Aksaray",
+      "Nevşehir",
+      "Yozgat",
+      "Kırşehir",
+      "Uşak",
+      "Erzincan",
+      "Tunceli",
+      "Afyonkarahisar",
+      "Kırıkkale",
+      "Kahramanmaraş",
+      "Muş",
+      "Erzurum",
+      "Malatya",
+      "Elazığ",
+      "Bitlis",
+      "Bingöl",
+      "Osmaniye",
+      "Adıyaman",
+      "Diyarbakır",
+      "Batman",
+      "Siirt",
+      "Bayburt",
+      "Gümüşhane"
+    ]
+  },
+  "TT": {
+    "aliases": [],
+    "cities": [
+      "San Fernando"
+    ],
+    "nature": [
+      "El Cerro del Aripo"
+    ],
+    "regions": [
+      "Tunapuna/Piarco",
+      "San Juan-Laventille",
+      "Diego Martin",
+      "Port of Spain",
+      "Chaguanas",
+      "Couva-Tabaquite-Talparo",
+      "San Fernando",
+      "Penal-Debe",
+      "Siparia",
+      "Point Fortin",
+      "Princes Town",
+      "Rio Claro-Mayaro",
+      "Sangre Grande",
+      "Eastern Tobago",
+      "Western Tobago",
+      "Arima"
+    ]
+  },
+  "TV": {
+    "aliases": [],
+    "sites": [
+      "Funafuti",
+      "Vaitupu",
+      "Nanumea",
+      "Nui",
+      "Nukufetau",
+      "Niutao"
+    ]
+  },
+  "TW": {
+    "aliases": [],
+    "cities": [
+      "Kaohsiung",
+      "Taichung",
+      "Tainan",
+      "Zhongli",
+      "Hsinchu",
+      "Pingtung"
+    ],
+    "nature": [
+      "Yushan Main Peak"
+    ],
+    "regions": [
+      "Taoyuan",
+      "Hsinchu County",
+      "Hsinchu City",
+      "Miaoli",
+      "Taichung City",
+      "Changhua",
+      "Yunlin",
+      "Chiayi County",
+      "Tainan",
+      "Kaohsiung",
+      "Pingtung",
+      "Taitung",
+      "Hualien",
+      "Yilan",
+      "New Taipei",
+      "Keelung",
+      "Kinmen",
+      "Penghu",
+      "Nantou",
+      "Taipei",
+      "Chiayi City"
+    ]
+  },
+  "TZ": {
+    "aliases": [
+      "Dar es Salaam"
+    ],
+    "cities": [
+      "Arusha",
+      "Zanzibar City",
+      "Moshi",
+      "Mwanza",
+      "Mbeya",
+      "Morogoro",
+      "Tanga",
+      "Kigoma"
+    ],
+    "nature": [
+      "Lake Malawi",
+      "Lake Tanganyika",
+      "Lake Victoria",
+      "Mount Loolmalasin",
+      "Mount Kilimanjaro",
+      "Kagera"
+    ],
+    "regions": [
+      "Mbeya",
+      "Njombe",
+      "Ruvuma",
+      "Kigoma",
+      "Katavi",
+      "Rukwa",
+      "Kagera",
+      "Mtwara",
+      "Mara",
+      "Arusha",
+      "Kilimanjaro",
+      "Tanga",
+      "Lindi",
+      "Pwani",
+      "Dar es Salaam",
+      "Unguja South",
+      "Unguja North",
+      "Mjini Magharibi",
+      "South Pemba",
+      "North Pemba",
+      "Morogoro",
+      "Dodoma",
+      "Manyara",
+      "Singida",
+      "Tabora",
+      "Iringa",
+      "Mwanza",
+      "Simiyu",
+      "Geita",
+      "Shinyanga"
+    ]
+  },
+  "UA": {
+    "aliases": [],
+    "cities": [
+      "Lviv",
+      "Odesa",
+      "Kharkiv",
+      "Dnipro",
+      "Donetsk",
+      "Zaporizhzhya",
+      "Kryvyy Rih",
+      "Mykolayiv"
+    ],
+    "nature": [
+      "Carpathian Mountains",
+      "Danube",
+      "Dnieper",
+      "Dniester",
+      "Black Sea"
+    ],
+    "regions": [
+      "Chernihiv",
+      "Volyn",
+      "Rivne",
+      "Zhytomyr",
+      "Kyiv Oblast",
+      "Zakarpattia",
+      "Chernivtsi",
+      "Ivano-Frankivsk",
+      "Odessa",
+      "Vinnytsia",
+      "Lviv",
+      "Sumy",
+      "Kharkiv",
+      "Luhansk",
+      "Donetsk",
+      "Autonomous Republic of Crimea",
+      "Kherson",
+      "Zaporizhzhia",
+      "Sevastopol",
+      "Mykolaiv",
+      "Poltava",
+      "Khmelnytskyi",
+      "Ternopil",
+      "Dnipropetrovsk",
+      "Cherkasy",
+      "Kirovohrad",
+      "Kyiv City"
+    ]
+  },
+  "UG": {
+    "aliases": [],
+    "cities": [
+      "Entebbe",
+      "Mbale",
+      "Jinja",
+      "Arua",
+      "Tororo",
+      "Gulu",
+      "Lira"
+    ],
+    "nature": [
+      "Lake Albert",
+      "Lake Victoria",
+      "Mount Elgon",
+      "Mount Stanley",
+      "Kagera",
+      "Victoria Nile"
+    ],
+    "sites": [
+      "Kampala",
+      "Gulu",
+      "Mbarara",
+      "Jinja",
+      "Mbale",
+      "Arua",
+      "Kasese",
+      "Lira"
+    ]
+  },
+  "US": {
+    "aliases": [
+      "USA",
+      "United States of America",
+      "Washington DC"
+    ],
+    "cities": [
+      "New York City",
+      "Los Angeles",
+      "Chicago",
+      "Miami",
+      "Houston",
+      "San Francisco",
+      "Seattle",
+      "Denver",
+      "Boston",
+      "Las Vegas",
+      "New Orleans",
+      "Anchorage",
+      "Honolulu",
+      "Atlanta",
+      "Dallas",
+      "Philadelphia",
+      "Detroit",
+      "Phoenix",
+      "Irvine",
+      "San Diego",
+      "Minneapolis"
+    ],
+    "regions": [
+      "Alaska",
+      "Alabama",
+      "Arkansas",
+      "Arizona",
+      "California",
+      "Colorado",
+      "Connecticut",
+      "Delaware",
+      "Florida",
+      "Georgia",
+      "Hawaii",
+      "Iowa",
+      "Idaho",
+      "Illinois",
+      "Indiana",
+      "Kansas",
+      "Kentucky",
+      "Louisiana",
+      "Massachusetts",
+      "Maryland",
+      "Maine",
+      "Michigan",
+      "Minnesota",
+      "Missouri",
+      "Mississippi",
+      "Montana",
+      "North Carolina",
+      "North Dakota",
+      "Nebraska",
+      "New Hampshire",
+      "New Jersey",
+      "New Mexico",
+      "Nevada",
+      "New York",
+      "Ohio",
+      "Oklahoma",
+      "Oregon",
+      "Pennsylvania",
+      "Rhode Island",
+      "South Carolina",
+      "South Dakota",
+      "Tennessee",
+      "Texas",
+      "Utah",
+      "Virginia",
+      "Vermont",
+      "Washington",
+      "Wisconsin",
+      "West Virginia",
+      "Wyoming"
+    ],
+    "nature": [
+      "Chihuahuan Desert",
+      "Sonoran Desert",
+      "Lake Erie",
+      "Lake Ontario",
+      "Lake Tahoe",
+      "Lake Superior",
+      "Lake Michigan",
+      "Lake Huron",
+      "Great Salt Lake",
+      "Mount Baker",
+      "Mount Washington",
+      "Grand Teton",
+      "Mount Hood",
+      "Denali (Mount McKinley)",
+      "Mount Whitney",
+      "Mount Rainier",
+      "Mauna Kea",
+      "Sierra Nevada",
+      "Appalachian Mountains",
+      "Cascade Range",
+      "Alaska Range",
+      "Rocky Mountains",
+      "Colorado",
+      "Columbia",
+      "Mississippi",
+      "Missouri",
+      "Ohio",
+      "Rio Grande",
+      "St. Lawrence",
+      "Yukon",
+      "Beaufort Sea"
+    ]
+  },
+  "UY": {
+    "aliases": [],
+    "cities": [
+      "Rivera",
+      "Punta del Este",
+      "Salto",
+      "Paysandú",
+      "Melo",
+      "Tacuarembó"
+    ],
+    "regions": [
+      "Artigas",
+      "Canelones",
+      "Cerro Largo",
+      "Colonia",
+      "Durazno",
+      "Florida",
+      "Flores",
+      "Lavalleja",
+      "Maldonado",
+      "Montevideo",
+      "Paysandú",
+      "Río Negro",
+      "Rocha",
+      "Rivera",
+      "Salto",
+      "San José",
+      "Soriano",
+      "Tacuarembó",
+      "Treinta y Tres"
+    ],
+    "nature": [
+      "Cerro Catedral"
+    ]
+  },
+  "UZ": {
+    "aliases": [],
+    "cities": [
+      "Samarkand",
+      "Fargona",
+      "Namangan",
+      "Andijan",
+      "Shahrisabz",
+      "Qarshi",
+      "Qoqon"
+    ],
+    "nature": [
+      "Kyzylkum Desert",
+      "Naryn"
+    ],
+    "regions": [
+      "Fergana",
+      "Tashkent Region",
+      "Namangan",
+      "Andijan",
+      "Sirdaryo",
+      "Jizzakh",
+      "Samarqand",
+      "Qashqadaryo",
+      "Surxondaryo",
+      "Karakalpakstan",
+      "Navoiy",
+      "Xorazm",
+      "Bukhara",
+      "Tashkent City"
+    ]
+  },
+  "VA": {
+    "aliases": [
+      "Holy See",
+      "Vatican"
+    ],
+    "sites": [
+      "San Pietro del Vaticano",
+      "Vatican Museums",
+      "Vatican Railway Station",
+      "Church of St Anne",
+      "Sistine Chapel"
+    ]
+  },
+  "VC": {
+    "aliases": [],
+    "nature": [
+      "La Soufrière"
+    ],
+    "regions": [
+      "Grenadines",
+      "Saint Andrew",
+      "Saint George",
+      "Charlotte",
+      "Saint David",
+      "Saint Patrick"
+    ]
+  },
+  "VE": {
+    "aliases": [],
+    "cities": [
+      "Maracaibo",
+      "Valencia",
+      "Barquisimeto",
+      "Maracay",
+      "Ciudad Guayana",
+      "Barcelona",
+      "Cabimas"
+    ],
+    "nature": [
+      "Mount Roraima",
+      "Pico Bolívar",
+      "Andes",
+      "Caroní",
+      "Orinoco",
+      "Caribbean Sea"
+    ],
+    "regions": [
+      "Delta Amacuro",
+      "Bolívar",
+      "Amazonas",
+      "Zulia",
+      "Tachira",
+      "Apure",
+      "Merida",
+      "Trujillo",
+      "Falcón",
+      "Yaracuy",
+      "Carabobo",
+      "Aragua",
+      "Vargas state",
+      "Miranda",
+      "Anzoátegui",
+      "Sucre",
+      "Monagas",
+      "Nueva Esparta",
+      "Federal Dependencies",
+      "Guárico State",
+      "Cojedes",
+      "Capital",
+      "Barinas",
+      "Lara",
+      "Portuguesa"
+    ]
+  },
+  "VG": {
+    "aliases": [
+      "BVI"
+    ],
+    "sites": [
+      "Tortola",
+      "Virgin Gorda",
+      "Jost Van Dyke Island",
+      "Peter Island"
+    ]
+  },
+  "VI": {
+    "aliases": [
+      "USVI"
+    ],
+    "cities": [
+      "Christiansted"
+    ],
+    "regions": [
+      "Saint Croix",
+      "Saint John",
+      "Saint Thomas"
+    ]
+  },
+  "VN": {
+    "aliases": [
+      "Viet Nam"
+    ],
+    "cities": [
+      "Ho Chi Minh City",
+      "Da Nang",
+      "Haiphong",
+      "Can Tho",
+      "Hue",
+      "Qui Nhon",
+      "Biên Hòa",
+      "Vinh"
+    ],
+    "nature": [
+      "Fansipan",
+      "Mekong",
+      "Red River (Asia)",
+      "South China Sea"
+    ],
+    "regions": [
+      "Kon Tum",
+      "Đắk Nông",
+      "Đắk Lắk",
+      "Gia Lai",
+      "Bình Phước",
+      "Tây Ninh",
+      "Long An",
+      "Đồng Tháp",
+      "An Giang",
+      "Kiên Giang",
+      "Điện Biên",
+      "Sơn La",
+      "Thanh Hóa",
+      "Nghệ An",
+      "Hà Tĩnh",
+      "Quảng Bình",
+      "Quảng Trị",
+      "Thừa Thiên Huế",
+      "Quảng Nam",
+      "Hà Giang",
+      "Cao Bằng",
+      "Lào Cai",
+      "Lai Châu",
+      "Lạng Sơn",
+      "Quảng Ninh",
+      "Sóc Trăng",
+      "Tiền Giang",
+      "Bà Rịa-Vũng Tàu",
+      "Ho Chi Minh",
+      "Khánh Hòa",
+      "Cà Mau",
+      "Bạc Liêu",
+      "Hậu Giang",
+      "Vĩnh Long",
+      "Trà Vinh",
+      "Bến Tre",
+      "Đông Nam Bộ",
+      "Bình Thuận",
+      "Ninh Thuận",
+      "Phú Yên",
+      "Bình Định",
+      "Quảng Ngãi",
+      "Da Nang",
+      "Ninh Bình",
+      "Nam Định",
+      "Thái Bình",
+      "Haiphong",
+      "Hòa Bình",
+      "Tuyên Quang",
+      "Yên Bái",
+      "Vĩnh Phúc",
+      "Phú Thọ",
+      "Hanoi",
+      "Northeast Vietnam",
+      "Red River Delta",
+      "Bắc Ninh",
+      "Bắc Giang",
+      "Thái Nguyên",
+      "Hải Dương",
+      "Hà Nam",
+      "Bình Dương",
+      "Lâm Đồng",
+      "Cần Thơ"
+    ]
+  },
+  "VU": {
+    "aliases": [],
+    "cities": [
+      "Luganville"
+    ],
+    "nature": [
+      "Mount Tabwemasana"
+    ],
+    "regions": [
+      "Tafea",
+      "Shefa",
+      "Malampa",
+      "Sanma",
+      "Penama",
+      "Torba"
+    ]
+  },
+  "WF": {
+    "aliases": [
+      "Mata Utu"
+    ],
+    "regions": [
+      "Sigave",
+      "Alo",
+      "Uvea"
+    ]
+  },
+  "WS": {
+    "aliases": [],
+    "nature": [
+      "Silisili"
+    ],
+    "regions": [
+      "Gaga'emauga",
+      "Gaga'ifomauga",
+      "Vaisigano",
+      "Satupa'itea",
+      "Palauli",
+      "Fa'asaleleaga",
+      "Atua",
+      "Va'a-o-Fonoti",
+      "Tuamasaga",
+      "A'ana",
+      "Aiga-i-le-Tai"
+    ]
+  },
+  "XK": {
+    "aliases": [],
+    "sites": [
+      "Pristina",
+      "Prizren",
+      "Mitrovicë",
+      "Gjakovë",
+      "Ferizaj",
+      "Gjilan",
+      "Pejë"
+    ]
+  },
+  "YE": {
+    "aliases": [
+      "Aden"
+    ],
+    "cities": [
+      "Aden",
+      "Al Hudaydah",
+      "Taizz",
+      "Al Mukalla",
+      "Ibb",
+      "Hajjah"
+    ],
+    "nature": [
+      "Rub’ al Khali",
+      "Jabal an Nabi Shu'ayb",
+      "Arabian Sea",
+      "Red Sea"
+    ],
+    "regions": [
+      "Hadhramaut",
+      "Al Mahrah",
+      "Sa'dah",
+      "Hajjah",
+      "Al Jawf",
+      "Al Hudaydah",
+      "Ta'izz",
+      "Lahij",
+      "'Adan",
+      "Abyan",
+      "Shabwah",
+      "Ma'rib",
+      "Sanaa",
+      "Raymah",
+      "Al Bayda'",
+      "'Amran",
+      "Ad Dali'",
+      "Ibb",
+      "Al Mahwit",
+      "Dhamar",
+      "Amanat Al Asimah"
+    ]
+  },
+  "ZA": {
+    "aliases": [
+      "Pretoria",
+      "Bloemfontein"
+    ],
+    "cities": [
+      "Johannesburg",
+      "Durban",
+      "Benoni",
+      "Vereeniging",
+      "Port Elizabeth",
+      "Pietermaritzburg",
+      "Welkom",
+      "Mbombela"
+    ],
+    "regions": [
+      "Eastern Cape",
+      "Free State",
+      "Gauteng",
+      "Limpopo",
+      "Mpumalanga",
+      "Northern Cape",
+      "KwaZulu-Natal",
+      "North West",
+      "Western Cape"
+    ],
+    "nature": [
+      "Namib Desert",
+      "Kalahari Desert",
+      "Drakensberg",
+      "Caledon",
+      "Limpopo",
+      "Orange",
+      "Vaal"
+    ]
+  },
+  "ZM": {
+    "aliases": [],
+    "cities": [
+      "Kitwe",
+      "Ndola",
+      "Kasama",
+      "Kabwe",
+      "Chingola",
+      "Livingstone"
+    ],
+    "nature": [
+      "Lake Tanganyika",
+      "Kafue",
+      "Zambezi"
+    ],
+    "regions": [
+      "Muchinga",
+      "Eastern",
+      "Northern",
+      "Lusaka",
+      "Southern",
+      "Western",
+      "Northwestern",
+      "Luapula",
+      "Copperbelt",
+      "Central"
+    ]
+  },
+  "ZW": {
+    "aliases": [],
+    "cities": [
+      "Bulawayo",
+      "Chitungwiza",
+      "Mutare",
+      "Gweru",
+      "Kwekwe",
+      "Kadoma"
+    ],
+    "nature": [
+      "Mount Nyangani",
+      "Limpopo",
+      "Save",
+      "Zambezi"
+    ],
+    "regions": [
+      "Matabeleland North",
+      "Matabeleland South",
+      "Masvingo",
+      "Mashonaland West",
+      "Mashonaland Central",
+      "Mashonaland East",
+      "Manicaland",
+      "Midlands",
+      "Harare",
+      "Bulawayo"
+    ]
+  }
+}

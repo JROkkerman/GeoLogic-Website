@@ -33,12 +33,15 @@ export function pageInfo({page,lang,base,root,origin,homeURL,canonical,store,cop
   const image=guidePaths[page]?page:'pip';
   const course=lessons.includes(page);
   const scene=course?(lang==='en'?profiles[page].scene:captions[page][lang]):'';
-  const social=origin+'assets/social/guides/'+lang+'-'+image+'.jpg';
-  const socialAlt=course?scene:page==='world'?copy.worldImage:copy.pipImage;
+  const east=lang==='ja'||lang==='ko';
+  const illustration=course?page:lang==='ja'?'JP':'KR';
+  const social=origin+'assets/social/'+(east?illustration:'guides/'+lang+'-'+image)+'.jpg';
+  const socialAlt=east?captions[illustration][lang]:course?scene:page==='world'?copy.worldImage:copy.pipImage;
   const guideLinks=Object.entries(guidePaths).filter(([id])=>id!==page)
     .map(([id,path])=>'<a href="'+base+path+'" data-guide="'+id+'">'+format(id==='world'?copy.worldTitle:copy['link'+id])+' <span aria-hidden="true">›</span></a>').join('\n      ');
   const app={'@type':'MobileApplication','@id':origin+'#app',name:'GeoLogic',
     alternateName:'GeoLogic (Learn Geography)',sameAs:store,
+    image:origin+'assets/app-icon.png',publisher:{'@type':'Person',name:'Jarik Okkerman'},
     applicationCategory:'EducationalApplication',operatingSystem:['iOS','iPadOS'],
     url:origin,downloadUrl:store,inLanguage:'en',softwareVersion:'4.2.0',
     offers:{'@type':'Offer',price:0,url:store},
@@ -48,7 +51,7 @@ export function pageInfo({page,lang,base,root,origin,homeURL,canonical,store,cop
     '@id':canonical+'#resource',url:canonical,name:title,description,inLanguage:lang,
     image:social,about:{'@id':app['@id']}
   };
-  if(course)Object.assign(webPage,{teaches:copy[page+'Title'],learningResourceType:['Lesson','Quiz']});
+  if(course)Object.assign(webPage,{teaches:copy[page+'Title'],learningResourceType:'Lesson'});
   const graph=[app,webPage];
   if(page==='home'){
     webPage.mainEntity={'@id':app['@id']};
@@ -77,15 +80,13 @@ export function pageInfo({page,lang,base,root,origin,homeURL,canonical,store,cop
   if(!course)return common;
   const entries=page==='IT'?italy.map(row=>row[lang]):page==='FR'?[...france]:
     provinces.map(([name,city])=>[name,city==='The Hague'?copy.hague:city]);
+  if(copy.localNames)for(const i of entries.keys())entries[i]=entries[i].map(n=>copy.localNames[n]||n);
   entries.sort(([a],[b])=>a.localeCompare(b,lang));
   assert.equal(entries.length,{NL:12,IT:20,FR:18}[page]);
   assert.equal(new Set(entries.map(row=>row[1])).size,entries.length);
   const courseRows=entries.map(([area,city])=>'<tr><th scope="row">'+format(area)+'</th><td>'+format(city)+'</td></tr>').join('\n            ');
-  const quizLabels=json(Object.fromEntries(['quizPrompt','correct','missed','nextCheck','score',
-    'startOver','questionCount','checkStep'].map(k=>[k,copy[k]]))).replaceAll('&','&amp;');
-  return {...common,heading:format(copy[page+'Title']),course:page,courseRows,quizLabels,scene:format(scene),
-    courseName:format(copy['learn'+page]),coursePractice:format(copy['cards'+page]),
+  return {...common,heading:format(copy[page+'Title']),course:page,courseRows,countryCode:page.toLowerCase(),scene:format(scene),
+    courseName:format(copy['learn'+page]),
     groupName:format(page==='NL'?copy.provinceHeading:copy.regionHeading),
-    arrivalRoute:flights[page],routeName:format(cities(flights[page])),
-    firstPrompt:format(copy.quizPrompt.replace('{place}',entries[0][0])),firstAnswer:format(entries[0][1])};
+    arrivalRoute:flights[page],routeName:format(cities(flights[page]))};
 }

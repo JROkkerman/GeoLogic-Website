@@ -79,45 +79,8 @@
               <fieldset><legend>{{colour}}</legend><div class="swatches">{{colours}}</div></fieldset>
             </details>
             <button type="button" class="lesson-next fleet-done">{{doneFlying}}</button>
-            <button type="button" class="lesson-next takeoff">{{startLesson}} {{planeIcon}}</button>
+            <button type="button" class="lesson-next takeoff">{{openCountry}} {{planeIcon}}</button>
           </div>
-          <div class="academy" hidden>
-            <div class="progress-label"><span></span><button type="button" class="other-flight">{{boardingPass}}</button></div>
-            <div class="deck">
-              <div class="flip-card" aria-live="polite" aria-atomic="true">
-                <img alt="">
-                <div>
-                  <span></span>
-                  <h3></h3>
-                  <strong></strong>
-                </div>
-              </div>
-              <div class="lesson-tools">
-                <button type="button" class="turn"></button>
-                <button type="button" class="advance">{{nextCard}} →</button>
-              </div>
-            </div>
-            <div class="exam" hidden>
-              <progress max="12" value="0" aria-label="{{challenge}}"></progress>
-              <h3 tabindex="-1"></h3>
-              <div class="answers"></div>
-              <p role="status"></p>
-              <button type="button" class="lesson-next"></button>
-            </div>
-            <div class="exam-start">
-              <div class="border-progress"></div>
-              <p></p>
-              <button type="button" class="lesson-next"></button>
-            </div>
-            <div class="exam-end" hidden>
-              <h3 tabindex="-1"></h3>
-              <p></p>
-              <div class="border-progress"></div>
-              <button type="button" class="lesson-next"></button>
-              <button type="button" class="sheet-link review-cards">{{reviewCards}}</button>
-            </div>
-          </div>
-          <template>{{courseData}}</template>
         </div>
       </div>
     </dialog>

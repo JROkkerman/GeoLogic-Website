@@ -69,7 +69,7 @@ test('Flight effects are local PCM assets with no autoplay',()=>{
   assert.doesNotMatch(read('assets/discovery.mjs'),/getUserMedia|geolocation|localStorage|https?:/);
 });
 
-for (const lang of ['en','nl','de','fr','es']) test(lang+' picker names agree with the 242 app pins',()=>{
+for (const lang of ['en','nl','de','fr','es','ja','ko']) test(lang+' picker names agree with the 242 app pins',()=>{
   const dir=lang==='en'?'':lang+'/';
   const page=read(dir+'index.html');
   const section=page.split('id="discovery"')[1].split('</section>')[0];

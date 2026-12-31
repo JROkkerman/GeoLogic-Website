@@ -129,7 +129,6 @@ function createMap(section) {
   const openCard=get('.map-open'), lesson=get('.map-lesson'), fleet=get('.map-fleet');
   const recent=get('.map-history'), list=get('.route-list'), send=get('.map-share');
   const notice=get('.map-feedback span'), fallback=get('.map-feedback input');
-  const courseIDs=new Set(Array.from(document.querySelector('[name=arrival]').options,o=>o.value));
   const historyKey='geologic.routes';
   let historyList=[],timer;
   try { historyList=recentlyFlown(JSON.parse(sessionStorage.getItem(historyKey)),places); } catch { /* Optional, tab-only history. */ }
@@ -426,8 +425,8 @@ function createMap(section) {
     openCard.hidden=!arrived();
     openCard.dataset.destination=flight.b.id;
     openCard.setAttribute('aria-label',labels.openPostcard+' · '+flight.b.name);
-    lesson.hidden=!arrived() || !courseIDs.has(flight.b.id);
-    lesson.dataset.lesson=flight.b.id;
+    lesson.hidden=!arrived();
+    lesson.onclick=()=>location.assign(document.body.dataset.base+'places/'+flight.b.id.toLowerCase()+'/');
     action.querySelector('span').textContent=running?labels.mapSkip:arrived()?labels.replayFlight:labels.mapFly;
     frame.classList.toggle('flying',running);
     frame.classList.toggle('landed',arrived());

@@ -1,0 +1,21 @@
+<main id="main" class="wrap guide atlas-library">
+    <div class="world-intro">
+      <p class="eyebrow">GeoLogic</p>
+      <h1>{{atlasHeading}}</h1>
+      <p class="lead">{{atlasIntro}}</p>
+    </div>
+    <div class="atlas-search" hidden>
+      <label>{{searchLabel}}<input type="search" autocapitalize="off" autocomplete="off" placeholder="{{searchHint}}"></label>
+      <label>{{continent}}<select><option value="">{{allRegions}}</option>{{filters}}</select></label>
+      <button type="button" class="text-link">{{clearSearch}}</button>
+    </div>
+    <div class="featured-places">{{featured}}</div>
+    <div class="library-title"><h2>{{atlas}}</h2><output aria-live="polite">242</output></div>
+    <p class="empty-places" hidden>{{emptySearch}}</p>
+    <ul class="place-list">
+      {{rows}}
+    </ul>
+    <a class="text-link" href="{{base}}discovery/">{{discoveryTitle}} <span aria-hidden="true">›</span></a>
+    {{storeFooter}}
+  </main>
+  <script src="{{root}}{{atlasScript}}" defer></script>

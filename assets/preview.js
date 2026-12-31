@@ -4,7 +4,6 @@
   const choices = [...document.querySelectorAll('input[name=device]')];
   const screens = [...document.querySelectorAll('[data-screen]')];
   const viewer = document.querySelector('.viewer');
-  const pathPreview = document.getElementById('path');
   const viewport = viewer.querySelector('.viewport');
   const zoom = viewport.querySelector('button');
   const photo = zoom.querySelector('img');
@@ -128,12 +127,7 @@
       url.searchParams.set('look',wardrobe.querySelector(':checked')?.value || 'original');
     }
     if (dialog === journal) url.searchParams.set('flight',journal.querySelector(':checked').value);
-    if (dialog === widgets) url.searchParams.set('fact',facts[factIndex].dataset.factId);
     if (dialog.id === 'boarding') boarding.link(url);
-    if (dialog === study) {
-      if (layer.value !== 'regions') url.searchParams.set('layer',layer.value);
-      if (region.value) url.searchParams.set(layer.value === 'regions' ? 'region' : 'place',region.value);
-    }
     return url;
   }
   function refreshRoute() {
@@ -169,8 +163,6 @@
     pause();
     if (dialog === journal) showFlight();
     if (dialog === wardrobe) dressPip();
-    if (dialog === practice) resetQuestion();
-    if (dialog === pathPreview) showPath();
     if (dialog.id === 'boarding') boarding.show(card);
     if (dialog === mapFlight) movie.poster = movie.dataset.poster;
     if (dialog === meet) prepareGreeting();
@@ -321,15 +313,13 @@
     }
     row(capital ? profile.dataset.capital : profile.dataset.reference,pin);
     if (area) row(profile.dataset.area,area.toLocaleString(root.lang)+' km²');
-    cardLesson.hidden=!boarding.valid(id);
-    cardLesson.dataset.lesson=id;
+    cardLesson.href=document.body.dataset.base+'places/'+id.toLowerCase()+'/';
     postcard.querySelector('.customize').hidden=!stamp;
     const url = new URL(canonical);
     url.searchParams.set('postcard', id);
     const link = {title:'GeoLogic · ' + country, url:url.href};
     const canShare = typeof navigator.share === 'function' && (!navigator.canShare || navigator.canShare(link));
     activeCard = {link,canShare,id};
-    boarding.postcard(id);
     cardLink.value = link.url;
     cardLink.hidden = true;
     cardStatus.textContent = '';
@@ -705,56 +695,6 @@
     updateMotion();
   }).observe(pip);
 
-  const practice = document.getElementById('practice');
-  const answers = [...practice.querySelectorAll('.answers button')];
-  const coach = practice.querySelector('.coach p');
-  const retry = practice.querySelector('.retry');
-  function resetQuestion() {
-    stopLine();
-    for (const answer of answers) {
-      answer.removeAttribute('aria-disabled');
-      answer.removeAttribute('data-result');
-    }
-    coach.textContent = coach.dataset.prompt;
-    retry.hidden = true;
-  }
-  for (const answer of answers) answer.addEventListener('click', () => {
-    if (answer.hasAttribute('aria-disabled')) return;
-    stopLine();
-    const correct = answer.hasAttribute('data-correct');
-    answer.dataset.result = correct ? 'right' : 'wrong';
-    coach.textContent = correct ? coach.dataset.yes : answer.lastChild.textContent + ' · ' + coach.dataset.no;
-    react(coach.parentElement,correct);
-    answer.setAttribute('aria-disabled','true');
-    if (correct) {
-      for (const option of answers) option.setAttribute('aria-disabled','true');
-      retry.hidden = false;
-    }
-  });
-  retry.addEventListener('click', () => {
-    resetQuestion();
-    answers[0].focus();
-  });
-
-  // One picture per fact. Fetch the next localized widget only on request.
-  const widgets = document.getElementById('widgets');
-  const factButton = widgets.querySelector('.facts-widget');
-  const facts = [...widgets.querySelectorAll('[data-fact-id]')];
-  const factImage = factButton.querySelector('img');
-  const factLabel = factImage.alt.split(' · ')[0];
-  let factIndex = 0;
-  function showFact(index) {
-    factIndex = index;
-    const fact = facts[index];
-    factImage.src = fact.dataset.src;
-    factImage.alt = factLabel + ' · ' + fact.textContent;
-    document.getElementById('read-fact').textContent = fact.textContent;
-  }
-  factButton.addEventListener('click', () => {
-    showFact((factIndex+1)%facts.length);
-    refreshRoute();
-  });
-
   const wardrobe = document.getElementById('wardrobe');
   const looks = [...wardrobe.querySelectorAll('input[name=look]')];
   const resetOutfit = wardrobe.querySelector('.reset-outfit');
@@ -767,7 +707,6 @@
     }
     still = item ? base + '.webp' : defaults.still;
     bird.alt = item ? 'Pip · ' + item.getAttribute('aria-label') : defaults.alt;
-    practice.querySelector('.coach img').src = still;
     document.querySelector('#boarding .runway .aircraft image').setAttribute('href',still);
     clips.clear();
     greeted = false;
@@ -891,202 +830,6 @@
   const movie = mapFlight.querySelector('video');
   mapFlight.addEventListener('close', () => movie.pause());
 
-  const study = document.getElementById('study');
-  const map = study.querySelector('.study-map');
-  const layer = study.querySelector('.layer-list select');
-  const region = study.querySelector('.places-list select');
-  const options = [...region.options].slice(1);
-  const placeholder = region.options[0];
-  const result = study.querySelector('.study-result');
-  const startOver = study.querySelector('.study-reset');
-  const explored = new Set();
-  const labelPoints = {
-    'IT-62':[150,140], 'IT-82':[176,286], rome:[156,153], bologna:[131,75],
-    po:[113,59], tiber:[180,139], matterhorn:[65,30], etna:[218,277]
-  };
-
-  function paintMap(svg,mode,focus,visited) {
-    svg.dataset.mapLayer = mode;
-    for (const shape of svg.querySelectorAll('[data-area],[data-feature]')) {
-      const id = shape.dataset.area || shape.dataset.feature;
-      const active = (shape.dataset.layer || 'regions') === mode;
-      shape.classList.toggle('seen',active && Boolean(visited?.has(id)));
-      shape.classList.toggle('current',active && focus.includes(id));
-    }
-    // Keep place names on the teaching map only. The study map reveals one at a time.
-    if (svg !== map) {
-      svg.querySelectorAll('text').forEach(label=>label.remove());
-      for (const id of focus) {
-        const [x,y] = labelPoints[id];
-        const label = document.createElementNS(svg.namespaceURI,'text');
-        label.setAttribute('x',x);
-        label.setAttribute('y',y);
-        label.textContent = options.find(o=>o.value === id).text;
-        svg.append(label);
-      }
-    }
-  }
-  function reveal(id) {
-    region.value = id;
-    const option = region.selectedOptions[0];
-    if (!option || !option.value) region.value = '';
-    else explored.add(id);
-    paintMap(map,layer.value,[region.value],explored);
-    result.querySelector('h3').textContent = region.value ? option.text : '';
-    result.querySelector('p').hidden = !option?.dataset.seat;
-    result.querySelector('strong').textContent = option?.dataset.seat || '';
-    result.querySelector('.place-note').textContent = option?.dataset.note || '';
-    result.querySelector('b').textContent = [...region.options].filter(o=>explored.has(o.value)).length;
-    result.querySelector('em').textContent = region.options.length-1;
-    startOver.hidden = !region.value;
-    if (study.open) refreshRoute();
-  }
-  function setLayer(mode,id = '') {
-    layer.value = mode;
-    if (!layer.value) layer.value = 'regions';
-    study.querySelector('.layer-list span').textContent = layer.selectedOptions[0].text;
-    region.replaceChildren(placeholder,...options.filter(o=>(o.dataset.layer || 'regions') === layer.value));
-    reveal(id);
-  }
-  map.addEventListener('click', event => {
-    const target = event.target.closest('[data-area],[data-feature]');
-    if (target) reveal(target.dataset.feature || target.dataset.area);
-  });
-  layer.addEventListener('change', () => setLayer(layer.value));
-  region.addEventListener('change', () => reveal(region.value));
-  startOver.addEventListener('click', () => {
-    for (const item of region.options) explored.delete(item.value);
-    reveal('');
-    region.focus();
-  });
-  setLayer('regions');
-
-  const {lessons,labels} = JSON.parse(pathPreview.querySelector('template').content.textContent);
-  const layout = pathPreview.querySelector('.lesson-layout');
-  const artwork = layout.querySelector('.lesson-art');
-  const illustration = map.cloneNode(true);
-  artwork.append(illustration);
-  const panel = layout.querySelector('.lesson-body');
-  const lessonTools = layout.querySelector('.lesson-tools');
-  const next = layout.querySelector('.lesson-next');
-  const progress = layout.querySelector('progress');
-  const counter = layout.querySelector('.progress-label span');
-  const studyLink = layout.querySelector('[aria-controls=study]');
-  let lessonIndex = 0;
-  function showPath() {
-    if (!panel.childElementCount) teach();
-  }
-  function moveToStep() {
-    pathPreview.scrollTop = 0;
-    panel.querySelector('h3')?.focus({preventScroll:true});
-  }
-  function heading(title) {
-    stopLine();
-    lessonTools.hidden = true;
-    const h = document.createElement('h3');
-    h.tabIndex = -1;
-    h.textContent = title;
-    panel.replaceChildren(h);
-  }
-  function guidance(text) {
-    const coach = document.createElement('div');
-    coach.className = 'coach';
-    const guide = practice.querySelector('.coach img').cloneNode();
-    guide.src = still;
-    const message = document.createElement('p');
-    message.textContent = text;
-    coach.append(guide,message);
-    panel.append(coach);
-  }
-  function action(label,fn) {
-    next.hidden = false;
-    next.textContent = label;
-    next.onclick = fn;
-  }
-  function illustrate(lesson) {
-    const location = !lesson || lesson.layer === 'location';
-    artwork.querySelector('picture').hidden = !location;
-    illustration.classList.toggle('concealed',location);
-    if (!location) paintMap(illustration,lesson.layer,lesson.focus);
-    studyLink.hidden = !lesson;
-    if (lesson) studyLink.onclick = () => setLayer(location?'regions':lesson.layer,lesson.focus[0]);
-  }
-  function teach() {
-    const lesson = lessons[lessonIndex];
-    stopLine();
-    artwork.classList.remove('trying');
-    illustration.querySelector('[data-result]')?.removeAttribute('data-result');
-    artwork.querySelector('.europe-test')?.remove();
-    artwork.onclick = null;
-    pathPreview.classList.remove('checking');
-    illustrate(lesson);
-    progress.max = lessons.length;
-    progress.value = lessonIndex;
-    counter.textContent = count(labels.steps,lessonIndex+1,lessons.length);
-    heading(lesson.title);
-    guidance(lesson.tip);
-    lessonTools.hidden = false;
-    action(labels.checkStep,startRound);
-    moveToStep();
-  }
-  function count(label,n,total) {
-    return label.replace('{n}',n).replace('{total}',total);
-  }
-  function shuffle(items) {
-    const order = items.slice();
-    for (let i=order.length-1; i>0; i--) {
-      const j = Math.floor(Math.random()*(i+1));
-      [order[i],order[j]] = [order[j],order[i]];
-    }
-    return order;
-  }
-  function startRound() {
-    const lesson = lessons[lessonIndex];
-    const questions = lesson.questions;
-    pathPreview.classList.add('checking');
-    studyLink.hidden = true;
-    progress.max = questions.length;
-    function ask(index) {
-      next.hidden = true;
-      progress.value = index;
-      counter.textContent = count(labels.questionCount,index+1,questions.length);
-      const {prompt,answers} = questions[index];
-      heading(prompt);
-      const list = document.createElement('div');
-      list.className = 'answers';
-      panel.append(list);
-      for (const answer of shuffle(answers)) {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.textContent = answer;
-        list.append(button);
-        button.addEventListener('click', () => {
-          if (button.hasAttribute('aria-disabled')) return;
-          const right = answer === answers[0];
-          progress.value = index+1;
-          for (const option of list.children) {
-            option.setAttribute('aria-disabled','true');
-            if (option.textContent === answers[0]) option.dataset.result = 'right';
-            else if (option === button) option.dataset.result = 'wrong';
-          }
-          guidance(right ? labels.correct : labels.missed.replace('{answer}',answers[0]));
-          react(panel.querySelector('.coach'),right);
-          if (!right) action(labels.tryStep,teach);
-          else if (index+1 < questions.length) action(labels.nextCheck,()=>ask(index+1));
-          else if (lessonIndex+1 < lessons.length) action(labels.nextStep,()=>{ lessonIndex++; teach(); });
-          else action(labels.boardingPass,()=>{
-            lessonIndex = 0;
-            teach();
-            openPreview(document.getElementById('boarding'),{to:'IT'});
-          });
-          next.focus({preventScroll:true});
-          next.scrollIntoView({block:'nearest'});
-        });
-      }
-      moveToStep();
-    }
-    ask(0);
-  }
   const cards = new Map([...document.querySelectorAll('.wide-book [data-stamp]')].map(link => [link.dataset.stamp,link]));
 
   // Match incoming links only against choices and artwork on this page.
@@ -1127,300 +870,14 @@
     meet.querySelector('details').open = reduced.matches;
   }
 
-  const voiceData = document.querySelector('.voice-data');
-  const words = voiceData.dataset;
-  const lines = JSON.parse(voiceData.content.textContent);
-  const sound = {voice:false,effects:false};
-  const speech = new Audio(), effect = new Audio();
-  effect.volume = .4;
-  let stopLine = ()=>{};
   function silence() {
-    stopLine();
     greeting.pause();
-    for (const button of document.querySelectorAll('.speaker[aria-expanded=true]')) button.click();
+    movie.pause();
   }
   window.addEventListener('pagehide',silence);
   document.addEventListener('visibilitychange',()=>{ if (document.hidden) silence(); });
-  reduced.addEventListener('change',silence);
 
-  for (const sheet of [practice,pathPreview]) {
-    const actions = sheet.querySelector('.preview-actions');
-    actions.prepend(document.querySelector('.sound-controls').content.cloneNode(true));
-    const button = actions.querySelector('.speaker');
-    const settings = actions.querySelector('.sound-panel');
-    settings.id = sheet.id+'-audio';
-    button.setAttribute('aria-controls',settings.id);
-    button.addEventListener('click',()=>{
-      settings.hidden = !settings.hidden;
-      button.setAttribute('aria-expanded',String(!settings.hidden));
-    });
-    function dismiss(event) {
-      if (!settings.hidden && !settings.contains(event.target) && !button.contains(event.target)) button.click();
-    }
-    sheet.addEventListener('click',dismiss);
-    sheet.addEventListener('focusin',dismiss);
-    sheet.addEventListener('cancel',event=>{
-      if (settings.hidden) return;
-      event.stopImmediatePropagation();
-      event.preventDefault();
-      button.click();
-      button.focus();
-    },true);
-    settings.addEventListener('change',event=>{
-      const {name,checked} = event.target;
-      sound[name] = checked;
-      if (!sound.voice) speech.muted = true;
-      if (!sound.effects) effect.pause();
-      for (const input of document.querySelectorAll('.sound-panel input')) input.checked = sound[input.name];
-      for (const icon of document.querySelectorAll('.speaker')) icon.classList.toggle('audible',sound.voice || sound.effects);
-    });
-  }
-
-  function react(container,right,cue) {
-    speak(container,right?'13':'14',null,cue || (right?'MapGood':'MapRetry'));
-  }
-  function speak(container,key,demo=null,cue='MapPick') {
-    stopLine();
-    const {cuts,text,frames} = lines[key];
-    const pose = key==='13'?'yes':key==='14'?'retry':'show';
-    const portrait = container.querySelector('img');
-    const face = document.createElement('canvas');
-    face.width = 132;
-    face.height = 138;
-    face.setAttribute('aria-hidden','true');
-    const caption = document.createElement('span');
-    caption.className = 'pip-caption';
-    // Announce a full line once, independently of the visible cue changes.
-    caption.setAttribute('aria-hidden','true');
-    const spoken = document.createElement('span');
-    spoken.className = 'sr-only';
-    spoken.textContent = text.join(' ');
-    const message = container.querySelector('p');
-    const original = document.createElement('span');
-    original.className = demo || container.parentElement.querySelector('.practice-pick') ? 'pip-tip' : 'pip-feedback';
-    original.append(...message.childNodes);
-    message.append(original,spoken,caption);
-    portrait.after(face);
-    const ctx = face.getContext('2d');
-    let sprite, frame, last = -1, index = -1, ended = false;
-    let start = performance.now(), audible = sound.voice;
-    const finish = ()=>{
-      ended = true;
-      cancelAnimationFrame(frame);
-      speech.pause();
-      effect.pause();
-      face.remove();
-      caption.remove();
-      spoken.remove();
-      if (original.parentElement===message) message.replaceChildren(...original.childNodes);
-      demo?.clear();
-      stopLine = ()=>{};
-    };
-    stopLine = finish;
-    if (!reduced.matches && ctx) {
-      const outfit = looks.find(item=>item.value===root.dataset.outfit)?.value || 'pip';
-      loadArt(words.base+outfit+'-'+pose+'.webp').then(img=>{ if (!ended) sprite = img; });
-    }
-    if (sound.effects) {
-      effect.src = words.base+cue+'.wav';
-      effect.play().catch(()=>{});
-    }
-    function silentClock() {
-      if (ended) return;
-      start = performance.now()-speech.currentTime*1000;
-      audible = false;
-    }
-    if (audible) {
-      speech.muted = false;
-      speech.src = words.base+'PipLine'+key+'.wav';
-      speech.play().catch(silentClock);
-    }
-
-    // Follow the recording, including stalls. Silent practice uses the same
-    // timeline without a network request or access to any input device.
-    function tick(now) {
-      const time = audible ? speech.currentTime : Math.max(0,(now-start)/1000);
-      if (audible && speech.error) silentClock();
-      if (audible ? speech.ended : time>=frames.length/30) return finish();
-      const cut = cuts.findLastIndex(t=>t<=time);
-      if (cut!==index) {
-        caption.textContent = text[cut];
-        index = cut;
-      }
-      demo?.draw(time);
-      if (sprite) {
-        const mouth = Number(frames[Math.floor(time*30)] || 0);
-        const cell = Math.min(23,Math.floor(time*12))*4+mouth;
-        if (cell!==last) {
-          ctx.clearRect(0,0,132,138);
-          ctx.drawImage(sprite,(cell%8)*132,Math.floor(cell/8)*138,132,138,0,0,132,138);
-          face.classList.add('painted');
-          last = cell;
-        }
-      }
-      frame = requestAnimationFrame(tick);
-    }
-    tick(start);
-  }
-
-  // Reuse the study map for both the demonstration and unscored practice.
-  const demos = {
-    location:['07','IT'], regions:['08','IT-62'], cities:['09','bologna'],
-    rivers:['10','po'], mountains:['11','matterhorn']
-  };
-  function demonstrate(lesson) {
-    const {layer,focus} = lesson;
-    const [,id] = demos[layer];
-    const marker = document.createElementNS(illustration.namespaceURI,'circle');
-    const river = illustration.querySelector('[data-feature=po] path');
-    const picture = artwork.querySelector('picture');
-    const fixed = reduced.matches;
-    const clamp = value=>fixed ? 1 : Math.max(0,Math.min(1,value));
-    let route;
-    if (layer==='location') {
-      picture.classList.add('flag');
-    } else {
-      paintMap(illustration,layer,layer==='cities'?focus:[id]);
-      marker.classList.add('marker');
-      marker.setAttribute('r',layer==='regions'?20:12);
-      illustration.append(marker);
-      if (layer==='rivers') {
-        // The source is two polylines from the same junction. Join them
-        // west to east so the dot follows the Po downstream.
-        const [west,east] = river.getAttribute('d').slice(1).split('M');
-        route = river.cloneNode();
-        route.setAttribute('d','M'+west.split(' ').reverse().join(' ')+' '+east);
-        route.classList.add('trace');
-        river.after(route);
-      }
-    }
-    const length = route?.getTotalLength();
-    return {
-      draw(time) {
-        if (layer==='location') return;
-        let x=156,y=167;
-        if (layer==='cities') {
-          const fraction = clamp((time-2.15)/1.62);
-          x -= 25*fraction;
-          y -= 78*fraction;
-        } else if (route) {
-          const distance = length*clamp(time/2.6);
-          route.setAttribute('stroke-dasharray',distance+' '+length);
-          ({x,y} = route.getPointAtLength(distance));
-        } else if (layer==='mountains') {
-          x = 49;
-          y = 46;
-        }
-        marker.setAttribute('cx',x);
-        marker.setAttribute('cy',y);
-        if (!fixed) marker.setAttribute('r',(layer==='regions'?20:12)+3*Math.sin(time*5));
-      },
-      clear() {
-        marker.remove();
-        route?.remove();
-        picture.classList.remove('flag');
-        if (layer!=='location') paintMap(illustration,layer,focus);
-      }
-    };
-  }
-  lessonTools.querySelector('.show-me').addEventListener('click',()=>{
-    stopLine();
-    const lesson = lessons[lessonIndex];
-    speak(panel.querySelector('.coach'),demos[lesson.layer][0],demonstrate(lesson));
-  });
-
-  // Use only outlines from the same map, leaving the flag and labels off.
-  // The list remains usable even if the image cannot be retrieved.
-  async function blankEurope(svg) {
-    try {
-      const file = await fetch(artwork.querySelector('img').src);
-      if (!file.ok) return;
-      const doc = new DOMParser().parseFromString(await file.text(),'image/svg+xml');
-      const group = document.createElementNS(svg.namespaceURI,'g');
-      group.setAttribute('transform','scale(.75 1) translate(-19250 -4750)');
-      for (const shape of doc.querySelectorAll('path[data-country]')) {
-        const path = document.createElementNS(svg.namespaceURI,'path');
-        path.setAttribute('d',shape.getAttribute('d'));
-        path.dataset.country = shape.dataset.country;
-        group.append(path);
-      }
-      svg.append(group);
-    } catch { /* The place picker works offline. */ }
-  }
-
-  lessonTools.querySelector('.try-map').addEventListener('click',()=>{
-    const lesson = lessons[lessonIndex];
-    const mode = lesson.layer, europe = mode==='location';
-    const [,target] = demos[mode];
-    stopLine();
-    lessonTools.hidden = true;
-    studyLink.hidden = true;
-    counter.textContent = words.practice;
-    artwork.classList.add('trying');
-    const list = document.createElement('select');
-    list.setAttribute('aria-label',words.pick);
-    list.add(new Option(words.choose,''));
-    let svg = illustration;
-    if (europe) {
-      artwork.querySelector('picture').hidden = true;
-      svg = document.createElementNS(illustration.namespaceURI,'svg');
-      svg.classList.add('europe-test');
-      svg.setAttribute('viewBox','-2700 -1000 5400 2000');
-      svg.setAttribute('preserveAspectRatio','xMidYMid slice');
-      svg.setAttribute('aria-hidden','true');
-      artwork.append(svg);
-      blankEurope(svg);
-      const countries = new Intl.DisplayNames(root.lang,{type:'region'});
-      const nearby = ['IT','AT','FR','HR','CH','SI','GR','DE'];
-      nearby.map(id=>new Option(countries.of(id),id))
-        .sort((a,b)=>a.text.localeCompare(b.text,root.lang)).forEach(o=>list.add(o));
-    } else {
-      paintMap(svg,mode,[]);
-      for (const option of options) {
-        if ((option.dataset.layer || 'regions')===mode) list.add(new Option(option.text,option.value));
-      }
-    }
-    heading(lesson.task);
-    guidance(words.pick);
-    const prompt = panel.querySelector('.coach p');
-    const answer = document.createElement('label');
-    answer.className = 'region-list practice-pick';
-    const choice = document.createElement('span');
-    choice.textContent = words.choose;
-    choice.setAttribute('aria-hidden','true');
-    answer.append(choice,list);
-    panel.querySelector('.coach').before(answer);
-    function pick(id) {
-      if (!id) return;
-      stopLine();
-      const right = id===target;
-      const previous = svg.querySelector('[data-result]');
-      previous?.removeAttribute('data-result');
-      const shape = [...svg.querySelectorAll('[data-country],[data-feature],[data-area]')]
-        .find(s=>(s.dataset.country || s.dataset.feature || s.dataset.area)===id);
-      if (shape) shape.dataset.result = right?'right':'wrong';
-      list.value = id;
-      const name = list.selectedOptions[0]?.text || new Intl.DisplayNames(root.lang,{type:'region'}).of(id);
-      choice.textContent = name;
-      prompt.textContent = name+' · '+(right ? labels.correct : lines['14'].text[1]);
-      react(prompt.parentElement,right);
-      if (right) {
-        list.disabled = true;
-        artwork.onclick = null;
-        artwork.classList.remove('trying');
-        next.focus({preventScroll:true});
-      }
-    }
-    list.addEventListener('change',()=>pick(list.value));
-    artwork.onclick = event=>{
-      const hit = event.target.closest('[data-country],[data-feature],[data-area]');
-      if (hit) pick(hit.dataset.country || hit.dataset.feature || hit.dataset.area);
-    };
-    action(words.back,teach);
-    moveToStep();
-  });
-
-  const boarding = createBoardingPass({root,reduced,shuffle,refreshRoute});
+  const boarding = createBoardingPass({root,reduced,refreshRoute});
   const postcards = createPostcards({root,loadArt,places:cards,refreshRoute});
   function openIncoming(params) {
     const incoming = params.get('postcard');
@@ -1448,12 +905,7 @@
       const flight = [...journal.querySelectorAll('[name=flight]')].find(input => input.value === params.get('flight'));
       if (flight) flight.checked = true;
     }
-    if (panel === widgets) {
-      const index = facts.findIndex(fact => fact.dataset.factId === params.get('fact'));
-      if (index >= 0) showFact(index);
-    }
     if (panel === wardrobe && params.has('look')) selectLook(params.get('look'));
-    if (panel === study) setLayer(params.get('layer') || 'regions',params.get('region') || params.get('place') || '');
     openPreview(panel,panel.id === 'boarding' ? {to:params.get('to'),lesson:params.get('lesson')==='1',paint:params.get('paint')==='1'} : params.get('card'));
   }
   if (viewer.showModal) {

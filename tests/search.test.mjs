@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 const root='https://jrokkerman.github.io/GeoLogic-Website/';
 const files=['','discovery/','learn/italy/','learn/france/','learn/netherlands/','support/','privacy/'];
 const countries={'italy':20,'france':18,'netherlands':12};
-const languages=['en','nl','de','fr','es'];
+const languages=['en','nl','de','fr','es','ja','ko'];
 const read=path=>readFileSync(path+'index.html','utf8');
 const langDir=lang=>lang==='en'?'':lang+'/';
 
@@ -21,15 +21,14 @@ for(const lang of languages) {
     assert.ok(map.includes('data-discovery-url="'+root+dir+'discovery/"'));
     assert.equal((map.match(/href="\?route=[A-Z]{2}-[A-Z]{2}#discovery"/g)||[]).length,3);
   });
-  test(lang+' lesson tables have unique pairs and a usable first question without scripts',()=>{
+  test(lang+' lesson tables have unique pairs and country links without scripts',()=>{
     for(const [country,count] of Object.entries(countries)){
       const page=read(dir+'learn/'+country+'/');
       const pairs=[...page.matchAll(/<th scope="row">([^<]+)<\/th><td>([^<]+)<\/td>/g)];
       for(const field of [1,2])assert.equal(new Set(pairs.map(p=>p[field])).size,count);
-      assert.ok(page.includes('<details class="quick-answer">'));
-      assert.ok(page.includes('<p>'+pairs[0][2]+'</p>'));
-      assert.ok(page.includes('href="#quiz"'));
-      if(country==='france')assert.ok(pairs.some(([,region,city])=>region==='Grand Est' && city==='Strasbourg'));
+      assert.doesNotMatch(page,/quiz|quick-answer|data-question/i);
+      assert.match(page,/href="[^"]*places\/[a-z]{2}\/"/);
+      if(country==='france'&&!['ja','ko'].includes(lang))assert.ok(pairs.some(([,region,city])=>region==='Grand Est' && city==='Strasbourg'));
     }
   });
   test(lang+' metadata keeps the released iOS app separate from web content',()=>{
