@@ -1,5 +1,8 @@
 @import "tailwindcss" source(none);
 @source "./home.html";
+@source "./world.html";
+@source "./lesson.html";
+@source "./guide-footer.html";
 @source "./boarding.html";
 @source "./discovery.html";
 @source "./sheet-bar.html";
@@ -1119,4 +1122,93 @@ html:has(dialog[open]) { overflow:hidden }
   .map-actions:has(.map-lesson:not([hidden])) { flex-direction:row-reverse; gap:5px }
   .map-actions:has(.map-lesson:not([hidden])) button { flex:1; padding-inline:7px; line-height:1.2; min-width:0; overflow-wrap:anywhere }
   .map-actions:has(.map-lesson:not([hidden])) .map-go svg { display:none }
+}
+
+/* Readable lesson indexes and shareable map routes. */
+.learn-links,.guide-store,.guide-routes a,.guide-actions,.quiz-top,.practice-list a { display:flex; align-items:center }
+.learn-links { gap:4px clamp(20px,3vw,40px); flex-wrap:wrap; padding:16px 0; border-top:1px solid var(--color-line) }
+.home .learn-links { margin-top:-16px; border-top:0; padding:0 0 25px }
+.learn-links strong { margin-right:auto; font-size:1.125rem; letter-spacing:-.03em }
+.learn-links a,.practice-list a,.stop-card a { color:var(--color-accent); min-height:44px; display:inline-flex; align-items:center; gap:9px; font-weight:600 }
+.learn-links a span,.practice-list a span,.stop-card a span,.guide-routes i { color:var(--color-accent); font:500 1.4rem/1 system-ui }
+.learn-links a:hover,.practice-list a:hover,.guide-routes a:hover strong { text-decoration:underline }
+.guide h1 { font-size:clamp(2.4rem,4.55vw,4rem); line-height:1.04; letter-spacing:-.05em; font-weight:770; text-wrap:balance; hyphens:auto }
+.guide .eyebrow { margin-bottom:12px }
+.guide .lead { max-width:42rem; color:var(--color-muted); font-size:clamp(1.0625rem,1.6vw,1.31rem); line-height:1.52; margin-top:17px; text-wrap:pretty }
+.guide-store { border-top:1px solid var(--color-line); gap:16px; padding:22px 0 30px }
+.guide-store>img { border-radius:14px }
+.guide-store div { flex:1 }
+.guide-store p { margin-top:3px; color:var(--color-muted); font-size:.9375rem }
+.guide-store a { flex:none }
+.world-intro { padding:clamp(24px,4vw,48px) 0 0 }
+.world-intro .lead { max-width:50rem }
+.world-page .discovery { padding:30px 0 0; border:0 }
+.world-page .discovery-heading h2 { font-size:1.5rem }
+.world-page .discovery-heading { gap:3px 12px; margin-bottom:14px }
+.world-page .discovery-heading p { font-size:1rem }
+.static-map { margin-top:20px; border-radius:20px }
+.guide-routes { margin:30px 0 }
+.guide-routes h2,.practice-list h2,.quiz-top h2 { font-size:1.375rem; font-weight:700; letter-spacing:-.035em }
+.guide-routes>div { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:12px }
+.guide-routes a { padding:15px; border-radius:18px; background:var(--color-surface); gap:12px; line-height:1.3 }
+.guide-routes img { width:clamp(46px,6vw,72px); flex:none }
+.guide-routes small { display:block; font-size:.9375rem; color:var(--color-muted); margin-top:5px }
+.guide-routes i,.practice-list a span { margin-left:auto }
+.lesson-intro,.lesson-columns { display:grid; align-items:center; grid-template-columns:minmax(0,1.04fr) minmax(0,1fr); gap:clamp(30px,5.5vw,86px); padding:clamp(30px,4vw,58px) 0 }
+.lesson-intro figure { position:relative }
+.lesson-intro figure>img { border-radius:26px; width:100%; height:auto; object-fit:cover; aspect-ratio:1.42; box-shadow:var(--shadow) }
+.lesson-intro figcaption { display:flex; align-items:center; gap:10px; position:absolute; bottom:14px; left:14px; right:14px; width:fit-content; max-width:calc(100% - 28px); border-radius:18px; color:#fff; background:#051e3adb; font-size:.91rem; padding:8px 13px; font-weight:600 }
+.lesson-intro figcaption img { border-radius:3px; flex:none }
+.guide-actions { margin-top:22px; gap:12px; flex-wrap:wrap }
+.guide-actions .pass-link { margin:0 }
+.guide-actions .pass-link span { font-size:1.25rem }
+.guide-actions input { width:100% }
+.send-guide { display:grid; place-items:center; width:48px; height:48px; background:var(--color-surface); color:var(--color-accent); border-radius:50% }
+.lesson-columns { border-top:1px solid var(--color-line); align-items:start }
+.reference table { width:100%; table-layout:fixed; border-collapse:collapse; text-align:left }
+.reference th,.reference td { padding:13px 10px 13px 0; border-bottom:1px solid var(--color-line); font-size:1.0625rem; line-height:1.35; hyphens:auto }
+.reference th { font-weight:610 }
+.reference tr>:last-child { text-align:right; padding-right:0; width:42% }
+.reference thead th { color:var(--color-muted); padding-top:0; font-size:.9375rem }
+.reference tbody tr:last-child>* { border-bottom:none }
+.lesson-side { position:sticky; top:22px }
+#quiz { background:var(--color-surface); border-radius:26px; padding:clamp(20px,3vw,34px); scroll-margin-top:24px }
+.quiz-top { gap:12px; line-height:1.24 }
+.quiz-top p { margin-top:3px; color:var(--color-muted); font-size:.96rem }
+#question { font-size:clamp(1.35rem,2.4vw,1.8rem); line-height:1.22; font-weight:710; letter-spacing:-.03em; margin:21px 0; text-wrap:pretty }
+#question:focus { outline:none }
+.guide-options { display:grid; gap:9px }
+.guide-options button,.quick-answer summary { background:var(--color-paper); text-align:left; color:var(--color-accent); border-radius:14px; padding:12px 16px; min-height:48px; font-weight:630; border:2px solid transparent }
+.guide-options button:is(:hover,[data-answer=yes]) { border-color:currentColor }
+.guide-options button[data-answer=yes] { color:#06724a }
+.guide-options button[data-answer=no] { color:#ba3033; text-decoration:line-through }
+[data-theme=dark] .guide-options button[data-answer=yes] { color:#67d69c }
+[data-theme=dark] .guide-options button[data-answer=no] { color:#ff9999 }
+.quiz-result:not(:empty),.quick-answer p { margin:14px 0 10px; font-weight:600 }
+.practice-list { margin-top:27px }
+.practice-list a { display:flex; border-bottom:1px solid var(--color-line); padding:10px 0 }
+.practice-list svg { flex:none }
+@media (max-width:60rem) {
+  .guide-routes>div { grid-template-columns:1fr; gap:8px }
+  .guide-routes a { padding:10px 16px }
+  .guide-routes img { width:58px }
+  .lesson-intro figure>img { aspect-ratio:1.12 }
+  .learn-links { gap:0 20px }
+  .learn-links strong { width:100% }
+  .home .learn-links { margin-top:-5px }
+}
+@media (max-width:46rem) {
+  .lesson-intro,.lesson-columns { grid-template-columns:100%; gap:24px; padding:24px 0 }
+  .lesson-intro figure>img { aspect-ratio:1.95; border-radius:20px }
+  .lesson-intro figcaption { font-size:.82rem; padding:7px 10px; left:10px; bottom:10px }
+  .lesson-side { position:static; grid-row:1 }
+  .learn-links { padding-block:19px; gap:2px 20px }
+  .learn-links a { flex:1 1 36%; justify-content:space-between; font-size:.97rem }
+  .learn-links a:first-of-type:last-of-type { flex:1 }
+  .learn-links a:nth-of-type(3):last-child { flex-basis:100% }
+  .guide-store { display:grid; grid-template-columns:44px 1fr; gap:12px }
+  .guide-store>a { grid-column:2 }
+  .guide-store>img { width:44px; height:44px; border-radius:10px; align-self:start }
+  .world-page .discovery-heading h2 { font-size:1.3rem }
+  .reference th,.reference td { font-size:1rem }
 }

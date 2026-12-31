@@ -383,7 +383,7 @@ function createMap(section) {
   renderRecent();
 
   function routeLink(){
-    const url=new URL(document.querySelector('link[rel=canonical]').href);
+    const url=new URL(section.dataset.discoveryUrl);
     url.searchParams.set('route',routeKey());
     url.hash='discovery';
     return {title:'GeoLogic · '+flight.a.name+' → '+flight.b.name,url:url.href};

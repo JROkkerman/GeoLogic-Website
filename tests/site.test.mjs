@@ -6,14 +6,14 @@ import { createHash } from 'node:crypto';
 const base = 'https://jrokkerman.github.io/GeoLogic-Website/';
 const store = 'https://apps.apple.com/app/id1538766182';
 const read = file=>readFileSync(file,'utf8');
-const pages = ['','support/','privacy/'];
+const pages = ['','support/','privacy/','discovery/','learn/italy/','learn/netherlands/','learn/france/'];
 const languages = ['en','nl','de','fr','es'];
 const folder = lang=>lang==='en'?'':lang+'/';
 const index = dir=>read(dir+'index.html');
 const places = JSON.parse(read('src/places.json'));
 const paths = languages.flatMap(lang=>pages.map(page=>folder(lang)+page));
 
-test('sitemap contains only the localized app, support and privacy pages',()=>{
+test('sitemap lists every localized page, excluding query states and legacy redirects',()=>{
   const urls=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(match=>match[1]);
   assert.deepEqual(urls.sort(),paths.map(path=>base+path).sort());
 });
@@ -39,14 +39,16 @@ test('every internal page link, fragment, image and stylesheet resolves under th
   }
 });
 
-test('only homepages load preview controls, leaving old browser progress alone',()=>{
+test('pages load only the controls they use, leaving old browser progress alone',()=>{
   for(const dir of paths){
     const html=index(dir);
     const home=languages.some(lang=>folder(lang)===dir);
-    assert.equal((html.match(/<script/g)||[]).length,home?5:1);
+    const map=dir.endsWith('discovery/'),lesson=dir.includes('learn/');
+    assert.equal((html.match(/<script src=|<script type="module"/g)||[]).length,home?5:map?4:lesson?2:1);
+    assert.equal(html.includes('assets/guide.js?v='),map||lesson);
     assert.equal(html.includes('assets/postcards.js?v='),home);
-    assert.equal(html.includes('assets/boarding.js?v='),home);
-    assert.equal(html.includes('assets/discovery.mjs?v='),home);
+    assert.equal(html.includes('assets/boarding.js?v='),home||map);
+    assert.equal(html.includes('assets/discovery.mjs?v='),home||map);
     assert.doesNotMatch(html,/Apple Watch|watchOS|iMessage|sticker|assets\/(watch|companions)|aria-controls="messages"/i);
     assert.equal(html.includes('assets/preview.js?v='),home);
     for(const mode of ['system','light','dark'])assert.ok(html.includes('data-mode="'+mode+'"'));
@@ -489,7 +491,16 @@ test('all pages use the Pip app icon and the new sharing preview',()=>{
     assert.equal(html.split('assets/app-icon.png?v=').length,4);
     assert.doesNotMatch(html,/assets\/pip-icon\.png/);
     assert.match(html,/rel="apple-touch-icon" href="[^"]+app-icon\.png\?v=[a-f0-9]+" sizes="180x180"/);
-    assert.equal(html.split('assets/social/geologic-pip.jpg').length,3);
+    const lang=html.match(/<html lang="(\w+)"/)[1];
+    const topic=path.endsWith('discovery/')?'world':path.includes('italy/')?'IT':path.includes('netherlands/')?'NL':path.includes('france/')?'FR':'pip';
+    const image=base+'assets/social/guides/'+lang+'-'+topic+'.jpg';
+    assert.ok(html.includes('property="og:image" content="'+image+'"'));
+    assert.ok(html.includes('name="twitter:image" content="'+image+'"'));
+    const bytes=readFileSync(image.slice(base.length));
+    const offset=bytes.indexOf(Buffer.from([0xff,0xc0]));
+    assert.ok(offset>0);
+    assert.equal(bytes.readUInt16BE(offset+5),630);
+    assert.equal(bytes.readUInt16BE(offset+7),1200);
   }
   for(const [name,size] of [['app-icon',180],['icon-192',192],['icon-512',512]]){
     const png=readFileSync('assets/'+name+'.png');

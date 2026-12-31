@@ -5,6 +5,7 @@ import { icons } from './icons.mjs';
 import { countryPath, locationMap } from './country-path.mjs';
 import { discoveryData } from './discovery.mjs';
 import { boardingPass } from './boarding.mjs';
+import { guidePaths,pageInfo } from './guides.mjs';
 import { speech } from './speech.mjs';
 locationMap();
 
@@ -13,13 +14,14 @@ const store = 'https://apps.apple.com/app/id1538766182';
 const github = 'https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection';
 const mail = 'jarikokkerman@hotmail.nl';
 const names = { en:'English', nl:'Nederlands', de:'Deutsch', fr:'Français', es:'Español' };
-const pages = { home:'', privacy:'privacy/', support:'support/' };
+const pages = { home:'', privacy:'privacy/', support:'support/', ...guidePaths };
 const read = file => readFileSync('src/' + file, 'utf8').trim();
 const languageDir = lang => lang==='en' ? '' : lang+'/';
 const layout = read('layout.html').replace(/^( *){{(links|modes)}}$/gm, (_,indent,part)=>
   read(part+'.html').split('\n').map(line=>indent+line.trim()).join('\n'));
-const templates = Object.fromEntries(Object.keys(pages).map(page => [page,layout.replace('{{content}}',read(page+'.html')).replace('{{boarding}}',read('boarding.html'))
+const templates = Object.fromEntries(Object.keys(pages).map(page => [page,layout.replace('{{content}}',read((['IT','FR','NL'].includes(page)?'lesson':page)+'.html')).replace('{{boarding}}',read('boarding.html'))
   .replace('{{discovery}}',read('discovery.html'))
+  .replace('{{guideFooter}}',read('guide-footer.html'))
   .replaceAll('{{sheetBar}}',read('sheet-bar.html'))]));
 const places = JSON.parse(read('places.json'));
 const redirects = places.map(place=>place.id.toLowerCase());
@@ -61,7 +63,7 @@ const favicons={favicon:asset('favicon.svg'),favicon16:asset('favicon-16.png'),
   favicon32:asset('favicon-32.png'),favicon64:asset('favicon-64.png')};
 const discovery = {mapScript:asset('discovery.mjs'),atlasFile:asset('world.json'),
   dayMap:asset('discovery/day.webp'),nightMap:asset('discovery/night.webp')};
-const boardingScript=asset('boarding.js');
+const guideScript=asset('guide.js'), boardingScript=asset('boarding.js');
 const postcardScript=asset('postcards.js');
 const previewScript=asset('preview.js'), wave=asset('pip-wave.webp'), appIcon=asset('app-icon.png');
 function write(dir,html){
@@ -185,9 +187,10 @@ for(const [lang,native] of Object.entries(names)){
         </a>`;
   };
   for(const [page,path] of Object.entries(pages)){
-    const dir=home+path,root='../'.repeat(dir.split('/').length-1)||'./',base=path?'../':'./';
+    const dir=home+path,root='../'.repeat(dir.split('/').length-1)||'./',base='../'.repeat(path.split('/').length-1)||'./';
     const url=code=>origin+languageDir(code)+path;
     const canonical=url(lang);
+    const info=pageInfo({page,lang,base,root,origin,homeURL:origin+home,canonical,store,copy,format,italy});
     const alternates=[...Object.keys(names),'x-default'].map(code=>
       '<link rel="alternate" hreflang="'+code+'" href="'+url(code==='x-default'?'en':code)+'">').join('\n  ');
     const current=name=>name===page?' aria-current="page"':'';
@@ -202,8 +205,8 @@ for(const [lang,native] of Object.entries(names)){
       duoScreen:screen('device duo','duo','iPhone Duo',strings.duoAlt),
       quizScreen:screen('quiz','quiz',strings.quizTitle,strings.quizAlt),
       passportScreen:screen('passport','passport',strings.passport,strings.passportAlt),
-      title:strings[page+'Meta'],description:strings[page+'Description'],supportSubject:encodeURIComponent(copy.supportMail),
-      homeCurrent:current('home'),privacyCurrent:current('privacy'),supportCurrent:current('support'),social:origin+'assets/social/geologic-pip.jpg'};
+      ...info,guideScript,supportSubject:encodeURIComponent(copy.supportMail),
+      homeCurrent:current('home'),privacyCurrent:current('privacy'),supportCurrent:current('support')};
     const html=templates[page].replace(/{{(\w+)}}/g,(_,key)=>{
       assert.ok(Object.hasOwn(values,key),lang+' missing '+key);
       return values[key];

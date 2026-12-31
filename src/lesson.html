@@ -1,0 +1,49 @@
+<main id="main" class="wrap guide lesson-page" data-course="{{course}}">
+    <section class="lesson-intro">
+      <div>
+        <p class="eyebrow">{{lessonsTitle}}</p>
+        <h1>{{heading}}</h1>
+        <p class="lead">{{description}}</p>
+        <div class="guide-actions">
+          <a class="pass-link" href="#quiz">{{testYourself}} <span aria-hidden="true">↓</span></a>
+          <button type="button" class="send-guide" aria-label="{{shareLesson}}" title="{{shareLesson}}" data-copy="{{copyLink}}" data-copied="{{copied}}" hidden>{{shareIcon}}</button>
+          <span role="status"></span>
+          <input type="url" aria-label="{{siteLink}}" readonly hidden>
+        </div>
+      </div>
+      <figure>
+        <img src="{{root}}assets/social/{{course}}.jpg" alt="{{scene}}" width="1200" height="630">
+        <figcaption><img src="{{root}}assets/flags/{{course}}.svg" alt="" width="24" height="18">{{scene}}</figcaption>
+      </figure>
+    </section>
+    <div class="lesson-columns">
+      <div class="reference">
+        <table>
+          <caption class="sr-only">{{heading}}</caption>
+          <thead><tr><th scope="col">{{groupName}}</th><th scope="col">{{capitalHeading}}</th></tr></thead>
+          <tbody>{{courseRows}}</tbody>
+        </table>
+      </div>
+      <div class="lesson-side">
+        <section id="quiz" aria-labelledby="question">
+          <div class="quiz-top">
+            <img src="{{root}}assets/pip.webp" alt="Pip" width="56" height="58">
+            <div><h2>{{checkStep}}</h2><p class="quiz-count">{{courseName}}</p></div>
+          </div>
+          <h3 id="question" tabindex="-1">{{firstPrompt}}</h3>
+          <details class="quick-answer"><summary>{{reveal}}</summary><p>{{firstAnswer}}</p></details>
+          <div class="guide-options"></div>
+          <p class="quiz-result" role="status"></p>
+          <button class="lesson-next" type="button" hidden>{{nextCheck}}</button>
+          <template>{{quizLabels}}</template>
+        </section>
+        <div class="practice-list">
+          <h2>{{morePractice}}</h2>
+          <a href="{{base}}?preview=boarding&amp;to={{course}}&amp;lesson=1">{{book}} {{coursePractice}} <span aria-hidden="true">›</span></a>
+          <a href="{{base}}discovery/?route={{arrivalRoute}}#discovery">{{planeIcon}} {{routeName}} <span aria-hidden="true">›</span></a>
+        </div>
+      </div>
+    </div>
+    {{guideFooter}}
+  </main>
+  <script src="{{root}}{{guideScript}}" defer></script>

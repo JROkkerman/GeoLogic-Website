@@ -127,7 +127,7 @@ function createBoardingPass({root,reduced,shuffle,refreshRoute}) {
     container.setAttribute('aria-label',name(key)+' · '+levels[rank].name);
   }
   function updatePassport() {
-    progress(sample,state.last);
+    if(sample)progress(sample,state.last);
     for (const link of document.querySelectorAll('.stamps [data-stamp],.spread [data-stamp]')) {
       const key = link.dataset.stamp;
       if (!valid(key)) continue;

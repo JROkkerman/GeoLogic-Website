@@ -1,0 +1,30 @@
+<main id="main" class="wrap guide world-page">
+    <div class="world-intro">
+      <p class="eyebrow">{{preview}}</p>
+      <h1>{{worldTitle}}</h1>
+      <p class="lead">{{worldDescription}}</p>
+    </div>
+    {{discovery}}
+    <noscript><img class="static-map" src="{{root}}{{dayMap}}" alt="{{worldTitle}}" width="2880"></noscript>
+    <section class="guide-routes" aria-labelledby="route-title">
+      <h2 id="route-title">{{tryRoute}}</h2>
+      <div>{{trips}}</div>
+    </section>
+    {{guideFooter}}
+    {{boarding}}
+    <dialog class="postcard stop-card" aria-labelledby="stop-title">
+      <div class="postcard-body">
+        <form method="dialog"><button aria-label="{{close}}" autofocus>{{closeIcon}}</button></form>
+        <img alt="">
+        <div>
+          <h2 id="stop-title"></h2>
+          <p></p>
+          <dl class="card-profile" data-capital="{{mapCapital}}" data-reference="{{mapReference}}" data-area="{{mapArea}}"></dl>
+          <a class="text-link" hidden>{{lessonNow}} <span aria-hidden="true">›</span></a>
+        </div>
+      </div>
+    </dialog>
+  </main>
+  <script src="{{root}}{{boardingScript}}" defer></script>
+  <script src="{{root}}{{guideScript}}" defer></script>
+  <script type="module" src="{{root}}{{mapScript}}"></script>

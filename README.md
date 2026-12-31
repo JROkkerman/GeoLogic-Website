@@ -14,7 +14,7 @@ GeoLogic is a geography app for iPhone and iPad. This site introduces Pip in the
 | Français | [Home](https://jrokkerman.github.io/GeoLogic-Website/fr/) | [Support](https://jrokkerman.github.io/GeoLogic-Website/fr/support/) | [Privacy](https://jrokkerman.github.io/GeoLogic-Website/fr/privacy/) |
 | Español | [Home](https://jrokkerman.github.io/GeoLogic-Website/es/) | [Support](https://jrokkerman.github.io/GeoLogic-Website/es/support/) | [Privacy](https://jrokkerman.github.io/GeoLogic-Website/es/privacy/) |
 
-Direct localized paths use the language in the URL. The English entry points consult saved preferences and the browser language. Explicit choices are stored locally under `geologic.language` and `geologic.theme`. Appearance follows system changes until the visitor chooses Light or Dark. Choose System to follow the device again.
+Direct localized paths use the language in the URL. English entry points respect a saved language preference. A first visit uses the language in the link. Explicit choices are stored locally under `geologic.language` and `geologic.theme`. Appearance follows system changes until the visitor chooses Light or Dark. Choose System to follow the device again.
 
 ## Website
 
@@ -28,9 +28,17 @@ Site links carry the selected device through Overview, Support and Privacy. The 
 
 The homepage section at `#discovery` starts with Rome to Tokyo. Tap a country to fly, or set both stops with the native pickers. After landing, the destination becomes the starting point for the next trip. The distance switches between kilometres and miles. Map gestures support panning, with separate zoom and world controls. The map uses the same aircraft, colours, design and Pip outfit as the boarding pass. It requires no location permission.
 
-Tap the arrival postcard to see an illustration, the atlas pin and the area where available. Flights to Italy, France and the Netherlands offer a direct route to their sample lessons. Recent flights lists up to three distinct routes in this tab’s session storage. Clear history removes them. The system share sheet or copy button shares a [route link](https://jrokkerman.github.io/GeoLogic-Website/?route=NL-IT#discovery) with the two atlas IDs. Following a link never starts playback.
+Tap the arrival postcard to see an illustration, the atlas pin and the area where available. Flights to Italy, France and the Netherlands offer a direct route to their sample lessons. Recent flights lists up to three distinct routes in this tab’s session storage. Clear history removes them. The system share sheet or copy button shares a [route link](https://jrokkerman.github.io/GeoLogic-Website/discovery/?route=NL-IT#discovery) with the two atlas IDs. Following a link never starts playback.
 
 The website uses the app’s 242 atlas pins and projected outlines. The flight follows 80 great-circle segments. Reduce Motion skips the animation. Three effects play on a user-initiated flight, with a separate sound switch. The audio files are copies of FlightChime.wav, Propeller.wav and Touchdown.wav from the app’s Phone/PipMedia folder. The normal build uses the checked-in map textures. To regenerate them from the iOS terrain tiles, run `node scripts/discovery.cjs` with `sharp` and `@napi-rs/canvas` available. The optional argument is the app’s Shared/Resources directory.
+
+## Search and sharing
+
+[Discovery](https://jrokkerman.github.io/GeoLogic-Website/discovery/) and the pages for [Italy](https://jrokkerman.github.io/GeoLogic-Website/learn/italy/), [France](https://jrokkerman.github.io/GeoLogic-Website/learn/france/) and [the Netherlands](https://jrokkerman.github.io/GeoLogic-Website/learn/netherlands/) are linked directly on every localized homepage. The lesson tables work without JavaScript. Their quizzes use the same rows and keep scores in memory. The French lesson covers regional capitals. The separate stamp exam still covers departments and prefectures.
+
+The sitemap contains the 35 canonical URLs. No query strings or legacy redirects belong in the sitemap. The JSON-LD describes the shipping app and distinguishes it from the interactive web lessons. Keep price, version and supported languages aligned with the App Store. Regenerate the 25 localized social previews after an artwork or headline change with `node scripts/social.cjs` in an environment with Playwright and WebKit.
+
+The Search Console URL prefix and App Store Connect marketing URL are both [the project homepage](https://jrokkerman.github.io/GeoLogic-Website/). Submit [sitemap.xml](https://jrokkerman.github.io/GeoLogic-Website/sitemap.xml) from the verified property. The listing’s support URL is [the support page](https://jrokkerman.github.io/GeoLogic-Website/support/). Both addresses have Dutch variants under `/nl/`.
 
 ## Other previews
 
@@ -60,7 +68,7 @@ The former browser games are preserved in [the previous release](https://github.
 
 GitHub Pages serves the root of `main`. Use Node.js 22 or later. Run `npm ci`, edit the templates and translations under `src/`, then run `npm run build` and `npm test`. Commit the generated HTML, CSS and sitemap. To preview, run `python3 -m http.server 8000 --bind 127.0.0.1` from the project directory and open [localhost](http://127.0.0.1:8000/).
 
-`src/build.mjs` generates 15 pages and uses the IDs from `src/places.json` for the 1,210 old bookmarks. The CSS, JavaScript and animated artwork use content hashes. The native app and its project files are maintained separately.
+`src/build.mjs` generates 35 pages and uses the IDs from `src/places.json` for the 1,210 old bookmarks. The CSS, JavaScript and animated artwork use content hashes. The native app and its project files are maintained separately.
 
 Before a release, review the support answers and privacy text against the shipping build and update every language. In particular, recheck purchases, analytics, ads, account or cloud features and data retention. The preview and version 4.2.0 have different data practices. The website itself is hosted under the [GitHub Pages data collection policy](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection).
 

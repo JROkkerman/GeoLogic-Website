@@ -34,10 +34,9 @@
   if (params.has('sticker')) params.delete('sticker');
   if (legacy.href!==location.href) history.replaceState(history.state,'',legacy);
 
-  // Localized paths are direct links. Only the original English URLs negotiate language.
+  // Respect an explicit choice without guessing a locale on a first visit.
   if (root.lang === 'en' && navigator.onLine !== false) {
-    const preferred = (navigator.languages || [navigator.language]).map(tag => tag.split('-')[0]);
-    const lang = read(languageKey) || preferred.find(code => alternates.has(code));
+    const lang = read(languageKey);
     if (lang && lang !== 'en' && alternates.has(lang) && !document.referrer.startsWith(location.origin + '/')) {
       const url = new URL(alternates.get(lang));
       url.search = location.search;
@@ -119,7 +118,13 @@
       const choice = event.target.closest('.languages a');
       if (choice) {
         save(languageKey, choice.hreflang);
-        choice.hash = location.hash;
+        const current=new URL(location.href);
+        const destination=new URL(choice.href);
+        if(current.searchParams.has('route') && document.getElementById('discovery')){
+          destination.searchParams.set('route',current.searchParams.get('route'));
+        }
+        destination.hash=location.hash;
+        choice.href=destination.href;
       }
       closeMenus(event.target.closest('summary')?.closest('.picker'));
     });
