@@ -56,7 +56,7 @@ test('pages load only the controls they use, leaving old browser progress alone'
     assert.equal(html.includes('assets/preview.js?v='),home);
     for(const mode of ['system','light','dark'])assert.ok(html.includes('data-mode="'+mode+'"'));
     assert.match(html,/assets\/preferences\.js\?v=/);
-    assert.doesNotMatch(html,/webmanifest|data-game|id="app-data"|#play|#journey|serviceWorker|{{|undefined/);
+    assert.doesNotMatch(html,/quiz|webmanifest|data-game|id="app-data"|#play|#journey|serviceWorker|{{|undefined/);
   }
   assert.match(read('assets/preferences.js'),/prefers-color-scheme: dark/);
   assert.doesNotMatch(read('assets/preview.js'),/localStorage|https?:/);
@@ -273,6 +273,7 @@ for(const lang of languages){
       assert.equal(meta.mainEntity['@type'],'Place');
       assert.equal(meta.breadcrumb.itemListElement[2].item,base+path);
       assert.equal(meta.inLanguage,lang);
+      assert.ok(!meta.name.startsWith(meta.mainEntity.name+' · '+meta.mainEntity.name+' |'));
       titles.add(meta.name);
     }
     assert.equal(titles.size,242);

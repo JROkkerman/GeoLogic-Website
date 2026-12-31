@@ -48,12 +48,13 @@ export function atlasPages({destinations,lang,copy:t,homeURL,origin,icons,atlasS
     const {id,name,continent,pin,scene}=p;
     const f=facts[id], info=profiles[id], extra=details[id];
     const label=role(p), hasPin=f.role!=='Region';
-    const title=name+' · '+(hasPin?label+' · '+pin:continent)+' | GeoLogic';
+    const regionLabel=continent===name?t.atlas:continent;
+    const title=name+' · '+(hasPin&&pin!==name?label+' · '+pin:regionLabel)+' | GeoLogic';
     const languages=info.languages.map(c=>language.of(c)||c);
     const money=info.currency.map(c=>(currency.of(c)||c)+' ('+c+')');
     const pop=f.population?number.format(f.population):'';
     const area=f.area?number.format(f.area)+' km²':'';
-    const description=[name,continent,hasPin&&label+' · '+pin,pop&&t.population+' · '+pop,area&&t.area+' · '+area,scene].filter(Boolean).join(' — ');
+    const description=[name,regionLabel,hasPin&&pin!==name&&label+' · '+pin,pop&&t.population+' · '+pop,area&&t.area+' · '+area,scene].filter(Boolean).join(' — ');
     const row=(term,value)=>value?`<div><dt>${esc(term)}</dt><dd>${value}</dd></div>`:'';
     const coordinates=[-f.y,f.x].map(v=>number.format(v)+'°').join(' / ');
     const mapURL='https://maps.apple.com/?ll='+(-f.y)+','+f.x+'&amp;q='+encodeURIComponent(pin);
