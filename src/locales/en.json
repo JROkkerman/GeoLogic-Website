@@ -24,7 +24,7 @@
   "privacyMeta": "Privacy policy — GeoLogic",
   "privacyDescription": "The App Store release, the GeoLogic 5 preview and this website handle data differently. Here’s what each one uses.",
   "updated": "Updated",
-  "date": "December 30, 2026",
+  "date": "December 31, 2026",
   "contents": "On this page",
   "storeData": "The App Store disclosure for version 4.2.0 says usage data may be used for tracking. Purchase history may be linked to you for analytics and app features. Interactions with the app may be used for advertising, marketing and personalization without being linked to you.",
   "storeLink": "View App Privacy on the App Store",
@@ -80,7 +80,7 @@
   "quizTitle": "Capitals quiz",
   "quizAlt": "Rome is the correct answer to “What is the capital of Italy?” Pip explains that Rome surrounds Vatican City.",
   "tourTitle": "Daily World Tour",
-  "tourText": "Take a daily quiz and earn XP across six leagues.",
+  "tourText": "Take a daily quiz and earn XP across ten pilot leagues.",
   "syncStatus": "We’re still testing iCloud sync for GeoLogic 5.",
   "widgetTitle": "Widgets",
   "widgetText": "See a new country on your Home Screen and follow a quiz with Live Activities.",
@@ -94,7 +94,7 @@
   "islandAlt": "Pip with four of six questions answered.",
   "collections": "Continents & rewards",
   "scarves": "Collect three stamps on a continent to earn Pip a scarf. Antarctica takes just one. Complete a continent for a gold seal.",
-  "stampHint": "Tap a stamp to open a postcard.",
+  "stampHint": "Swipe or use the arrows to turn the page. Tap a stamp to open a postcard.",
   "oneStamp": "1 stamp",
   "stampCount": "{n} stamps",
   "scarfEG": "Savanna sunset",
@@ -138,7 +138,6 @@
   "goldHint": "In GeoLogic 5, your first visit earns a souvenir. Master the place to turn it gold.",
   "factsWidget": "Pip’s facts",
   "leagues": "Weekly leagues",
-  "fjord": "Fjord",
   "weekExample": "Sample week · 475 XP",
   "promotion": "Top 7 of 30 move up",
   "leagueRules": "Your weekly XP determines your group ranking. Each new week starts on Monday at 00:00 UTC.",
@@ -303,7 +302,7 @@
     ],
     [
       "How do I personalise Pip’s plane?",
-      "In Explore, tap the runway or palette. On this website, open Pip’s plane to pick a design and colour before takeoff."
+      "Open Profile → Aircraft collection in GeoLogic 5. On this site, choose Pip’s plane to try all six aircraft, designs and colours."
     ],
     [
       "How do weekly cups work?",
@@ -328,6 +327,10 @@
     [
       "How do I share a postcard?",
       "In the GeoLogic 5 preview, open a postcard or a stamp in Pip’s passport. Add a short note, include a fact or show a stamp you’ve earned. Review the image and tap Share postcard. On this site, choose Pip’s postcards to make a sample. If sharing is unavailable, choose Save image."
+    ],
+    [
+      "How do I fly on the Discovery map?",
+      "Tap a country on the website map to fly there from your current stop. You can also choose both countries below the map. Tap the distance to switch units. Flight sounds play only when you start a flight. Reduce Motion takes you straight to the destination. Tap the arrival postcard to explore your destination. Start a sample lesson in Italy, France or the Netherlands. Open Recent flights to replay a trip."
     ]
   ],
   "hearPip": "Play Pip’s greeting in English",
@@ -390,5 +393,40 @@
   "reverseNL": "{city} is the capital of which province?",
   "reverseFR": "{city} is the prefecture of which department?",
   "earnedBorder": "Stamp upgraded · {level}",
-  "webProgress": "Answers and scores stay out of storage and shared links. Clearing site data resets the sample passport."
+  "webProgress": "Answers and scores stay out of storage and shared links. Clearing site data resets the sample passport.",
+  "discoveryTitle": "Discovery map",
+  "discoveryHint": "Tap a country to fly there with Pip, or choose a route below.",
+  "flightSounds": "Flight sounds",
+  "mapPlus": "Zoom in",
+  "mapMinus": "Zoom out",
+  "mapWorld": "World view",
+  "mapUnits": "Switch between kilometres and miles",
+  "mapOrigin": "From",
+  "mapDestination": "To",
+  "mapSwap": "Reverse route",
+  "mapFly": "Start flight",
+  "mapSkip": "Skip flight",
+  "mapProgress": "Flight progress",
+  "mapDepart": "Departing",
+  "mapAir": "In flight",
+  "mapLand": "Landing",
+  "mapArrived": "Arrived",
+  "mapChoose": "Choose a place",
+  "mapReady": "Ready to fly",
+  "mapRetry": "Retry",
+  "mapMuted": "Flight sounds are unavailable. The map still works.",
+  "mapPrivacy": "The Discovery map never asks for your location. This tab remembers your last three routes until you clear them or close the tab. A shared route link contains the two destinations.",
+  "lessonNow": "Start lesson",
+  "recentFlights": "Recent flights",
+  "clearRoutes": "Clear history",
+  "shareRoute": "Share route",
+  "mapCapital": "Capital",
+  "mapReference": "Map pin",
+  "mapArea": "Area",
+  "pageBack": "Previous page",
+  "pageNext": "Next page",
+  "aircraftCollection": "Aircraft collection",
+  "pilotLeagues": "All ten pilot leagues",
+  "pilotNames": "Student Pilot|Cadet|Junior Pilot|Private Pilot|Commercial Pilot|First Officer|Senior First Officer|Captain|Senior Captain|Elite Captain",
+  "doneFlying": "Done"
 }

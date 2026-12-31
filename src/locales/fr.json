@@ -24,7 +24,7 @@
   "privacyMeta": "Confidentialité — GeoLogic",
   "privacyDescription": "La version de l’App Store, l’aperçu de GeoLogic 5 et ce site traitent les données différemment. Voici les données utilisées dans chaque cas.",
   "updated": "Mise à jour le",
-  "date": "30 décembre 2026",
+  "date": "31 décembre 2026",
   "contents": "Sur cette page",
   "storeData": "Selon la fiche de la version 4.2.0 sur l’App Store, les données d’utilisation peuvent servir au suivi. L’historique des achats peut être associé à votre identité pour les analyses et le fonctionnement de l’app. Les interactions avec l’app peuvent servir à la publicité, au marketing et à la personnalisation sans lien avec votre identité.",
   "storeLink": "Voir les informations de confidentialité sur l’App Store",
@@ -80,7 +80,7 @@
   "quizTitle": "Quiz sur les capitales",
   "quizAlt": "Rome est la bonne réponse à la question « Quelle est la capitale de l’Italie ? » Pip explique que Rome entoure la Cité du Vatican.",
   "tourTitle": "Tour du monde du jour",
-  "tourText": "Fais un quiz par jour et gagne des XP dans six ligues.",
+  "tourText": "Fais le quiz quotidien et gagne des XP dans dix ligues de pilotes.",
   "syncStatus": "La synchronisation iCloud est encore en phase de test dans GeoLogic 5.",
   "widgetTitle": "Widgets",
   "widgetText": "Découvrez un pays sur l’écran d’accueil et suivez votre quiz avec les activités en direct.",
@@ -94,7 +94,7 @@
   "islandAlt": "Pip avec quatre réponses sur six.",
   "collections": "Continents et récompenses",
   "scarves": "Obtenez trois timbres sur un continent pour offrir une écharpe à Pip. Un seul suffit en Antarctique. Chaque continent complété rapporte un sceau d’or.",
-  "stampHint": "Touchez un timbre pour ouvrir une carte postale.",
+  "stampHint": "Balaye l’écran ou utilise les flèches pour tourner la page. Touche un timbre pour ouvrir sa carte postale.",
   "oneStamp": "1 timbre",
   "stampCount": "{n} timbres",
   "scarfEG": "Coucher de soleil sur la savane",
@@ -138,7 +138,6 @@
   "goldHint": "Dans GeoLogic 5, la première visite vous rapporte un souvenir. Maîtrisez ce lieu pour obtenir l’édition dorée.",
   "factsWidget": "Les anecdotes de Pip",
   "leagues": "Ligues hebdomadaires",
-  "fjord": "Fjord",
   "weekExample": "Exemple de semaine · 475 XP",
   "promotion": "Les 7 premiers sur 30 montent",
   "leagueRules": "Les XP de la semaine déterminent ton rang dans le groupe. La semaine commence le lundi à 0 h UTC.",
@@ -303,7 +302,7 @@
     ],
     [
       "Comment personnaliser l’avion de Pip ?",
-      "Dans Explore, touche la piste ou la palette. Sur le site, ouvre L’avion de Pip pour choisir un motif et une couleur avant le décollage."
+      "Dans GeoLogic 5, ouvre Profile → Aircraft collection. Sur ce site, choisis L’avion de Pip pour essayer les six avions, les motifs et les couleurs."
     ],
     [
       "Comment gagner les coupes de la semaine ?",
@@ -328,6 +327,10 @@
     [
       "Comment partager une carte postale ?",
       "Dans l’aperçu de GeoLogic 5, ouvrez une carte ou un timbre du passeport de Pip. Ajoutez un mot, une anecdote ou un timbre obtenu. Vérifiez l’image et touchez Partager la carte. Sur ce site, ouvrez Cartes postales de Pip pour faire un essai. Si le partage est indisponible, choisissez Enregistrer l’image."
+    ],
+    [
+      "Comment voler sur la carte de découverte ?",
+      "Sur le site, touche un pays pour y voler depuis ton escale actuelle. Tu peux aussi choisir les deux pays sous la carte. Touche la distance pour changer d’unité. Les sons commencent au départ. Avec Réduire les animations, tu arrives immédiatement. Touche la carte postale à l’arrivée pour découvrir ta destination. Essaie une leçon sur l’Italie, la France ou les Pays-Bas. Ouvre Vols récents pour refaire un voyage."
     ]
   ],
   "hearPip": "Écouter le message de Pip en anglais",
@@ -390,5 +393,40 @@
   "reverseNL": "{city} est la capitale de quelle province ?",
   "reverseFR": "{city} est la préfecture de quel département ?",
   "earnedBorder": "Nouvelle bordure · {level}",
-  "webProgress": "Les réponses et les scores ne sont ni enregistrés ni partagés. Effacer les données du site réinitialise le passeport de démonstration."
+  "webProgress": "Les réponses et les scores ne sont ni enregistrés ni partagés. Effacer les données du site réinitialise le passeport de démonstration.",
+  "discoveryTitle": "Carte de découverte",
+  "discoveryHint": "Touche un pays pour y voler avec Pip ou choisis un itinéraire ci-dessous.",
+  "flightSounds": "Sons du vol",
+  "mapPlus": "Zoom avant",
+  "mapMinus": "Zoom arrière",
+  "mapWorld": "Vue du monde",
+  "mapUnits": "Passer des kilomètres aux miles et inversement",
+  "mapOrigin": "Départ",
+  "mapDestination": "Arrivée",
+  "mapSwap": "Inverser le trajet",
+  "mapFly": "Décoller",
+  "mapSkip": "Passer le vol",
+  "mapProgress": "Progression du vol",
+  "mapDepart": "Décollage",
+  "mapAir": "En vol",
+  "mapLand": "Atterrissage",
+  "mapArrived": "Arrivée",
+  "mapChoose": "Choisir un lieu",
+  "mapReady": "Prêt au départ",
+  "mapRetry": "Réessayer",
+  "mapMuted": "Les sons du vol sont indisponibles. La carte fonctionne toujours.",
+  "mapPrivacy": "La carte de découverte ne demande jamais ta position. Cet onglet conserve les trois derniers trajets jusqu’à ce que tu les effaces ou fermes l’onglet. Un lien partagé contient les lieux de départ et d’arrivée.",
+  "lessonNow": "Commencer la leçon",
+  "recentFlights": "Vols récents",
+  "clearRoutes": "Effacer l’historique",
+  "shareRoute": "Partager le trajet",
+  "mapCapital": "Capitale",
+  "mapReference": "Repère",
+  "mapArea": "Superficie",
+  "pageBack": "Page précédente",
+  "pageNext": "Page suivante",
+  "aircraftCollection": "Collection d’avions",
+  "pilotLeagues": "Les dix ligues de pilotes",
+  "pilotNames": "Élève pilote|Cadet|Pilote junior|Pilote privé|Pilote professionnel|Copilote|Copilote senior|Commandant de bord|Commandant senior|Commandant d’élite",
+  "doneFlying": "Terminé"
 }

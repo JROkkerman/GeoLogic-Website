@@ -1,0 +1,71 @@
+    <section class="discovery" id="discovery" aria-labelledby="discovery-title" hidden
+      data-world="{{root}}{{atlasFile}}" data-day="{{root}}{{dayMap}}" data-night="{{root}}{{nightMap}}" data-assets="{{root}}assets/">
+      <div class="discovery-heading">
+        <h2 id="discovery-title">{{discoveryTitle}}</h2>
+        <p id="discovery-help">{{discoveryHint}}</p>
+        <label class="map-sound">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3Z"/>
+            <path class="sound-off" d="m16 10 5 5m0-5-5 5"/><path class="sound-on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/>
+          </svg>
+          <span>{{flightSounds}}</span><input type="checkbox" role="switch" checked aria-label="{{flightSounds}}">
+        </label>
+      </div>
+      <div class="atlas-card" aria-busy="true">
+        <div class="atlas-stage">
+          <canvas class="earth" role="img" aria-label="{{discoveryTitle}}" aria-describedby="discovery-help"></canvas>
+          <canvas class="track" aria-hidden="true"></canvas>
+          <div class="map-pin" data-endpoint="from" aria-hidden="true"><span><img alt=""><b></b></span></div>
+          <div class="map-pin" data-endpoint="to" aria-hidden="true"><span><img alt=""><b></b></span></div>
+          <div class="map-pilot" aria-hidden="true"></div>
+          <div class="map-zoom">
+            <button type="button" aria-label="{{mapPlus}}" title="{{mapPlus}}">+</button>
+            <button type="button" aria-label="{{mapMinus}}" title="{{mapMinus}}">−</button>
+            <button type="button" aria-label="{{mapWorld}}" title="{{mapWorld}}">{{globeIcon}}</button>
+          </div>
+          <button type="button" class="map-distance" title="{{mapUnits}}"></button>
+          <div class="flight-banner" hidden>
+            <img width="66" height="48" alt="">
+            <div>
+              <small></small>
+              <strong></strong>
+              <progress max="1" value="0" aria-label="{{mapProgress}}"></progress>
+            </div>
+            <button type="button" class="map-open" aria-haspopup="dialog" hidden></button>
+          </div>
+        </div>
+        <div class="map-controls">
+          <label class="map-place">
+            <span>{{mapOrigin}}</span><strong></strong>
+            <select name="origin" aria-label="{{mapOrigin}}"></select>
+          </label>
+          <button type="button" class="reverse-flight" title="{{mapSwap}}" aria-label="{{mapSwap}}">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18l-5-5m5 13H3l5 5"/></svg>
+          </button>
+          <label class="map-place">
+            <span>{{mapDestination}}</span><strong></strong>
+            <select name="landing" aria-label="{{mapDestination}}"></select>
+          </label>
+          <div class="map-actions">
+            <button type="button" class="map-go">{{planeIcon}} <span>{{mapFly}}</span></button>
+            <button type="button" class="map-lesson" aria-haspopup="dialog" aria-controls="boarding" hidden>{{lessonNow}}</button>
+          </div>
+        </div>
+        <div class="map-tools">
+          <button type="button" class="map-fleet" aria-haspopup="dialog" aria-controls="boarding" data-paint>{{planeIcon}} <span>Scout</span></button>
+          <button type="button" class="map-history" aria-controls="recent-routes" aria-expanded="false" hidden>{{replay}} {{recentFlights}}</button>
+          <button type="button" class="map-share" title="{{shareRoute}}" aria-label="{{shareRoute}}">{{shareIcon}} <span>{{shareRoute}}</span></button>
+        </div>
+        <div class="route-list" id="recent-routes" hidden>
+          <div></div>
+          <button type="button" class="clear-routes">{{clearRoutes}}</button>
+        </div>
+        <div class="map-feedback">
+          <span role="status"></span>
+          <input type="url" aria-label="{{siteLink}}" readonly hidden>
+        </div>
+      </div>
+      <span class="sr-only map-status" role="status" aria-atomic="true"></span>
+      <p class="map-error" hidden>{{loadError}} <button type="button">{{mapRetry}}</button></p>
+      <template class="map-data">{{discoveryData}}</template>
+    </section>

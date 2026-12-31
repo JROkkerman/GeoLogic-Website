@@ -89,6 +89,7 @@
 
   // A postcard can open above either the passport viewer or the collection list.
   const stamps = document.querySelector('.stamps');
+  let albumPage=0;
   const fullScreen = viewer.querySelector('.full-screen');
   const postcard = document.querySelector('.postcard');
   const cardImage = postcard.querySelector('.postcard-body > img');
@@ -103,7 +104,7 @@
   // focus and scroll position when following a stamp or opening the wardrobe.
   const trail = [];
   let restoring = false, goingBack = false;
-  const routeKeys = ['preview','postcard','fact','flight','look','to','region','layer','place','card'];
+  const routeKeys = ['page','lesson','paint','preview','postcard','fact','flight','look','to','region','layer','place','card'];
   function clearRoute(url) {
     for (const key of routeKeys) url.searchParams.delete(key);
     return url;
@@ -117,6 +118,7 @@
     const type = dialog === viewer ? opened.dataset.view : dialog.id;
     setDevice(url);
     url.searchParams.set('preview', type === 'book' ? 'passport' : type);
+    if ((type==='book'||type==='passport') && albumPage) url.searchParams.set('page','2');
     if (dialog.id === 'postcards') postcards.link(url);
     if (dialog === wardrobe) {
       url.searchParams.set('look',wardrobe.querySelector(':checked')?.value || 'original');
@@ -145,7 +147,9 @@
   function openPreview(dialog,card) {
     silence();
     if (dialog.id === 'book' && !dialog.querySelector('[data-stamp]')) {
-      dialog.querySelector('.spread').replaceWith(document.querySelector('.wide-book .spread').cloneNode(true));
+      for(const selector of ['.spread','.page-tools']){
+        dialog.querySelector(selector).replaceWith(document.querySelector('.wide-book '+selector).cloneNode(true));
+      }
     }
     const parent = trail.at(-1);
     if (parent) {
@@ -224,7 +228,7 @@
     if (!dialog.showModal) continue;
     for (const trigger of document.querySelectorAll('button[aria-controls="' + dialog.id + '"]')) {
       trigger.disabled = false;
-      trigger.hidden = false;
+      if (!trigger.matches('.card-lesson,.map-lesson')) trigger.hidden = false;
     }
     dialog.addEventListener('cancel',requestBack);
     dialog.addEventListener('submit',requestBack);
@@ -266,7 +270,9 @@
     if (trigger) {
       const dialog = document.getElementById(trigger.getAttribute('aria-controls'));
       if (dialog === wardrobe) selectLook(root.dataset.outfit);
-      if (dialog.id === 'boarding') return openPreview(dialog,{paint:trigger.hasAttribute('data-paint')});
+      if (dialog.id === 'boarding') {
+        return openPreview(dialog,{paint:trigger.hasAttribute('data-paint'),to:trigger.dataset.lesson,lesson:!!trigger.dataset.lesson});
+      }
       openPreview(dialog,trigger.classList.contains('customize') ? activeCard.id : undefined);
       // Only a deliberate tap can start the greeting. Shared links stay paused.
       if (dialog === meet && !reduced.matches) greeting.play().catch(()=>{});
@@ -291,8 +297,29 @@
     finally { if (activeCard === card) sendCard.disabled = false; }
   }
 
-  function showCard(stamp) {
-    const {country,scene,fact,stamp:id} = stamp.dataset;
+  const mapSection = document.getElementById('discovery');
+  const {destinations} = JSON.parse(mapSection.querySelector('.map-data').content.textContent);
+  const atlas = new Map(destinations.map(item=>[item.id,item]));
+  const profile = postcard.querySelector('.card-profile');
+  const cardLesson = postcard.querySelector('.card-lesson');
+  function showCard(id) {
+    const place = atlas.get(id);
+    if (!place) return;
+    const {name:country,scene,pin,area,continent,capital} = place;
+    const stamp = cards.get(id);
+    const picture = new URL(mapSection.dataset.assets+'cards/'+id+'.webp',document.baseURI);
+    profile.replaceChildren();
+    function row(name,value) {
+      const dt=document.createElement('dt'),dd=document.createElement('dd');
+      dt.textContent=name;
+      dd.textContent=value;
+      profile.append(dt,dd);
+    }
+    row(capital ? profile.dataset.capital : profile.dataset.reference,pin);
+    if (area) row(profile.dataset.area,area.toLocaleString(root.lang)+' km²');
+    cardLesson.hidden=!boarding.valid(id);
+    cardLesson.dataset.lesson=id;
+    postcard.querySelector('.customize').hidden=!stamp;
     const url = new URL(canonical);
     url.searchParams.set('postcard', id);
     const link = {title:'GeoLogic · ' + country, url:url.href};
@@ -302,14 +329,17 @@
     cardLink.value = link.url;
     cardLink.hidden = true;
     cardStatus.textContent = '';
-    cardImage.src = stamp.href;
+    cardImage.src = picture.href;
     cardImage.alt = scene;
     document.getElementById('postcard-title').textContent = country;
-    document.getElementById('postcard-fact').textContent = fact;
-    gift.querySelector('h3').textContent = stamp.dataset.gift;
-    const [regular,gold] = gift.querySelectorAll('img');
-    regular.src = new URL('../previews/gift-' + id + '.webp', stamp.href);
-    gold.src = new URL('../previews/gift-' + id + '-gold.webp', stamp.href);
+    document.getElementById('postcard-fact').textContent = stamp?.dataset.fact || scene+' · '+continent;
+    gift.hidden=!stamp;
+    if (stamp) {
+      gift.querySelector('h3').textContent = stamp.dataset.gift;
+      const [regular,gold] = gift.querySelectorAll('img');
+      regular.src = new URL('../previews/gift-' + id + '.webp', picture);
+      gold.src = new URL('../previews/gift-' + id + '-gold.webp', picture);
+    }
     sendCard.title = (canShare ? cardLabel : share.dataset.copy) + ' · ' + country;
     sendCard.setAttribute('aria-label', sendCard.title);
     sendCard.disabled = canShare && typeof navigator.canShare === 'function';
@@ -337,12 +367,14 @@
   });
 
   if (postcard.showModal) {
+    const arrival=mapSection.querySelector('.map-open');
+    arrival.onclick=()=>showCard(arrival.dataset.destination);
     for (const stamp of document.querySelectorAll('[data-stamp]')) stamp.setAttribute('aria-haspopup', 'dialog');
     document.addEventListener('click', event => {
       const stamp = event.target.closest('[data-stamp]');
       if (!stamp || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      showCard(stamp);
+      showCard(stamp.dataset.stamp);
     });
   }
 
@@ -377,7 +409,8 @@
     const dark = root.dataset.theme === 'dark';
     for (const link of screens) {
       const cover = link === duo && folded;
-      const source = cover ? link.dataset.cover : link.dataset.light;
+      let source = cover ? link.dataset.cover : link.dataset.light;
+      if(link.dataset.view==='passport' && albumPage) source=source.replace('-passport.webp','-passport-2.webp');
       const file = source.replace('.webp', dark && !link.hasAttribute('data-lounge') ? '-dark.webp' : '.webp');
       link.setAttribute('href', file);
       if (link === duo) {
@@ -497,6 +530,77 @@
       event.stopPropagation();
       swiped = false;
     }, true);
+  }
+
+  // The phone shows the two actual captured pages. The iPad and Duo
+  // spread uses the same controls with five interactive stamps per page.
+  function displayAlbum(page,area) {
+    const direction=page-albumPage;
+    albumPage=page;
+    for(const book of document.querySelectorAll('.stamps,.spread')) {
+      const phone=book.classList.contains('stamps');
+      const controls=phone?book:book.nextElementSibling;
+      const count=phone?4:5;
+      for(const [i,link] of [...book.querySelectorAll('[data-stamp]')].entries()) {
+        link.hidden=Math.floor(i/count)!==page;
+        link.draggable=false;
+      }
+      if(!controls?.querySelector('[data-turn]'))continue;
+      controls.hidden=false;
+      for(const button of controls.querySelectorAll('[data-turn]')){
+        button.hidden=false;
+        button.setAttribute('aria-disabled',String(page===0 ? button.dataset.turn==='-1' : button.dataset.turn==='1'));
+      }
+      controls.querySelector('span').textContent=(page+1)+' / 2';
+    }
+    updateScreens();
+    if(!area)return;
+    if(viewer.open || document.getElementById('book').open)refreshRoute();
+    const sheet=area.querySelector('.spread') || area.querySelector('img');
+    if(!reduced.matches && sheet?.animate){
+      sheet.animate([{transform:'perspective(800px) rotateY('+direction*28+'deg)',opacity:.5},{transform:'none',opacity:1}],
+        {duration:270,easing:'ease-out'});
+    }
+  }
+  displayAlbum(0);
+  for(const area of document.querySelectorAll('.stamp-book,.wide-book,#book .sheet-content,.full-screen')){
+    let start,swiped;
+    const available=()=>area!==fullScreen || (opened?.dataset.view==='passport' && zoom.getAttribute('aria-pressed')==='false');
+    function turn(by){
+      const page=albumPage+by;
+      if(page>=0 && page<=1)displayAlbum(page,area);
+    }
+    area.addEventListener('keydown',event=>{
+      if(!available() || !['ArrowLeft','ArrowRight'].includes(event.key))return;
+      event.preventDefault();
+      turn(event.key==='ArrowRight'?1:-1);
+    });
+    area.addEventListener('pointerdown',event=>{
+      start=null;
+      swiped=false;
+      if(!available() || !event.isPrimary || event.button!==0)return;
+      start=event;
+      event.target.setPointerCapture(event.pointerId);
+    });
+    area.addEventListener('pointercancel',()=>{start=null});
+    area.addEventListener('pointerup',event=>{
+      if(start?.pointerId!==event.pointerId)return;
+      const dx=event.clientX-start.clientX,dy=event.clientY-start.clientY;
+      start=null;
+      if(Math.abs(dx)<Math.max(32,Math.abs(dy)*1.5))return;
+      swiped=true;
+      turn(dx<0?1:-1);
+    });
+    area.addEventListener('click',event=>{
+      if(swiped && event.detail){
+        event.preventDefault();
+        event.stopPropagation();
+        swiped=false;
+        return;
+      }
+      const arrow=event.target.closest('[data-turn]');
+      if(arrow)turn(Number(arrow.dataset.turn));
+    },true);
   }
 
   const pip = document.querySelector('.pip');
@@ -659,7 +763,7 @@
     still = item ? base + '.webp' : defaults.still;
     bird.alt = item ? 'Pip · ' + item.getAttribute('aria-label') : defaults.alt;
     practice.querySelector('.coach img').src = still;
-    document.querySelector('.aircraft image').setAttribute('href',still);
+    document.querySelector('#boarding .runway .aircraft image').setAttribute('href',still);
     clips.clear();
     greeted = false;
     pause();
@@ -1316,9 +1420,9 @@
   function openIncoming(params) {
     const incoming = params.get('postcard');
     const type = params.get('preview');
+    if(type==='passport') displayAlbum(params.get('page')==='2'?1:0);
     if (incoming) {
-      const stamp = [...document.querySelectorAll('[data-stamp]')].find(link => link.dataset.stamp === incoming);
-      if (stamp) showCard(stamp);
+      showCard(incoming);
       return;
     }
     const screen = screens.find(link => link.dataset.view === type);
@@ -1344,7 +1448,7 @@
     }
     if (panel === wardrobe && params.has('look')) selectLook(params.get('look'));
     if (panel === study) setLayer(params.get('layer') || 'regions',params.get('region') || params.get('place') || '');
-    openPreview(panel,panel.id === 'boarding' ? {to:params.get('to')} : params.get('card'));
+    openPreview(panel,panel.id === 'boarding' ? {to:params.get('to'),lesson:params.get('lesson')==='1',paint:params.get('paint')==='1'} : params.get('card'));
   }
   if (viewer.showModal) {
     const params = new URL(location.href).searchParams;

@@ -1,3 +1,17 @@
+// Namespace SVG references for each inline thumbnail and the moving map plane.
+function copyAircraft(aircraft,prefix){
+  const clone=aircraft.cloneNode(true);
+  for(const node of clone.querySelectorAll('[id]'))node.id=prefix+node.id;
+  for(const node of clone.querySelectorAll('use,[clip-path],[fill^="url"]')){
+    for(const key of ['href','clip-path','fill']){
+      const attr=node.getAttribute(key);
+      if((attr?.startsWith('#') && key==='href') || attr?.startsWith('url(#'))
+        node.setAttribute(key,attr.replace('#','#'+prefix));
+    }
+  }
+  return clone;
+}
+
 // The ticket, lesson and stamp exam share one native dialog and one history entry.
 function createBoardingPass({root,reduced,shuffle,refreshRoute}) {
   const sheet = document.getElementById('boarding');
@@ -18,6 +32,28 @@ function createBoardingPass({root,reduced,shuffle,refreshRoute}) {
   const stripe = get('[name=stripe]');
   const colours = [...get('.swatches').querySelectorAll('input')];
   const plane = get('.aircraft');
+  const classic = plane.querySelector('#fuselage').getAttribute('d');
+  const fleet = [...studio.querySelectorAll('input[name=model]')];
+  const shapes = {
+    Swift:'M13 68 Q113 51 157 78 Q159 86 104 90 L16 85Z',
+    Voyager:'M15 68Q78 48 129 62Q160 71 158 84Q157 102 55 95L15 79Z',
+    Courier:'M15 67Q71 57 122 61Q139 62 141 87Q143 100 59 98L15 81Z'
+  };
+  function model(svg,name) {
+    svg.dataset.model=name;
+    svg.querySelector('path[id$="fuselage"]').setAttribute('d',shapes[name]||classic);
+  }
+  for(const input of fleet){
+    const sample=copyAircraft(plane,input.value+'-');
+    model(sample,input.value);
+    const [paint,wings,tail]=({
+      Scout:['#ffe6ad','#008e96','#12386a'],Mariner:['#69caff','#1479a5','#063968'],
+      Courier:['#ffad38','#ffbd5c','#164875'],Swift:['#7593fc','#516de7','#162c60'],
+      Heritage:['#f14750','#ffa634','#b51a41'],Voyager:['#fff0c2','#329df6','#12386a']
+    })[input.value];
+    sample.style.cssText='--body:'+paint+';--wings:'+wings+';--tail:'+tail;
+    input.after(sample);
+  }
   const launch = get('.takeoff');
   const academy = get('.academy');
   const counter = get('.progress-label span');
@@ -47,6 +83,7 @@ function createBoardingPass({root,reduced,shuffle,refreshRoute}) {
       if (Number.isInteger(rank) && levels[rank]) state.borders[key] = rank;
     }
     state.last = valid(saved?.last) ? saved.last : 'IT';
+    (fleet.find(input=>input.value===saved?.model) || fleet[0]).checked=true;
     stripe.value = saved?.stripe;
     if (!stripe.value) stripe.selectedIndex = 0;
     (colours.find(input=>input.value===saved?.paint) || colours[0]).checked = true;
@@ -54,6 +91,8 @@ function createBoardingPass({root,reduced,shuffle,refreshRoute}) {
     updatePassport();
   }
   function paint() {
+    state.model = fleet.find(input=>input.checked).value;
+    model(plane,state.model);
     state.stripe = stripe.value;
     state.paint = colours.find(input=>input.checked).value;
     plane.style.setProperty('--body',state.paint);
@@ -118,14 +157,17 @@ function createBoardingPass({root,reduced,shuffle,refreshRoute}) {
     departures.classList.remove('flying');
     departures.inert = false;
   }
-  function show({to,paint=false}={}) {
+  function show({to,paint=false,lesson=false}={}) {
     cancel();
     route(to);
+    departures.classList.toggle('paint-only',paint);
+    if (lesson && valid(to)) return land();
     studio.open = paint;
     academy.hidden = true;
     departures.hidden = false;
-    title.textContent = labels.boardingPass;
+    title.textContent = paint ? get('.paint summary').textContent : labels.boardingPass;
   }
+  get('.fleet-done').onclick=()=>get('.sheet-bar form').requestSubmit();
   function returnToPass() { show({to:id}); focus(); }
   get('.other-flight').onclick = returnToPass;
   function land() {
@@ -265,7 +307,14 @@ function createBoardingPass({root,reduced,shuffle,refreshRoute}) {
 
   restore();
   document.addEventListener('flightsloaded',restore);
-  return {show,cancel,link(url){ url.searchParams.set('to',id); },postcard(key){
+  return {show,cancel,valid,link(url){
+    if (departures.classList.contains('paint-only')) {
+      url.searchParams.set('paint','1');
+      return;
+    }
+    url.searchParams.set('to',id);
+    if (!academy.hidden) url.searchParams.set('lesson','1');
+  },postcard(key){
     detail.hidden = !valid(key);
     if (!detail.hidden) progress(detail,key);
   }};

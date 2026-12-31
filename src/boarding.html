@@ -14,9 +14,14 @@
                     <clipPath id="cockpit"><rect x="28" width="100" height="75"/></clipPath>
                     <path id="fuselage" d="M15 69C51 64 73 84 117 61Q140 55 142 76C151 120 65 99 15 78Z"/>
                   </defs>
-                  <path d="M47 89 40 114 60 93M106 89 118 114 119 93" fill="none" stroke="#142a41" stroke-width="3"/>
-                  <use href="#tyre" x="40" y="114"/><use href="#tyre" x="118" y="114"/>
+                  <g class="wheels"><path d="M47 89 40 114 60 93M106 89 118 114 119 93" fill="none" stroke="#142a41" stroke-width="3"/>
+                  <use href="#tyre" x="40" y="114"/><use href="#tyre" x="118" y="114"/></g>
                   <g stroke="#073674" stroke-width="2.5" stroke-linejoin="round">
+                    <g class="floats" fill="var(--tail)">
+                      <path d="M42 92L51 110 67 95M92 98L104 110 117 96" stroke-width="4" fill="none"/>
+                      <path d="M4 109H96L115 103 107 114Q102 118 92 118H23Z"/>
+                      <path fill="var(--wings)" d="M26 114H126L147 106 139 118Q135 123 126 123H48Z"/>
+                    </g>
                     <path d="M15 76 7 45Q12 34 26 45L49 74Z" fill="var(--tail)"/>
                     <path d="m15 56 4-8 5 8-5-3Z" fill="#fff" stroke="none"/>
                     <ellipse cx="24" cy="74" rx="21" ry="5.5" fill="var(--wings)"/>
@@ -25,12 +30,39 @@
                     <use href="#fuselage" fill="var(--body)"/>
                     <use href="#fuselage" fill="url(#hull)"/>
                     <path class="stripe" d="M19 74Q83 98 124 72" fill="none" stroke="var(--tail)" stroke-width="5"/>
-                    <rect x="123" y="60" width="20" height="36" rx="10" fill="var(--tail)"/>
-                    <path d="M109 70v7m4-7v7m4-7v7"/>
-                    <path d="M78 86Q116 79 110 91L64 105Q28 109 34 102Z" fill="var(--wings)"/>
-                    <path d="M51 98 69 99" stroke="#fff" stroke-width="5"/>
+                    <g class="cargo">
+                      <rect x="32" y="71" width="31" height="19" rx="3" fill="#ffa52e"/>
+                      <path d="M33 76H62M33 81H62M33 86H62" stroke-width="1.5"/>
+                    </g>
+                    <g class="jets">
+                      <path d="M115 62L134 64 148 72 117 72Z" fill="#82dcff"/>
+                      <path d="M128 64L132 72"/>
+                    </g>
+                    <g class="windows" fill="#073674">
+                      <path d="M45 73h55" stroke-dasharray="5 4" stroke-width="7"/>
+                    </g>
+                    <g class="sport">
+                      <path d="M7 68H39V88H7Z" fill="#50719f"/>
+                      <path d="M7 68L16 72V84L7 88Z" fill="#153250"/>
+                      <path d="M86 82L16 109 52 108 111 86Z" fill="var(--wings)"/>
+                      <path d="M37 102L52 102" stroke="white" stroke-width="4"/>
+                    </g>
+                    <g class="piston"><rect x="123" y="60" width="20" height="36" rx="10" fill="var(--tail)"/>
+                    <path d="M109 70v7m4-7v7m4-7v7"/></g>
+                    <g class="low-wing"><path d="M78 86Q116 79 110 91L64 105Q28 109 34 102Z" fill="var(--wings)"/>
+                    <path d="M51 98 69 99" stroke="#fff" stroke-width="5"/></g>
+                    <g class="biplane">
+                      <path d="M31 19L42 96M121 19L104 91" stroke-width="4"/>
+                      <rect x="14" y="9" width="123" height="11" rx="5.5" fill="var(--wings)"/>
+                    </g>
+                    <g class="windows">
+                      <rect x="95" y="91" width="36" height="20" rx="8" fill="var(--tail)"/>
+                      <ellipse cx="127" cy="101" rx="6" ry="10" fill="#56759d"/>
+                      <ellipse cx="128" cy="101" rx="2.7" ry="6" fill="#0b223d"/>
+                    </g>
+                    <g class="piston"><path class="cargo" d="M140 47L158 105M158 47L140 105" stroke-width="4" stroke-linecap="round"/>
                     <g class="prop"><ellipse cx="149" cy="76" rx="4" ry="31" fill="#ffbc28"/></g>
-                    <circle cx="149" cy="76" r="6" fill="#ffce39"/>
+                    <circle cx="149" cy="76" r="6" fill="#ffce39"/></g>
                   </g>
                 </svg>
               </div>
@@ -42,9 +74,11 @@
             </div>
             <details class="paint">
               <summary>{{planeName}}</summary>
+              <fieldset class="fleet"><legend>{{aircraftCollection}}</legend><div>{{aircraftChoices}}</div></fieldset>
               <label>{{design}}<select name="stripe">{{stripeOptions}}</select></label>
               <fieldset><legend>{{colour}}</legend><div class="swatches">{{colours}}</div></fieldset>
             </details>
+            <button type="button" class="lesson-next fleet-done">{{doneFlying}}</button>
             <button type="button" class="lesson-next takeoff">{{startLesson}} {{planeIcon}}</button>
           </div>
           <div class="academy" hidden>

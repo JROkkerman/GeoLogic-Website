@@ -24,7 +24,7 @@
   "privacyMeta": "Privacidad — GeoLogic",
   "privacyDescription": "La versión del App Store, el avance de GeoLogic 5 y esta web tratan los datos de forma distinta. Aquí puedes consultar qué datos utiliza cada uno.",
   "updated": "Actualizado el",
-  "date": "30 de diciembre de 2026",
+  "date": "31 de diciembre de 2026",
   "contents": "En esta página",
   "storeData": "La ficha de la versión 4.2.0 en el App Store indica que los datos de uso pueden utilizarse para el seguimiento. El historial de compras puede vincularse a tu identidad para análisis y funciones de la app. Las interacciones con la app pueden usarse para publicidad, marketing y personalización sin vincularse a tu identidad.",
   "storeLink": "Ver la privacidad de la app en el App Store",
@@ -80,7 +80,7 @@
   "quizTitle": "Quiz de capitales",
   "quizAlt": "Roma es la respuesta correcta a «¿Cuál es la capital de Italia?». Pip explica que Roma rodea la Ciudad del Vaticano.",
   "tourTitle": "Vuelta al mundo diaria",
-  "tourText": "Haz un quiz diario y gana XP en seis ligas.",
+  "tourText": "Juega al quiz diario y gana XP en diez ligas de pilotos.",
   "syncStatus": "La sincronización con iCloud sigue en pruebas en GeoLogic 5.",
   "widgetTitle": "Widgets",
   "widgetText": "Descubre un país en la pantalla de inicio y sigue el quiz con las actividades en directo.",
@@ -94,7 +94,7 @@
   "islandAlt": "Pip con cuatro de seis preguntas respondidas.",
   "collections": "Continentes y premios",
   "scarves": "Consigue tres sellos de un continente para ganar una bufanda para Pip. En la Antártida basta uno. Completa un continente para ganar un sello de oro.",
-  "stampHint": "Toca un sello para abrir una postal.",
+  "stampHint": "Desliza el dedo o usa las flechas para pasar de página. Toca un sello para abrir la postal.",
   "oneStamp": "1 sello",
   "stampCount": "{n} sellos",
   "scarfEG": "Atardecer en la sabana",
@@ -138,7 +138,6 @@
   "goldHint": "En GeoLogic 5, la primera visita te da un recuerdo. Domina el lugar para conseguir la edición de oro.",
   "factsWidget": "Curiosidades de Pip",
   "leagues": "Ligas semanales",
-  "fjord": "Fiordo",
   "weekExample": "Semana de ejemplo · 475 XP",
   "promotion": "Los 7 primeros de 30 ascienden",
   "leagueRules": "Tus XP semanales determinan tu puesto en el grupo. La semana empieza el lunes a las 00:00 UTC.",
@@ -303,7 +302,7 @@
     ],
     [
       "¿Cómo personalizo el avión de Pip?",
-      "En Explore, toca la pista o la paleta. En esta web, abre El avión de Pip y elige un diseño y un color antes del despegue."
+      "En GeoLogic 5, abre Profile → Aircraft collection. En esta web, elige El avión de Pip para probar los seis aviones, diseños y colores."
     ],
     [
       "¿Cómo se ganan las copas semanales?",
@@ -328,6 +327,10 @@
     [
       "¿Cómo comparto una postal?",
       "En el avance de GeoLogic 5, abre una postal o un sello del pasaporte de Pip. Añade una nota, un dato o un sello conseguido. Revisa la imagen y toca Compartir postal. En esta web, abre Postales de Pip para crear un ejemplo. Si no puedes compartirlo, elige Guardar imagen."
+    ],
+    [
+      "¿Cómo vuelo en el mapa de exploración?",
+      "Toca un país en el mapa de la web para volar allí desde tu parada actual. También puedes elegir ambos países debajo del mapa. Toca la distancia para cambiar de unidad. Los sonidos empiezan al despegar. Con Reducir movimiento llegas al instante. Toca la postal al aterrizar para explorar tu destino. Prueba una lección de Italia, Francia o los Países Bajos. Abre Vuelos recientes para repetir un viaje."
     ]
   ],
   "hearPip": "Escuchar el saludo de Pip en inglés",
@@ -390,5 +393,40 @@
   "reverseNL": "¿De qué provincia es capital {city}?",
   "reverseFR": "¿De qué departamento es {city} la sede de la prefectura?",
   "earnedBorder": "Nuevo borde · {level}",
-  "webProgress": "Las respuestas y puntuaciones no se guardan ni se comparten. Borra los datos del sitio para restablecer el pasaporte de muestra."
+  "webProgress": "Las respuestas y puntuaciones no se guardan ni se comparten. Borra los datos del sitio para restablecer el pasaporte de muestra.",
+  "discoveryTitle": "Mapa interactivo",
+  "discoveryHint": "Toca un país para volar allí con Pip o elige una ruta abajo.",
+  "flightSounds": "Sonidos de vuelo",
+  "mapPlus": "Acercar",
+  "mapMinus": "Alejar",
+  "mapWorld": "Vista mundial",
+  "mapUnits": "Cambiar entre kilómetros y millas",
+  "mapOrigin": "Origen",
+  "mapDestination": "Destino",
+  "mapSwap": "Invertir ruta",
+  "mapFly": "Despegar",
+  "mapSkip": "Saltar vuelo",
+  "mapProgress": "Progreso del vuelo",
+  "mapDepart": "Despegue",
+  "mapAir": "En vuelo",
+  "mapLand": "Aterrizaje",
+  "mapArrived": "Llegada",
+  "mapChoose": "Elige un lugar",
+  "mapReady": "Listo para despegar",
+  "mapRetry": "Reintentar",
+  "mapMuted": "Los sonidos de vuelo no están disponibles. El mapa sigue funcionando.",
+  "mapPrivacy": "El mapa de descubrimiento nunca solicita tu ubicación. Esta pestaña recuerda las tres últimas rutas hasta que las borres o cierres la pestaña. Los enlaces compartidos incluyen el origen y el destino.",
+  "lessonNow": "Empezar lección",
+  "recentFlights": "Vuelos recientes",
+  "clearRoutes": "Borrar historial",
+  "shareRoute": "Compartir ruta",
+  "mapCapital": "Capital",
+  "mapReference": "Punto del mapa",
+  "mapArea": "Superficie",
+  "pageBack": "Página anterior",
+  "pageNext": "Página siguiente",
+  "aircraftCollection": "Colección de aviones",
+  "pilotLeagues": "Las diez ligas de pilotos",
+  "pilotNames": "Estudiante de vuelo|Cadete|Piloto júnior|Piloto privado|Piloto comercial|Primer oficial|Primer oficial sénior|Comandante|Comandante sénior|Comandante de élite",
+  "doneFlying": "Listo"
 }

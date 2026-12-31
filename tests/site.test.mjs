@@ -43,9 +43,10 @@ test('only homepages load preview controls, leaving old browser progress alone',
   for(const dir of paths){
     const html=index(dir);
     const home=languages.some(lang=>folder(lang)===dir);
-    assert.equal((html.match(/<script/g)||[]).length,home?4:1);
+    assert.equal((html.match(/<script/g)||[]).length,home?5:1);
     assert.equal(html.includes('assets/postcards.js?v='),home);
     assert.equal(html.includes('assets/boarding.js?v='),home);
+    assert.equal(html.includes('assets/discovery.mjs?v='),home);
     assert.doesNotMatch(html,/Apple Watch|watchOS|iMessage|sticker|assets\/(watch|companions)|aria-controls="messages"/i);
     assert.equal(html.includes('assets/preview.js?v='),home);
     for(const mode of ['system','light','dark'])assert.ok(html.includes('data-mode="'+mode+'"'));
@@ -124,7 +125,7 @@ for(const lang of languages){
     }
     for(const id of ['quiz','passport']){
       assert.ok(html.includes('data-view="'+id+'"'));
-      assert.ok(html.includes('assets/screens/'+lang+'-'+id+'.webp'));
+      assert.ok(html.includes('assets/screens/'+(id==='passport' && lang!=='nl'?'en':lang)+'-'+id+'.webp'));
     }
     for(const clip of ['wave','blink','nod'])assert.ok(html.includes('data-'+clip+'="'));
     assert.match(html,/class="viewer" aria-labelledby="screen-title"/);
@@ -137,7 +138,10 @@ for(const lang of languages){
     const html=index(dir);
     assert.ok(html.includes('<span>'+copy.factAQ+'</span>'));
     const stamps=html.split('<div class="stamps">')[1].split('</div>')[0].match(/<a [^>]+data-stamp="[^"]+"[^>]*>/g);
-    const order=['es','fr'].includes(lang)?['ES','FR','IT','JP']:['FR','IT','JP','NL'];
+    const order=['EG','JP','IT','FR','NL','BR','AU','US'];
+    assert.equal(stamps.filter(tag=>!tag.includes(' hidden')).length,4);
+    assert.ok(html.includes('data-turn="-1" aria-label="'+copy.pageBack+'"'));
+    assert.ok(html.includes('data-turn="1" aria-label="'+copy.pageNext+'"'));
     assert.equal(stamps.length,order.length);
     for(const [i,id] of order.entries()){
       assert.ok(stamps[i].includes('assets/cards/'+id+'.webp" data-stamp="'+id+'"'));
@@ -260,7 +264,13 @@ for(const lang of languages){
     }
     assert.ok(labels.goal.includes('{n}') && labels.goal.includes('{total}'));
     assert.ok(labels.testYourself && labels.reveal);
-    assert.ok(html.includes(lang+'-passport.webp?v=59'));
+    assert.ok(html.includes((lang==='nl'?'nl':'en')+'-passport.webp?v=104'));
+    assert.deepEqual([...sheet.matchAll(/name="model" value="(\w+)"/g)].map(m=>m[1]),
+      ['Scout','Mariner','Courier','Swift','Heritage','Voyager']);
+    assert.ok(index(dir+'support/').includes(copy.questions[15][1]));
+    assert.equal(copy.pilotNames.split('|').length,10);
+    for(const tier of copy.pilotNames.split('|'))assert.ok(html.includes('<li>'+tier+'</li>'));
+    assert.ok(html.includes('<h3>'+copy.pilotNames.split('|')[4]+'</h3>'));
     assert.match(html,/class="globe-button" [^>]*aria-controls="rewards"/);
   });
   test(lang+' Duo opens and closes in the departure lounge in both the showcase and the viewer',()=>{
@@ -344,16 +354,17 @@ for(const lang of languages){
     assert.ok(support.includes('href="https://support.apple.com/'+region+'/108096">'+copy.restoreGuide+'</a>'));
     assert.doesNotMatch(support,/\{restore\}/);
     assert.match(support,/GeoLogic\+/);
-    assert.equal(copy.questions.length,22);
+    assert.equal(copy.questions.length,23);
     const groups=[...support.matchAll(/<section class="faq-group"><h3>(.*?)<\/h3>([\s\S]*?)<\/section>/g)];
     assert.deepEqual(groups.map(m=>m[1]),[copy.gettingStarted,copy.learning,copy.appleFeatures,copy.purchases]
       .map(s=>s.replaceAll('&','&amp;')));
-    assert.deepEqual(groups.map(m=>m[2].match(/<summary>/g).length),[3,13,5,1]);
+    assert.deepEqual(groups.map(m=>m[2].match(/<summary>/g).length),[4,13,5,1]);
     assert.match(support,/iOS 26.*iPadOS 26/);
     assert.ok(support.includes(copy.questions[21][1]));
     assert.ok(privacy.includes(copy.postcardData) && privacy.includes(copy.webPostcard));
     assert.ok(privacy.includes(copy.pathSync) && privacy.includes(copy.webProgress));
     assert.ok(support.includes(copy.questions[17][1]) && support.includes(copy.questions[18][1]));
+    assert.ok(privacy.includes(copy.mapPrivacy) && support.includes(copy.questions[22][1]));
     assert.ok(privacy.includes(copy.friendPrivacy) && privacy.includes(copy.sitePreference));
     assert.ok(support.includes(copy.questions[16][1]));
     for (const fraction of ['10/12','15/18','20/24']) assert.ok(support.includes(fraction));
@@ -432,8 +443,9 @@ test('departure lounge captures and localized quiz and passport screens have com
     for(const bytes of [original,thumb]) assert.equal(bytes.toString('ascii',8,12),'WEBP');
     assert.ok(thumb.length<original.length && thumb.length<120*1024);
   }
-  for(const view of ['quiz','passport']){
-    const images=languages.flatMap(lang=>['','-dark'].map(suffix=>{
+  for(const view of ['quiz','passport','passport-2']){
+    const sources=view==='quiz'?languages:['en','nl'];
+    const images=sources.flatMap(lang=>['','-dark'].map(suffix=>{
       const file=lang+'-'+view+suffix+'.webp';
       const original=readFileSync('assets/screens/'+file);
       const thumb=readFileSync('assets/screens/small/'+file);

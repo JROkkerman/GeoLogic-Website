@@ -52,6 +52,7 @@
         </p>
       </div>
     </section>
+    {{discovery}}
     <section class="highlights" aria-label="{{features}}">
       <article>
         {{widgetIcon}}
@@ -80,15 +81,22 @@
           <div class="spread">
               {{spread}}
           </div>
+          <div class="page-tools" hidden>
+            <button type="button" data-turn="-1" aria-label="{{pageBack}}">‹</button>
+            <span aria-live="polite"></span>
+            <button type="button" data-turn="1" aria-label="{{pageNext}}">›</button>
+          </div>
         </div>
         {{quizScreen}}
         <div class="stamp-book">
           {{passportScreen}}
           <div class="stamps">
-            <button type="button" class="in-book" aria-label="{{collections}}" aria-haspopup="dialog" aria-controls="rewards" hidden></button>
             <button type="button" class="case-button" aria-label="{{journal}}" title="{{journal}}" aria-haspopup="dialog" aria-controls="journal" hidden></button>
             <button type="button" class="globe-button" aria-label="{{collections}}" title="{{collections}}" aria-haspopup="dialog" aria-controls="rewards" hidden></button>
             {{stamps}}
+            <button type="button" data-turn="-1" aria-label="{{pageBack}}" hidden></button>
+            <button type="button" data-turn="1" aria-label="{{pageNext}}" hidden></button>
+            <span class="sr-only" aria-live="polite"></span>
           </div>
         </div>
       </div>
@@ -138,6 +146,7 @@
             <button class="sheet-link" aria-haspopup="dialog" aria-controls="rewards" hidden>{{collections}}</button>
           </div>
           <div class="spread"></div>
+          <div class="page-tools" hidden></div>
           <p>{{stampHint}}</p>
         </div>
       </div>
@@ -383,12 +392,13 @@
             <div>
               <img src="{{root}}assets/previews/arrival.webp" width="84" height="89" loading="lazy" alt="">
               <strong>{{weekExample}}</strong>
-              <h3>{{fjord}}</h3>
+              <h3>{{sampleLeague}}</h3>
               <p>{{promotion}}</p>
             </div>
           </div>
           <ol class="week">{{week}}</ol>
           <p>{{leagueRules}}</p>
+          <details class="league-list"><summary>{{pilotLeagues}}</summary><ol>{{pilotRanks}}</ol></details>
           <h3>{{weeklyCups}}</h3>
           <ol class="cups">{{cups}}</ol>
           <p>{{cupNote}}</p>
@@ -434,6 +444,8 @@
             <button type="button" class="send-card" aria-label="{{sendCard}}" title="{{sendCard}}">{{shareIcon}}</button>
           </div>
           <p id="postcard-fact"></p>
+          <dl class="card-profile" data-capital="{{mapCapital}}" data-reference="{{mapReference}}" data-area="{{mapArea}}"></dl>
+          <button type="button" class="sheet-link card-lesson" aria-haspopup="dialog" aria-controls="boarding" hidden>{{book}}{{lessonNow}}</button>
           <button class="sheet-link customize" aria-haspopup="dialog" aria-controls="postcards" hidden>{{mailIcon}}{{personalize}}</button>
           <div class="border-progress" data-postcard hidden></div>
           <span class="card-status" role="status"></span>
@@ -449,3 +461,4 @@
   <script src="{{root}}{{boardingScript}}" defer></script>
   <script src="{{root}}{{postcardScript}}" defer></script>
   <script src="{{root}}{{previewScript}}" defer></script>
+  <script type="module" src="{{root}}{{mapScript}}"></script>

@@ -28,9 +28,11 @@ export function boardingPass(italy,lang,country,copy,format) {
   const ids = Object.keys(regions);
   const arrivalOptions = options(ids,ids.map(id=>country.of(id)));
   const stripeOptions = options(['explorer','racing','wave','mail','plain'],copy.designs.split('|'));
+  const aircraftChoices = ['Scout','Mariner','Courier','Swift','Heritage','Voyager'].map(model=>
+    '<label><input class="sr-only" type="radio" name="model" value="'+model+'"'+(model==='Scout'?' checked':'')+'><span>'+model+'</span></label>').join('');
   const paints = copy.colours.split('|');
   assert.equal(paints.length,palette.length);
   const colours = palette.map((value,i)=>'<label style="--paint:'+value+'"><input class="sr-only" type="radio" name="paint" value="'+value+'" aria-label="'+format(paints[i])+'"'+(i===0?' checked':'')+'><span></span></label>').join('');
   const courseData = JSON.stringify({regions,labels}).replaceAll('&','&amp;').replaceAll('<','&lt;');
-  return {courseData,arrivalOptions,stripeOptions,colours,antarctica:country.of('AQ')};
+  return {aircraftChoices,courseData,arrivalOptions,stripeOptions,colours,antarctica:country.of('AQ')};
 }

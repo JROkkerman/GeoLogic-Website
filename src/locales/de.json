@@ -24,7 +24,7 @@
   "privacyMeta": "Datenschutz — GeoLogic",
   "privacyDescription": "Die App Store-Version, die Vorschau auf GeoLogic 5 und diese Website verarbeiten Daten unterschiedlich. Hier erfährst du, welche Daten sie jeweils nutzen.",
   "updated": "Aktualisiert am",
-  "date": "30. Dezember 2026",
+  "date": "31. Dezember 2026",
   "contents": "Auf dieser Seite",
   "storeData": "Laut den Datenschutzangaben zu Version 4.2.0 im App Store können Nutzungsdaten zum Tracking verwendet werden. Die Kaufhistorie kann für Analysen und App-Funktionen mit dir verknüpft werden. Interaktionen mit der App können ohne Verknüpfung mit deiner Identität für Werbung, Marketing und Personalisierung genutzt werden.",
   "storeLink": "Datenschutzangaben im App Store ansehen",
@@ -80,7 +80,7 @@
   "quizTitle": "Hauptstadtquiz",
   "quizAlt": "Rom ist die richtige Antwort auf die Frage „Was ist die Hauptstadt Italiens?“ Pip erklärt, dass Rom die Vatikanstadt umschließt.",
   "tourTitle": "Tägliche Weltreise",
-  "tourText": "Spiele täglich und sammle XP in sechs Ligen.",
+  "tourText": "Spiele das tägliche Quiz und sammle XP in zehn Pilotenligen.",
   "syncStatus": "Die iCloud-Synchronisierung in GeoLogic 5 wird noch getestet.",
   "widgetTitle": "Widgets",
   "widgetText": "Entdecke ein Land auf dem Home-Bildschirm und verfolge ein Quiz per Live-Aktivität.",
@@ -94,7 +94,7 @@
   "islandAlt": "Pip mit vier von sechs beantworteten Fragen.",
   "collections": "Kontinente & Belohnungen",
   "scarves": "Sammle drei Stempel auf einem Kontinent für einen Schal für Pip. In der Antarktis reicht einer. Für jeden vollständigen Kontinent gibt es ein Goldsiegel.",
-  "stampHint": "Tippe auf einen Stempel, um eine Postkarte zu öffnen.",
+  "stampHint": "Wische oder nutze die Pfeile zum Blättern. Tippe auf eine Marke, um die Postkarte zu öffnen.",
   "oneStamp": "1 Stempel",
   "stampCount": "{n} Stempel",
   "scarfEG": "Abendsonne der Savanne",
@@ -138,7 +138,6 @@
   "goldHint": "In GeoLogic 5 erhältst du beim ersten Besuch ein Souvenir. Meistere den Ort für die Goldausgabe.",
   "factsWidget": "Pips Fakten",
   "leagues": "Wochenligen",
-  "fjord": "Fjord",
   "weekExample": "Beispielwoche · 475 XP",
   "promotion": "Die besten 7 von 30 steigen auf",
   "leagueRules": "Deine wöchentlichen XP bestimmen deinen Gruppenrang. Die Woche beginnt montags um 00:00 UTC.",
@@ -303,7 +302,7 @@
     ],
     [
       "Wie gestalte ich Pips Flugzeug?",
-      "Tippe in Explore auf die Startbahn oder die Palette. Öffne hier Pips Flugzeug und wähle vor dem Start Design und Farbe."
+      "Öffne in GeoLogic 5 Profile → Aircraft collection. Wähle auf der Website Pips Flugzeug und probiere alle sechs Flugzeuge, Designs und Farben aus."
     ],
     [
       "Wie verdiene ich Wochenpokale?",
@@ -328,6 +327,10 @@
     [
       "Wie teile ich eine Postkarte?",
       "Öffne in der Vorschau von GeoLogic 5 eine Postkarte oder einen Stempel in Pips Pass. Ergänze eine Nachricht, einen Fakt oder einen gesammelten Stempel. Prüfe das Bild und tippe auf „Postkarte teilen“. Auf dieser Website kannst du unter „Pips Postkarten“ ein Beispiel erstellen. Falls Teilen nicht verfügbar ist, wähle „Bild sichern“."
+    ],
+    [
+      "Wie fliege ich auf der Entdeckerkarte?",
+      "Tippe auf der Website auf ein Land, um vom aktuellen Ort dorthin zu fliegen. Du kannst auch beide Länder unter der Karte wählen. Tippe auf die Entfernung, um die Einheit zu wechseln. Die Geräusche starten erst beim Abflug. Mit Bewegung reduzieren kommst du sofort an. Tippe nach der Landung auf die Postkarte, um dein Ziel zu erkunden. Für Italien, Frankreich und die Niederlande gibt es eine Probelektion. Unter Letzte Flüge kannst du eine Reise wiederholen."
     ]
   ],
   "hearPip": "Pips Begrüßung auf Englisch abspielen",
@@ -390,5 +393,40 @@
   "reverseNL": "In welcher Provinz ist {city} die Hauptstadt?",
   "reverseFR": "Zu welchem Département gehört die Präfektur {city}?",
   "earnedBorder": "Neuer Markenrand · {level}",
-  "webProgress": "Antworten und Punktzahlen werden weder gespeichert noch geteilt. Das Löschen der Websitedaten setzt den Beispielpass zurück."
+  "webProgress": "Antworten und Punktzahlen werden weder gespeichert noch geteilt. Das Löschen der Websitedaten setzt den Beispielpass zurück.",
+  "discoveryTitle": "Entdeckerkarte",
+  "discoveryHint": "Tippe auf ein Land, um mit Pip dorthin zu fliegen, oder wähle unten eine Route.",
+  "flightSounds": "Fluggeräusche",
+  "mapPlus": "Vergrößern",
+  "mapMinus": "Verkleinern",
+  "mapWorld": "Weltansicht",
+  "mapUnits": "Zwischen Kilometern und Meilen wechseln",
+  "mapOrigin": "Von",
+  "mapDestination": "Nach",
+  "mapSwap": "Route umkehren",
+  "mapFly": "Flug starten",
+  "mapSkip": "Flug überspringen",
+  "mapProgress": "Flugfortschritt",
+  "mapDepart": "Abflug",
+  "mapAir": "Im Flug",
+  "mapLand": "Landung",
+  "mapArrived": "Angekommen",
+  "mapChoose": "Ort wählen",
+  "mapReady": "Bereit zum Abflug",
+  "mapRetry": "Erneut versuchen",
+  "mapMuted": "Fluggeräusche sind nicht verfügbar. Die Karte funktioniert weiterhin.",
+  "mapPrivacy": "Die Entdeckerkarte fragt deinen Standort nie ab. Dieser Tab speichert die letzten drei Routen, bis du sie löschst oder den Tab schließt. Ein geteilter Link enthält Start und Ziel.",
+  "lessonNow": "Lektion starten",
+  "recentFlights": "Letzte Flüge",
+  "clearRoutes": "Verlauf löschen",
+  "shareRoute": "Route teilen",
+  "mapCapital": "Hauptstadt",
+  "mapReference": "Kartenpunkt",
+  "mapArea": "Fläche",
+  "pageBack": "Vorherige Seite",
+  "pageNext": "Nächste Seite",
+  "aircraftCollection": "Flugzeugsammlung",
+  "pilotLeagues": "Alle zehn Pilotenligen",
+  "pilotNames": "Flugschüler|Kadett|Juniorpilot|Privatpilot|Berufspilot|Erster Offizier|Leitender Erster Offizier|Kapitän|Senior-Kapitän|Elite-Kapitän",
+  "doneFlying": "Fertig"
 }

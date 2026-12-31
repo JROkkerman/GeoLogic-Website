@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @source "./home.html";
 @source "./boarding.html";
+@source "./discovery.html";
 @source "./sheet-bar.html";
 @source "./layout.html";
 @source "./support.html";
@@ -264,13 +265,13 @@ fieldset { min-width:0 }
 .book-tools svg { flex:none }
 .book-tools .open-book { font-size:1.125rem; letter-spacing:-.03em; text-align:left; margin-right:auto }
 .open-book svg { width:16px }
-.spread { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px 5px }
+.spread { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px 5px }
 .spread a { display:flex; flex-direction:column; align-items:center; text-align:center; min-height:44px; border-radius:10px }
 .spread a:is(:hover,:focus-visible) { background:var(--color-surface); color:var(--color-accent) }
 .spread img { display:block; width:100%; max-width:110px; height:auto }
 .spread span { font-size:1rem; line-height:1.25; font-weight:620; hyphens:auto }
 .wide-book .spread span { font-size:.8125rem }
-:root:not([data-device=duo]) .spread a:nth-child(n+9) { display:none }
+
 [data-device=duo] .spread { grid-template-columns:repeat(5,minmax(0,1fr)) }
 [data-device=duo] .wide-book { border-radius:18px }
 #book { width:min(92%,700px) }
@@ -289,18 +290,26 @@ fieldset { min-width:0 }
   #book .spread, [data-device=duo] #book .spread { grid-template-columns:repeat(2,minmax(0,1fr)) }
 }
 .stamps {
-  position:absolute; inset:26.8% 5.5% 19.5%; display:grid; grid-template-columns:1fr 1fr;
+  position:absolute; inset:35.2% 5.5% 16.7%; display:grid; grid-template-columns:1fr 1fr;
   grid-template-rows:1fr 1fr; place-items:center; pointer-events:none
 }
-.stamps a { width:88%; min-width:44px; aspect-ratio:1; border-radius:16%; pointer-events:auto; touch-action:manipulation }
-.stamps .in-book {
-  position:absolute; top:-11.5%; left:14%; width:67%; height:9%; min-height:44px;
-  transform:translateY(-50%); pointer-events:auto; border-radius:8px; cursor:pointer
+.stamps a { width:88%; min-width:44px; height:93%; border-radius:16%; pointer-events:auto; touch-action:manipulation }
+.stamps [data-turn] {
+  position:absolute; top:109%; width:max(18%,44px); height:max(16%,44px); transform:translateY(-50%);
+  pointer-events:auto; border-radius:12px
 }
+.stamps [data-turn="-1"] { left:-4% }
+.stamps [data-turn="1"] { right:-4% }
+.stamps [data-turn][aria-disabled=true] { cursor:default; outline:none; background:none }
+:is(.stamp-book,.wide-book,#book .sheet-content) { touch-action:pan-y pinch-zoom; user-select:none }
+.spread img,.stamp-book img { -webkit-user-drag:none }
+.page-tools { display:flex; align-items:center; justify-content:space-between; margin-top:12px; color:var(--color-muted); font-weight:580; font-size:.9375rem }
+.page-tools button { width:44px; height:44px; font-size:1.75rem; color:var(--color-accent) }
+.page-tools button[aria-disabled=true] { opacity:.36; cursor:default }
 .stamps :is(a,button):is(:hover,:focus-visible) { outline:2px solid var(--color-accent); outline-offset:0; background:#3988ff16 }
 /* The suitcase and globe are part of the simulator image, including at full zoom. */
 .stamps :is(.case-button,.globe-button) {
-  position:absolute; top:-32%; transform:translateY(-50%); width:max(16%,24px); height:max(10%,30px);
+  position:absolute; top:-53%; transform:translateY(-50%); width:max(16%,24px); height:max(10%,30px);
   border-radius:30%; pointer-events:auto; cursor:pointer
 }
 .stamps .case-button { right:13% }
@@ -865,6 +874,30 @@ html:has(dialog[open]) { overflow:hidden }
 .export-image:not(.save-local) svg:nth-child(2),.export-image.save-local svg:first-child { display:none }
 #postcards .export-note { font-size:.875rem; line-height:1.3; text-align:center; text-wrap:balance; min-height:2.6em }
 
+.aircraft:not([data-model=Heritage]) .biplane,
+.aircraft:not([data-model=Mariner]) .floats,
+.aircraft:not([data-model=Courier]) .cargo,
+.aircraft:not([data-model=Swift]) .sport,
+.aircraft:not([data-model=Voyager]) .windows,
+.aircraft:not(:is([data-model=Voyager],[data-model=Swift])) .jets,
+.aircraft:is([data-model=Swift],[data-model=Voyager]) .piston,
+.aircraft:is([data-model=Swift],[data-model=Voyager],[data-model=Mariner]) .wheels,
+.aircraft[data-model=Swift] .low-wing { display:none }
+.aircraft[data-model=Voyager] .stripe { transform:translateY(3px) }
+.aircraft[data-model=Swift] .stripe { transform:translateY(-5px) }
+.aircraft[data-model=Heritage] image { transform:translateY(10px) }
+.fleet>div { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin:9px 0 12px }
+.fleet label { display:grid; text-align:center; font-size:clamp(.8125rem,3.8vw,.94rem); border:2px solid transparent; border-radius:15px; padding:2px 2px 6px; background:var(--color-surface); cursor:pointer }
+.fleet .aircraft { position:static; width:100%; max-height:68px; margin:auto }
+.fleet label:has(:checked) { color:var(--color-accent); border-color:currentColor }
+.fleet label:focus-within { outline:2px solid var(--color-accent); outline-offset:2px }
+.league-list { margin-top:12px }
+.league-list summary { cursor:pointer; padding:12px 0; color:var(--color-accent); font-weight:620 }
+.league-list ol { list-style:decimal; padding-left:1.8rem; line-height:1.85 }
+.card-profile { margin:12px 0 4px; display:grid; grid-template-columns:auto 1fr; gap:4px 16px; font-size:1rem }
+.card-profile dt { color:var(--color-muted) }
+.card-profile dd { text-align:right; font-weight:620; overflow-wrap:anywhere }
+
 /* The boarding pass opens the lesson in place. */
 .pass-link,.takeoff {
   display:inline-flex; align-items:center; justify-content:center; gap:10px;
@@ -899,6 +932,8 @@ html:has(dialog[open]) { overflow:hidden }
 .boarding-route b { display:flex; align-items:center; gap:6px; color:var(--color-accent); font-size:.9375rem }
 .boarding-route select { position:absolute; inset:0; width:100%; height:100%; cursor:pointer; opacity:0 }
 .ticket:focus-within,.swatches input:focus-visible+span { outline:3px solid var(--color-accent); outline-offset:3px }
+.departures:not(.paint-only) .fleet-done,.paint-only :is(.takeoff,.boarding-route,.paint summary,.runway>span) { display:none }
+.paint-only .paint { margin-top:16px }
 .paint { margin-top:10px; font-weight:600 }
 .paint summary,.other-flight { color:var(--color-accent); min-height:44px; display:flex; align-items:center; font-weight:630 }
 .paint[open] summary::after { transform:rotate(225deg); margin-bottom:-3px }
@@ -956,3 +991,132 @@ html:has(dialog[open]) { overflow:hidden }
   .deck .lesson-tools button { font-size:.9rem; flex:1 }
 }
 @media (prefers-reduced-motion:reduce) { .flying .prop { animation:none } }
+
+/* One in-page map, with native route pickers for small islands and keyboards. */
+.discovery { border-top:1px solid var(--color-line); padding:40px 0 42px; scroll-margin-top:16px }
+.discovery-heading { display:grid; grid-template-columns:1fr auto; align-items:center; gap:9px 24px; margin-bottom:22px }
+.discovery-heading h2 { font-size:clamp(2rem,3.8vw,3rem); font-weight:770; letter-spacing:-.043em; line-height:1.04 }
+.discovery-heading p { color:var(--color-muted); font-weight:450; line-height:1.45; font-size:1.0625rem; text-wrap:pretty }
+.map-sound { display:flex; grid-area:1/2/3/3; align-items:center; gap:10px; cursor:pointer; font-weight:600; min-height:44px }
+.map-sound svg { display:none }
+.map-sound input { appearance:none; cursor:pointer; width:48px; height:29px; background:var(--color-muted); border-radius:20px; padding:3px; flex:none }
+.map-sound input::before { content:""; display:block; background:white; border-radius:50%; width:23px; height:23px; box-shadow:0 1px 5px #0e223044; transition:transform .18s }
+.map-sound input:checked { background:#0877eb }
+.map-sound input:checked::before { transform:translateX(19px) }
+.atlas-card { overflow:hidden; background:var(--color-surface); border-radius:28px; isolation:isolate }
+.atlas-stage { height:clamp(345px,40vw,456px); background:#98d7f0; position:relative; isolation:isolate; overflow:hidden; user-select:none; -webkit-user-select:none }
+[data-theme=dark] .atlas-stage { background:#102e4a }
+.atlas-stage canvas { position:absolute; width:100%; height:100%; inset:0 }
+.earth { touch-action:pan-y pinch-zoom; cursor:crosshair }
+.magnified .earth { touch-action:pinch-zoom }
+.earth:active { cursor:grabbing }
+.track,.map-pin,.map-pilot,.flight-banner { pointer-events:none }
+.map-pin,.map-pilot { position:absolute; left:0; top:0 }
+.map-pilot { width:clamp(60px,10vw,106px); aspect-ratio:164/126; filter:drop-shadow(0 3px 4px #04184255) }
+.map-pilot .aircraft { position:static; width:100%; height:100%; overflow:visible }
+.map-pin::before { content:""; position:absolute; width:15px; height:15px; top:-7.5px; left:-7.5px; border-radius:100%; border:3px solid white; background:#0752d7; box-shadow:0 1px 5px #102e4a88 }
+.map-pin span {
+  position:absolute; top:13px; left:0; width:max-content; transform:translateX(calc(-50% + var(--shift,0px))); display:flex; align-items:center; gap:6px; padding:6px 10px;
+  max-width:min(44vw,210px); font-weight:650; color:#082349; background:white; box-shadow:0 2px 6px #06214736; border-radius:19px
+}
+.map-pin.above span { top:auto; bottom:14px }
+.map-pin img { width:20px; height:16px; flex:none; object-fit:cover; border-radius:3px; box-shadow:0 0 0 1px #0b2f5514 }
+.map-pin b { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:.9375rem; line-height:1.22; letter-spacing:-.02em }
+.map-zoom,.map-distance {
+  position:absolute; top:16px; border-radius:20px; background:color-mix(in srgb,var(--color-paper) 94%,transparent);
+  box-shadow:0 2px 12px #102e4a29,0 0 0 1px #0423490d; overflow:hidden
+}
+.map-zoom { left:16px; display:grid }
+.map-zoom button,.reverse-flight { display:grid; place-items:center; width:44px; height:44px; font-size:1.35rem; font-weight:550; color:var(--color-accent) }
+.map-zoom button:focus-visible { outline-offset:-4px; border-radius:14px }
+.map-zoom button:disabled { color:var(--color-muted); opacity:.55 }
+.map-zoom button+button { border-top:1px solid var(--color-line) }
+.map-distance { right:16px; border-radius:25px; padding:0 16px; min-height:44px; font-size:.9375rem; font-weight:680; font-variant-numeric:tabular-nums }
+.flight-banner { position:absolute; left:50%; bottom:16px; transform:translateX(-50%); width:max-content; max-width:94%; display:flex; gap:12px; align-items:center; padding:11px 18px; border-radius:20px; background:#051e3af5; color:white; box-shadow:0 4px 14px #07244138 }
+.flight-banner img { width:66px; height:48px; object-fit:cover; flex:none; border-radius:12px; margin-left:-6px }
+.flight-banner>div { min-width:min(200px,50vw); overflow-wrap:anywhere; line-height:1.25 }
+.flight-banner small { color:#ffdc91; font-weight:700; font-size:.75rem; letter-spacing:.08em; text-transform:uppercase }
+.flight-banner strong { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; color:white; font-weight:650; margin-top:1px; letter-spacing:-.018em }
+.flight-banner progress { display:block; margin-top:7px; width:100%; height:4px; overflow:hidden; border-radius:3px; appearance:none; background:#394e64; border:none }
+.flight-banner progress::-webkit-progress-bar { background:#394e64 }
+.flight-banner progress::-webkit-progress-value { background:#60caff }
+.flight-banner progress::-moz-progress-bar { background:#60caff }
+.map-controls { display:grid; grid-template-columns:1fr auto 1fr auto; gap:clamp(12px,3vw,44px); padding:19px clamp(18px,3.2vw,34px); align-items:center }
+.map-place { position:relative; display:grid; min-width:0; gap:3px; border-radius:8px }
+.map-place span { font-size:.875rem; font-weight:550; color:var(--color-muted) }
+.map-place strong { display:flex; align-items:center; gap:9px; font-size:clamp(1rem,2vw,1.375rem); font-weight:680; letter-spacing:-.03em; overflow-wrap:anywhere; line-height:1.15 }
+.map-place strong::after { content:""; display:inline-block; flex:none; width:9px; height:9px; border:solid var(--color-accent); border-width:0 2px 2px 0; transform:rotate(45deg); margin:0 4px 4px 0 }
+.map-place select { appearance:none; max-width:100%; min-width:0; overflow:hidden; opacity:0; position:absolute; inset:0; width:100%; height:100%; font-size:1rem; cursor:pointer }
+.map-place:focus-within { outline:3px solid var(--color-accent); outline-offset:5px }
+.reverse-flight { border-radius:50%; background:var(--color-paper); box-shadow:0 2px 5px #0b254215 }
+.map-go { display:inline-flex; align-items:center; justify-content:center; gap:9px; min-width:180px; min-height:50px; border-radius:26px; padding:10px 24px; background:var(--color-accent); color:var(--color-paper); font-weight:650; font-size:1.0625rem; letter-spacing:-.02em }
+.map-go svg { transform:rotate(-18deg); flex:none }
+.map-go:hover { filter:brightness(.92) }
+.flying :is(.reverse-flight,.map-place) { opacity:.64 }
+.atlas-card:has(+.map-error:not([hidden])) { display:none }
+.atlas-card[aria-busy=true] :is(.map-zoom,.map-distance,.map-pin,.map-pilot) { visibility:hidden }
+.map-error { margin-top:12px; color:var(--color-muted) }
+.map-error button { color:var(--color-accent); font-weight:600; min-height:44px }
+@media (max-width:48rem) {
+  .discovery { padding:29px 0 32px }
+  .discovery-heading { gap:8px 14px; margin-bottom:16px }
+  .discovery-heading h2 { font-size:clamp(1.5rem,6.1vw,2.25rem); overflow-wrap:anywhere; text-wrap:balance }
+  .discovery-heading p { grid-column:1/-1; font-size:1rem }
+  .map-sound { grid-area:1/2; gap:7px; font-size:.875rem }
+  .atlas-card { border-radius:23px }
+  .atlas-stage { height:clamp(308px,70vw,375px) }
+  .map-controls { padding:14px 14px 16px; gap:14px 8px; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) }
+  .map-actions { grid-column:1/-1; width:100% }
+  .map-go { width:100%; min-width:0 }
+  .map-zoom { top:10px; left:10px }
+  .map-distance { top:10px; right:10px; font-size:.875rem }
+  .map-pin b { font-size:.8125rem }
+  .map-place strong { font-size:1rem; text-wrap:pretty; gap:5px }
+  .map-pin span { padding:5px 7px }
+  .flight-banner { bottom:10px }
+  .flight-banner>div { min-width:min(175px,45vw) }
+}
+@media (max-width:34rem) {
+  .map-sound span { position:absolute; width:1px; height:1px; clip-path:inset(100%); overflow:hidden }
+  .map-sound svg { display:block }
+}
+.map-sound:has(:checked) .sound-off,.map-sound:not(:has(:checked)) .sound-on { display:none }
+@media (prefers-reduced-motion:reduce) { .map-sound input::before { transition:none } }
+
+/* Keep the flight actions within the map, including the landing postcard. */
+.map-open { position:absolute; inset:0; pointer-events:auto; border-radius:inherit }
+.landed .flight-banner { padding-right:34px }
+.map-open::after { content:""; position:absolute; top:calc(50% - 5px); right:17px; width:10px; height:10px; transform:rotate(45deg); border:solid white; border-width:2px 2px 0 0 }
+.map-open:hover { background:#ffffff0f }
+.map-actions { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:4px 10px }
+.map-actions:has(.map-lesson:not([hidden])) { flex-direction:column-reverse }
+.map-lesson { width:100%; padding:11px 20px; border-radius:30px; background:var(--color-accent); color:var(--color-paper); font-weight:650; min-height:46px }
+.map-actions:has(.map-lesson:not([hidden])) .map-go { min-height:44px; background:none; color:var(--color-accent); font-size:.9375rem; padding:0 6px }
+.map-tools,.route-list { margin:0 clamp(14px,3vw,34px); border-top:1px solid var(--color-line) }
+.map-tools { display:flex; gap:4px 16px; justify-content:space-between; align-items:center; padding:4px 0 }
+.map-tools button,.route-list button { color:var(--color-accent); font-size:.9375rem; font-weight:600; min-height:44px; display:flex; align-items:center; gap:7px; overflow-wrap:anywhere; border-radius:10px }
+.map-tools svg { flex:none; width:20px }
+.map-tools .map-fleet svg { transform:rotate(-18deg) }
+.map-tools button:disabled { opacity:.55 }
+.map-tools button:enabled:hover,.route-list button:hover { text-decoration:underline }
+.route-list { padding:8px 0; display:flex; align-items:center; flex-wrap:wrap }
+.route-list>div { flex:auto; display:flex; flex-wrap:wrap; gap:4px 10px }
+.route-list>div button { border-radius:16px; background:var(--color-paper); padding:8px 14px; text-align:left }
+.route-list .clear-routes { color:var(--color-muted) }
+.map-feedback { text-align:center; font-weight:550; color:var(--color-muted) }
+.map-feedback span:not(:empty),.map-feedback input { display:block; margin:auto; padding:6px 6px 16px; width:92% }
+@media (max-width:38rem) {
+  .map-tools button { font-size:.875rem; gap:5px }
+  .map-tools { gap:8px }
+  .map-tools .map-share { width:44px; flex:none; justify-content:center }
+  .map-tools .map-share span { display:none }
+  .map-tools:has(.map-history:not([hidden])) .map-fleet span { display:none }
+  .map-tools:has(.map-history:not([hidden])) .map-fleet { width:44px; flex:none; justify-content:center }
+  .route-list>div,.route-list>div button { width:100% }
+  .route-list .clear-routes { margin:auto }
+  .landed .flight-banner>div { min-width:0 }
+  .landed .flight-banner { gap:8px }
+  .map-actions:has(.map-lesson:not([hidden])) { flex-direction:row-reverse; gap:5px }
+  .map-actions:has(.map-lesson:not([hidden])) button { flex:1; padding-inline:7px; line-height:1.2; min-width:0; overflow-wrap:anywhere }
+  .map-actions:has(.map-lesson:not([hidden])) .map-go svg { display:none }
+}

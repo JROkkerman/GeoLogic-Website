@@ -24,7 +24,7 @@
   "privacyMeta": "Privacybeleid — GeoLogic",
   "privacyDescription": "De App Store-versie, de preview van GeoLogic 5 en deze website gaan elk anders met gegevens om. Hier lees je welke gegevens ze gebruiken.",
   "updated": "Bijgewerkt op",
-  "date": "30 december 2026",
+  "date": "31 december 2026",
   "contents": "Op deze pagina",
   "storeData": "Volgens de privacyinformatie voor versie 4.2.0 in de App Store kunnen gebruiksgegevens worden gebruikt om je te volgen. Je aankoopgeschiedenis kan aan jou worden gekoppeld voor analyses en appfuncties. Interacties met de app kunnen zonder koppeling aan je identiteit worden gebruikt voor advertenties, marketing en personalisatie.",
   "storeLink": "Bekijk de privacyinformatie in de App Store",
@@ -80,7 +80,7 @@
   "quizTitle": "Hoofdstedenquiz",
   "quizAlt": "Rome is het juiste antwoord op de vraag “Wat is de hoofdstad van Italië?” Pip vertelt dat Rome Vaticaanstad omsluit.",
   "tourTitle": "Dagelijkse wereldreis",
-  "tourText": "Speel de dagquiz en verdien XP in zes competities.",
+  "tourText": "Speel de dagquiz en verdien XP in tien pilotenklassen.",
   "syncStatus": "We testen iCloud-synchronisatie nog in GeoLogic 5.",
   "widgetTitle": "Widgets",
   "widgetText": "Ontdek een land op je beginscherm en volg een quiz met live activiteiten.",
@@ -94,7 +94,7 @@
   "islandAlt": "Pip bij vier van de zes beantwoorde vragen.",
   "collections": "Continenten en beloningen",
   "scarves": "Verzamel drie stempels op een continent voor een sjaal voor Pip. Op Antarctica is één genoeg. Maak een continent compleet voor een gouden zegel.",
-  "stampHint": "Tik op een stempel om een ansichtkaart te openen.",
+  "stampHint": "Veeg of gebruik de pijlen om te bladeren. Tik op een zegel om de ansichtkaart te openen.",
   "oneStamp": "1 stempel",
   "stampCount": "{n} stempels",
   "scarfEG": "Savannezon",
@@ -138,7 +138,6 @@
   "goldHint": "In GeoLogic 5 krijg je bij je eerste bezoek een souvenir. Beheers de plek voor de gouden editie.",
   "factsWidget": "Weetjes van Pip",
   "leagues": "Weekcompetities",
-  "fjord": "Fjord",
   "weekExample": "Voorbeeldweek · 475 XP",
   "promotion": "De beste 7 van 30 promoveren",
   "leagueRules": "Je week-XP bepaalt je plek in de groep. De week begint op maandag om 00.00 UTC.",
@@ -303,7 +302,7 @@
     ],
     [
       "Hoe pas ik het vliegtuig van Pip aan?",
-      "Tik in Ontdek op de startbaan of het palet. Open op deze site Het vliegtuig van Pip en kies voor vertrek een ontwerp en kleur."
+      "Open in GeoLogic 5 Profiel → Vliegtuigcollectie. Kies op deze website Het vliegtuig van Pip en probeer alle zes vliegtuigen, ontwerpen en kleuren."
     ],
     [
       "Hoe werken weekbekers?",
@@ -328,6 +327,10 @@
     [
       "Hoe deel ik een ansichtkaart?",
       "Open in de preview van GeoLogic 5 een kaart of een stempel in Pips paspoort. Voeg een kort bericht of weetje toe of toon een verdiende stempel. Bekijk de kaart en tik op Deel ansichtkaart. Kies op deze site Pips ansichtkaarten om een voorbeeld te maken. Kun je niet delen, kies dan Bewaar afbeelding."
+    ],
+    [
+      "Hoe vlieg ik op de ontdekkingskaart?",
+      "Tik op een land op de kaart van de website om er vanaf je huidige plek naartoe te vliegen. Je kunt ook beide landen onder de kaart kiezen. Tik op de afstand om van eenheid te wisselen. Geluiden starten pas als je vliegt. Met Verminder beweging kom je direct aan. Tik na aankomst op de ansichtkaart om je bestemming te ontdekken. Voor Italië, Frankrijk en Nederland is er een proefles. Via Recente vluchten kun je een reis opnieuw beleven."
     ]
   ],
   "hearPip": "Speel Pips begroeting af in het Engels",
@@ -390,5 +393,40 @@
   "reverseNL": "Van welke provincie is {city} de hoofdstad?",
   "reverseFR": "Van welk departement is {city} de prefectuur?",
   "earnedBorder": "Postzegel verbeterd · {level}",
-  "webProgress": "Antwoorden en scores worden niet opgeslagen of gedeeld. Wis de sitegegevens om het voorbeeldpaspoort te herstellen."
+  "webProgress": "Antwoorden en scores worden niet opgeslagen of gedeeld. Wis de sitegegevens om het voorbeeldpaspoort te herstellen.",
+  "discoveryTitle": "Ontdekkingskaart",
+  "discoveryHint": "Tik op een land om er met Pip naartoe te vliegen of kies hieronder je route.",
+  "flightSounds": "Vluchtgeluiden",
+  "mapPlus": "Zoom in",
+  "mapMinus": "Zoom uit",
+  "mapWorld": "Wereldkaart",
+  "mapUnits": "Wissel tussen kilometers en mijlen",
+  "mapOrigin": "Van",
+  "mapDestination": "Naar",
+  "mapSwap": "Draai de route om",
+  "mapFly": "Start vlucht",
+  "mapSkip": "Vlucht overslaan",
+  "mapProgress": "Voortgang van de vlucht",
+  "mapDepart": "Vertrek",
+  "mapAir": "Onderweg",
+  "mapLand": "Landing",
+  "mapArrived": "Aangekomen",
+  "mapChoose": "Kies een plek",
+  "mapReady": "Klaar voor vertrek",
+  "mapRetry": "Opnieuw",
+  "mapMuted": "Vluchtgeluiden zijn niet beschikbaar. De kaart werkt wel.",
+  "mapPrivacy": "De ontdekkingskaart vraagt nooit om je locatie. Dit tabblad onthoudt de laatste drie routes totdat je ze wist of het tabblad sluit. Een gedeelde routelink bevat de twee bestemmingen.",
+  "lessonNow": "Start les",
+  "recentFlights": "Recente vluchten",
+  "clearRoutes": "Geschiedenis wissen",
+  "shareRoute": "Deel route",
+  "mapCapital": "Hoofdstad",
+  "mapReference": "Kaartpin",
+  "mapArea": "Oppervlakte",
+  "pageBack": "Vorige pagina",
+  "pageNext": "Volgende pagina",
+  "aircraftCollection": "Vliegtuigcollectie",
+  "pilotLeagues": "Alle tien pilotenklassen",
+  "pilotNames": "Leerling-piloot|Cadet|Junior piloot|Privépiloot|Beroepspiloot|Eerste officier|Senior eerste officier|Gezagvoerder|Senior gezagvoerder|Elitegezagvoerder",
+  "doneFlying": "Gereed"
 }
