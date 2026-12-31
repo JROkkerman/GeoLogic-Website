@@ -33,11 +33,11 @@
   "contact": "Contact",
   "privacyMail": "Confidentialité de GeoLogic",
   "emailContact": "Pour toute question ou demande relative à la confidentialité, écrivez à Jarik Okkerman à l’adresse {email}. Nous utilisons votre adresse et les informations fournies pour vous répondre. Vous pouvez demander la suppression des échanges. Nous n’avons pas accès à vos progrès sur votre appareil.",
-  "homeMeta": "GeoLogic – Apprendre la géographie sur iPhone et iPad",
-  "homeDescription": "Apprends les pays, les drapeaux et les capitales avec GeoLogic sur iPhone et iPad. Explore 242 destinations avec Pip sur la carte interactive de GeoLogic 5 en avant-première.",
+  "homeMeta": "GeoLogic – Appli de géographie pour iPhone et iPad",
+  "homeDescription": "Apprends les pays, les drapeaux et les capitales avec GeoLogic sur iPhone et iPad. Essaie le quiz dans ton navigateur ou explore la carte de GeoLogic 5 avec Pip.",
   "line1": "En voyage",
   "line2": "avec Pip.",
-  "intro": "Apprends la géographie sur iPhone et iPad. Vole avec Pip vers 242 destinations et découvre les drapeaux et les capitales.",
+  "intro": "Apprends la géographie avec GeoLogic sur iPhone et iPad. Découvre les drapeaux et les capitales en volant vers 242 destinations avec Pip.",
   "deviceLabel": "Aperçu par appareil",
   "tabletAlt": "Sur iPad, la piste de Pip, une carte pour les Pays-Bas et les missions du jour en néerlandais.",
   "duoAlt": "Aperçu de l’iPhone Duo ouvert avec la piste et la carte côte à côte.",
@@ -440,7 +440,7 @@
   "exploreMore": "À découvrir",
   "shareLesson": "Partager la leçon",
   "worldImage": "Pip survole la carte du monde",
-  "pipImage": "Pip, le manchot pilote de GeoLogic",
+  "pipImage": "Pip, le pilote de GeoLogic, au-dessus de la côte italienne",
   "ITTitle": "Régions et chefs-lieux d’Italie",
   "ITDescription": "Découvre les chefs-lieux des 20 régions italiennes, de Turin dans le Piémont à Palerme en Sicile. Teste tes connaissances avec Pip.",
   "NLTitle": "Provinces et chefs-lieux des Pays-Bas",
@@ -450,5 +450,8 @@
   "morePractice": "Pour aller plus loin",
   "learnIT": "Italie",
   "learnNL": "Pays-Bas",
-  "learnFR": "France"
+  "learnFR": "France",
+  "linkIT": "Régions d’Italie",
+  "linkNL": "Provinces des Pays-Bas",
+  "linkFR": "Régions de France"
 }

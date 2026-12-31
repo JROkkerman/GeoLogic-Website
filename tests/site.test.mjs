@@ -13,8 +13,10 @@ const index = dir=>read(dir+'index.html');
 const places = JSON.parse(read('src/places.json'));
 const paths = languages.flatMap(lang=>pages.map(page=>folder(lang)+page));
 
-test('sitemap lists every localized page, excluding query states and legacy redirects',()=>{
+test('XML and text sitemaps list the same canonical URLs without duplicate or preview states',()=>{
   const urls=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(match=>match[1]);
+  assert.equal(read('sitemap.txt'),urls.join('\n')+'\n');
+  assert.equal(new Set(urls).size,urls.length);
   assert.deepEqual(urls.sort(),paths.map(path=>base+path).sort());
 });
 
@@ -87,7 +89,8 @@ for(const lang of languages){
   test(lang+' homepage distinguishes the preview and shipping app, with three accessible screen choices',()=>{
     const html=index(dir);
     assert.ok(html.includes('assets/pip.webp'));
-    assert.match(html,/<p class="eyebrow">[^<]*GeoLogic 5/);
+    assert.match(html,/<h1 id="headline"><span class="eyebrow">[^<]*GeoLogic 5[^<]*<\/span>/);
+    assert.match(copy.intro,/GeoLogic/);
     const release=html.match(/<p id="release">([\s\S]*?)<\/p>/)[1];
     assert.match(html,/<p class="summary">[^<]*242[^<]*<\/p>/);
     assert.doesNotMatch(html.split('<dialog')[0],/Game Center|data-view="welcome"/);

@@ -226,6 +226,9 @@ for(const [lang,native] of Object.entries(names)){
       '</head><body><a href="../../">'+strings.homeLabel+'</a></body></html>');
   }
 }
+// Both submissions use the same public routes, never preview states or old redirects.
+assert.equal(new Set(urls).size,urls.length);
+writeFileSync('sitemap.txt',urls.join('\n')+'\n');
 writeFileSync('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
   urls.map(url=>'  <url><loc>'+url+'</loc></url>').join('\n')+'\n</urlset>\n');
 console.log('Built '+urls.length+' pages and '+redirects.length*Object.keys(names).length+' legacy redirects.');

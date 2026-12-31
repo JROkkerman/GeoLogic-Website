@@ -33,11 +33,11 @@
   "contact": "Kontakt",
   "privacyMail": "Datenschutz bei GeoLogic",
   "emailContact": "Bei Fragen oder Anliegen zum Datenschutz erreichst du Jarik Okkerman unter {email}. Wir verwenden deine Adresse und deine Angaben zur Beantwortung deiner Anfrage. Du kannst uns bitten, den Schriftwechsel zu löschen. Auf deinen lokalen Fortschritt haben wir keinen Zugriff.",
-  "homeMeta": "GeoLogic – Geografie lernen auf iPhone und iPad",
-  "homeDescription": "Lerne Länder, Flaggen und Hauptstädte mit GeoLogic für iPhone und iPad. Fliege in der Vorschau auf GeoLogic 5 mit Pip zu 242 Zielen auf der interaktiven Weltkarte.",
+  "homeMeta": "GeoLogic – Geografie-App für iPhone und iPad",
+  "homeDescription": "Lerne Länder, Flaggen und Hauptstädte mit GeoLogic für iPhone und iPad. Spiele das Quiz im Browser oder fliege in der Vorschau auf GeoLogic 5 mit Pip um die Welt.",
   "line1": "Auf Tour",
   "line2": "mit Pip.",
-  "intro": "Lerne Geografie auf iPhone und iPad. Fliege mit Pip zu 242 Zielen und entdecke Flaggen und Hauptstädte.",
+  "intro": "Lerne Geografie mit GeoLogic auf iPhone und iPad. Fliege mit Pip zu 242 Zielen und entdecke Flaggen und Hauptstädte.",
   "deviceLabel": "Gerätevorschau",
   "tabletAlt": "iPad mit Pips Startbahn, Bordkarte für die Niederlande und heutigen Aufgaben auf Niederländisch.",
   "duoAlt": "Aufgeklapptes iPhone Duo mit Startbahn und Bordkarte nebeneinander.",
@@ -440,7 +440,7 @@
   "exploreMore": "Weiter entdecken",
   "shareLesson": "Lektion teilen",
   "worldImage": "Pip fliegt über die Weltkarte",
-  "pipImage": "Pip, der Pinguinpilot von GeoLogic",
+  "pipImage": "Pip, der Pilot von GeoLogic, über der italienischen Küste",
   "ITTitle": "Italiens Regionen und Hauptstädte",
   "ITDescription": "Entdecke die Hauptstädte der 20 Regionen Italiens, von Turin im Piemont bis Palermo auf Sizilien. Teste dein Wissen mit Pip.",
   "NLTitle": "Niederländische Provinzen und Hauptstädte",
@@ -450,5 +450,8 @@
   "morePractice": "Weiter üben",
   "learnIT": "Italien",
   "learnNL": "Niederlande",
-  "learnFR": "Frankreich"
+  "learnFR": "Frankreich",
+  "linkIT": "Italiens Regionen",
+  "linkNL": "Provinzen der Niederlande",
+  "linkFR": "Frankreichs Regionen"
 }

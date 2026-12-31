@@ -38,8 +38,10 @@ for(const lang of languages) {
       const html=read(dir+path);
       const raw=html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1];
       assert.ok(!raw.includes('<'));
-      const [app,page]=JSON.parse(raw)['@graph'];
+      const [app,page,trail]=JSON.parse(raw)['@graph'];
       assert.equal(app['@type'],'MobileApplication');
+      assert.equal(app['@id'],root+'#app');
+      assert.equal(app.alternateName,'GeoLogic (Learn Geography)');
       assert.equal(app.applicationCategory,'EducationalApplication');
       assert.deepEqual(app.operatingSystem,['iOS','iPadOS']);
       assert.equal(app.softwareVersion,'4.2.0');
@@ -48,10 +50,22 @@ for(const lang of languages) {
       assert.equal(page.about['@id'],app['@id']);
       assert.equal(page.url,root+dir+path);
       assert.equal(page.inLanguage,lang);
+      if(path){
+        assert.equal(trail['@type'],'BreadcrumbList');
+        assert.deepEqual(trail.itemListElement.map(({item,position})=>[item,position]),[[root+dir,1],[page.url,2]]);
+        assert.ok(trail.itemListElement.every(part=>part.name && part['@type']==='ListItem'));
+      }else{
+        assert.equal(trail,undefined);
+        assert.equal(page.mainEntity['@id'],app['@id']);
+        assert.match(page.name,/^GeoLogic .*iPhone.*iPad/);
+      }
       assert.equal(page['@type'],path.startsWith('learn/')?'LearningResource':path==='discovery/'?'Map':'WebPage');
       titles.add(page.name);descriptions.add(page.description);
       assert.ok(html.includes('property="og:image" content="'+page.image+'"'));
       assert.ok(html.includes('property="og:url" content="'+page.url+'"'));
+      assert.ok(html.includes('name="robots" content="max-image-preview:large"'));
+      const footer=html.split('<footer')[1];
+      assert.ok([...footer.matchAll(/href="([^"]+)"/g)].some(([,ref])=>new URL(ref,page.url).href===root+dir+'discovery/'));
       assert.doesNotMatch(html,/content="noindex|\{\{\w+\}\}/);
       assert.ok(html.includes('hreflang="x-default" href="'+root+path+'"'));
     }

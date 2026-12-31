@@ -18,6 +18,7 @@
   const initial = choices.find(input => input.value === requested) ||
     choices.find(input => input.value === (ipad ? 'ipad' : 'iphone'));
   initial.checked = true;
+  let explicitDevice = initial.value === requested;
   const duo = showcase.querySelector('.duo');
   const foldButton = showcase.querySelector('.fold-control');
   const fullFold = viewer.querySelector('.fold-control');
@@ -63,7 +64,10 @@
     share.setAttribute('aria-label', share.title);
     root.dataset.device = compactDuo() ? 'cover' : device;
     showFoldControls();
-    for (const link of document.querySelectorAll('header a, footer a')) link.search = url.search;
+    // Keep auto-detection out of crawlable navigation. Share links still capture the screen.
+    if (explicitDevice) {
+      for (const link of document.querySelectorAll('header a, footer a')) link.search = url.search;
+    }
   }
   updateShare();
   share.hidden = false;
@@ -485,6 +489,7 @@
   }
 
   for (const input of choices) input.addEventListener('change', () => {
+    explicitDevice = true;
     if (viewer.open) {
       updateShare();
       updateScreens();
@@ -1428,6 +1433,7 @@
     const screen = screens.find(link => link.dataset.view === type);
     if (screen && !(type === 'passport' && selected() !== 'iphone' && !compactDuo())) {
       if (screen.classList.contains('device')) {
+        explicitDevice = true;
         if (screen === duo) folded = params.get('fold') === 'closed';
         choices.find(option => option.value === type).checked = true;
         updateScreens();

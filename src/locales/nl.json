@@ -33,11 +33,11 @@
   "contact": "Contact",
   "privacyMail": "Privacy bij GeoLogic",
   "emailContact": "Mail voor privacyvragen of verzoeken naar Jarik Okkerman via {email}. We gebruiken je adres en de informatie die je meestuurt om te antwoorden. Je kunt ons vragen om de correspondentie te verwijderen. We hebben geen toegang tot je lokale voortgang.",
-  "homeMeta": "GeoLogic – Leer aardrijkskunde op iPhone en iPad",
-  "homeDescription": "Leer landen, vlaggen en hoofdsteden met GeoLogic voor iPhone en iPad. Vlieg in de preview van GeoLogic 5 met Pip naar 242 bestemmingen op de interactieve wereldkaart.",
+  "homeMeta": "GeoLogic – Topografie oefenen op iPhone en iPad",
+  "homeDescription": "Oefen landen, vlaggen en hoofdsteden met GeoLogic voor iPhone en iPad. Doe de provinciesquiz in je browser of vlieg met Pip in de preview van GeoLogic 5.",
   "line1": "Op reis",
   "line2": "met Pip.",
-  "intro": "Leer topografie op iPhone en iPad. Vlieg met Pip naar 242 bestemmingen en ontdek vlaggen en hoofdsteden.",
+  "intro": "Leer topografie met GeoLogic op iPhone en iPad. Vlieg met Pip naar 242 bestemmingen en oefen vlaggen en hoofdsteden.",
   "deviceLabel": "Bekijk de app per apparaat",
   "tabletAlt": "iPad met de startbaan van Pip, een instapkaart voor Nederland en de missies van vandaag.",
   "duoAlt": "Open iPhone Duo met de startbaan en instapkaart naast elkaar.",
@@ -440,7 +440,7 @@
   "exploreMore": "Verder ontdekken",
   "shareLesson": "Deel les",
   "worldImage": "Pip vliegt over de wereldkaart",
-  "pipImage": "Pip, de pinguïnpiloot van GeoLogic",
+  "pipImage": "Pip, de piloot van GeoLogic, boven de Italiaanse kust",
   "ITTitle": "Italiaanse regio’s en hoofdsteden",
   "ITDescription": "Leer de hoofdsteden van de 20 Italiaanse regio’s, van Turijn in Piemonte tot Palermo op Sicilië. Test je kennis met Pip.",
   "NLTitle": "Nederlandse provincies en hoofdsteden",
@@ -450,5 +450,8 @@
   "morePractice": "Verder oefenen",
   "learnIT": "Italië",
   "learnNL": "Nederland",
-  "learnFR": "Frankrijk"
+  "learnFR": "Frankrijk",
+  "linkIT": "Italiaanse regio’s",
+  "linkNL": "Nederlandse provincies",
+  "linkFR": "Franse regio’s"
 }

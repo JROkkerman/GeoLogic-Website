@@ -33,11 +33,11 @@
   "contact": "Contact",
   "privacyMail": "GeoLogic privacy",
   "emailContact": "For privacy questions or requests, email Jarik Okkerman at {email}. We use your address and the information you send to respond. You can ask us to delete the correspondence. We cannot access your device’s local progress.",
-  "homeMeta": "GeoLogic – Learn Geography on iPhone & iPad",
-  "homeDescription": "Learn flags, countries and capitals with GeoLogic for iPhone and iPad. Try the GeoLogic 5 preview and fly with Pip to 242 destinations on an interactive world map.",
+  "homeMeta": "GeoLogic – Geography App for iPhone & iPad",
+  "homeDescription": "Learn geography with GeoLogic for iPhone and iPad. Try a capitals quiz in your browser or fly with Pip to 242 destinations in the GeoLogic 5 preview.",
   "line1": "Explore",
   "line2": "with Pip.",
-  "intro": "Learn geography on iPhone and iPad. Fly with Pip to 242 destinations and discover flags and capitals.",
+  "intro": "Learn countries, flags and capitals with GeoLogic for iPhone and iPad. Fly to 242 destinations with Pip.",
   "deviceLabel": "Preview on your device",
   "tabletAlt": "iPad showing Pip’s runway, a Netherlands boarding pass and today’s missions in Dutch.",
   "duoAlt": "Open iPhone Duo preview with the runway and boarding pass side by side.",
@@ -440,7 +440,7 @@
   "exploreMore": "More to explore",
   "shareLesson": "Share lesson",
   "worldImage": "Pip flying over the world map",
-  "pipImage": "Pip, GeoLogic’s penguin pilot",
+  "pipImage": "Pip, GeoLogic’s pilot, over the Italian coast",
   "ITTitle": "Italy’s regions and capitals",
   "ITDescription": "Match Italy’s 20 regions with their capitals, from Turin in Piedmont to Palermo in Sicily. Test yourself in a geography quiz with Pip.",
   "NLTitle": "Dutch provinces and capitals",
@@ -450,5 +450,8 @@
   "morePractice": "More practice",
   "learnIT": "Italy",
   "learnNL": "Netherlands",
-  "learnFR": "France"
+  "learnFR": "France",
+  "linkIT": "Italian regions",
+  "linkNL": "Dutch provinces",
+  "linkFR": "French regions"
 }

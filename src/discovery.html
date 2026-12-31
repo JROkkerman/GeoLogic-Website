@@ -34,7 +34,7 @@
             <button type="button" class="map-open" aria-haspopup="dialog" hidden></button>
           </div>
         </div>
-        <div class="map-controls">
+        <div class="map-controls" data-nosnippet>
           <label class="map-place">
             <span>{{mapOrigin}}</span><strong></strong>
             <select name="origin" aria-label="{{mapOrigin}}"></select>
@@ -51,7 +51,7 @@
             <button type="button" class="map-lesson" aria-haspopup="dialog" aria-controls="boarding" hidden>{{lessonNow}}</button>
           </div>
         </div>
-        <div class="map-tools">
+        <div class="map-tools" data-nosnippet>
           <button type="button" class="map-fleet" aria-haspopup="dialog" aria-controls="boarding" data-paint>{{planeIcon}} <span>Scout</span></button>
           <button type="button" class="map-history" aria-controls="recent-routes" aria-expanded="false" hidden>{{replay}} {{recentFlights}}</button>
           <button type="button" class="map-share" title="{{shareRoute}}" aria-label="{{shareRoute}}">{{shareIcon}} <span>{{shareRoute}}</span></button>

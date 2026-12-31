@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Interaktive Weltkarte · GeoLogic</title>
   <meta name="description" content="Fliege mit Pip zwischen 242 Zielen. Wähle zwei Orte, folge der Route und öffne bei der Landung die Postkarte mit der Hauptstadt oder dem Kartenpunkt.">
+  <meta name="robots" content="max-image-preview:large">
   <meta name="theme-color" content="#ffffff">
   <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="https://jrokkerman.github.io/GeoLogic-Website/de/discovery/">
@@ -22,7 +23,7 @@
   <meta name="twitter:image:alt" content="Pip fliegt über die Weltkarte">
   <meta name="twitter:title" content="Interaktive Weltkarte · GeoLogic">
   <meta name="twitter:description" content="Fliege mit Pip zwischen 242 Zielen. Wähle zwei Orte, folge der Route und öffne bei der Landung die Postkarte mit der Hauptstadt oder dem Kartenpunkt.">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MobileApplication","@id":"https://jrokkerman.github.io/GeoLogic-Website/de/#app","name":"GeoLogic","applicationCategory":"EducationalApplication","operatingSystem":["iOS","iPadOS"],"url":"https://jrokkerman.github.io/GeoLogic-Website/de/","downloadUrl":"https://apps.apple.com/app/id1538766182","inLanguage":"en","softwareVersion":"4.2.0","offers":{"@type":"Offer","price":0,"url":"https://apps.apple.com/app/id1538766182"},"author":{"@type":"Person","name":"Jarik Okkerman"}},{"@type":"Map","@id":"https://jrokkerman.github.io/GeoLogic-Website/de/discovery/#resource","url":"https://jrokkerman.github.io/GeoLogic-Website/de/discovery/","name":"Interaktive Weltkarte · GeoLogic","description":"Fliege mit Pip zwischen 242 Zielen. Wähle zwei Orte, folge der Route und öffne bei der Landung die Postkarte mit der Hauptstadt oder dem Kartenpunkt.","inLanguage":"de","image":"https://jrokkerman.github.io/GeoLogic-Website/assets/social/guides/de-world.jpg","about":{"@id":"https://jrokkerman.github.io/GeoLogic-Website/de/#app"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MobileApplication","@id":"https://jrokkerman.github.io/GeoLogic-Website/#app","name":"GeoLogic","alternateName":"GeoLogic (Learn Geography)","sameAs":"https://apps.apple.com/app/id1538766182","applicationCategory":"EducationalApplication","operatingSystem":["iOS","iPadOS"],"url":"https://jrokkerman.github.io/GeoLogic-Website/","downloadUrl":"https://apps.apple.com/app/id1538766182","inLanguage":"en","softwareVersion":"4.2.0","offers":{"@type":"Offer","price":0,"url":"https://apps.apple.com/app/id1538766182"},"author":{"@type":"Person","name":"Jarik Okkerman"}},{"@type":"Map","@id":"https://jrokkerman.github.io/GeoLogic-Website/de/discovery/#resource","url":"https://jrokkerman.github.io/GeoLogic-Website/de/discovery/","name":"Interaktive Weltkarte · GeoLogic","description":"Fliege mit Pip zwischen 242 Zielen. Wähle zwei Orte, folge der Route und öffne bei der Landung die Postkarte mit der Hauptstadt oder dem Kartenpunkt.","inLanguage":"de","image":"https://jrokkerman.github.io/GeoLogic-Website/assets/social/guides/de-world.jpg","about":{"@id":"https://jrokkerman.github.io/GeoLogic-Website/#app"}},{"@type":"BreadcrumbList","@id":"https://jrokkerman.github.io/GeoLogic-Website/de/discovery/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"GeoLogic","item":"https://jrokkerman.github.io/GeoLogic-Website/de/"},{"@type":"ListItem","position":2,"name":"Interaktive Weltkarte","item":"https://jrokkerman.github.io/GeoLogic-Website/de/discovery/"}]}]}</script>
   <meta name="apple-itunes-app" content="app-id=1538766182">
   <link rel="alternate" hreflang="en" href="https://jrokkerman.github.io/GeoLogic-Website/discovery/">
   <link rel="alternate" hreflang="nl" href="https://jrokkerman.github.io/GeoLogic-Website/nl/discovery/">
@@ -36,7 +37,7 @@
   <link rel="icon" href="../../assets/favicon.svg?v=326262d857f0" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="../../assets/app-icon.png?v=7f6ac3e10b30" sizes="180x180">
   <script src="../../assets/preferences.js?v=f6f452f2b82b"></script>
-  <link rel="stylesheet" href="../../assets/site.css?v=058a0a9a7a8d">
+  <link rel="stylesheet" href="../../assets/site.css?v=ce99ff8f42eb">
 </head>
 <body data-base="../" class="bg-paper text-ink antialiased world">
   <a class="skip" href="#main">Zum Inhalt</a>
@@ -49,7 +50,7 @@
       <a href="../support/">Hilfe</a>
       <a href="../privacy/">Datenschutz</a>
     </nav>
-    <div class="tools">
+    <div class="tools" data-nosnippet>
       <details class="picker languages">
         <summary aria-label="Sprache · Deutsch" title="Sprache">
           <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.1" ry="9.5"/><path d="M2.5 12h19"/></svg>DE<svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
@@ -141,7 +142,7 @@
             <button type="button" class="map-open" aria-haspopup="dialog" hidden></button>
           </div>
         </div>
-        <div class="map-controls">
+        <div class="map-controls" data-nosnippet>
           <label class="map-place">
             <span>Von</span><strong></strong>
             <select name="origin" aria-label="Von"></select>
@@ -158,7 +159,7 @@
             <button type="button" class="map-lesson" aria-haspopup="dialog" aria-controls="boarding" hidden>Lektion starten</button>
           </div>
         </div>
-        <div class="map-tools">
+        <div class="map-tools" data-nosnippet>
           <button type="button" class="map-fleet" aria-haspopup="dialog" aria-controls="boarding" data-paint><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13v-2l2-1 3 1h2L7 3h3l5 8h5a1.5 1.5 0 0 1 0 3h-5l-5 7H7l3-7H8l-3 1Z" fill="currentColor" stroke-width="1"/></svg> <span>Scout</span></button>
           <button type="button" class="map-history" aria-controls="recent-routes" aria-expanded="false" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg> Letzte Flüge</button>
           <button type="button" class="map-share" title="Route teilen" aria-label="Route teilen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V2m-4 4 4-4 4 4M8 9H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-3"/></svg> <span>Route teilen</span></button>
@@ -185,9 +186,9 @@
     </section>
     <nav class="learn-links" aria-label="Weiter entdecken">
       <strong>Weiter entdecken</strong>
-      <a href="../learn/italy/" data-guide="IT">Italien <span aria-hidden="true">›</span></a>
-      <a href="../learn/netherlands/" data-guide="NL">Niederlande <span aria-hidden="true">›</span></a>
-      <a href="../learn/france/" data-guide="FR">Frankreich <span aria-hidden="true">›</span></a>
+      <a href="../learn/italy/" data-guide="IT">Italiens Regionen <span aria-hidden="true">›</span></a>
+      <a href="../learn/netherlands/" data-guide="NL">Provinzen der Niederlande <span aria-hidden="true">›</span></a>
+      <a href="../learn/france/" data-guide="FR">Frankreichs Regionen <span aria-hidden="true">›</span></a>
     </nav>
     <aside class="guide-store">
       <img src="../../assets/app-icon.png" alt="" width="58" height="58">
@@ -346,6 +347,7 @@
       <img src="../../assets/app-icon.png?v=7f6ac3e10b30" width="20" height="20" alt="">© 2026 Jarik Okkerman
     </a>
     <nav aria-label="Fußzeile" class="flex flex-wrap gap-x-6 gap-y-3">
+      <a href="../discovery/">Entdeckerkarte</a>
       <a href="../privacy/">Datenschutzerklärung</a>
       <a href="../support/">Hilfe</a>
     </nav>

@@ -36,10 +36,11 @@ export function pageInfo({page,lang,base,root,origin,homeURL,canonical,store,cop
   const social=origin+'assets/social/guides/'+lang+'-'+image+'.jpg';
   const socialAlt=course?scene:page==='world'?copy.worldImage:copy.pipImage;
   const guideLinks=Object.entries(guidePaths).filter(([id])=>id!==page)
-    .map(([id,path])=>'<a href="'+base+path+'" data-guide="'+id+'">'+format(id==='world'?copy.discoveryTitle:copy['learn'+id])+' <span aria-hidden="true">›</span></a>').join('\n      ');
-  const app={'@type':'MobileApplication','@id':homeURL+'#app',name:'GeoLogic',
+    .map(([id,path])=>'<a href="'+base+path+'" data-guide="'+id+'">'+format(id==='world'?copy.worldTitle:copy['link'+id])+' <span aria-hidden="true">›</span></a>').join('\n      ');
+  const app={'@type':'MobileApplication','@id':origin+'#app',name:'GeoLogic',
+    alternateName:'GeoLogic (Learn Geography)',sameAs:store,
     applicationCategory:'EducationalApplication',operatingSystem:['iOS','iPadOS'],
-    url:homeURL,downloadUrl:store,inLanguage:'en',softwareVersion:'4.2.0',
+    url:origin,downloadUrl:store,inLanguage:'en',softwareVersion:'4.2.0',
     offers:{'@type':'Offer',price:0,url:store},
     author:{'@type':'Person',name:'Jarik Okkerman'}};
   const webPage={
@@ -48,7 +49,19 @@ export function pageInfo({page,lang,base,root,origin,homeURL,canonical,store,cop
     image:social,about:{'@id':app['@id']}
   };
   if(course)Object.assign(webPage,{teaches:copy[page+'Title'],learningResourceType:['Lesson','Quiz']});
-  const structured=json({'@context':'https://schema.org','@graph':[app,webPage]});
+  const graph=[app,webPage];
+  if(page==='home'){
+    webPage.mainEntity={'@id':app['@id']};
+  }else{
+    const label=page==='privacy'?copy.policy:page==='support'?copy.support:copy[page+'Title'];
+    const trail={'@type':'BreadcrumbList','@id':canonical+'#breadcrumb',itemListElement:[
+      {'@type':'ListItem',position:1,name:'GeoLogic',item:homeURL},
+      {'@type':'ListItem',position:2,name:label,item:canonical}
+    ]};
+    graph.push(trail);
+    if(webPage['@type']==='WebPage')webPage.breadcrumb={'@id':trail['@id']};
+  }
+  const structured=json({'@context':'https://schema.org','@graph':graph});
   const common={title:format(title),description:format(description),structured,social,
     socialAlt:format(socialAlt),guideLinks,discoveryURL:homeURL+guidePaths.world};
   const cities=key=>key.split('-').map(code=>capitals[lang]?.[code]||names[code]).join(' → ');

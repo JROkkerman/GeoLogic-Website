@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{title}}</title>
   <meta name="description" content="{{description}}">
+  <meta name="robots" content="max-image-preview:large">
   <meta name="theme-color" content="#ffffff">
   <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="{{canonical}}">
@@ -42,7 +43,7 @@
     <nav class="navigation" aria-label="{{main}}">
       {{links}}
     </nav>
-    <div class="tools">
+    <div class="tools" data-nosnippet>
       <details class="picker languages">
         <summary aria-label="{{language}} · {{native}}" title="{{language}}">
           <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.1" ry="9.5"/><path d="M2.5 12h19"/></svg>{{code}}<svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
@@ -84,6 +85,7 @@
       <img src="{{root}}{{appIcon}}" width="20" height="20" alt="">© 2026 Jarik Okkerman
     </a>
     <nav aria-label="{{footer}}" class="flex flex-wrap gap-x-6 gap-y-3">
+      <a href="{{base}}discovery/">{{discoveryTitle}}</a>
       <a href="{{base}}privacy/">{{policy}}</a>
       <a href="{{base}}support/">{{support}}</a>
     </nav>

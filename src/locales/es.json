@@ -33,11 +33,11 @@
   "contact": "Contacto",
   "privacyMail": "Privacidad de GeoLogic",
   "emailContact": "Para consultas y solicitudes de privacidad, escribe a Jarik Okkerman a {email}. Usamos tu dirección y la información que nos envías para responder. Puedes pedirnos que eliminemos la correspondencia. No tenemos acceso al progreso guardado en tu dispositivo.",
-  "homeMeta": "GeoLogic – Aprende geografía en el iPhone y el iPad",
-  "homeDescription": "Aprende países, banderas y capitales con GeoLogic para iPhone y iPad. Vuela con Pip a 242 destinos en el mapa interactivo de la versión preliminar de GeoLogic 5.",
+  "homeMeta": "GeoLogic – App de geografía para iPhone y iPad",
+  "homeDescription": "Aprende países, banderas y capitales con GeoLogic para iPhone y iPad. Prueba el quiz en tu navegador o vuela con Pip en el avance de GeoLogic 5.",
   "line1": "De viaje",
   "line2": "con Pip.",
-  "intro": "Aprende geografía en el iPhone y el iPad. Vuela con Pip a 242 destinos y descubre banderas y capitales.",
+  "intro": "Aprende geografía con GeoLogic en el iPhone y el iPad. Vuela con Pip a 242 destinos y descubre banderas y capitales.",
   "deviceLabel": "Vista previa por dispositivo",
   "tabletAlt": "iPad con la pista de Pip, una tarjeta para los Países Bajos y las misiones de hoy en neerlandés.",
   "duoAlt": "Vista del iPhone Duo abierto con la pista junto a la tarjeta de embarque.",
@@ -440,7 +440,7 @@
   "exploreMore": "Sigue explorando",
   "shareLesson": "Compartir lección",
   "worldImage": "Pip sobrevuela el mapa del mundo",
-  "pipImage": "Pip, el pingüino piloto de GeoLogic",
+  "pipImage": "Pip, el piloto de GeoLogic, sobre la costa italiana",
   "ITTitle": "Regiones y capitales de Italia",
   "ITDescription": "Aprende las capitales de las 20 regiones italianas, desde Turín en Piamonte hasta Palermo en Sicilia. Pon a prueba tus conocimientos con Pip.",
   "NLTitle": "Provincias y capitales de los Países Bajos",
@@ -450,5 +450,8 @@
   "morePractice": "Más práctica",
   "learnIT": "Italia",
   "learnNL": "Países Bajos",
-  "learnFR": "Francia"
+  "learnFR": "Francia",
+  "linkIT": "Regiones de Italia",
+  "linkNL": "Provincias de los Países Bajos",
+  "linkFR": "Regiones de Francia"
 }

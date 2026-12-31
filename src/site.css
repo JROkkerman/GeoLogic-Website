@@ -136,7 +136,8 @@ main { flex:1 }
 .intro { grid-row:2; grid-column:1 }
 .eyebrow { font-size:clamp(0.9375rem,1.3vw,1.125rem); font-weight:690; color:var(--color-accent); letter-spacing:-.02em }
 h1 { font-weight:790; letter-spacing:-.048em; word-spacing:.025em; line-height:1.02; text-wrap:balance }
-.hero h1 { font-size:clamp(3.5rem,7vw,6rem); margin:18px 0 23px -.04em }
+.hero h1 { font-size:clamp(3.5rem,7vw,6rem); margin:0 0 23px -.04em }
+.hero h1 .eyebrow { display:block; line-height:1.5; word-spacing:normal; margin-bottom:18px }
 .hero h1 span { color:var(--color-accent) }
 :lang(de) .hero h1,:lang(fr) .hero h1 { font-size:clamp(3.125rem,6.6vw,5.5rem) }
 .summary { font-size:clamp(1.125rem,1.65vw,1.375rem); font-weight:460; line-height:1.5; letter-spacing:-.023em; color:var(--color-muted); max-width:21em; text-wrap:pretty }
@@ -682,7 +683,8 @@ html:has(dialog[open]) { overflow:hidden }
   .masthead { gap:3px; min-height:64px }
   .tools { font-size:1rem }
   .hero { display:flex; flex-direction:column; padding:27px 0 34px; text-align:center }
-  .hero h1,:lang(fr) .hero h1,:lang(de) .hero h1 { font-size:min(16vw,clamp(2.875rem,11vw,3.9375rem)); margin:10px 0 13px; line-height:1.02 }
+  .hero h1,:lang(fr) .hero h1,:lang(de) .hero h1 { font-size:min(16vw,clamp(2.875rem,11vw,3.9375rem)); margin:0 0 13px; line-height:1.02 }
+  .hero h1 .eyebrow { margin-bottom:10px }
   .hero h1 br { display:none }
   .eyebrow { font-size:0.9375rem }
   .summary { font-size:1.0625rem; line-height:1.45; margin-inline:auto; max-width:24em }
@@ -1126,9 +1128,9 @@ html:has(dialog[open]) { overflow:hidden }
 
 /* Readable lesson indexes and shareable map routes. */
 .learn-links,.guide-store,.guide-routes a,.guide-actions,.quiz-top,.practice-list a { display:flex; align-items:center }
-.learn-links { gap:4px clamp(20px,3vw,40px); flex-wrap:wrap; padding:16px 0; border-top:1px solid var(--color-line) }
+.learn-links { gap:4px clamp(16px,2vw,28px); padding:16px 0; border-top:1px solid var(--color-line); text-wrap:balance; hyphens:auto }
 .home .learn-links { margin-top:-16px; border-top:0; padding:0 0 25px }
-.learn-links strong { margin-right:auto; font-size:1.125rem; letter-spacing:-.03em }
+.learn-links strong { margin-right:auto; font-size:1.125rem; letter-spacing:-.03em; grid-column:1/-1 }
 .learn-links a,.practice-list a,.stop-card a { color:var(--color-accent); min-height:44px; display:inline-flex; align-items:center; gap:9px; font-weight:600 }
 .learn-links a span,.practice-list a span,.stop-card a span,.guide-routes i { color:var(--color-accent); font:500 1.4rem/1 system-ui }
 .learn-links a:hover,.practice-list a:hover,.guide-routes a:hover strong { text-decoration:underline }
@@ -1188,13 +1190,15 @@ html:has(dialog[open]) { overflow:hidden }
 .practice-list { margin-top:27px }
 .practice-list a { display:flex; border-bottom:1px solid var(--color-line); padding:10px 0 }
 .practice-list svg { flex:none }
+@media (max-width:66rem) {
+  .learn-links { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px 20px }
+  :where(.home) .learn-links { grid-template-columns:repeat(4,minmax(0,1fr)) }
+}
 @media (max-width:60rem) {
   .guide-routes>div { grid-template-columns:1fr; gap:8px }
   .guide-routes a { padding:10px 16px }
   .guide-routes img { width:58px }
   .lesson-intro figure>img { aspect-ratio:1.12 }
-  .learn-links { gap:0 20px }
-  .learn-links strong { width:100% }
   .home .learn-links { margin-top:-5px }
 }
 @media (max-width:46rem) {
@@ -1202,13 +1206,15 @@ html:has(dialog[open]) { overflow:hidden }
   .lesson-intro figure>img { aspect-ratio:1.95; border-radius:20px }
   .lesson-intro figcaption { font-size:.82rem; padding:7px 10px; left:10px; bottom:10px }
   .lesson-side { position:static; grid-row:1 }
-  .learn-links { padding-block:19px; gap:2px 20px }
-  .learn-links a { flex:1 1 36%; justify-content:space-between; font-size:.97rem }
-  .learn-links a:first-of-type:last-of-type { flex:1 }
-  .learn-links a:nth-of-type(3):last-child { flex-basis:100% }
+  .learn-links { padding-block:19px; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 20px }
+  .learn-links a { justify-content:space-between; font-size:.97rem }
+  .learn-links a:nth-of-type(3):last-child { grid-column:1/-1 }
   .guide-store { display:grid; grid-template-columns:44px 1fr; gap:12px }
   .guide-store>a { grid-column:2 }
   .guide-store>img { width:44px; height:44px; border-radius:10px; align-self:start }
   .world-page .discovery-heading h2 { font-size:1.3rem }
   .reference th,.reference td { font-size:1rem }
+}
+@media (max-width:23rem) {
+  .learn-links { grid-template-columns:1fr; gap:0 }
 }
