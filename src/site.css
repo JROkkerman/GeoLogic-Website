@@ -1313,3 +1313,50 @@ html:has(dialog[open]) { overflow:hidden }
   .featured-places { gap:8px }
   .destination span { padding:36px 6px 8px; line-height:1.2; font-size:clamp(.8rem,3.45vw,1rem) }
 }
+
+/* Arabic reading order. Captured screens, map geography and stamp hit areas
+   retain the coordinate system of the original artwork. */
+:root[dir=rtl] :is(main,header,footer) :is(h1,h2,h3,p,strong,summary,li,a,button,small,figcaption,.eyebrow,.flight-banner *) {
+  letter-spacing:normal; word-spacing:normal
+}
+:root[dir=rtl] .wordmark { letter-spacing:-.04em }
+[dir=rtl] .navigation { margin-right:auto; margin-left:clamp(10px,2.1vw,36px) }
+[dir=rtl] .theme::before { margin:0 0 0 12px }
+[dir=rtl] .choices { left:0; right:auto }
+[dir=rtl] :is(.choices a,.choices button,.compact details summary,.sheet-link,.route-list>div button,.book-tools .open-book,.reference table) { text-align:start }
+[dir=rtl] .compact details summary span { margin-right:auto; margin-left:0 }
+[dir=rtl] .compact details summary::after { margin-left:2px; margin-right:auto }
+[dir=rtl] .compact details summary:has(span)::after { margin-right:6px }
+[dir=rtl] .compact details :is(a,button) { padding-inline:28px 16px }
+[dir=rtl] .faq summary::after { margin:0 auto 5px 5px }
+[dir=rtl] .with-pip { padding-right:0; padding-left:180px }
+[dir=rtl] .with-pip img { right:auto; left:4% }
+[dir=rtl] .home .hero h1,[dir=rtl] .guide h1,[dir=rtl] .page-intro h1 { line-height:1.32 }
+[dir=rtl] :is(h2,h3,.pass-link,.map-place strong,.place-list a,.sheet-link,.destination span,.guide-routes a,.map-pin b) { line-height:1.5 }
+[dir=rtl] :is(.guide .lead,.summary,.country-facts dl>div,.contact p,.faq p,.policy p) { line-height:1.75 }
+[dir=rtl] :is(.place-list i,.fly-to b,.guide-routes i,.practice-list a span) { margin-left:0; margin-right:auto }
+[dir=rtl] .reference tr>:last-child,[dir=rtl] .card-profile dd { text-align:end }
+[dir=rtl] .reference :is(th,td) { padding-inline:0 10px }
+[dir=rtl] .book-tools .open-book { margin:0 0 0 auto }
+[dir=rtl] :is(.stamps,.switch,.showcase,.zone span,input[type=url],a[href^="mailto:"],.place-alias span) { direction:ltr; unicode-bidi:isolate }
+[dir=rtl] .showcase .fold-control { direction:rtl }
+[dir=rtl] .map-sound input:checked::before { transform:translateX(-19px) }
+[dir=rtl] .card-switches input:checked::before { transform:translateX(-16px) }
+[dir=rtl] .card-pickers select { padding:0 0 0 16px }
+[dir=rtl] .card-pickers label::after { left:3px; right:auto }
+[dir=rtl] .sheet-link:not(:disabled)::after { transform:rotate(225deg); margin:0 0 0 4px }
+[dir=rtl] .landed .flight-banner { padding:11px 18px 11px 34px }
+[dir=rtl] .map-open::after { transform:rotate(225deg); left:17px; right:auto }
+[dir=rtl] .flight-banner img { margin-left:0; margin-right:-6px }
+[dir=rtl] .flight-banner>div { line-height:1.5 }
+[dir=rtl] .place-alias { text-align:right }
+[dir=rtl] .names li { unicode-bidi:plaintext; text-align:right }
+@media (max-width:50em) {
+  [dir=rtl] .with-pip { padding-left:124px }
+  [dir=rtl] .with-pip img { left:0 }
+}
+@media (max-width:25em) {
+  [dir=rtl] .with-pip { padding-left:0 }
+  [dir=rtl] .with-pip img { top:0; width:65px; transform:none }
+  [dir=rtl] .with-pip h1 { padding-left:74px }
+}

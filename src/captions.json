@@ -5,7 +5,8 @@
     "fr": "Positano sur la côte amalfitaine",
     "es": "Positano en la costa amalfitana",
     "ja": "アマルフィ海岸のポジターノ",
-    "ko": "아말피 해안의 포지타노"
+    "ko": "아말피 해안의 포지타노",
+    "ar": "بوزيتانو على ساحل أمالفي"
   },
   "FR": {
     "nl": "Parijs vanaf de Seine",
@@ -13,7 +14,8 @@
     "fr": "Paris depuis la Seine",
     "es": "París desde el Sena",
     "ja": "セーヌ川から望むパリ",
-    "ko": "센강에서 바라본 파리"
+    "ko": "센강에서 바라본 파리",
+    "ar": "باريس من نهر السين"
   },
   "CH": {
     "nl": "De Matterhorn",
@@ -21,7 +23,8 @@
     "fr": "Le Cervin",
     "es": "El Cervino",
     "ja": "マッターホルン",
-    "ko": "마터호른"
+    "ko": "마터호른",
+    "ar": "جبل ماترهورن"
   },
   "GR": {
     "nl": "Santorini en de Egeïsche Zee",
@@ -29,7 +32,8 @@
     "fr": "Santorin et la mer Égée",
     "es": "Santorini y el mar Egeo",
     "ja": "サントリーニ島とエーゲ海",
-    "ko": "산토리니섬과 에게해"
+    "ko": "산토리니섬과 에게해",
+    "ar": "سانتوريني وبحر إيجة"
   },
   "BR": {
     "nl": "De Suikerbroodberg",
@@ -37,7 +41,8 @@
     "fr": "Le Pain de Sucre",
     "es": "El Pan de Azúcar",
     "ja": "ポン・ヂ・アスーカル",
-    "ko": "팡지아수카르산"
+    "ko": "팡지아수카르산",
+    "ar": "جبل شوغر لوف"
   },
   "JP": {
     "nl": "De Fuji in de lente",
@@ -45,7 +50,8 @@
     "fr": "Le mont Fuji au printemps",
     "es": "El monte Fuji en primavera",
     "ja": "春の富士山",
-    "ko": "봄의 후지산"
+    "ko": "봄의 후지산",
+    "ar": "جبل فوجي في الربيع"
   },
   "ES": {
     "nl": "De skyline van Barcelona",
@@ -53,7 +59,8 @@
     "fr": "Les toits de Barcelone",
     "es": "El perfil de Barcelona",
     "ja": "バルセロナの街並み",
-    "ko": "바르셀로나의 전경"
+    "ko": "바르셀로나의 전경",
+    "ar": "أفق برشلونة"
   },
   "NL": {
     "nl": "Tulpen aan de gracht",
@@ -61,7 +68,8 @@
     "fr": "Tulipes au bord du canal",
     "es": "Tulipanes junto al canal",
     "ja": "運河沿いのチューリップ",
-    "ko": "운하 옆 튤립"
+    "ko": "운하 옆 튤립",
+    "ar": "أزهار التوليب بجوار القناة"
   },
   "AU": {
     "nl": "De haven van Sydney",
@@ -69,7 +77,8 @@
     "fr": "Le port de Sydney",
     "es": "El puerto de Sídney",
     "ja": "シドニー港",
-    "ko": "시드니항"
+    "ko": "시드니항",
+    "ar": "ميناء سيدني"
   },
   "CA": {
     "nl": "Moraine Lake",
@@ -77,7 +86,8 @@
     "fr": "Le lac Moraine",
     "es": "El lago Moraine",
     "ja": "モレーン湖",
-    "ko": "모레인호"
+    "ko": "모레인호",
+    "ar": "بحيرة مورين"
   },
   "IN": {
     "nl": "De weerspiegeling van de Taj Mahal",
@@ -85,7 +95,8 @@
     "fr": "Le reflet du Taj Mahal",
     "es": "El reflejo del Taj Mahal",
     "ja": "水面に映るタージ・マハル",
-    "ko": "물에 비친 타지마할"
+    "ko": "물에 비친 타지마할",
+    "ar": "انعكاس تاج محل على الماء"
   },
   "CN": {
     "nl": "De Chinese Muur",
@@ -93,7 +104,8 @@
     "fr": "La Grande Muraille",
     "es": "La Gran Muralla",
     "ja": "万里の長城",
-    "ko": "만리장성"
+    "ko": "만리장성",
+    "ar": "سور الصين العظيم"
   },
   "TH": {
     "nl": "De kliffen van Krabi",
@@ -101,7 +113,8 @@
     "fr": "Les falaises de Krabi",
     "es": "Los acantilados de Krabi",
     "ja": "クラビの断崖",
-    "ko": "끄라비의 절벽"
+    "ko": "끄라비의 절벽",
+    "ar": "جروف كرابي"
   },
   "KR": {
     "nl": "De daken van Seoul",
@@ -109,7 +122,8 @@
     "fr": "Les toits de Séoul",
     "es": "Los tejados de Seúl",
     "ja": "ソウルの家並み",
-    "ko": "서울의 지붕들"
+    "ko": "서울의 지붕들",
+    "ar": "أسطح منازل سيول"
   },
   "VN": {
     "nl": "De Hạ Longbaai",
@@ -117,7 +131,8 @@
     "fr": "La baie d’Ha Long",
     "es": "La bahía de Ha Long",
     "ja": "ハロン湾",
-    "ko": "하롱베이"
+    "ko": "하롱베이",
+    "ar": "خليج ها لونغ"
   },
   "NZ": {
     "nl": "Milford Sound",
@@ -125,7 +140,8 @@
     "fr": "Milford Sound",
     "es": "Milford Sound",
     "ja": "ミルフォード・サウンド",
-    "ko": "밀퍼드사운드"
+    "ko": "밀퍼드사운드",
+    "ar": "مضيق ميلفورد"
   },
   "PG": {
     "nl": "Langs de Sepik",
@@ -133,7 +149,8 @@
     "fr": "Au fil du Sepik",
     "es": "A orillas del Sepik",
     "ja": "セピック川沿い",
-    "ko": "세픽강변"
+    "ko": "세픽강변",
+    "ar": "على ضفاف نهر سيبيك"
   },
   "WS": {
     "nl": "To Sua Ocean Trench",
@@ -141,7 +158,8 @@
     "fr": "To Sua Ocean Trench",
     "es": "To Sua Ocean Trench",
     "ja": "トスア・オーシャン・トレンチ",
-    "ko": "토수아 오션 트렌치"
+    "ko": "토수아 오션 트렌치",
+    "ar": "حوض تو سوا المحيطي"
   },
   "SB": {
     "nl": "Een dorp aan de lagune",
@@ -149,7 +167,8 @@
     "fr": "Un village au bord du lagon",
     "es": "Un pueblo junto a la laguna",
     "ja": "ラグーンの村",
-    "ko": "석호의 마을"
+    "ko": "석호의 마을",
+    "ar": "قرية على ضفاف بحيرة ساحلية"
   },
   "VU": {
     "nl": "Schemering bij de vulkaan op Tanna",
@@ -157,7 +176,8 @@
     "fr": "Crépuscule sur le volcan de Tanna",
     "es": "Atardecer junto al volcán de Tanna",
     "ja": "タンナ島の火山と夕暮れ",
-    "ko": "탄나섬 화산의 황혼"
+    "ko": "탄나섬 화산의 황혼",
+    "ar": "غسق بركاني في تانا"
   },
   "PE": {
     "nl": "De terrassen van Machu Picchu",
@@ -165,7 +185,8 @@
     "fr": "Les terrasses du Machu Picchu",
     "es": "Las terrazas de Machu Picchu",
     "ja": "マチュピチュの段々畑",
-    "ko": "마추픽추의 계단식 경작지"
+    "ko": "마추픽추의 계단식 경작지",
+    "ar": "مدرّجات ماتشو بيتشو"
   },
   "CL": {
     "nl": "Torres del Paine",
@@ -173,7 +194,8 @@
     "fr": "Torres del Paine",
     "es": "Torres del Paine",
     "ja": "トーレス・デル・パイネ",
-    "ko": "토레스 델 파이네"
+    "ko": "토레스 델 파이네",
+    "ar": "توريس ديل باينه"
   },
   "AR": {
     "nl": "De kleuren van Buenos Aires",
@@ -181,7 +203,8 @@
     "fr": "Les couleurs de Buenos Aires",
     "es": "Los colores de Buenos Aires",
     "ja": "色鮮やかなブエノスアイレス",
-    "ko": "다채로운 부에노스아이레스"
+    "ko": "다채로운 부에노스아이레스",
+    "ar": "ألوان بوينس آيرس"
   },
   "UY": {
     "nl": "Colonia del Sacramento",
@@ -189,7 +212,8 @@
     "fr": "Colonia del Sacramento",
     "es": "Colonia del Sacramento",
     "ja": "コロニア・デル・サクラメント",
-    "ko": "콜로니아델사크라멘토"
+    "ko": "콜로니아델사크라멘토",
+    "ar": "كولونيا ديل ساكرامنتو"
   },
   "PY": {
     "nl": "De bogen van Trinidad",
@@ -197,7 +221,8 @@
     "fr": "Les arches de Trinidad",
     "es": "Los arcos de Trinidad",
     "ja": "トリニダードのアーチ",
-    "ko": "트리니다드의 아치"
+    "ko": "트리니다드의 아치",
+    "ar": "أقواس ترينيداد"
   },
   "MX": {
     "nl": "Chichén Itzá",
@@ -205,7 +230,8 @@
     "fr": "Chichén Itzá",
     "es": "Chichén Itzá",
     "ja": "チチェン・イッツァ",
-    "ko": "치첸이트사"
+    "ko": "치첸이트사",
+    "ar": "تشيتشن إيتزا"
   },
   "CU": {
     "nl": "De boulevard van Havana",
@@ -213,7 +239,8 @@
     "fr": "Le front de mer de La Havane",
     "es": "El malecón de La Habana",
     "ja": "ハバナの海岸通り",
-    "ko": "아바나의 해안 거리"
+    "ko": "아바나의 해안 거리",
+    "ar": "واجهة هافانا البحرية"
   },
   "JM": {
     "nl": "Dunn’s River Falls",
@@ -221,7 +248,8 @@
     "fr": "Les chutes de la Dunn",
     "es": "Las cascadas del río Dunn",
     "ja": "ダンズリバーの滝",
-    "ko": "던스리버 폭포"
+    "ko": "던스리버 폭포",
+    "ar": "شلالات نهر دان"
   },
   "CR": {
     "nl": "Een toekan bij de Arenal",
@@ -229,7 +257,8 @@
     "fr": "Un toucan près de l’Arenal",
     "es": "Un tucán junto al Arenal",
     "ja": "アレナルのオオハシ",
-    "ko": "아레날의 큰부리새"
+    "ko": "아레날의 큰부리새",
+    "ar": "طائر طوقان ملوّن المنقار قرب بركان أرينال"
   },
   "PA": {
     "nl": "Het Panamakanaal",
@@ -237,7 +266,8 @@
     "fr": "Le canal de Panama",
     "es": "El canal de Panamá",
     "ja": "パナマ運河",
-    "ko": "파나마 운하"
+    "ko": "파나마 운하",
+    "ar": "قناة بنما"
   },
   "GH": {
     "nl": "Cape Coast",
@@ -245,7 +275,8 @@
     "fr": "Cape Coast",
     "es": "Cape Coast",
     "ja": "ケープコースト",
-    "ko": "케이프코스트"
+    "ko": "케이프코스트",
+    "ar": "كيب كوست"
   },
   "KE": {
     "nl": "Onder de acacia",
@@ -253,7 +284,8 @@
     "fr": "Sous l’acacia",
     "es": "Bajo la acacia",
     "ja": "アカシアの木の下で",
-    "ko": "아카시아 나무 아래"
+    "ko": "아카시아 나무 아래",
+    "ar": "تحت شجرة الأكاسيا"
   },
   "NG": {
     "nl": "Zuma Rock",
@@ -261,7 +293,8 @@
     "fr": "Le rocher de Zuma",
     "es": "La roca Zuma",
     "ja": "ズマロック",
-    "ko": "주마 록"
+    "ko": "주마 록",
+    "ar": "صخرة زوما"
   },
   "ZW": {
     "nl": "De Victoriawatervallen",
@@ -269,7 +302,8 @@
     "fr": "Les chutes Victoria",
     "es": "Las cataratas Victoria",
     "ja": "ビクトリアの滝",
-    "ko": "빅토리아 폭포"
+    "ko": "빅토리아 폭포",
+    "ar": "شلالات فيكتوريا"
   },
   "UG": {
     "nl": "Een gorilla in het nevelwoud",
@@ -277,7 +311,8 @@
     "fr": "Un gorille dans la brume",
     "es": "Un gorila en la selva brumosa",
     "ja": "霧の森のゴリラ",
-    "ko": "안개 낀 숲의 고릴라"
+    "ko": "안개 낀 숲의 고릴라",
+    "ar": "غوريلا في غابة ضبابية"
   },
   "TN": {
     "nl": "De blauwe deuren van Sidi Bou Saïd",
@@ -285,7 +320,8 @@
     "fr": "Les portes bleues de Sidi Bou Saïd",
     "es": "Las puertas azules de Sidi Bou Saïd",
     "ja": "シディ・ブ・サイドの青い扉",
-    "ko": "시디부사이드의 푸른 문"
+    "ko": "시디부사이드의 푸른 문",
+    "ar": "الأبواب الزرقاء في سيدي بوسعيد"
   },
   "GB": {
     "nl": "Westminster aan de Theems",
@@ -293,7 +329,8 @@
     "fr": "Westminster sur la Tamise",
     "es": "Westminster junto al Támesis",
     "ja": "テムズ川沿いのウェストミンスター",
-    "ko": "템스강변의 웨스트민스터"
+    "ko": "템스강변의 웨스트민스터",
+    "ar": "وستمنستر على نهر التايمز"
   },
   "DE": {
     "nl": "Slot Neuschwanstein",
@@ -301,7 +338,8 @@
     "fr": "Le château de Neuschwanstein",
     "es": "El castillo de Neuschwanstein",
     "ja": "ノイシュヴァンシュタイン城",
-    "ko": "노이슈반슈타인성"
+    "ko": "노이슈반슈타인성",
+    "ar": "قلعة نويشفانشتاين"
   },
   "PT": {
     "nl": "De heuvels van Lissabon",
@@ -309,7 +347,8 @@
     "fr": "Les collines de Lisbonne",
     "es": "Las colinas de Lisboa",
     "ja": "リスボンの丘",
-    "ko": "리스본의 언덕"
+    "ko": "리스본의 언덕",
+    "ar": "تلال لشبونة"
   },
   "BE": {
     "nl": "De reien van Brugge",
@@ -317,7 +356,8 @@
     "fr": "Les canaux de Bruges",
     "es": "Los canales de Brujas",
     "ja": "ブルージュの運河",
-    "ko": "브뤼허의 운하"
+    "ko": "브뤼허의 운하",
+    "ar": "قنوات بروج المائية"
   },
   "IE": {
     "nl": "De kliffen van Moher",
@@ -325,7 +365,8 @@
     "fr": "Les falaises de Moher",
     "es": "Los acantilados de Moher",
     "ja": "モハーの断崖",
-    "ko": "모허 절벽"
+    "ko": "모허 절벽",
+    "ar": "جروف موهر"
   },
   "NO": {
     "nl": "Vissershutten op de Lofoten",
@@ -333,7 +374,8 @@
     "fr": "Cabanes de pêcheurs aux Lofoten",
     "es": "Cabañas de pescadores en Lofoten",
     "ja": "ロフォーテン諸島の漁師小屋",
-    "ko": "로포텐 제도의 어부 오두막"
+    "ko": "로포텐 제도의 어부 오두막",
+    "ar": "أكواخ الصيادين في لوفوتن"
   },
   "SE": {
     "nl": "De oude stad van Stockholm",
@@ -341,7 +383,8 @@
     "fr": "La vieille ville de Stockholm",
     "es": "El casco antiguo de Estocolmo",
     "ja": "ストックホルム旧市街",
-    "ko": "스톡홀름 구시가지"
+    "ko": "스톡홀름 구시가지",
+    "ar": "مدينة ستوكهولم القديمة"
   },
   "FI": {
     "nl": "Een sauna aan het meer",
@@ -349,7 +392,8 @@
     "fr": "Un sauna au bord du lac",
     "es": "Una sauna junto al lago",
     "ja": "湖畔のサウナ",
-    "ko": "호숫가 사우나"
+    "ko": "호숫가 사우나",
+    "ar": "ساونا على ضفاف البحيرة"
   },
   "DK": {
     "nl": "Nyhavn, Kopenhagen",
@@ -357,7 +401,8 @@
     "fr": "Nyhavn, Copenhague",
     "es": "Nyhavn, Copenhague",
     "ja": "コペンハーゲンのニューハウン",
-    "ko": "코펜하겐의 뉘하운"
+    "ko": "코펜하겐의 뉘하운",
+    "ar": "ميناء نيهافن في كوبنهاغن"
   },
   "IS": {
     "nl": "Noorderlicht boven Kirkjufell",
@@ -365,7 +410,8 @@
     "fr": "Aurore boréale sur le Kirkjufell",
     "es": "Aurora boreal sobre Kirkjufell",
     "ja": "キルキュフェットル山のオーロラ",
-    "ko": "키르큐펠산의 오로라"
+    "ko": "키르큐펠산의 오로라",
+    "ar": "الشفق القطبي فوق جبل كيركيوفيل"
   },
   "AT": {
     "nl": "Hallstatt aan het meer",
@@ -373,7 +419,8 @@
     "fr": "Hallstatt au bord du lac",
     "es": "Hallstatt junto al lago",
     "ja": "湖畔のハルシュタット",
-    "ko": "호숫가 할슈타트"
+    "ko": "호숫가 할슈타트",
+    "ar": "هالشتات على ضفاف البحيرة"
   },
   "CZ": {
     "nl": "Een brug over de Moldau",
@@ -381,7 +428,8 @@
     "fr": "Un pont sur la Vltava",
     "es": "Un puente sobre el Moldava",
     "ja": "ブルタバ川に架かる橋",
-    "ko": "블타바강의 다리"
+    "ko": "블타바강의 다리",
+    "ar": "جسر فوق نهر فلتافا"
   },
   "PL": {
     "nl": "De Grote Markt van Krakau",
@@ -389,7 +437,8 @@
     "fr": "La place du marché de Cracovie",
     "es": "La plaza del mercado de Cracovia",
     "ja": "クラクフの中央広場",
-    "ko": "크라쿠프 중앙 광장"
+    "ko": "크라쿠프 중앙 광장",
+    "ar": "ساحة السوق في كراكوف"
   },
   "HU": {
     "nl": "Boedapest aan de Donau",
@@ -397,7 +446,8 @@
     "fr": "Budapest sur le Danube",
     "es": "Budapest junto al Danubio",
     "ja": "ドナウ川沿いのブダペスト",
-    "ko": "도나우강변의 부다페스트"
+    "ko": "도나우강변의 부다페스트",
+    "ar": "بودابست على نهر الدانوب"
   },
   "HR": {
     "nl": "De stadsmuren van Dubrovnik",
@@ -405,7 +455,8 @@
     "fr": "Les remparts de Dubrovnik",
     "es": "Las murallas de Dubrovnik",
     "ja": "ドゥブロヴニクの城壁",
-    "ko": "두브로브니크의 성벽"
+    "ko": "두브로브니크의 성벽",
+    "ar": "أسوار مدينة دوبروفنيك"
   },
   "SI": {
     "nl": "Het meer van Bled",
@@ -413,7 +464,8 @@
     "fr": "Le lac de Bled",
     "es": "El lago Bled",
     "ja": "ブレッド湖",
-    "ko": "블레드호"
+    "ko": "블레드호",
+    "ar": "بحيرة بليد"
   },
   "EE": {
     "nl": "De torens van Tallinn",
@@ -421,7 +473,8 @@
     "fr": "Les tours de Tallinn",
     "es": "Las torres de Tallin",
     "ja": "タリンの塔",
-    "ko": "탈린의 탑"
+    "ko": "탈린의 탑",
+    "ar": "أبراج تالين"
   },
   "LV": {
     "nl": "De daken van Riga",
@@ -429,7 +482,8 @@
     "fr": "Les toits de Riga",
     "es": "Los tejados de Riga",
     "ja": "リガの屋根",
-    "ko": "리가의 지붕들"
+    "ko": "리가의 지붕들",
+    "ar": "أسطح منازل ريغا"
   },
   "LT": {
     "nl": "Het eilandkasteel van Trakai",
@@ -437,7 +491,8 @@
     "fr": "Le château insulaire de Trakai",
     "es": "El castillo de la isla de Trakai",
     "ja": "トラカイ島城",
-    "ko": "트라카이섬의 성"
+    "ko": "트라카이섬의 성",
+    "ar": "قلعة جزيرة تراكاي"
   },
   "LU": {
     "nl": "Het viaduct",
@@ -445,7 +500,8 @@
     "fr": "Le viaduc",
     "es": "El viaducto",
     "ja": "高架橋",
-    "ko": "고가교"
+    "ko": "고가교",
+    "ar": "جسر فوق الوادي"
   },
   "SK": {
     "nl": "De burcht van Bratislava",
@@ -453,7 +509,8 @@
     "fr": "Le château de Bratislava",
     "es": "El castillo de Bratislava",
     "ja": "ブラチスラバ城",
-    "ko": "브라티슬라바성"
+    "ko": "브라티슬라바성",
+    "ar": "قلعة براتيسلافا"
   },
   "RO": {
     "nl": "Kasteel Bran",
@@ -461,7 +518,8 @@
     "fr": "Le château de Bran",
     "es": "El castillo de Bran",
     "ja": "ブラン城",
-    "ko": "브란성"
+    "ko": "브란성",
+    "ar": "قلعة بران"
   },
   "BG": {
     "nl": "Het Rilaklooster",
@@ -469,7 +527,8 @@
     "fr": "Le monastère de Rila",
     "es": "El monasterio de Rila",
     "ja": "リラ修道院",
-    "ko": "릴라 수도원"
+    "ko": "릴라 수도원",
+    "ar": "دير ريلا"
   },
   "RS": {
     "nl": "Het fort van Belgrado",
@@ -477,7 +536,8 @@
     "fr": "La forteresse de Belgrade",
     "es": "La fortaleza de Belgrado",
     "ja": "ベオグラード要塞",
-    "ko": "베오그라드 요새"
+    "ko": "베오그라드 요새",
+    "ar": "حصن بلغراد"
   },
   "BA": {
     "nl": "De oude brug van Mostar",
@@ -485,7 +545,8 @@
     "fr": "Le vieux pont de Mostar",
     "es": "El puente viejo de Mostar",
     "ja": "モスタルの古い橋",
-    "ko": "모스타르의 옛 다리"
+    "ko": "모스타르의 옛 다리",
+    "ar": "جسر موستار القديم"
   },
   "ME": {
     "nl": "De baai van Kotor",
@@ -493,7 +554,8 @@
     "fr": "Les bouches de Kotor",
     "es": "La bahía de Kotor",
     "ja": "コトル湾",
-    "ko": "코토르만"
+    "ko": "코토르만",
+    "ar": "خليج كوتور"
   },
   "AL": {
     "nl": "De huizen van Berat",
@@ -501,7 +563,8 @@
     "fr": "Les maisons de Berat",
     "es": "Las casas de Berat",
     "ja": "ベラトの家並み",
-    "ko": "베라트의 집들"
+    "ko": "베라트의 집들",
+    "ar": "منازل بيرات"
   },
   "MK": {
     "nl": "Het meer van Ohrid",
@@ -509,7 +572,8 @@
     "fr": "Le lac d’Ohrid",
     "es": "El lago de Ohrid",
     "ja": "オフリド湖",
-    "ko": "오흐리드호"
+    "ko": "오흐리드호",
+    "ar": "بحيرة أوهريد"
   },
   "XK": {
     "nl": "De stenen brug van Prizren",
@@ -517,7 +581,8 @@
     "fr": "Le pont de pierre de Prizren",
     "es": "El puente de piedra de Prizren",
     "ja": "プリズレンの石橋",
-    "ko": "프리즈렌의 돌다리"
+    "ko": "프리즈렌의 돌다리",
+    "ar": "جسر بريزرن الحجري"
   },
   "UA": {
     "nl": "Gouden koepels van Kyiv",
@@ -525,7 +590,8 @@
     "fr": "Les dômes dorés de Kyiv",
     "es": "Las cúpulas doradas de Kiev",
     "ja": "キーウの黄金のドーム",
-    "ko": "키이우의 황금빛 돔"
+    "ko": "키이우의 황금빛 돔",
+    "ar": "قباب كييف الذهبية"
   },
   "BY": {
     "nl": "Kasteel Mir in de herfst",
@@ -533,7 +599,8 @@
     "fr": "Le château de Mir en automne",
     "es": "El castillo de Mir en otoño",
     "ja": "秋のミール城",
-    "ko": "가을의 미르성"
+    "ko": "가을의 미르성",
+    "ar": "قلعة مير في الخريف"
   },
   "MD": {
     "nl": "Wijngaarden en kalksteenrotsen",
@@ -541,7 +608,8 @@
     "fr": "Vignes et falaises calcaires",
     "es": "Viñedos y acantilados de caliza",
     "ja": "ブドウ畑と石灰岩の崖",
-    "ko": "포도밭과 석회암 절벽"
+    "ko": "포도밭과 석회암 절벽",
+    "ar": "كروم العنب وجروف الحجر الجيري"
   },
   "RU": {
     "nl": "De Basiliuskathedraal",
@@ -549,7 +617,8 @@
     "fr": "La cathédrale Saint-Basile",
     "es": "La catedral de San Basilio",
     "ja": "聖ワシリイ大聖堂",
-    "ko": "성 바실리 대성당"
+    "ko": "성 바실리 대성당",
+    "ar": "كاتدرائية القديس باسيل"
   },
   "MT": {
     "nl": "De haven van Valletta",
@@ -557,7 +626,8 @@
     "fr": "Le port de La Valette",
     "es": "El puerto de La Valeta",
     "ja": "バレッタ港",
-    "ko": "발레타항"
+    "ko": "발레타항",
+    "ar": "ميناء فاليتا"
   },
   "MC": {
     "nl": "Monte Carlo",
@@ -565,7 +635,8 @@
     "fr": "Monte-Carlo",
     "es": "Montecarlo",
     "ja": "モンテカルロ",
-    "ko": "몬테카를로"
+    "ko": "몬테카를로",
+    "ar": "مونت كارلو"
   },
   "SM": {
     "nl": "Een toren op de heuvel",
@@ -573,7 +644,8 @@
     "fr": "Une tour sur la colline",
     "es": "Una torre en la colina",
     "ja": "丘の上の塔",
-    "ko": "언덕 위의 탑"
+    "ko": "언덕 위의 탑",
+    "ar": "برج على قمة تل"
   },
   "VA": {
     "nl": "Het Sint-Pietersplein",
@@ -581,7 +653,8 @@
     "fr": "La place Saint-Pierre",
     "es": "La plaza de San Pedro",
     "ja": "サン・ピエトロ広場",
-    "ko": "성 베드로 광장"
+    "ko": "성 베드로 광장",
+    "ar": "ساحة القديس بطرس"
   },
   "AD": {
     "nl": "Een dorp in de Pyreneeën",
@@ -589,7 +662,8 @@
     "fr": "Un village des Pyrénées",
     "es": "Un pueblo de los Pirineos",
     "ja": "ピレネーの村",
-    "ko": "피레네산맥의 마을"
+    "ko": "피레네산맥의 마을",
+    "ar": "قرية في جبال البرانس"
   },
   "LI": {
     "nl": "Slot Vaduz",
@@ -597,7 +671,8 @@
     "fr": "Le château de Vaduz",
     "es": "El castillo de Vaduz",
     "ja": "ファドゥーツ城",
-    "ko": "파두츠성"
+    "ko": "파두츠성",
+    "ar": "قلعة فادوتس"
   },
   "CY": {
     "nl": "De rots van Aphrodite",
@@ -605,7 +680,8 @@
     "fr": "Le rocher d’Aphrodite",
     "es": "La roca de Afrodita",
     "ja": "アフロディーテの岩",
-    "ko": "아프로디테의 바위"
+    "ko": "아프로디테의 바위",
+    "ar": "صخرة أفروديت"
   },
   "CYN": {
     "nl": "De haven van Kyrenia",
@@ -613,7 +689,8 @@
     "fr": "Le port de Kyrenia",
     "es": "El puerto de Kyrenia",
     "ja": "キレニア港",
-    "ko": "키레니아항"
+    "ko": "키레니아항",
+    "ar": "ميناء كيرينيا"
   },
   "TR": {
     "nl": "Istanbul aan de Bosporus",
@@ -621,7 +698,8 @@
     "fr": "Istanbul sur le Bosphore",
     "es": "Estambul junto al Bósforo",
     "ja": "ボスポラス海峡のイスタンブール",
-    "ko": "보스포루스 해협의 이스탄불"
+    "ko": "보스포루스 해협의 이스탄불",
+    "ar": "إسطنبول على مضيق البوسفور"
   },
   "GE": {
     "nl": "De Drievuldigheidskerk van Gergeti",
@@ -629,7 +707,8 @@
     "fr": "L’église de la Trinité de Guerguéti",
     "es": "La iglesia de la Trinidad de Guergueti",
     "ja": "ゲルゲティ三位一体教会",
-    "ko": "게르게티 삼위일체 교회"
+    "ko": "게르게티 삼위일체 교회",
+    "ar": "كنيسة الثالوث في غيرغيتي"
   },
   "AM": {
     "nl": "Khor Virap",
@@ -637,7 +716,8 @@
     "fr": "Khor Virap",
     "es": "Khor Virap",
     "ja": "ホル・ヴィラップ修道院",
-    "ko": "호르비랍 수도원"
+    "ko": "호르비랍 수도원",
+    "ar": "دير خور فيراب"
   },
   "AZ": {
     "nl": "De drie Vlamtorens van Bakoe",
@@ -645,7 +725,8 @@
     "fr": "Les trois tours flammes de Bakou",
     "es": "Las tres torres de la Llama de Bakú",
     "ja": "バクーのフレイムタワー",
-    "ko": "바쿠의 플레임 타워"
+    "ko": "바쿠의 플레임 타워",
+    "ar": "أبراج اللهب الثلاثة في باكو"
   },
   "JE": {
     "nl": "De vuurtoren van La Corbière",
@@ -653,7 +734,8 @@
     "fr": "Le phare de La Corbière",
     "es": "El faro de La Corbière",
     "ja": "ラ・コルビエール灯台",
-    "ko": "라코르비에르 등대"
+    "ko": "라코르비에르 등대",
+    "ar": "منارة لا كوربيير"
   },
   "GG": {
     "nl": "St Peter Port",
@@ -661,7 +743,8 @@
     "fr": "Saint-Pierre-Port",
     "es": "Saint Peter Port",
     "ja": "セントピーターポート",
-    "ko": "세인트피터포트"
+    "ko": "세인트피터포트",
+    "ar": "سانت بيتر بورت"
   },
   "IM": {
     "nl": "Met de stoomtrein door de heuvels",
@@ -669,7 +752,8 @@
     "fr": "À vapeur à travers les collines",
     "es": "En tren de vapor por las colinas",
     "ja": "丘を走る蒸気機関車",
-    "ko": "언덕을 지나는 증기기관차"
+    "ko": "언덕을 지나는 증기기관차",
+    "ar": "قطار بخاري بين التلال"
   },
   "US": {
     "nl": "De haven van New York",
@@ -677,7 +761,8 @@
     "fr": "Le port de New York",
     "es": "El puerto de Nueva York",
     "ja": "ニューヨーク港",
-    "ko": "뉴욕항"
+    "ko": "뉴욕항",
+    "ar": "ميناء نيويورك"
   },
   "GL": {
     "nl": "IJsbergen in de baai",
@@ -685,7 +770,8 @@
     "fr": "Icebergs dans la baie",
     "es": "Icebergs en la bahía",
     "ja": "湾に浮かぶ氷山",
-    "ko": "만에 떠 있는 빙산"
+    "ko": "만에 떠 있는 빙산",
+    "ar": "جبال جليدية في الخليج"
   },
   "FO": {
     "nl": "De waterval bij Gásadalur",
@@ -693,7 +779,8 @@
     "fr": "La cascade de Gásadalur",
     "es": "La cascada de Gásadalur",
     "ja": "ガサダルールの滝",
-    "ko": "가사달루르 폭포"
+    "ko": "가사달루르 폭포",
+    "ar": "شلال غاسادالور"
   },
   "AX": {
     "nl": "Kust van rood graniet",
@@ -701,7 +788,8 @@
     "fr": "Rivages de granit rouge",
     "es": "Costa de granito rojo",
     "ja": "赤い花崗岩の海岸",
-    "ko": "붉은 화강암 해안"
+    "ko": "붉은 화강암 해안",
+    "ar": "سواحل الغرانيت الأحمر"
   },
   "PM": {
     "nl": "Gekleurde havenhuizen",
@@ -709,7 +797,8 @@
     "fr": "Maisons colorées du port",
     "es": "Casas de colores en el puerto",
     "ja": "港の色鮮やかな家々",
-    "ko": "항구의 알록달록한 집들"
+    "ko": "항구의 알록달록한 집들",
+    "ar": "منازل الميناء الملوّنة"
   },
   "BM": {
     "nl": "Roze zand en witte daken",
@@ -717,7 +806,8 @@
     "fr": "Sable rose et toits blancs",
     "es": "Arena rosa y techos blancos",
     "ja": "ピンクの砂と白い屋根",
-    "ko": "분홍빛 모래와 하얀 지붕"
+    "ko": "분홍빛 모래와 하얀 지붕",
+    "ar": "رمال وردية وأسطح بيضاء"
   },
   "BS": {
     "nl": "Ondiep turquoise water",
@@ -725,7 +815,8 @@
     "fr": "Hauts-fonds turquoise",
     "es": "Bajos de aguas turquesas",
     "ja": "青緑色の浅瀬",
-    "ko": "청록빛 얕은 바다"
+    "ko": "청록빛 얕은 바다",
+    "ar": "مياه ضحلة فيروزية"
   },
   "BZ": {
     "nl": "De Great Blue Hole",
@@ -733,7 +824,8 @@
     "fr": "Le Grand Trou bleu",
     "es": "El Gran Agujero Azul",
     "ja": "グレート・ブルーホール",
-    "ko": "그레이트 블루홀"
+    "ko": "그레이트 블루홀",
+    "ar": "الثقب الأزرق العظيم"
   },
   "GT": {
     "nl": "Het Atitlánmeer",
@@ -741,7 +833,8 @@
     "fr": "Le lac Atitlán",
     "es": "El lago Atitlán",
     "ja": "アティトラン湖",
-    "ko": "아티틀란호"
+    "ko": "아티틀란호",
+    "ar": "بحيرة أتيتلان"
   },
   "HN": {
     "nl": "Een gebeeldhouwde stèle in Copán",
@@ -749,7 +842,8 @@
     "fr": "Une stèle sculptée à Copán",
     "es": "Una estela tallada en Copán",
     "ja": "コパンの石碑",
-    "ko": "코판의 석비"
+    "ko": "코판의 석비",
+    "ar": "نصب حجري منقوش في كوبان"
   },
   "SV": {
     "nl": "Het kratermeer van Santa Ana",
@@ -757,7 +851,8 @@
     "fr": "Le lac de cratère de Santa Ana",
     "es": "El lago del cráter de Santa Ana",
     "ja": "サンタアナの火口湖",
-    "ko": "산타아나 화구호"
+    "ko": "산타아나 화구호",
+    "ar": "بحيرة فوهة بركان سانتا آنا"
   },
   "NI": {
     "nl": "De kathedraal van Granada",
@@ -765,7 +860,8 @@
     "fr": "La cathédrale de Grenade",
     "es": "La catedral de Granada",
     "ja": "グラナダ大聖堂",
-    "ko": "그라나다 대성당"
+    "ko": "그라나다 대성당",
+    "ar": "كاتدرائية غرناطة"
   },
   "CO": {
     "nl": "Balkons van Cartagena",
@@ -773,7 +869,8 @@
     "fr": "Les balcons de Carthagène",
     "es": "Los balcones de Cartagena",
     "ja": "カルタヘナのバルコニー",
-    "ko": "카르타헤나의 발코니"
+    "ko": "카르타헤나의 발코니",
+    "ar": "شرفات قرطاجنة"
   },
   "EC": {
     "nl": "Cotopaxi",
@@ -781,7 +878,8 @@
     "fr": "Cotopaxi",
     "es": "Cotopaxi",
     "ja": "コトパクシ山",
-    "ko": "코토팍시산"
+    "ko": "코토팍시산",
+    "ar": "بركان كوتوباكسي"
   },
   "BO": {
     "nl": "Flamingo’s in de hooglanden",
@@ -789,7 +887,8 @@
     "fr": "Flamants sur les hauts plateaux",
     "es": "Flamencos en el altiplano",
     "ja": "高地のフラミンゴ",
-    "ko": "고원의 홍학"
+    "ko": "고원의 홍학",
+    "ar": "طيور النحام في المرتفعات"
   },
   "VE": {
     "nl": "De Angelwaterval",
@@ -797,7 +896,8 @@
     "fr": "Le Salto Ángel",
     "es": "El Salto Ángel",
     "ja": "エンジェルフォール",
-    "ko": "앙헬 폭포"
+    "ko": "앙헬 폭포",
+    "ar": "شلالات آنجل"
   },
   "GY": {
     "nl": "De Kaieteurwaterval",
@@ -805,7 +905,8 @@
     "fr": "Les chutes de Kaieteur",
     "es": "Las cataratas Kaieteur",
     "ja": "カイエトゥールの滝",
-    "ko": "카이에투르 폭포"
+    "ko": "카이에투르 폭포",
+    "ar": "شلالات كايتيور"
   },
   "SR": {
     "nl": "Huizen in Paramaribo",
@@ -813,7 +914,8 @@
     "fr": "Maisons de Paramaribo",
     "es": "Casas de Paramaribo",
     "ja": "パラマリボの家並み",
-    "ko": "파라마리보의 집들"
+    "ko": "파라마리보의 집들",
+    "ar": "منازل باراماريبو"
   },
   "DO": {
     "nl": "Punta Cana",
@@ -821,7 +923,8 @@
     "fr": "Punta Cana",
     "es": "Punta Cana",
     "ja": "プンタカナ",
-    "ko": "푼타카나"
+    "ko": "푼타카나",
+    "ar": "بونتا كانا"
   },
   "HT": {
     "nl": "Een fort in de bergen",
@@ -829,7 +932,8 @@
     "fr": "Une forteresse de montagne",
     "es": "Una fortaleza de montaña",
     "ja": "山の要塞",
-    "ko": "산 위의 요새"
+    "ko": "산 위의 요새",
+    "ar": "حصن جبلي"
   },
   "PR": {
     "nl": "De muren van het oude San Juan",
@@ -837,7 +941,8 @@
     "fr": "Les remparts du vieux San Juan",
     "es": "Las murallas del Viejo San Juan",
     "ja": "サンフアン旧市街の城壁",
-    "ko": "산후안 구시가지의 성벽"
+    "ko": "산후안 구시가지의 성벽",
+    "ar": "أسوار سان خوان القديمة"
   },
   "TT": {
     "nl": "Rode ibissen in de mangroven",
@@ -845,7 +950,8 @@
     "fr": "Ibis rouges dans les mangroves",
     "es": "Ibis rojos en los manglares",
     "ja": "マングローブのショウジョウトキ",
-    "ko": "맹그로브의 붉은따오기"
+    "ko": "맹그로브의 붉은따오기",
+    "ar": "طيور أبو منجل القرمزية بين أشجار القرم"
   },
   "BB": {
     "nl": "De rotsen van Bathsheba",
@@ -853,7 +959,8 @@
     "fr": "Les rochers de Bathsheba",
     "es": "Las rocas de Bathsheba",
     "ja": "バスシーバの岩",
-    "ko": "배스시바의 바위"
+    "ko": "배스시바의 바위",
+    "ar": "صخور باثشيبا"
   },
   "GD": {
     "nl": "De haven van St. George’s",
@@ -861,7 +968,8 @@
     "fr": "Le port de Saint-Georges",
     "es": "El puerto de Saint George",
     "ja": "セントジョージズ港",
-    "ko": "세인트조지스항"
+    "ko": "세인트조지스항",
+    "ar": "ميناء سانت جورجز"
   },
   "LC": {
     "nl": "De Pitons",
@@ -869,7 +977,8 @@
     "fr": "Les Pitons",
     "es": "Los Pitons",
     "ja": "ピトン山",
-    "ko": "피통산"
+    "ko": "피통산",
+    "ar": "قمتا بيتون"
   },
   "DM": {
     "nl": "Emerald Pool",
@@ -877,7 +986,8 @@
     "fr": "Emerald Pool",
     "es": "Emerald Pool",
     "ja": "エメラルドプール",
-    "ko": "에메랄드 풀"
+    "ko": "에메랄드 풀",
+    "ar": "البركة الزمردية"
   },
   "VC": {
     "nl": "Een zwart zandstrand",
@@ -885,7 +995,8 @@
     "fr": "Une plage de sable noir",
     "es": "Una playa de arena negra",
     "ja": "黒砂の浜辺",
-    "ko": "검은 모래 해변"
+    "ko": "검은 모래 해변",
+    "ar": "شاطئ من الرمال السوداء"
   },
   "KN": {
     "nl": "Brimstone Hill",
@@ -893,7 +1004,8 @@
     "fr": "Brimstone Hill",
     "es": "Brimstone Hill",
     "ja": "ブリムストーン・ヒル",
-    "ko": "브림스톤힐"
+    "ko": "브림스톤힐",
+    "ar": "تل بريمستون"
   },
   "AG": {
     "nl": "English Harbour",
@@ -901,7 +1013,8 @@
     "fr": "English Harbour",
     "es": "English Harbour",
     "ja": "イングリッシュ・ハーバー",
-    "ko": "잉글리시 하버"
+    "ko": "잉글리시 하버",
+    "ar": "ميناء إنغلش هاربور"
   },
   "VG": {
     "nl": "Rotsblokken op Virgin Gorda",
@@ -909,7 +1022,8 @@
     "fr": "Rochers de Virgin Gorda",
     "es": "Rocas de Virgen Gorda",
     "ja": "ヴァージン・ゴルダ島の巨岩",
-    "ko": "버진고다섬의 거석"
+    "ko": "버진고다섬의 거석",
+    "ar": "صخور فيرجن غوردا"
   },
   "VI": {
     "nl": "Trunk Bay",
@@ -917,7 +1031,8 @@
     "fr": "Trunk Bay",
     "es": "Trunk Bay",
     "ja": "トランク湾",
-    "ko": "트렁크만"
+    "ko": "트렁크만",
+    "ar": "خليج ترانك"
   },
   "KY": {
     "nl": "Een pijlstaartrog in ondiep water",
@@ -925,7 +1040,8 @@
     "fr": "Une raie dans les eaux peu profondes",
     "es": "Una raya en aguas poco profundas",
     "ja": "浅瀬のエイ",
-    "ko": "얕은 바다의 가오리"
+    "ko": "얕은 바다의 가오리",
+    "ar": "سمكة شفنين في المياه الضحلة"
   },
   "AW": {
     "nl": "Een kromgewaaide divi-divi",
@@ -933,7 +1049,8 @@
     "fr": "Un divi-divi courbé par le vent",
     "es": "Un divi-divi inclinado por el viento",
     "ja": "風に傾くディビディビの木",
-    "ko": "바람에 기운 디비디비 나무"
+    "ko": "바람에 기운 디비디비 나무",
+    "ar": "شجرة ديفي ديفي منحنية بفعل الرياح"
   },
   "CW": {
     "nl": "De waterkant van Willemstad",
@@ -941,7 +1058,8 @@
     "fr": "Le front de mer de Willemstad",
     "es": "La costa de Willemstad",
     "ja": "ウィレムスタットの水辺",
-    "ko": "빌렘스타트의 물가"
+    "ko": "빌렘스타트의 물가",
+    "ar": "واجهة ويلمستاد البحرية"
   },
   "AI": {
     "nl": "Catamarans bij zonsondergang",
@@ -949,7 +1067,8 @@
     "fr": "Catamarans au soleil couchant",
     "es": "Catamaranes al atardecer",
     "ja": "夕暮れの双胴船",
-    "ko": "노을 속 쌍동선"
+    "ko": "노을 속 쌍동선",
+    "ar": "قوارب ثنائية الهيكل عند الغروب"
   },
   "TC": {
     "nl": "Zandbanken van bovenaf",
@@ -957,7 +1076,8 @@
     "fr": "Bancs de sable vus du ciel",
     "es": "Bancos de arena desde el aire",
     "ja": "空から見た砂州",
-    "ko": "하늘에서 본 모래톱"
+    "ko": "하늘에서 본 모래톱",
+    "ar": "ضفاف رملية من الجو"
   },
   "MS": {
     "nl": "Vulkanisch silhouet",
@@ -965,7 +1085,8 @@
     "fr": "Silhouette volcanique",
     "es": "Silueta volcánica",
     "ja": "火山の稜線",
-    "ko": "화산의 능선"
+    "ko": "화산의 능선",
+    "ar": "أفق بركاني"
   },
   "SX": {
     "nl": "Landing op het eiland",
@@ -973,7 +1094,8 @@
     "fr": "Atterrissage sur l’île",
     "es": "Aterrizaje en la isla",
     "ja": "島への着陸",
-    "ko": "섬에 착륙하는 비행기"
+    "ko": "섬에 착륙하는 비행기",
+    "ar": "هبوط طائرة على الجزيرة"
   },
   "MF": {
     "nl": "Kleuren op de markt",
@@ -981,7 +1103,8 @@
     "fr": "Couleurs du marché",
     "es": "Colores del mercado",
     "ja": "色鮮やかな市場",
-    "ko": "다채로운 시장"
+    "ko": "다채로운 시장",
+    "ar": "ألوان السوق"
   },
   "BL": {
     "nl": "Rode daken bij de haven",
@@ -989,7 +1112,8 @@
     "fr": "Toits rouges du port",
     "es": "Tejados rojos junto al puerto",
     "ja": "港の赤い屋根",
-    "ko": "항구의 붉은 지붕"
+    "ko": "항구의 붉은 지붕",
+    "ar": "أسطح حمراء بجوار الميناء"
   },
   "FK": {
     "nl": "Pinguïns aan de kust",
@@ -997,7 +1121,8 @@
     "fr": "Manchots sur le rivage",
     "es": "Pingüinos en la costa",
     "ja": "海辺のペンギン",
-    "ko": "해안의 펭귄"
+    "ko": "해안의 펭귄",
+    "ar": "بطاريق على الشاطئ"
   },
   "GS": {
     "nl": "Een kolonie koningspinguïns",
@@ -1005,7 +1130,8 @@
     "fr": "Une colonie de manchots royaux",
     "es": "Una colonia de pingüinos rey",
     "ja": "オウサマペンギンの群れ",
-    "ko": "킹펭귄 무리"
+    "ko": "킹펭귄 무리",
+    "ar": "مستعمرة بطاريق الملك"
   },
   "AQ": {
     "nl": "IJsbergen en bergtoppen",
@@ -1013,7 +1139,8 @@
     "fr": "Icebergs et sommets",
     "es": "Icebergs y cumbres",
     "ja": "氷山と山々",
-    "ko": "빙산과 산봉우리"
+    "ko": "빙산과 산봉우리",
+    "ar": "جبال جليدية وقمم شاهقة"
   },
   "SH": {
     "nl": "Jamestown in de vallei",
@@ -1021,7 +1148,8 @@
     "fr": "Jamestown dans la vallée",
     "es": "Jamestown en el valle",
     "ja": "谷あいのジェームズタウン",
-    "ko": "계곡 속 제임스타운"
+    "ko": "계곡 속 제임스타운",
+    "ar": "جيمستاون في الوادي"
   },
   "EG": {
     "nl": "De piramides van Gizeh",
@@ -1029,7 +1157,8 @@
     "fr": "Les pyramides de Gizeh",
     "es": "Las pirámides de Guiza",
     "ja": "ギザのピラミッド",
-    "ko": "기자의 피라미드"
+    "ko": "기자의 피라미드",
+    "ar": "أهرامات الجيزة"
   },
   "MA": {
     "nl": "Straatjes van Chefchaouen",
@@ -1037,7 +1166,8 @@
     "fr": "Les ruelles de Chefchaouen",
     "es": "Las calles de Chauen",
     "ja": "シャウエンの街並み",
-    "ko": "셰프샤우엔의 거리"
+    "ko": "셰프샤우엔의 거리",
+    "ar": "أزقة شفشاون"
   },
   "DZ": {
     "nl": "Een heuvel aan de Middellandse Zee",
@@ -1045,7 +1175,8 @@
     "fr": "Une colline méditerranéenne",
     "es": "Una ladera mediterránea",
     "ja": "地中海沿いの丘",
-    "ko": "지중해 연안의 언덕"
+    "ko": "지중해 연안의 언덕",
+    "ar": "سفح تل يطل على البحر المتوسط"
   },
   "LY": {
     "nl": "Leptis Magna",
@@ -1053,7 +1184,8 @@
     "fr": "Leptis Magna",
     "es": "Leptis Magna",
     "ja": "レプティス・マグナ",
-    "ko": "렙티스 마그나"
+    "ko": "렙티스 마그나",
+    "ar": "لبدة الكبرى"
   },
   "EH": {
     "nl": "Duinen aan de Atlantische Oceaan",
@@ -1061,7 +1193,8 @@
     "fr": "Dunes au bord de l’Atlantique",
     "es": "Dunas junto al Atlántico",
     "ja": "大西洋沿岸の砂丘",
-    "ko": "대서양 연안의 모래언덕"
+    "ko": "대서양 연안의 모래언덕",
+    "ar": "كثبان رملية على المحيط الأطلسي"
   },
   "MR": {
     "nl": "Een spoorlijn door de woestijn",
@@ -1069,7 +1202,8 @@
     "fr": "Un chemin de fer dans le désert",
     "es": "Una vía férrea en el desierto",
     "ja": "砂漠の鉄道",
-    "ko": "사막 철도"
+    "ko": "사막 철도",
+    "ar": "سكة حديد في الصحراء"
   },
   "ML": {
     "nl": "De grote moskee van Djenné",
@@ -1077,7 +1211,8 @@
     "fr": "La grande mosquée de Djenné",
     "es": "La gran mezquita de Djenné",
     "ja": "ジェンネの大モスク",
-    "ko": "젠네 대모스크"
+    "ko": "젠네 대모스크",
+    "ar": "الجامع الكبير في جينيه"
   },
   "NE": {
     "nl": "Kamelen aan het water",
@@ -1085,7 +1220,8 @@
     "fr": "Chameaux au bord de l’eau",
     "es": "Camellos junto al agua",
     "ja": "水辺のラクダ",
-    "ko": "물가의 낙타"
+    "ko": "물가의 낙타",
+    "ar": "جمال عند حافة الماء"
   },
   "TD": {
     "nl": "Het zandsteen van Ennedi",
@@ -1093,7 +1229,8 @@
     "fr": "Les grès de l’Ennedi",
     "es": "La arenisca de Ennedi",
     "ja": "エネディの砂岩",
-    "ko": "엔네디의 사암"
+    "ko": "엔네디의 사암",
+    "ar": "الحجر الرملي في إنيدي"
   },
   "SD": {
     "nl": "Nubische piramides",
@@ -1101,7 +1238,8 @@
     "fr": "Les pyramides de Nubie",
     "es": "Las pirámides de Nubia",
     "ja": "ヌビアのピラミッド",
-    "ko": "누비아의 피라미드"
+    "ko": "누비아의 피라미드",
+    "ar": "أهرامات النوبة"
   },
   "SS": {
     "nl": "De Witte Nijl",
@@ -1109,7 +1247,8 @@
     "fr": "Le Nil Blanc",
     "es": "El Nilo Blanco",
     "ja": "白ナイル川",
-    "ko": "백나일강"
+    "ko": "백나일강",
+    "ar": "النيل الأبيض"
   },
   "ET": {
     "nl": "De Sint-Joriskerk in Lalibela",
@@ -1117,7 +1256,8 @@
     "fr": "L’église Saint-Georges de Lalibela",
     "es": "La iglesia de San Jorge en Lalibela",
     "ja": "ラリベラの聖ギオルギス教会",
-    "ko": "랄리벨라의 성 게오르기우스 교회"
+    "ko": "랄리벨라의 성 게오르기우스 교회",
+    "ar": "كنيسة القديس جورج في لاليبيلا"
   },
   "ER": {
     "nl": "Een laan in Asmara",
@@ -1125,7 +1265,8 @@
     "fr": "Une avenue à Asmara",
     "es": "Una avenida de Asmara",
     "ja": "アスマラの大通り",
-    "ko": "아스마라의 대로"
+    "ko": "아스마라의 대로",
+    "ar": "شارع في أسمرة"
   },
   "DJ": {
     "nl": "De zoutoevers van het Assalmeer",
@@ -1133,7 +1274,8 @@
     "fr": "Les rives salées du lac Assal",
     "es": "Las orillas de sal del lago Assal",
     "ja": "アッサル湖の塩の岸辺",
-    "ko": "아살호의 소금 호숫가"
+    "ko": "아살호의 소금 호숫가",
+    "ar": "الشواطئ الملحية لبحيرة عسل"
   },
   "SO": {
     "nl": "Witte gevels aan zee",
@@ -1141,7 +1283,8 @@
     "fr": "Façades blanches sur le front de mer",
     "es": "Fachadas blancas junto al mar",
     "ja": "白壁の海岸通り",
-    "ko": "흰 벽이 늘어선 해안가"
+    "ko": "흰 벽이 늘어선 해안가",
+    "ar": "واجهة بحرية بمبانٍ بيضاء"
   },
   "SOL": {
     "nl": "Rotsachtige hooglanden",
@@ -1149,7 +1292,8 @@
     "fr": "Hauts plateaux rocheux",
     "es": "Tierras altas rocosas",
     "ja": "岩だらけの高地",
-    "ko": "바위투성이 고지대"
+    "ko": "바위투성이 고지대",
+    "ar": "المرتفعات الصخرية"
   },
   "TZ": {
     "nl": "De Kilimanjaro",
@@ -1157,7 +1301,8 @@
     "fr": "Le Kilimandjaro",
     "es": "El Kilimanjaro",
     "ja": "キリマンジャロ山",
-    "ko": "킬리만자로산"
+    "ko": "킬리만자로산",
+    "ar": "جبل كليمنجارو"
   },
   "RW": {
     "nl": "Terrassen op de heuvels",
@@ -1165,7 +1310,8 @@
     "fr": "Collines en terrasses",
     "es": "Colinas en terrazas",
     "ja": "段々畑の丘",
-    "ko": "계단식 밭이 펼쳐진 언덕"
+    "ko": "계단식 밭이 펼쳐진 언덕",
+    "ar": "تلال مدرّجة"
   },
   "BI": {
     "nl": "Het Tanganyikameer",
@@ -1173,7 +1319,8 @@
     "fr": "Le lac Tanganyika",
     "es": "El lago Tanganica",
     "ja": "タンガニーカ湖",
-    "ko": "탕가니카호"
+    "ko": "탕가니카호",
+    "ar": "بحيرة تنجانيقا"
   },
   "CD": {
     "nl": "Een kano op een rivier in het regenwoud",
@@ -1181,7 +1328,8 @@
     "fr": "Une pirogue sur une rivière tropicale",
     "es": "Una canoa en un río de la selva",
     "ja": "熱帯雨林の川を進むカヌー",
-    "ko": "열대우림 속 강을 지나는 카누"
+    "ko": "열대우림 속 강을 지나는 카누",
+    "ar": "زورق على نهر في الغابة المطيرة"
   },
   "CG": {
     "nl": "Een gorilla in het bos",
@@ -1189,7 +1337,8 @@
     "fr": "Un gorille dans la forêt",
     "es": "Un gorila en el bosque",
     "ja": "森のゴリラ",
-    "ko": "숲속의 고릴라"
+    "ko": "숲속의 고릴라",
+    "ar": "غوريلا في الغابة"
   },
   "CF": {
     "nl": "Olifanten op de savanne",
@@ -1197,7 +1346,8 @@
     "fr": "Éléphants de la savane",
     "es": "Elefantes en la sabana",
     "ja": "サバンナのゾウ",
-    "ko": "사바나의 코끼리"
+    "ko": "사바나의 코끼리",
+    "ar": "فيلة السافانا"
   },
   "CM": {
     "nl": "Een vulkanisch landschap",
@@ -1205,7 +1355,8 @@
     "fr": "Un paysage volcanique",
     "es": "Un paisaje volcánico",
     "ja": "火山の風景",
-    "ko": "화산 풍경"
+    "ko": "화산 풍경",
+    "ar": "تضاريس بركانية"
   },
   "GQ": {
     "nl": "Kathedraaltorens",
@@ -1213,7 +1364,8 @@
     "fr": "Tours de la cathédrale",
     "es": "Torres de la catedral",
     "ja": "大聖堂の塔",
-    "ko": "대성당의 탑"
+    "ko": "대성당의 탑",
+    "ar": "أبراج الكاتدرائية"
   },
   "GA": {
     "nl": "Een nijlpaard bij het regenwoud",
@@ -1221,7 +1373,8 @@
     "fr": "Un hippopotame près de la forêt tropicale",
     "es": "Un hipopótamo junto a la selva",
     "ja": "熱帯雨林のそばのカバ",
-    "ko": "열대우림 근처의 하마"
+    "ko": "열대우림 근처의 하마",
+    "ar": "فرس نهر قرب الغابة المطيرة"
   },
   "ST": {
     "nl": "Pico Cão Grande",
@@ -1229,7 +1382,8 @@
     "fr": "Pico Cão Grande",
     "es": "Pico Cão Grande",
     "ja": "ピコ・カン・グランデ",
-    "ko": "피쿠 캉 그란데"
+    "ko": "피쿠 캉 그란데",
+    "ar": "قمة بيكو كاو غراندي"
   },
   "CV": {
     "nl": "Kleuren aan het water",
@@ -1237,7 +1391,8 @@
     "fr": "Couleurs du front de mer",
     "es": "Colores junto al mar",
     "ja": "色鮮やかな海岸通り",
-    "ko": "다채로운 해안 거리"
+    "ko": "다채로운 해안 거리",
+    "ar": "ألوان على الواجهة البحرية"
   },
   "SN": {
     "nl": "Het eiland Gorée",
@@ -1245,7 +1400,8 @@
     "fr": "L’île de Gorée",
     "es": "La isla de Gorea",
     "ja": "ゴレ島",
-    "ko": "고레섬"
+    "ko": "고레섬",
+    "ar": "جزيرة غوريه"
   },
   "GM": {
     "nl": "Beschilderde vissersboten",
@@ -1253,7 +1409,8 @@
     "fr": "Pirogues de pêche peintes",
     "es": "Barcas de pesca pintadas",
     "ja": "色鮮やかな漁船",
-    "ko": "알록달록한 어선"
+    "ko": "알록달록한 어선",
+    "ar": "قوارب صيد ملوّنة"
   },
   "GW": {
     "nl": "De groene archipel",
@@ -1261,7 +1418,8 @@
     "fr": "L’archipel verdoyant",
     "es": "El archipiélago verde",
     "ja": "緑の群島",
-    "ko": "푸른 군도"
+    "ko": "푸른 군도",
+    "ar": "الأرخبيل الأخضر"
   },
   "GN": {
     "nl": "Watervallen van Fouta Djalon",
@@ -1269,7 +1427,8 @@
     "fr": "Les cascades du Fouta-Djalon",
     "es": "Las cascadas de Futa Yalón",
     "ja": "フータ・ジャロンの滝",
-    "ko": "푸타잘롱의 폭포"
+    "ko": "푸타잘롱의 폭포",
+    "ar": "شلالات فوتا جالون"
   },
   "SL": {
     "nl": "De heuvels van Freetown",
@@ -1277,7 +1436,8 @@
     "fr": "Les collines de Freetown",
     "es": "Las colinas de Freetown",
     "ja": "フリータウンの丘",
-    "ko": "프리타운의 언덕"
+    "ko": "프리타운의 언덕",
+    "ar": "تلال فريتاون"
   },
   "LR": {
     "nl": "Landtong met palmen",
@@ -1285,7 +1445,8 @@
     "fr": "Un cap bordé de palmiers",
     "es": "Un cabo bordeado de palmeras",
     "ja": "ヤシの木が並ぶ岬",
-    "ko": "야자나무가 늘어선 곶"
+    "ko": "야자나무가 늘어선 곶",
+    "ar": "رأس بحري تحفّه أشجار النخيل"
   },
   "CI": {
     "nl": "De skyline van Abidjan",
@@ -1293,7 +1454,8 @@
     "fr": "Les tours d’Abidjan",
     "es": "El perfil de Abiyán",
     "ja": "アビジャンの街並み",
-    "ko": "아비장의 스카이라인"
+    "ko": "아비장의 스카이라인",
+    "ar": "أفق أبيدجان"
   },
   "BF": {
     "nl": "Bobo-Dioulasso",
@@ -1301,7 +1463,8 @@
     "fr": "Bobo-Dioulasso",
     "es": "Bobo-Dioulasso",
     "ja": "ボボ・ディウラッソ",
-    "ko": "보보디울라소"
+    "ko": "보보디울라소",
+    "ar": "بوبو ديولاسو"
   },
   "BJ": {
     "nl": "Paalwoningen in Ganvié",
@@ -1309,7 +1472,8 @@
     "fr": "Maisons sur pilotis de Ganvié",
     "es": "Palafitos de Ganvié",
     "ja": "ガンビエの水上集落",
-    "ko": "강비에의 수상 가옥"
+    "ko": "강비에의 수상 가옥",
+    "ar": "منازل غانفييه المبنية على ركائز"
   },
   "TG": {
     "nl": "De torens van Koutammakou",
@@ -1317,7 +1481,8 @@
     "fr": "Les tours du Koutammakou",
     "es": "Las torres de Koutammakou",
     "ja": "クタマクの塔",
-    "ko": "쿠타마쿠의 탑"
+    "ko": "쿠타마쿠의 탑",
+    "ar": "أبراج كوتاماكو"
   },
   "AO": {
     "nl": "De steile rotswand van Tundavala",
@@ -1325,7 +1490,8 @@
     "fr": "L’escarpement de Tundavala",
     "es": "El escarpe de Tundavala",
     "ja": "トゥンダバラの断崖",
-    "ko": "툰다발라 절벽"
+    "ko": "툰다발라 절벽",
+    "ar": "جرف توندافالا"
   },
   "ZM": {
     "nl": "Olifanten aan de Zambezi",
@@ -1333,7 +1499,8 @@
     "fr": "Éléphants au bord du Zambèze",
     "es": "Elefantes junto al Zambeze",
     "ja": "ザンベジ川のゾウ",
-    "ko": "잠베지강의 코끼리"
+    "ko": "잠베지강의 코끼리",
+    "ar": "فيلة على ضفاف نهر زامبيزي"
   },
   "MW": {
     "nl": "Het Malawimeer",
@@ -1341,7 +1508,8 @@
     "fr": "Le lac Malawi",
     "es": "El lago Malaui",
     "ja": "マラウイ湖",
-    "ko": "말라위호"
+    "ko": "말라위호",
+    "ar": "بحيرة ملاوي"
   },
   "MZ": {
     "nl": "Een zeilende dhow",
@@ -1349,7 +1517,8 @@
     "fr": "Un boutre sous voile",
     "es": "Un dhow a vela",
     "ja": "帆を張ったダウ船",
-    "ko": "돛을 펼친 다우선"
+    "ko": "돛을 펼친 다우선",
+    "ar": "مركب شراعي تقليدي"
   },
   "BW": {
     "nl": "De Okavangodelta",
@@ -1357,7 +1526,8 @@
     "fr": "Le delta de l’Okavango",
     "es": "El delta del Okavango",
     "ja": "オカバンゴ・デルタ",
-    "ko": "오카방고 삼각주"
+    "ko": "오카방고 삼각주",
+    "ar": "دلتا أوكافانغو"
   },
   "NA": {
     "nl": "Duinen en kleivlaktes",
@@ -1365,7 +1535,8 @@
     "fr": "Dunes et plaines d’argile",
     "es": "Dunas y llanuras de arcilla",
     "ja": "砂丘と粘土の平原",
-    "ko": "모래언덕과 점토 평원"
+    "ko": "모래언덕과 점토 평원",
+    "ar": "كثبان صحراوية وأحواض طينية"
   },
   "ZA": {
     "nl": "De Tafelberg",
@@ -1373,7 +1544,8 @@
     "fr": "La montagne de la Table",
     "es": "La montaña de la Mesa",
     "ja": "テーブルマウンテン",
-    "ko": "테이블산"
+    "ko": "테이블산",
+    "ar": "جبل الطاولة"
   },
   "SZ": {
     "nl": "Een neushoorn op de savanne",
@@ -1381,7 +1553,8 @@
     "fr": "Un rhinocéros dans la savane",
     "es": "Un rinoceronte en la sabana",
     "ja": "サバンナのサイ",
-    "ko": "사바나의 코뿔소"
+    "ko": "사바나의 코뿔소",
+    "ar": "وحيد قرن في السافانا"
   },
   "LS": {
     "nl": "Het Malotigebergte",
@@ -1389,7 +1562,8 @@
     "fr": "Les monts Maloti",
     "es": "Las montañas Maloti",
     "ja": "マロティ山脈",
-    "ko": "말로티산맥"
+    "ko": "말로티산맥",
+    "ar": "جبال مالوتي"
   },
   "MG": {
     "nl": "De baobablaan",
@@ -1397,7 +1571,8 @@
     "fr": "L’allée des baobabs",
     "es": "La avenida de los baobabs",
     "ja": "バオバブ並木",
-    "ko": "바오바브나무 거리"
+    "ko": "바오바브나무 거리",
+    "ar": "طريق أشجار الباوباب"
   },
   "SC": {
     "nl": "Graniet en turquoise water",
@@ -1405,7 +1580,8 @@
     "fr": "Granit et eau turquoise",
     "es": "Granito y agua turquesa",
     "ja": "花崗岩と青緑色の海",
-    "ko": "화강암과 청록빛 바다"
+    "ko": "화강암과 청록빛 바다",
+    "ar": "صخور الغرانيت والمياه الفيروزية"
   },
   "KM": {
     "nl": "Een vulkanisch eiland",
@@ -1413,7 +1589,8 @@
     "fr": "Une île volcanique",
     "es": "Una isla volcánica",
     "ja": "火山島",
-    "ko": "화산섬"
+    "ko": "화산섬",
+    "ar": "جزيرة بركانية"
   },
   "MU": {
     "nl": "Le Morne Brabant",
@@ -1421,7 +1598,8 @@
     "fr": "Le Morne Brabant",
     "es": "Le Morne Brabant",
     "ja": "ル・モーン・ブラバン",
-    "ko": "르몬브라방"
+    "ko": "르몬브라방",
+    "ar": "جبل لو مورن برابان"
   },
   "MV": {
     "nl": "Een koraallagune",
@@ -1429,7 +1607,8 @@
     "fr": "Un lagon corallien",
     "es": "Una laguna de coral",
     "ja": "サンゴ礁のラグーン",
-    "ko": "산호초의 석호"
+    "ko": "산호초의 석호",
+    "ar": "بحيرة مرجانية"
   },
   "IO": {
     "nl": "Palmen boven het water",
@@ -1437,7 +1616,8 @@
     "fr": "Des palmiers au-dessus de l’eau",
     "es": "Palmeras sobre el agua",
     "ja": "水辺のヤシの木",
-    "ko": "물가의 야자나무"
+    "ko": "물가의 야자나무",
+    "ar": "نخيل يطل على المياه"
   },
   "JO": {
     "nl": "De Schatkamer van Petra",
@@ -1445,7 +1625,8 @@
     "fr": "Le Trésor de Pétra",
     "es": "El Tesoro de Petra",
     "ja": "ペトラの宝物殿",
-    "ko": "페트라의 보물창고"
+    "ko": "페트라의 보물창고",
+    "ar": "الخزنة في البتراء"
   },
   "SA": {
     "nl": "Een rotsgraf in Hegra",
@@ -1453,7 +1634,8 @@
     "fr": "Un tombeau rupestre à Hégra",
     "es": "Una tumba excavada en Hegra",
     "ja": "ヘグラの岩窟墓",
-    "ko": "헤그라의 암굴 무덤"
+    "ko": "헤그라의 암굴 무덤",
+    "ar": "مقبرة منحوتة في الصخر في الحِجر"
   },
   "YE": {
     "nl": "De torens van Sanaa",
@@ -1461,7 +1643,8 @@
     "fr": "Les tours de Sanaa",
     "es": "Las torres de Saná",
     "ja": "サヌアの塔",
-    "ko": "사나의 탑"
+    "ko": "사나의 탑",
+    "ar": "أبراج صنعاء"
   },
   "OM": {
     "nl": "De waterkant van Mutrah",
@@ -1469,7 +1652,8 @@
     "fr": "Le front de mer de Mutrah",
     "es": "El paseo marítimo de Mutrah",
     "ja": "マトラの海岸通り",
-    "ko": "무트라 해안가"
+    "ko": "무트라 해안가",
+    "ar": "كورنيش مطرح"
   },
   "AE": {
     "nl": "De skyline van Dubai",
@@ -1477,7 +1661,8 @@
     "fr": "Les tours de Dubaï",
     "es": "El perfil de Dubái",
     "ja": "ドバイの高層ビル群",
-    "ko": "두바이의 스카이라인"
+    "ko": "두바이의 스카이라인",
+    "ar": "أفق دبي"
   },
   "QA": {
     "nl": "De haven van Doha",
@@ -1485,7 +1670,8 @@
     "fr": "Le port de Doha",
     "es": "El puerto de Doha",
     "ja": "ドーハの港",
-    "ko": "도하의 항구"
+    "ko": "도하의 항구",
+    "ar": "ميناء الدوحة"
   },
   "KW": {
     "nl": "De torens van Koeweit",
@@ -1493,7 +1679,8 @@
     "fr": "Les tours du Koweït",
     "es": "Las torres de Kuwait",
     "ja": "クウェート・タワー",
-    "ko": "쿠웨이트 타워"
+    "ko": "쿠웨이트 타워",
+    "ar": "أبراج الكويت"
   },
   "BH": {
     "nl": "De skyline van Manama",
@@ -1501,7 +1688,8 @@
     "fr": "Les tours de Manama",
     "es": "El perfil de Manama",
     "ja": "マナーマの街並み",
-    "ko": "마나마의 스카이라인"
+    "ko": "마나마의 스카이라인",
+    "ar": "أفق المنامة"
   },
   "IQ": {
     "nl": "De spiraalminaret van Samarra",
@@ -1509,7 +1697,8 @@
     "fr": "Le minaret en spirale de Samarra",
     "es": "El minarete en espiral de Samarra",
     "ja": "サーマッラーのらせん状の塔",
-    "ko": "사마라의 나선형 첨탑"
+    "ko": "사마라의 나선형 첨탑",
+    "ar": "مئذنة سامراء الملوية"
   },
   "IR": {
     "nl": "Een betegelde koepel in Isfahan",
@@ -1517,7 +1706,8 @@
     "fr": "Une coupole en mosaïque à Ispahan",
     "es": "Una cúpula de azulejos en Isfahán",
     "ja": "イスファハンのタイルのドーム",
-    "ko": "이스파한의 타일 돔"
+    "ko": "이스파한의 타일 돔",
+    "ar": "قبّة مكسوّة بالخزف في أصفهان"
   },
   "SY": {
     "nl": "Palmyra vóór 2015",
@@ -1525,7 +1715,8 @@
     "fr": "Palmyre avant 2015",
     "es": "Palmira antes de 2015",
     "ja": "2015年以前のパルミラ",
-    "ko": "2015년 이전의 팔미라"
+    "ko": "2015년 이전의 팔미라",
+    "ar": "تدمر قبل عام 2015"
   },
   "LB": {
     "nl": "Ceders in de bergen",
@@ -1533,7 +1724,8 @@
     "fr": "Cèdres de montagne",
     "es": "Cedros de montaña",
     "ja": "山の杉林",
-    "ko": "산속의 삼나무"
+    "ko": "산속의 삼나무",
+    "ar": "أشجار الأرز الجبلية"
   },
   "IL": {
     "nl": "De kust van Tel Aviv",
@@ -1541,7 +1733,8 @@
     "fr": "Le littoral de Tel-Aviv",
     "es": "La costa de Tel Aviv",
     "ja": "テルアビブの海岸",
-    "ko": "텔아비브의 해안"
+    "ko": "텔아비브의 해안",
+    "ar": "ساحل تل أبيب"
   },
   "PS": {
     "nl": "Olijfgaarden op terrassen",
@@ -1549,7 +1742,8 @@
     "fr": "Oliveraies en terrasses",
     "es": "Olivares en terrazas",
     "ja": "段々畑のオリーブ園",
-    "ko": "계단식 올리브 과수원"
+    "ko": "계단식 올리브 과수원",
+    "ar": "مدرّجات الزيتون"
   },
   "UZ": {
     "nl": "De Registan in Samarkand",
@@ -1557,7 +1751,8 @@
     "fr": "Le Régistan de Samarcande",
     "es": "El Registán de Samarcanda",
     "ja": "サマルカンドのレギスタン広場",
-    "ko": "사마르칸트의 레기스탄 광장"
+    "ko": "사마르칸트의 레기스탄 광장",
+    "ar": "ساحة ريغستان في سمرقند"
   },
   "TM": {
     "nl": "Darvaza bij nacht",
@@ -1565,7 +1760,8 @@
     "fr": "Darvaza de nuit",
     "es": "Darvaza de noche",
     "ja": "夜のダルヴァザ",
-    "ko": "밤의 다르바자"
+    "ko": "밤의 다르바자",
+    "ar": "درفازة ليلًا"
   },
   "KZ": {
     "nl": "De skyline van Astana",
@@ -1573,7 +1769,8 @@
     "fr": "Les tours d’Astana",
     "es": "El perfil de Astaná",
     "ja": "アスタナの街並み",
-    "ko": "아스타나의 전경"
+    "ko": "아스타나의 전경",
+    "ar": "أفق أستانا"
   },
   "KG": {
     "nl": "Een joert op de bergweide",
@@ -1581,7 +1778,8 @@
     "fr": "Une yourte dans les pâturages d’altitude",
     "es": "Una yurta en los pastos de montaña",
     "ja": "高原のユルト",
-    "ko": "고원 목초지의 유르트"
+    "ko": "고원 목초지의 유르트",
+    "ar": "خيمة يورت في المراعي الجبلية"
   },
   "TJ": {
     "nl": "De Pamir Highway",
@@ -1589,7 +1787,8 @@
     "fr": "La route du Pamir",
     "es": "La carretera del Pamir",
     "ja": "パミール・ハイウェイ",
-    "ko": "파미르 고속도로"
+    "ko": "파미르 고속도로",
+    "ar": "طريق بامير السريع"
   },
   "MN": {
     "nl": "Paarden op de steppe",
@@ -1597,7 +1796,8 @@
     "fr": "Chevaux dans la steppe",
     "es": "Caballos en la estepa",
     "ja": "草原の馬",
-    "ko": "초원의 말"
+    "ko": "초원의 말",
+    "ar": "خيول في السهوب"
   },
   "AF": {
     "nl": "De meren van Band-e Amir",
@@ -1605,7 +1805,8 @@
     "fr": "Les lacs de Band-e Amir",
     "es": "Los lagos de Band-e Amir",
     "ja": "バンディアミールの湖",
-    "ko": "반데아미르의 호수"
+    "ko": "반데아미르의 호수",
+    "ar": "بحيرات بند أمير"
   },
   "PK": {
     "nl": "De Faisalmoskee",
@@ -1613,7 +1814,8 @@
     "fr": "La mosquée Faisal",
     "es": "La mezquita Faisal",
     "ja": "ファイサル・モスク",
-    "ko": "파이살 모스크"
+    "ko": "파이살 모스크",
+    "ar": "مسجد فيصل"
   },
   "KAS": {
     "nl": "Het ijs van de Karakoram",
@@ -1621,7 +1823,8 @@
     "fr": "Les glaces du Karakoram",
     "es": "El hielo del Karakórum",
     "ja": "カラコルムの氷河",
-    "ko": "카라코람의 빙하"
+    "ko": "카라코람의 빙하",
+    "ar": "جليد جبال قراقرم"
   },
   "NP": {
     "nl": "Gebedsvlaggen in de Himalaya",
@@ -1629,7 +1832,8 @@
     "fr": "Drapeaux de prière dans l’Himalaya",
     "es": "Banderas de oración en el Himalaya",
     "ja": "ヒマラヤの祈祷旗",
-    "ko": "히말라야의 기도 깃발"
+    "ko": "히말라야의 기도 깃발",
+    "ar": "أعلام الصلاة في جبال الهيمالايا"
   },
   "BT": {
     "nl": "Het Tijgernestklooster",
@@ -1637,7 +1841,8 @@
     "fr": "Le monastère du Nid du Tigre",
     "es": "El monasterio del Nido del Tigre",
     "ja": "タクツァン僧院",
-    "ko": "탁상 사원"
+    "ko": "탁상 사원",
+    "ar": "دير عشّ النمر"
   },
   "BD": {
     "nl": "Een vissersboot in de mangroven",
@@ -1645,7 +1850,8 @@
     "fr": "Un bateau de pêche dans les mangroves",
     "es": "Una barca de pesca en los manglares",
     "ja": "マングローブ林の漁船",
-    "ko": "맹그로브 숲의 어선"
+    "ko": "맹그로브 숲의 어선",
+    "ar": "قارب صيد بين أشجار القرم"
   },
   "LK": {
     "nl": "Een trein door de heuvels",
@@ -1653,7 +1859,8 @@
     "fr": "Un train dans les collines",
     "es": "Un tren entre colinas",
     "ja": "丘陵地帯を走る列車",
-    "ko": "구릉 지대를 지나는 기차"
+    "ko": "구릉 지대를 지나는 기차",
+    "ar": "قطار في المرتفعات"
   },
   "MM": {
     "nl": "De tempels van Bagan",
@@ -1661,7 +1868,8 @@
     "fr": "Les temples de Bagan",
     "es": "Los templos de Bagán",
     "ja": "バガンの寺院",
-    "ko": "바간의 사원들"
+    "ko": "바간의 사원들",
+    "ar": "معابد باغان"
   },
   "LA": {
     "nl": "Luang Prabang",
@@ -1669,7 +1877,8 @@
     "fr": "Luang Prabang",
     "es": "Luang Prabang",
     "ja": "ルアンパバーン",
-    "ko": "루앙프라방"
+    "ko": "루앙프라방",
+    "ar": "لوانغ برابانغ"
   },
   "KH": {
     "nl": "Angkor Wat",
@@ -1677,7 +1886,8 @@
     "fr": "Angkor Wat",
     "es": "Angkor Wat",
     "ja": "アンコールワット",
-    "ko": "앙코르와트"
+    "ko": "앙코르와트",
+    "ar": "معبد أنغكور وات"
   },
   "MY": {
     "nl": "De Petronastorens",
@@ -1685,7 +1895,8 @@
     "fr": "Les tours Petronas",
     "es": "Las torres Petronas",
     "ja": "ペトロナスツインタワー",
-    "ko": "페트로나스 트윈 타워"
+    "ko": "페트로나스 트윈 타워",
+    "ar": "برجا بتروناس"
   },
   "SG": {
     "nl": "Gardens by the Bay",
@@ -1693,7 +1904,8 @@
     "fr": "Gardens by the Bay",
     "es": "Gardens by the Bay",
     "ja": "ガーデンズ・バイ・ザ・ベイ",
-    "ko": "가든스 바이 더 베이"
+    "ko": "가든스 바이 더 베이",
+    "ar": "حدائق الخليج"
   },
   "BN": {
     "nl": "Een gouden koepel",
@@ -1701,7 +1913,8 @@
     "fr": "Un dôme doré",
     "es": "Una cúpula dorada",
     "ja": "黄金のドーム",
-    "ko": "황금빛 돔"
+    "ko": "황금빛 돔",
+    "ar": "قبّة ذهبية"
   },
   "ID": {
     "nl": "Rijstterrassen op Bali",
@@ -1709,7 +1922,8 @@
     "fr": "Rizières en terrasses de Bali",
     "es": "Los arrozales en terrazas de Bali",
     "ja": "バリ島の棚田",
-    "ko": "발리섬의 계단식 논"
+    "ko": "발리섬의 계단식 논",
+    "ar": "مدرّجات الأرز في بالي"
   },
   "TL": {
     "nl": "Bergen boven het rif",
@@ -1717,7 +1931,8 @@
     "fr": "Les montagnes au-dessus du récif",
     "es": "Montañas sobre el arrecife",
     "ja": "サンゴ礁を見下ろす山々",
-    "ko": "산호초 위로 솟은 산들"
+    "ko": "산호초 위로 솟은 산들",
+    "ar": "جبال فوق الشعاب المرجانية"
   },
   "PH": {
     "nl": "De kliffen van El Nido",
@@ -1725,7 +1940,8 @@
     "fr": "Les falaises d’El Nido",
     "es": "Los acantilados de El Nido",
     "ja": "エルニドの断崖",
-    "ko": "엘니도의 절벽"
+    "ko": "엘니도의 절벽",
+    "ar": "جروف إل نيدو"
   },
   "KP": {
     "nl": "De rivieroevers van Pyongyang",
@@ -1733,7 +1949,8 @@
     "fr": "Les rives de Pyongyang",
     "es": "La ribera de Pionyang",
     "ja": "平壌の川辺",
-    "ko": "평양의 강변"
+    "ko": "평양의 강변",
+    "ar": "ضفة النهر في بيونغ يانغ"
   },
   "TW": {
     "nl": "Taipei 101",
@@ -1741,7 +1958,8 @@
     "fr": "Taipei 101",
     "es": "Taipéi 101",
     "ja": "台北101",
-    "ko": "타이베이 101"
+    "ko": "타이베이 101",
+    "ar": "برج تايبيه 101"
   },
   "HK": {
     "nl": "Victoria Harbour",
@@ -1749,7 +1967,8 @@
     "fr": "Le port Victoria",
     "es": "El puerto Victoria",
     "ja": "ビクトリア・ハーバー",
-    "ko": "빅토리아항"
+    "ko": "빅토리아항",
+    "ar": "ميناء فيكتوريا"
   },
   "MO": {
     "nl": "De ruïnes van São Paulo",
@@ -1757,7 +1976,8 @@
     "fr": "Les ruines de Saint-Paul",
     "es": "Las ruinas de San Pablo",
     "ja": "聖ポール天主堂跡",
-    "ko": "성 바울 성당 유적"
+    "ko": "성 바울 성당 유적",
+    "ar": "أطلال كنيسة القديس بولس"
   },
   "FM": {
     "nl": "Nan Madol",
@@ -1765,7 +1985,8 @@
     "fr": "Nan Madol",
     "es": "Nan Madol",
     "ja": "ナンマドール遺跡",
-    "ko": "난마돌 유적"
+    "ko": "난마돌 유적",
+    "ar": "نان مادول"
   },
   "MH": {
     "nl": "Een atol van bovenaf",
@@ -1773,7 +1994,8 @@
     "fr": "Un atoll vu du ciel",
     "es": "Un atolón desde el aire",
     "ja": "空から見た環礁",
-    "ko": "하늘에서 본 환초"
+    "ko": "하늘에서 본 환초",
+    "ar": "جزيرة مرجانية حلقية من الجو"
   },
   "MP": {
     "nl": "Het eiland Mañagaha",
@@ -1781,7 +2003,8 @@
     "fr": "L’île de Mañagaha",
     "es": "La isla de Mañagaha",
     "ja": "マニャガハ島",
-    "ko": "마나가하섬"
+    "ko": "마나가하섬",
+    "ar": "جزيرة مانياغاها"
   },
   "GU": {
     "nl": "Two Lovers Point",
@@ -1789,7 +2012,8 @@
     "fr": "Two Lovers Point",
     "es": "Two Lovers Point",
     "ja": "恋人岬",
-    "ko": "사랑의 절벽"
+    "ko": "사랑의 절벽",
+    "ar": "رأس العاشقين"
   },
   "AS": {
     "nl": "De haven van Pago Pago",
@@ -1797,7 +2021,8 @@
     "fr": "Le port de Pago Pago",
     "es": "El puerto de Pago Pago",
     "ja": "パゴパゴ港",
-    "ko": "파고파고항"
+    "ko": "파고파고항",
+    "ar": "ميناء باغو باغو"
   },
   "PW": {
     "nl": "De Rotseilanden",
@@ -1805,7 +2030,8 @@
     "fr": "Les îles Chelbacheb",
     "es": "Las Islas Rocosas",
     "ja": "ロックアイランド",
-    "ko": "록아일랜드"
+    "ko": "록아일랜드",
+    "ar": "الجزر الصخرية"
   },
   "WF": {
     "nl": "Een kratermeer",
@@ -1813,7 +2039,8 @@
     "fr": "Un lac de cratère",
     "es": "Un lago de cráter",
     "ja": "火口湖",
-    "ko": "화구호"
+    "ko": "화구호",
+    "ar": "بحيرة فوهة بركانية"
   },
   "PF": {
     "nl": "Bora Bora",
@@ -1821,7 +2048,8 @@
     "fr": "Bora Bora",
     "es": "Bora Bora",
     "ja": "ボラボラ島",
-    "ko": "보라보라섬"
+    "ko": "보라보라섬",
+    "ar": "بورا بورا"
   },
   "NC": {
     "nl": "Mangrovebossen aan de kust",
@@ -1829,7 +2057,8 @@
     "fr": "Mangroves côtières",
     "es": "Manglares costeros",
     "ja": "海岸のマングローブ",
-    "ko": "해안의 맹그로브"
+    "ko": "해안의 맹그로브",
+    "ar": "غابات القرم الساحلية"
   },
   "FJ": {
     "nl": "Raften door het regenwoud",
@@ -1837,7 +2066,8 @@
     "fr": "Rafting dans la forêt tropicale",
     "es": "Descenso por un río de la selva",
     "ja": "熱帯雨林の川下り",
-    "ko": "열대우림 래프팅"
+    "ko": "열대우림 래프팅",
+    "ar": "رحلة بطوف عبر الغابة المطيرة"
   },
   "TO": {
     "nl": "Spuitgaten aan de kust",
@@ -1845,7 +2075,8 @@
     "fr": "Souffleurs sur le littoral",
     "es": "Bufaderos en la costa",
     "ja": "海岸の潮吹き穴",
-    "ko": "해안의 분수공"
+    "ko": "해안의 분수공",
+    "ar": "نوافير المياه الطبيعية على الساحل"
   },
   "NU": {
     "nl": "Een boog van kalksteen",
@@ -1853,7 +2084,8 @@
     "fr": "Une arche de calcaire",
     "es": "Un arco de piedra caliza",
     "ja": "石灰岩のアーチ",
-    "ko": "석회암 아치"
+    "ko": "석회암 아치",
+    "ar": "قوس من الحجر الجيري"
   },
   "CK": {
     "nl": "Een kano op de lagune",
@@ -1861,7 +2093,8 @@
     "fr": "Une pirogue sur le lagon",
     "es": "Una canoa en la laguna",
     "ja": "潟湖のカヌー",
-    "ko": "석호의 카누"
+    "ko": "석호의 카누",
+    "ar": "زورق في البحيرة الساحلية"
   },
   "NR": {
     "nl": "Kalkstenen rotspieken",
@@ -1869,7 +2102,8 @@
     "fr": "Aiguilles de calcaire",
     "es": "Pináculos de caliza",
     "ja": "石灰岩の尖塔",
-    "ko": "석회암 기둥"
+    "ko": "석회암 기둥",
+    "ar": "قمم من الحجر الجيري"
   },
   "KI": {
     "nl": "Zonsondergang op het atol",
@@ -1877,7 +2111,8 @@
     "fr": "Coucher de soleil sur l’atoll",
     "es": "Atardecer en el atolón",
     "ja": "環礁の夕日",
-    "ko": "환초의 석양"
+    "ko": "환초의 석양",
+    "ar": "غروب الشمس فوق الجزيرة المرجانية"
   },
   "TV": {
     "nl": "Een lint van eilanden",
@@ -1885,7 +2120,8 @@
     "fr": "Un chapelet d’îles",
     "es": "Una cadena de islas",
     "ja": "帯状に連なる島々",
-    "ko": "띠처럼 이어진 섬들"
+    "ko": "띠처럼 이어진 섬들",
+    "ar": "سلسلة جزر"
   },
   "PN": {
     "nl": "Steile kliffen aan zee",
@@ -1893,7 +2129,8 @@
     "fr": "Falaises abruptes de l’île",
     "es": "Acantilados escarpados de la isla",
     "ja": "島の断崖",
-    "ko": "섬의 가파른 절벽"
+    "ko": "섬의 가파른 절벽",
+    "ar": "جروف الجزيرة الشديدة الانحدار"
   },
   "NF": {
     "nl": "Norfolksparren",
@@ -1901,7 +2138,8 @@
     "fr": "Pins de Norfolk",
     "es": "Pinos de Norfolk",
     "ja": "ノーフォークマツ",
-    "ko": "노퍽소나무"
+    "ko": "노퍽소나무",
+    "ar": "أشجار صنوبر نورفولك"
   },
   "IOA": {
     "nl": "Rode krabben aan zee",
@@ -1909,7 +2147,8 @@
     "fr": "Crabes rouges au bord de la mer",
     "es": "Cangrejos rojos junto al mar",
     "ja": "海辺の赤いカニ",
-    "ko": "해변의 붉은 게"
+    "ko": "해변의 붉은 게",
+    "ar": "سرطانات حمراء على شاطئ البحر"
   },
   "ATC": {
     "nl": "Een eilandje van koraalzand",
@@ -1917,7 +2156,8 @@
     "fr": "Un îlot de sable corallien",
     "es": "Un islote de arena coralina",
     "ja": "サンゴの砂州",
-    "ko": "산호 모래섬"
+    "ko": "산호 모래섬",
+    "ar": "جزيرة رملية مرجانية صغيرة"
   },
   "TF": {
     "nl": "Een zeehond aan een winderige kust",
@@ -1925,7 +2165,8 @@
     "fr": "Un phoque sur une côte venteuse",
     "es": "Una foca en una costa ventosa",
     "ja": "風の強い海岸のアザラシ",
-    "ko": "바람 부는 해안의 물개"
+    "ko": "바람 부는 해안의 물개",
+    "ar": "فقمة على شاطئ تعصف به الرياح"
   },
   "HM": {
     "nl": "Een besneeuwde vulkaan",
@@ -1933,6 +2174,7 @@
     "fr": "Un volcan enneigé",
     "es": "Un volcán nevado",
     "ja": "雪に覆われた火山",
-    "ko": "눈 덮인 화산"
+    "ko": "눈 덮인 화산",
+    "ar": "بركان تكسوه الثلوج"
   }
 }

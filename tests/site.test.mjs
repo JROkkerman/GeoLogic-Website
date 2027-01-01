@@ -7,7 +7,7 @@ const base = 'https://jrokkerman.github.io/GeoLogic-Website/';
 const store = 'https://apps.apple.com/app/id1538766182';
 const read = file=>readFileSync(file,'utf8');
 const pages = ['','support/','privacy/','discovery/','learn/italy/','learn/netherlands/','learn/france/'];
-const languages = ['en','nl','de','fr','es','ja','ko'];
+const languages = ['en','nl','de','fr','es','ja','ko','ar'];
 const folder = lang=>lang==='en'?'':lang+'/';
 const index = dir=>read(dir+'index.html');
 const places = JSON.parse(read('src/places.json'));
@@ -69,7 +69,7 @@ for(const lang of languages){
   test(lang+' page navigation, translations and Apple links',()=>{
     for(const page of pages){
       const html=index(dir+page);
-      assert.ok(html.includes('<html lang="'+lang+'">'));
+      assert.ok(html.includes('<html lang="'+lang+'"'+(lang==='ar'?' dir="rtl"':'')+'>'));
       assert.ok(html.includes('name="apple-itunes-app" content="app-id=1538766182"'));
       assert.equal(html.split('href="'+store+'"').length,2);
       assert.ok(!html.split('<footer')[1].includes(store));
@@ -237,7 +237,7 @@ for(const lang of languages){
       assert.match(html,/iCloud/);
     }
     assert.match(support,/iPadOS 16/);
-    const region=({en:'en-us',ja:'ja-jp',ko:'ko-kr'})[lang]||lang+'-'+lang;
+    const region=({en:'en-us',ja:'ja-jp',ko:'ko-kr',ar:'ar-sa'})[lang]||lang+'-'+lang;
     assert.ok(support.includes('href="https://support.apple.com/'+region+'/108096">'+copy.restoreGuide+'</a>'));
     assert.doesNotMatch(support,/\{restore\}/);
     assert.match(support,/GeoLogic\+/);
@@ -379,7 +379,7 @@ test('all pages use the Pip app icon and the new sharing preview',()=>{
     const lang=html.match(/<html lang="(\w+)"/)[1];
     const topic=path.endsWith('discovery/')?'world':path.includes('italy/')?'IT':path.includes('netherlands/')?'NL':path.includes('france/')?'FR':'pip';
     const id=path.match(/places\/([a-z]+)\//)?.[1].toUpperCase();
-    const card=path.includes('places/')?(id||'JP'):['ja','ko'].includes(lang)?(topic.length===2?topic:lang==='ja'?'JP':'KR'):'guides/'+lang+'-'+topic;
+    const card=path.includes('places/')?(id||(lang==='ar'?'EG':'JP')):['ja','ko','ar'].includes(lang)?(topic.length===2?topic:lang==='ja'?'JP':lang==='ko'?'KR':'EG'):'guides/'+lang+'-'+topic;
     const image=base+'assets/social/'+card+'.jpg';
     assert.ok(html.includes('property="og:image" content="'+image+'"'));
     assert.ok(html.includes('name="twitter:image" content="'+image+'"'));

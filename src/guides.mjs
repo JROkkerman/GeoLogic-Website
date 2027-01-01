@@ -33,10 +33,10 @@ export function pageInfo({page,lang,base,root,origin,homeURL,canonical,store,cop
   const image=guidePaths[page]?page:'pip';
   const course=lessons.includes(page);
   const scene=course?(lang==='en'?profiles[page].scene:captions[page][lang]):'';
-  const east=lang==='ja'||lang==='ko';
-  const illustration=course?page:lang==='ja'?'JP':'KR';
-  const social=origin+'assets/social/'+(east?illustration:'guides/'+lang+'-'+image)+'.jpg';
-  const socialAlt=east?captions[illustration][lang]:course?scene:page==='world'?copy.worldImage:copy.pipImage;
+  const postcard={ja:'JP',ko:'KR',ar:'EG'}[lang];
+  const illustration=course?page:postcard;
+  const social=origin+'assets/social/'+(postcard?illustration:'guides/'+lang+'-'+image)+'.jpg';
+  const socialAlt=postcard?captions[illustration][lang]:course?scene:page==='world'?copy.worldImage:copy.pipImage;
   const guideLinks=Object.entries(guidePaths).filter(([id])=>id!==page)
     .map(([id,path])=>'<a href="'+base+path+'" data-guide="'+id+'">'+format(id==='world'?copy.worldTitle:copy['link'+id])+' <span aria-hidden="true">›</span></a>').join('\n      ');
   const app={'@type':'MobileApplication','@id':origin+'#app',name:'GeoLogic',

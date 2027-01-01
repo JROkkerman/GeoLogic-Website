@@ -6,14 +6,14 @@ const capitals = JSON.parse(readFileSync('src/capitals.json'));
 const profiles = JSON.parse(readFileSync('src/profiles.json'));
 const captions = JSON.parse(readFileSync('src/captions.json'));
 const special = {
-  ATC:['Ashmore and Cartier Islands','Ashmore- en Cartiereilanden','Ashmore- und Cartierinseln','Îles Ashmore et Cartier','Islas Ashmore y Cartier','アシュモア・カルティエ諸島','애시모어 카르티에 제도'],
-  CYN:['Northern Cyprus','Noord-Cyprus','Nordzypern','Chypre du Nord','Chipre del Norte','北キプロス','북키프로스'],
-  IOA:['Australian Indian Ocean Territories','Australische gebieden in de Indische Oceaan','Australische Gebiete im Indischen Ozean','Territoires australiens de l’océan Indien','Territorios australianos del océano Índico','オーストラリア領インド洋地域','오스트레일리아령 인도양 지역'],
-  KAS:['Siachen Glacier','Siachengletsjer','Siachen-Gletscher','Glacier de Siachen','Glaciar de Siachen','シアチェン氷河','시아첸 빙하'],
-  SOL:['Somaliland','Somaliland','Somaliland','Somaliland','Somalilandia','ソマリランド','소말릴란드']
+  ATC:['Ashmore and Cartier Islands','Ashmore- en Cartiereilanden','Ashmore- und Cartierinseln','Îles Ashmore et Cartier','Islas Ashmore y Cartier','アシュモア・カルティエ諸島','애시모어 카르티에 제도','جزر أشمور وكارتييه'],
+  CYN:['Northern Cyprus','Noord-Cyprus','Nordzypern','Chypre du Nord','Chipre del Norte','北キプロス','북키프로스','شمال قبرص'],
+  IOA:['Australian Indian Ocean Territories','Australische gebieden in de Indische Oceaan','Australische Gebiete im Indischen Ozean','Territoires australiens de l’océan Indien','Territorios australianos del océano Índico','オーストラリア領インド洋地域','오스트레일리아령 인도양 지역','أقاليم أستراليا في المحيط الهندي'],
+  KAS:['Siachen Glacier','Siachengletsjer','Siachen-Gletscher','Glacier de Siachen','Glaciar de Siachen','シアチェン氷河','시아첸 빙하','نهر سياشين الجليدي'],
+  SOL:['Somaliland','Somaliland','Somaliland','Somaliland','Somalilandia','ソマリランド','소말릴란드','أرض الصومال']
 };
 export function localPlaces(places,country,lang) {
-  const language = ['en','nl','de','fr','es','ja','ko'].indexOf(lang);
+  const language = ['en','nl','de','fr','es','ja','ko','ar'].indexOf(lang);
   return places.map(({id,name,capital,rank,region})=>{
     const {x,y,reference,role,area}=facts[id];
     const scene=lang==='en'?profiles[id].scene:captions[id][lang];

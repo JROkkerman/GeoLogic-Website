@@ -66,7 +66,7 @@
       profile.append(dt,dd);
     }
     row(place.capital?profile.dataset.capital:profile.dataset.reference,place.pin);
-    if(place.area)row(profile.dataset.area,place.area.toLocaleString(root.lang)+' km²');
+    if(place.area)row(profile.dataset.area,place.area.toLocaleString(root.lang)+(root.lang==='ar'?' كم²':' km²'));
     const join=stop.querySelector('a');
     join.hidden=!linkFor(place.id);
     if(!join.hidden)join.href=linkFor(place.id);

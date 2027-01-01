@@ -105,6 +105,7 @@ function createPostcards({root,loadArt,places,refreshRoute}) {
     if (!image || !pip || !mark) throw Error();
     const ctx = canvas.getContext('2d');
     const system = '-apple-system, BlinkMacSystemFont, system-ui, sans-serif';
+    const rtl=root.dir==='rtl';
     const column = stamp?435:486;
     function wrap(text,font,width) {
       if (!text) return [];
@@ -127,12 +128,15 @@ function createPostcards({root,loadArt,places,refreshRoute}) {
       if (current) result.push(current);
       return result;
     }
-    const noteFont = 'italic 600 25px Georgia, serif';
+    const noteFont = rtl?'600 23px '+system:'italic 600 25px Georgia, serif';
     const factFont = '500 21px '+system;
     const notes = wrap(message,noteFont,column), facts = wrap(fact,factFont,column);
     const height = Math.max(130,62+notes.length*31+facts.length*26);
     canvas.height = (356+height)*2;
     ctx.scale(2,2);
+    ctx.direction=rtl?'rtl':'ltr';
+    ctx.textAlign='start';
+    const edge=rtl?590:32;
     ctx.fillStyle = '#fffbef';
     ctx.fillRect(0,0,622,356+height);
     ctx.save();
@@ -148,28 +152,28 @@ function createPostcards({root,loadArt,places,refreshRoute}) {
     ctx.fillRect(10,10,602,336);
     ctx.fillStyle = '#ffdf7c';
     ctx.font = '800 18px '+system;
-    ctx.letterSpacing = '2px';
-    ctx.fillText(editor.dataset.greetings.toLocaleUpperCase(root.lang),34,259,380);
+    ctx.letterSpacing = rtl?'0px':'2px';
+    ctx.fillText(editor.dataset.greetings.toLocaleUpperCase(root.lang),rtl?588:34,259,380);
     ctx.letterSpacing = '0px';
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 53px Georgia, serif';
-    ctx.fillText(place.dataset.country,32,315,395);
+    ctx.fillText(place.dataset.country,edge,315,395);
     ctx.shadowColor = '#00132e55';
     ctx.shadowBlur = 12;
     ctx.shadowOffsetY = 7;
-    ctx.drawImage(pip,439,166,162,169);
+    ctx.drawImage(pip,rtl?21:439,166,162,169);
     ctx.restore();
     let y = 346+(height-(notes.length*31+facts.length*26+30))/2;
     ctx.fillStyle = '#112a50';
     ctx.textBaseline = 'top';
     ctx.font = noteFont;
-    for (const line of notes) { ctx.fillText(line,32,y,column); y+=31; }
+    for (const line of notes) { ctx.fillText(line,edge,y,column); y+=31; }
     ctx.font = factFont;
-    for (const line of facts) { ctx.fillText(line,32,y,column); y+=26; }
+    for (const line of facts) { ctx.fillText(line,edge,y,column); y+=26; }
     ctx.fillStyle = '#1052b1';
     ctx.font = '700 18px '+system;
-    ctx.fillText('✈︎  GeoLogic  ·  '+regions[id],32,y+7,column);
-    ctx.translate(stamp?539:556,346+height/2);
+    ctx.fillText('✈︎  GeoLogic  ·  '+regions[id],edge,y+7,column);
+    ctx.translate(rtl?(stamp?83:66):(stamp?539:556),346+height/2);
     if (stamp) ctx.rotate(Math.PI/30);
     const size = stamp?102:62;
     ctx.drawImage(mark,-size/2,stamp?-51:-23,size,stamp?102:46);

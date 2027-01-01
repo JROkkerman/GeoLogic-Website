@@ -12,7 +12,7 @@ const origin = 'https://jrokkerman.github.io/GeoLogic-Website/';
 const store = 'https://apps.apple.com/app/id1538766182';
 const github = 'https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection';
 const mail = 'jarikokkerman@hotmail.nl';
-const names = { en:'English', nl:'Nederlands', de:'Deutsch', fr:'Français', es:'Español', ja:'日本語', ko:'한국어' };
+const names = { en:'English', nl:'Nederlands', de:'Deutsch', fr:'Français', es:'Español', ja:'日本語', ko:'한국어', ar:'العربية' };
 const pages = { home:'', privacy:'privacy/', support:'support/', ...guidePaths, directory:'places/' };
 const hashes=new Map();
 const read = file => readFileSync('src/' + file, 'utf8').trim();
@@ -76,14 +76,14 @@ for(const [lang,native] of Object.entries(names)){
   const copy=JSON.parse(read('locales/'+lang+'.json'));
   const spoken = speech(lang);
   const subject=encodeURIComponent(copy.privacyMail);
-  const region=({en:'en-us',ja:'ja-jp',ko:'ko-kr'})[lang] || lang+'-'+lang;
+  const region=({en:'en-us',ja:'ja-jp',ko:'ko-kr',ar:'ar-sa'})[lang] || lang+'-'+lang;
   const restoreURL='https://support.apple.com/'+region+'/108096';
   const format=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
     .replace(/\[(.+?)\]/g,'<a href="'+github+'">$1</a>')
     .replace('{email}','<a href="mailto:'+mail+'?subject='+subject+'">'+mail+'</a>');
   const strings={};
   for(const [key,value] of Object.entries(copy)){
-    if(['questions','roles','localNames'].includes(key))continue;
+    if(['questions','roles','localNames','placeNames'].includes(key))continue;
     assert.equal(typeof value,'string');
     assert.ok(value.trim(),lang+' '+key);
     strings[key]=format(value);
@@ -181,7 +181,7 @@ for(const [lang,native] of Object.entries(names)){
     const current=name=>name===page?' aria-current="page"':'';
     const languages=Object.entries(names).map(([code,name])=>
       '<a href="'+root+languageDir(code)+path+'" hreflang="'+code+'" lang="'+code+'"'+(code===lang?' aria-current="true"':'')+'>'+name+'</a>').join('\n          ');
-    const values={...strings,...discovery,discoveryData:mapData,...icons,...favicons,lang,native,stamps,spread,regions,stops,routeLabels,outfits,code:lang.toUpperCase(),page,root,base,questions,canonical,
+    const values={...strings,...discovery,discoveryData:mapData,...icons,...favicons,lang,direction:lang==='ar'?' dir="rtl"':'',native,stamps,spread,regions,stops,routeLabels,outfits,code:lang.toUpperCase(),page,root,base,questions,canonical,
       alternates,languages,mail,store,stylesheet,preferencesScript,previewScript,planeFrames,planeMovie,planePoster,wave,blink,nod,appIcon,badgeLang:lang,badgeWidth:({ja:109,ko:130,fr:127})[lang]||120,
       postcardScript,accessories,cardRegions,postcardOptions,boardingScript,...flightOptions,...spoken,iceMovie:asset('voice/meet.mp4'),icePoster:asset('voice/ice.webp'),iceTrack:asset('voice/'+lang+'.vtt'),
       phoneScreen:screen('device phone','iphone','iPhone',strings.exploreAlt),
@@ -196,7 +196,7 @@ for(const [lang,native] of Object.entries(names)){
     });
     for(const [,file] of html.matchAll(/(?:src|href)="(?:\.\.?\/)+(assets\/[^"?]+)/g))assert.ok(existsSync(file),file);
     assert.ok(!html.includes('{{')&&!html.includes('{email}')&&!html.includes('{restore}'));
-    write(dir,html);
+    write(dir,lang==='ar'?html.replaceAll('→','←').replaceAll(' km</',' كم</'):html);
     urls.push(canonical);
   }
 

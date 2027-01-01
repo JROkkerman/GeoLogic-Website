@@ -7,7 +7,7 @@ import { runInNewContext } from 'node:vm';
 const read = path=>readFileSync(path,'utf8');
 const hash = createHash('sha256').update(read('assets/postcards.js')).digest('hex').slice(0,12);
 
-for (const lang of ['en','nl','de','fr','es','ja','ko']) {
+for (const lang of ['en','nl','de','fr','es','ja','ko','ar']) {
   test(lang+' · independent postcard editor retains the sample stamps and outfits',()=>{
     const page = read((lang==='en'?'':lang+'/')+'index.html');
     const copy = JSON.parse(read('src/locales/'+lang+'.json'));

@@ -145,7 +145,8 @@ function createMap(section) {
   const airborne=()=>phase==='running';
   const arrived=()=>phase==='landed';
   const placeFor=id=>places.get(id);
-  const distanceText=()=>format.format(flight.km*(miles?.621371:1))+(miles?' mi':' km');
+  const arrow=root.dir==='rtl'?' ← ':' → ';
+  const distanceText=()=>format.format(flight.km*(miles?.621371:1))+(root.lang==='ar'?(miles?' ميل':' كم'):(miles?' mi':' km'));
 
   // Use the same Pip, paint and livery as the boarding pass. SVG IDs must
   // be local to this copy because the original lives in a closed dialog.
@@ -362,7 +363,7 @@ function createMap(section) {
       const [a,b]=readRoute(key,places);
       const button=document.createElement('button');
       button.type='button';
-      button.textContent=a.name+' → '+b.name;
+      button.textContent=a.name+arrow+b.name;
       button.setAttribute('aria-label',labels.replayFlight+' · '+button.textContent);
       button.onclick=()=>{
         if(airborne())return;
@@ -385,7 +386,7 @@ function createMap(section) {
     const url=new URL(section.dataset.discoveryUrl);
     url.searchParams.set('route',routeKey());
     url.hash='discovery';
-    return {title:'GeoLogic · '+flight.a.name+' → '+flight.b.name,url:url.href};
+    return {title:'GeoLogic · '+flight.a.name+arrow+flight.b.name,url:url.href};
   }
   const canShare=payload=>typeof navigator.share==='function' && (!navigator.canShare || navigator.canShare(payload));
   send.onclick=async()=>{
@@ -420,7 +421,7 @@ function createMap(section) {
     showRecent(false);
     const shareLabel=canShare(routeLink())?labels.shareRoute:labels.copyLink;
     send.title=shareLabel;
-    send.setAttribute('aria-label',shareLabel+' · '+flight.a.name+' → '+flight.b.name);
+    send.setAttribute('aria-label',shareLabel+' · '+flight.a.name+arrow+flight.b.name);
     send.querySelector('span').textContent=shareLabel;
     openCard.hidden=!arrived();
     openCard.dataset.destination=flight.b.id;
@@ -437,7 +438,7 @@ function createMap(section) {
     const card=banner.querySelector('img');
     card.hidden=!arrived();
     if(arrived())card.src=imageURL('cards/'+flight.b.id+'.webp');
-    const routeName=flight.a.name+' → '+flight.b.name;
+    const routeName=flight.a.name+arrow+flight.b.name;
     const place=flight.b.name+(flight.b.pin!==flight.b.name?' · '+flight.b.pin:'');
     label.textContent=arrived()?place:routeName;
     const heading=arrived()?labels.mapArrived:running?labels.mapDepart:labels.mapReady;
