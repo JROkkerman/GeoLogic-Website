@@ -146,7 +146,7 @@ function createMap(section) {
   const arrived=()=>phase==='landed';
   const placeFor=id=>places.get(id);
   const arrow=root.dir==='rtl'?' ← ':' → ';
-  const distanceText=()=>format.format(flight.km*(miles?.621371:1))+(root.lang==='ar'?(miles?' ميل':' كم'):(miles?' mi':' km'));
+  const distanceText=()=>format.format(flight.km*(miles?.621371:1))+(root.lang==='he'?(miles?' מייל':' ק״מ'):root.lang==='ar'?(miles?' ميل':' كم'):(miles?' mi':' km'));
 
   // Use the same Pip, paint and livery as the boarding pass. SVG IDs must
   // be local to this copy because the original lives in a closed dialog.

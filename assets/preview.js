@@ -312,7 +312,7 @@
       profile.append(dt,dd);
     }
     row(capital ? profile.dataset.capital : profile.dataset.reference,pin);
-    if (area) row(profile.dataset.area,area.toLocaleString(root.lang)+(root.lang==='ar'?' كم²':' km²'));
+    if (area) row(profile.dataset.area,area.toLocaleString(root.lang)+(root.lang==='he'?' קמ״ר':root.lang==='ar'?' كم²':' km²'));
     cardLesson.href=document.body.dataset.base+'places/'+id.toLowerCase()+'/';
     postcard.querySelector('.customize').hidden=!stamp;
     const url = new URL(canonical);

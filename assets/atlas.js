@@ -8,6 +8,7 @@
     // Keep Kana voicing and Hangul syllables intact while accepting unaccented Latin searches.
     const normalize=s=>s.normalize('NFKC').toLowerCase().normalize('NFD')
       .replace(/(\p{Script=Latin})\p{M}+/gu,'$1').normalize('NFC').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96))
+      .replace(/[\u0591-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7]/g,'').replace(/[\u05be\u05f3\u05f4"]/g,'')
       .replace(/[\u0640\u064b-\u065f\u0670]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي')
       .replace(/[’'.,\-]/g,'').trim();
     const entries=[...document.querySelectorAll('.place-list li')].map(el=>({

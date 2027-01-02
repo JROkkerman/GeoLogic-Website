@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 const root='https://jrokkerman.github.io/GeoLogic-Website/';
 const files=['','discovery/','learn/italy/','learn/france/','learn/netherlands/','support/','privacy/'];
 const countries={'italy':20,'france':18,'netherlands':12};
-const languages=['en','nl','de','fr','es','ja','ko','ar'];
+const languages=['en','nl','de','fr','es','ja','ko','ar','he'];
 const read=path=>readFileSync(path+'index.html','utf8');
 const langDir=lang=>lang==='en'?'':lang+'/';
 
@@ -28,7 +28,7 @@ for(const lang of languages) {
       for(const field of [1,2])assert.equal(new Set(pairs.map(p=>p[field])).size,count);
       assert.doesNotMatch(page,/quiz|quick-answer|data-question/i);
       assert.match(page,/href="[^"]*places\/[a-z]{2}\/"/);
-      if(country==='france'&&!['ja','ko','ar'].includes(lang))assert.ok(pairs.some(([,region,city])=>region==='Grand Est' && city==='Strasbourg'));
+      if(country==='france'&&!['ja','ko','ar','he'].includes(lang))assert.ok(pairs.some(([,region,city])=>region==='Grand Est' && city==='Strasbourg'));
     }
   });
   test(lang+' metadata keeps the released iOS app separate from web content',()=>{

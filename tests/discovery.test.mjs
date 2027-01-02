@@ -69,7 +69,7 @@ test('Flight effects are local PCM assets with no autoplay',()=>{
   assert.doesNotMatch(read('assets/discovery.mjs'),/getUserMedia|geolocation|localStorage|https?:/);
 });
 
-for (const lang of ['en','nl','de','fr','es','ja','ko','ar']) test(lang+' picker names agree with the 242 app pins',()=>{
+for (const lang of ['en','nl','de','fr','es','ja','ko','ar','he']) test(lang+' picker names agree with the 242 app pins',()=>{
   const dir=lang==='en'?'':lang+'/';
   const page=read(dir+'index.html');
   const section=page.split('id="discovery"')[1].split('</section>')[0];
@@ -97,16 +97,16 @@ test('Route links and the last three flights accept only valid pairs and omit du
   assert.deepEqual(recentlyFlown({},places),[]);
 });
 
-test('Arabic atlas and map share localized names, roles, pins and routes',()=>{
-  const html=read('ar/discovery/index.html');
+for (const [lang,script] of [['ar',/\p{Script=Arabic}/u],['he',/\p{Script=Hebrew}/u]]) test(lang+' atlas and map share localized names, roles, pins and routes',()=>{
+  const html=read(lang+'/discovery/index.html');
   const data=JSON.parse(html.match(/<template class="map-data">(.+?)<\/template>/)[1].replaceAll('&amp;','&'));
-  const directory=read('ar/places/index.html');
-  const labels=JSON.parse(read('src/locales/ar.json'));
+  const directory=read(lang+'/places/index.html');
+  const labels=JSON.parse(read('src/locales/'+lang+'.json'));
   for(const p of data.destinations){
-    const path='ar/places/'+p.id.toLowerCase()+'/';
+    const path=lang+'/places/'+p.id.toLowerCase()+'/';
     const page=read(path+'index.html');
     for(const text of [p.name,p.pin,p.continent,p.scene]){
-      assert.match(text,/\p{Script=Arabic}/u,p.id);
+      assert.match(text,script,p.id);
       assert.ok(page.includes(text),path+' '+text);
     }
     assert.ok(directory.includes(p.name));
@@ -118,7 +118,7 @@ test('Arabic atlas and map share localized names, roles, pins and routes',()=>{
       assert.ok(page.includes(labels.placeNames[p.id][key]),p.id+' '+key);
     }
   }
-  assert.ok(html.includes('روما ← طوكيو'));
-  assert.ok(directory.includes('أبوظبي'));
-  assert.match(read('assets/store/ar.svg'),/Badge_AR_RGB/);
+  assert.ok(html.includes(lang==='he'?'רומא ← טוקיו':'روما ← طوكيو'));
+  assert.ok(directory.includes(lang==='he'?'אבו דאבי':'أبوظبي'));
+  if(lang==='ar')assert.match(read('assets/store/ar.svg'),/Badge_AR_RGB/);
 });

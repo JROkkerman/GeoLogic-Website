@@ -7,7 +7,7 @@ const base = 'https://jrokkerman.github.io/GeoLogic-Website/';
 const store = 'https://apps.apple.com/app/id1538766182';
 const read = file=>readFileSync(file,'utf8');
 const pages = ['','support/','privacy/','discovery/','learn/italy/','learn/netherlands/','learn/france/'];
-const languages = ['en','nl','de','fr','es','ja','ko','ar'];
+const languages = ['en','nl','de','fr','es','ja','ko','ar','he'];
 const folder = lang=>lang==='en'?'':lang+'/';
 const index = dir=>read(dir+'index.html');
 const places = JSON.parse(read('src/places.json'));
@@ -69,7 +69,7 @@ for(const lang of languages){
   test(lang+' page navigation, translations and Apple links',()=>{
     for(const page of pages){
       const html=index(dir+page);
-      assert.ok(html.includes('<html lang="'+lang+'"'+(lang==='ar'?' dir="rtl"':'')+'>'));
+      assert.ok(html.includes('<html lang="'+lang+'"'+(lang==='ar'||lang==='he'?' dir="rtl"':'')+'>'));
       assert.ok(html.includes('name="apple-itunes-app" content="app-id=1538766182"'));
       assert.equal(html.split('href="'+store+'"').length,2);
       assert.ok(!html.split('<footer')[1].includes(store));
@@ -100,7 +100,7 @@ for(const lang of languages){
     assert.doesNotMatch(html,/iCloud/);
     const requirements=html.match(/<p class="requirements">([\s\S]*?)<\/p>/)[1];
     assert.ok(requirements.includes(copy.price)&&requirements.includes(copy.compatibility));
-    assert.match(requirements,/iOS 16(?:\+|以降| 이상).*iPadOS 16(?:\+|以降| 이상)/);
+    assert.match(requirements,/iOS 16(?:\+|以降| 이상| ומעלה).*iPadOS 16(?:\+|以降| 이상| ומעלה)/);
     assert.ok(html.indexOf('id="release"')<html.indexOf('href="'+store+'"'));
     assert.ok(release.includes(copy.release));
     assert.match(release,/<strong>[^<]*4\.2\.0[^<]*<\/strong>/);
@@ -237,7 +237,7 @@ for(const lang of languages){
       assert.match(html,/iCloud/);
     }
     assert.match(support,/iPadOS 16/);
-    const region=({en:'en-us',ja:'ja-jp',ko:'ko-kr',ar:'ar-sa'})[lang]||lang+'-'+lang;
+    const region=({en:'en-us',ja:'ja-jp',ko:'ko-kr',ar:'ar-sa',he:'he-il'})[lang]||lang+'-'+lang;
     assert.ok(support.includes('href="https://support.apple.com/'+region+'/108096">'+copy.restoreGuide+'</a>'));
     assert.doesNotMatch(support,/\{restore\}/);
     assert.match(support,/GeoLogic\+/);
@@ -255,7 +255,7 @@ for(const lang of languages){
     assert.ok(privacy.includes(copy.gamePrivacy));
     assert.ok(privacy.includes('Game Center')&&privacy.includes('docs.github.com/'));
   });
-  if(lang==='en'||lang==='nl')test(lang+' privacy distinguishes 5.0.0 from the existing store disclosure',()=>{
+  if(lang==='en'||lang==='nl'||lang==='he')test(lang+' privacy distinguishes 5.0.0 from the existing store disclosure',()=>{
     const privacy=index(dir+'privacy/');
     assert.ok(privacy.includes('<time datetime="2027-01-02">'+copy.date+'</time>'));
     assert.ok(privacy.includes('<h2 id="preview">GeoLogic 5.0.0</h2>'));
@@ -389,7 +389,7 @@ test('all pages use the Pip app icon and the new sharing preview',()=>{
     const lang=html.match(/<html lang="(\w+)"/)[1];
     const topic=path.endsWith('discovery/')?'world':path.includes('italy/')?'IT':path.includes('netherlands/')?'NL':path.includes('france/')?'FR':'pip';
     const id=path.match(/places\/([a-z]+)\//)?.[1].toUpperCase();
-    const card=path.includes('places/')?(id||(lang==='ar'?'EG':'JP')):['ja','ko','ar'].includes(lang)?(topic.length===2?topic:lang==='ja'?'JP':lang==='ko'?'KR':'EG'):'guides/'+lang+'-'+topic;
+    const card=path.includes('places/')?(id||(lang==='he'?'IL':lang==='ar'?'EG':'JP')):['ja','ko','ar','he'].includes(lang)?(topic.length===2?topic:lang==='he'?'IL':lang==='ja'?'JP':lang==='ko'?'KR':'EG'):'guides/'+lang+'-'+topic;
     const image=base+'assets/social/'+card+'.jpg';
     assert.ok(html.includes('property="og:image" content="'+image+'"'));
     assert.ok(html.includes('name="twitter:image" content="'+image+'"'));

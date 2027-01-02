@@ -16,12 +16,13 @@ GeoLogic is a geography app for iPhone and iPad. This site introduces Pip in the
 | 日本語 | [Home](https://jrokkerman.github.io/GeoLogic-Website/ja/) | [Support](https://jrokkerman.github.io/GeoLogic-Website/ja/support/) | [Privacy](https://jrokkerman.github.io/GeoLogic-Website/ja/privacy/) |
 | 한국어 | [Home](https://jrokkerman.github.io/GeoLogic-Website/ko/) | [Support](https://jrokkerman.github.io/GeoLogic-Website/ko/support/) | [Privacy](https://jrokkerman.github.io/GeoLogic-Website/ko/privacy/) |
 | العربية | [Home](https://jrokkerman.github.io/GeoLogic-Website/ar/) | [Support](https://jrokkerman.github.io/GeoLogic-Website/ar/support/) | [Privacy](https://jrokkerman.github.io/GeoLogic-Website/ar/privacy/) |
+| עברית | [Home](https://jrokkerman.github.io/GeoLogic-Website/he/) | [Support](https://jrokkerman.github.io/GeoLogic-Website/he/support/) | [Privacy](https://jrokkerman.github.io/GeoLogic-Website/he/privacy/) |
 
 Direct localized paths use the language in the URL. English entry points respect a saved language preference. A first visit uses the language in the link. Explicit choices are stored locally under `geologic.language` and `geologic.theme`. Appearance follows system changes until the visitor chooses Light or Dark. Choose System to follow the device again.
 
 ## Website
 
-The [world atlas](https://jrokkerman.github.io/GeoLogic-Website/places/) contains a directory and 242 individual country, territory and geographic reference pages in eight languages. Every place has a stable URL, a captioned illustration, an outline, an Apple Maps link and a Discovery flight. The directory can be filtered by continent, name, capital or code. A country page links to its land neighbours, and can list regions, cities, rivers, mountains and other features. Proper names often retain the source spelling. Time zones use the visitor’s clock. All facts and links remain readable with scripts disabled.
+The [world atlas](https://jrokkerman.github.io/GeoLogic-Website/places/) contains a directory and 242 individual country, territory and geographic reference pages in nine languages. Every place has a stable URL, a captioned illustration, an outline, an Apple Maps link and a Discovery flight. The directory can be filtered by continent, name, capital or code. A country page links to its land neighbours, and can list regions, cities, rivers, mountains and other features. Proper names often retain the source spelling. Time zones use the visitor’s clock. All facts and links remain readable with scripts disabled.
 
 The overview shows the iPhone, iPad and Duo previews. [Duo’s cover](https://jrokkerman.github.io/GeoLogic-Website/?device=duo&fold=closed) and [inner display](https://jrokkerman.github.io/GeoLogic-Website/?device=duo) are both available in the main view and the enlarged viewer. Changing the language preserves the destination and selected device. The passport and postcards link back to the atlas. Shared links open the selected preview without automatically playing audio.
 
@@ -35,7 +36,7 @@ The website uses the app’s 242 atlas pins and projected outlines. The flight f
 
 ## Search and sharing
 
-[Discovery](https://jrokkerman.github.io/GeoLogic-Website/discovery/), the atlas and regional lessons for [Italy](https://jrokkerman.github.io/GeoLogic-Website/learn/italy/), [France](https://jrokkerman.github.io/GeoLogic-Website/learn/france/) and [the Netherlands](https://jrokkerman.github.io/GeoLogic-Website/learn/netherlands/) are linked from static HTML. Each of the 2,000 pages has a canonical URL, corresponding language links, a social preview, and structured data. The [XML sitemap](https://jrokkerman.github.io/GeoLogic-Website/sitemap.xml) and [text fallback](https://jrokkerman.github.io/GeoLogic-Website/sitemap.txt) list the same clean URLs.
+[Discovery](https://jrokkerman.github.io/GeoLogic-Website/discovery/), the atlas and regional lessons for [Italy](https://jrokkerman.github.io/GeoLogic-Website/learn/italy/), [France](https://jrokkerman.github.io/GeoLogic-Website/learn/france/) and [the Netherlands](https://jrokkerman.github.io/GeoLogic-Website/learn/netherlands/) are linked from static HTML. Each of the 2,250 pages has a canonical URL, corresponding language links, a social preview, and structured data. The [XML sitemap](https://jrokkerman.github.io/GeoLogic-Website/sitemap.xml) and [text fallback](https://jrokkerman.github.io/GeoLogic-Website/sitemap.txt) list the same clean URLs.
 
 Use the HTTPS project root including the trailing slash as the Search Console URL-prefix property. Keep the verification file at the project root. After deployment, check the sitemap report and inspect a sample of new URLs. In Performance compare clicks and impressions by page, query and country once data is available. Track branded queries separately from searches for countries and capitals.
 
@@ -61,7 +62,7 @@ The four lounge previews in assets/screens use the app’s Build 98 simulator ca
 
 Build 59 supplies the Rome to Tokyo video from `Docs/CountryPaths/Flight.mp4` and the airplane artwork. Each `PipPlane` sheet includes 12 frames of 176 × 136 pixels in four columns. Only the active outfit loads during the 2.25-second flight. Reduce Motion shows the completed route.
 
-The eight official black [App Store badges](https://developer.apple.com/app-store/marketing/guidelines/) are served locally in their original languages.
+The nine official black [App Store badges](https://developer.apple.com/app-store/marketing/guidelines/) are served locally in their original languages.
 
 ## Artwork archive
 

@@ -1314,7 +1314,7 @@ html:has(dialog[open]) { overflow:hidden }
   .destination span { padding:36px 6px 8px; line-height:1.2; font-size:clamp(.8rem,3.45vw,1rem) }
 }
 
-/* Arabic reading order. Captured screens, map geography and stamp hit areas
+/* Right-to-left reading order. Captured screens, map geography and stamp hit areas
    retain the coordinate system of the original artwork. */
 :root[dir=rtl] :is(main,header,footer) :is(h1,h2,h3,p,strong,summary,li,a,button,small,figcaption,.eyebrow,.flight-banner *) {
   letter-spacing:normal; word-spacing:normal

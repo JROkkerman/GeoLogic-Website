@@ -33,7 +33,7 @@ export function pageInfo({page,lang,base,root,origin,homeURL,canonical,store,cop
   const image=guidePaths[page]?page:'pip';
   const course=lessons.includes(page);
   const scene=course?(lang==='en'?profiles[page].scene:captions[page][lang]):'';
-  const postcard={ja:'JP',ko:'KR',ar:'EG'}[lang];
+  const postcard={ja:'JP',ko:'KR',ar:'EG',he:'IL'}[lang];
   const illustration=course?page:postcard;
   const social=origin+'assets/social/'+(postcard?illustration:'guides/'+lang+'-'+image)+'.jpg';
   const socialAlt=postcard?captions[illustration][lang]:course?scene:page==='world'?copy.worldImage:copy.pipImage;

@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 
 const read = file=>readFileSync(file,'utf8');
 const speech = JSON.parse(read('src/speech.json'));
-const languages = ['en','nl','de','fr','es','ja','ko','ar'];
+const languages = ['en','nl','de','fr','es','ja','ko','ar','he'];
 for (const lang of languages) {
   const folder = lang==='en'?'':lang+'/';
   const page = read(folder+'index.html');
