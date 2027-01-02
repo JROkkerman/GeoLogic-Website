@@ -255,6 +255,16 @@ for(const lang of languages){
     assert.ok(privacy.includes(copy.gamePrivacy));
     assert.ok(privacy.includes('Game Center')&&privacy.includes('docs.github.com/'));
   });
+  if(lang==='en'||lang==='nl')test(lang+' privacy distinguishes 5.0.0 from the existing store disclosure',()=>{
+    const privacy=index(dir+'privacy/');
+    assert.ok(privacy.includes('<time datetime="2027-01-02">'+copy.date+'</time>'));
+    assert.ok(privacy.includes('<h2 id="preview">GeoLogic 5.0.0</h2>'));
+    for(const key of ['storeData','purchasePolicy','supportPolicy','controls','friendPrivacy','local']){
+      assert.ok(privacy.includes(copy[key]),key);
+    }
+    assert.match(privacy,/StoreKit.*Business Class/);
+    assert.doesNotMatch(privacy,/still in testing|still testing|nog getest|testen .* nog/);
+  });
   test(lang+' country pages have readable facts and links without scripts',()=>{
     const directory=index(dir+'places/');
     const links=[...directory.matchAll(/<li data-region="\d+"[^>]*><a href="([a-z]+)\/"/g)].map(m=>m[1].toUpperCase());

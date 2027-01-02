@@ -88,6 +88,11 @@ for(const [lang,native] of Object.entries(names)){
     assert.ok(value.trim(),lang+' '+key);
     strings[key]=format(value);
   }
+  const policy={policyISODate:strings.policyISODate||'2026-12-31',policyVersion:strings.policyVersion||strings.preview};
+  for(const key of ['cloudHeading','sharingHeading','appleHeading','purchasePolicy','supportPolicy']){
+    const content=key.endsWith('Heading')?`<h3><strong>${strings[key]}</strong></h3>`:`<p>${strings[key]}</p>`;
+    policy[key]=strings[key]?'\n        '+content:'';
+  }
   const restoreGuide=`<a href="${restoreURL}">${strings.restoreGuide}</a>`;
   const answers=copy.questions.map(([q,a],i)=>{
     const answer=format(a).replace('{restore}',restoreGuide);
@@ -181,7 +186,7 @@ for(const [lang,native] of Object.entries(names)){
     const current=name=>name===page?' aria-current="page"':'';
     const languages=Object.entries(names).map(([code,name])=>
       '<a href="'+root+languageDir(code)+path+'" hreflang="'+code+'" lang="'+code+'"'+(code===lang?' aria-current="true"':'')+'>'+name+'</a>').join('\n          ');
-    const values={...strings,...discovery,discoveryData:mapData,...icons,...favicons,lang,direction:lang==='ar'?' dir="rtl"':'',native,stamps,spread,regions,stops,routeLabels,outfits,code:lang.toUpperCase(),page,root,base,questions,canonical,
+    const values={...strings,...policy,...discovery,discoveryData:mapData,...icons,...favicons,lang,direction:lang==='ar'?' dir="rtl"':'',native,stamps,spread,regions,stops,routeLabels,outfits,code:lang.toUpperCase(),page,root,base,questions,canonical,
       alternates,languages,mail,store,stylesheet,preferencesScript,previewScript,planeFrames,planeMovie,planePoster,wave,blink,nod,appIcon,badgeLang:lang,badgeWidth:({ja:109,ko:130,fr:127})[lang]||120,
       postcardScript,accessories,cardRegions,postcardOptions,boardingScript,...flightOptions,...spoken,iceMovie:asset('voice/meet.mp4'),icePoster:asset('voice/ice.webp'),iceTrack:asset('voice/'+lang+'.vtt'),
       phoneScreen:screen('device phone','iphone','iPhone',strings.exploreAlt),

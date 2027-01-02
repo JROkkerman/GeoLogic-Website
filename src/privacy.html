@@ -1,13 +1,13 @@
 <main id="main">
     <div class="page-intro"><div class="wrap">
       <h1>{{policy}}</h1>
-      <p>{{updated}} <time datetime="2026-12-31">{{date}}</time></p>
+      <p>{{updated}} <time datetime="{{policyISODate}}">{{date}}</time></p>
     </div></div>
     <div class="wrap page-grid">
       <nav class="contents hidden lg:grid" aria-label="{{contents}}">
         <h2>{{contents}}</h2>
         <a href="#store">GeoLogic 4.2.0</a>
-        <a href="#preview">{{preview}}</a>
+        <a href="#preview">{{policyVersion}}</a>
         <a href="#website">{{website}}</a>
         <a href="#contact">{{contact}}</a>
       </nav>
@@ -16,17 +16,17 @@
         <h2 id="store">GeoLogic 4.2.0</h2>
         <p>{{storeData}}</p>
         <a class="text-link" href="{{store}}">{{storeLink}} {{external}}</a>
-        <h2 id="preview">{{preview}}</h2>
+        <h2 id="preview">{{policyVersion}}</h2>
         <p>{{local}}</p>
-        <p>{{journalPrivacy}}</p>
+        <p>{{journalPrivacy}}</p>{{cloudHeading}}
         <p>{{syncStatus}} {{controls}}</p>
-        <p>{{pathSync}}</p>
+        <p>{{pathSync}}</p>{{sharingHeading}}
         <p>{{audioPrivacy}}</p>
         <p>{{notifications}}</p>
         <p>{{widgetPrivacy}}</p>
         <p>{{activityPrivacy}}</p>
-        <p>{{postcardData}}</p>
-        <p>{{gamePrivacy}} {{friendPrivacy}}</p>
+        <p>{{postcardData}}</p>{{appleHeading}}
+        <p>{{gamePrivacy}} {{friendPrivacy}}</p>{{purchasePolicy}}
         <h2 id="website">{{website}}</h2>
         <p>{{hosting}}</p>
         <p>{{siteSamples}}</p>
@@ -34,7 +34,7 @@
         <p>{{mapPrivacy}}</p>
         <p>{{webPostcard}}</p>
         <p>{{preferences}} {{sitePreference}}</p>
-        <h2 id="contact">{{contact}}</h2>
+        <h2 id="contact">{{contact}}</h2>{{supportPolicy}}
         <p>{{emailContact}}</p>
       </article>
     </div>
